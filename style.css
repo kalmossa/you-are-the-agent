@@ -42,12 +42,15 @@ ul, ol { list-style: none; padding: 0; }
 .brand .mascot { width: 2.6rem; height: auto; margin-top: -0.9rem; }
 .brand .amber { color: var(--person); }
 .lights-on .brand .amber { color: #b56f00; }
-.top nav { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
+.two-parts { display: flex; border: 1.5px solid var(--night-line); border-radius: 0.5rem; overflow: hidden; }
+.two-parts a { padding: 0.35rem 0.9rem; text-decoration: none; font-weight: 600; }
+.two-parts [aria-current] { background: var(--person); color: #17201e; }
+.top .links { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
 .top .who { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top .gear { display: block; }
 .top .gear svg { display: block; }
-.top nav a { padding: 0.5rem 0; text-underline-offset: 0.2em; }
-.top nav small { font-size: 0.875rem; opacity: 0.75; }
+.top .links a { padding: 0.5rem 0; text-underline-offset: 0.2em; }
+.top .links small { font-size: 0.875rem; opacity: 0.75; }
 .langs { display: flex; align-items: center; gap: 0.15rem; }
 .langs button { background: none; border: 0; border-radius: 0.35rem; padding: 0.25rem 0.5rem; font-weight: 600; opacity: 0.7; }
 .langs [aria-pressed="true"] { opacity: 1; background: var(--on-night); color: var(--ink); }
@@ -257,6 +260,19 @@ a:hover > strong { text-decoration: underline; text-underline-offset: 0.2em; }
 .tour-says .mascot { width: 5rem; height: auto; }
 .tour-says p { font-size: 1.125rem; margin-bottom: 0.9rem; }
 .tour-says .row { align-items: center; gap: 1.1rem; }
+
+/* The two parts of the site */
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 0 0 5rem; }
+.door { display: flex; flex-direction: column; background: var(--night-2); border-radius: 0.75rem; overflow: hidden; padding-bottom: 1.75rem; }
+.door > :not(.pane) { margin-inline: 1.75rem; }
+.door .pane { border: 0; border-radius: 0; margin-bottom: 1.4rem; aspect-ratio: 1.9; }
+.door .scene { position: absolute; bottom: 0; }
+.door h2 { font-size: 1.875rem; }
+.door > p:not(.row) { font-size: 1.125rem; margin-top: 0.5rem; margin-bottom: 1.4rem; max-width: 46ch; color: var(--on-night-soft); }
+.door .row { align-items: center; margin-top: auto; }
+.door small { font-size: 1rem; }
+.day { background: var(--paper); color: var(--ink); color-scheme: light; }
+.day > p:not(.row), .day small { color: var(--ink-soft); }
 
 /* The road, and the small houses */
 .path ol { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
@@ -743,6 +759,8 @@ h4 { font-size: 1.0625rem; margin-top: 1.25rem; }
 
 @media (max-width: 52rem) {
   .warmup { margin-top: 0; }
+  .doors { grid-template-columns: 1fr; gap: 1.25rem; margin: 0 0 3.5rem; }
+  .door > :not(.pane) { margin-inline: 1.25rem; }
   .houses { grid-template-columns: 1fr; border: 0; margin-top: 6rem; }
   .house { border-bottom: 0.6rem solid var(--night-line); }
   .house + .house { margin-top: 4.5rem; }
@@ -764,7 +782,7 @@ h4 { font-size: 1.0625rem; margin-top: 1.25rem; }
   .shops li:first-child { grid-column: 1 / -1; }
   .top { flex-wrap: wrap; gap: 0 1rem; }
   .steps { order: 3; width: 100%; padding-bottom: 0.6rem; }
-  .top nav { gap: 1rem; }
+  .top .links { gap: 1rem; }
   .hero > div:first-child { padding-top: 0; }
   .result .mascot { width: 6rem; }
   .stars.big i { font-size: 2.6rem; }
@@ -791,8 +809,8 @@ h4 { font-size: 1.0625rem; margin-top: 1.25rem; }
 }
 @media (max-width: 34rem) {
   .top { gap: 0 0.5rem; }
-  .top nav { gap: 0.7rem; }
-  .top nav small, .brand .mark-words, .top .to-about { display: none; }
+  .top .links { gap: 0.7rem; }
+  .top .links small, .brand .mark-words, .top .to-about { display: none; }
   .top .who { max-width: 5.5rem; }
   .path strong { font-size: 0.9375rem; line-height: 1.2; }
   .house .rooms { padding: 1rem 1.1rem 1.5rem; gap: 1.25rem 1rem; }

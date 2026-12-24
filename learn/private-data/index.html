@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-page="lesson" data-id="private-data">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Private data | Become an AI agent engineer</title>
+    <meta name="description" content="Everything the agent reads goes somewhere: to the provider, into the traces, into the memory. Send as little as possible, and know where it goes." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/private-data/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/private-data/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/private-data/" />
+    <meta property="og:title" content="Private data | Become an AI agent engineer" />
+    <meta property="og:description" content="Everything the agent reads goes somewhere: to the provider, into the traces, into the memory. Send as little as possible, and know where it goes." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/private-data/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/private-data/","@type":"LearningResource","name":"Private data","description":"Everything the agent reads goes somewhere: to the provider, into the traces, into the memory. Send as little as possible, and know where it goes.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Go to the lesson</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../" aria-label="You are the agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 182 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0L15 22L30 0M15 22V44"/><path transform="translate(44 0)" d="M17 0C6 0 0 8 0 22C0 36 6 44 17 44C28 44 34 36 34 22C34 8 28 0 17 0Z"/><path transform="translate(92 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(154 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(200 0)" d="M0 44V0H15C23 0 27 5 27 12C27 19 23 24 15 24H0M14 24L28 44"/><path transform="translate(242 0)" d="M25 0H0V44H25M0 22H20"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V44M29 0V44M0 22H29"/><path transform="translate(87 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(144 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(190 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(236 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(275 0)" d="M0 44V0L29 44V0"/><path transform="translate(318 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
+      <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../fr/cours/private-data/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
+        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 11</span> Security</summary><ol><li data-lesson="prompt-injection" ><a href="../../learn/prompt-injection/" >Prompt injection</a></li><li data-lesson="lethal-trifecta" ><a href="../../learn/lethal-trifecta/" >The lethal trifecta</a></li><li data-lesson="guardrails" ><a href="../../learn/guardrails/" >Guardrails</a></li><li data-lesson="private-data" class="here"><a href="../../learn/private-data/" aria-current="page">Private data</a></li><li data-lesson="agent-identity" ><a href="../../learn/agent-identity/" >On whose behalf does it act?</a></li><li data-lesson="red-team" ><a href="../../learn/red-team/" >Attacking your own agent</a></li></ol></details>
+        <p><a href="../../learn/">The map of the course</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../learn/#security">Chapter 11</a>, lesson 4 of 6 <span>4 min</span></p>
+        <h1>Private data</h1>
+        <p class="short">Everything the agent reads goes somewhere: to the provider, into the traces, into the memory. Send as little as possible, and know where it goes.</p>
+        <article class="prose">
+<p>Nora writes: &quot;Here's my passport for the booking.&quot; The agent reads the picture, sends it to an API, stores it in its traces, turns it into a memory. One photo, four copies, in three companies. Nobody decided that.</p>
+<h2>Follow the data</h2>
+<p>For each piece of information, answer five questions: <strong>where does it go? for how long? who can read it? do we need it? how do we erase it?</strong> The forgotten places are always the same: traces, the cache, the vector database, the files of the sandbox, the test sets copied from production.</p>
+<h2>Masking before sending</h2>
+<p>You replace what is personal with a label, and put the real value back at the end, in the code.</p>
+<figure class="listing "><figcaption><a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/redact.py">redact.py</a></figcaption><pre tabindex="0"><code><span class="c-keyword">import</span> re
+
+patterns = {
+    <span class="c-string">&quot;EMAIL&quot;</span>: <span class="c-string">r&quot;[\w.+-]+@[\w-]+\.[\w.]+&quot;</span>,
+    <span class="c-string">&quot;CARD&quot;</span>: <span class="c-string">r&quot;\b(?:\d[ -]?){13,16}\b&quot;</span>,
+    <span class="c-string">&quot;PHONE&quot;</span>: <span class="c-string">r&quot;(?:\+\d{1,3}[ .]?|\b0)\d(?:[ .-]?\d{2}){4}\b&quot;</span>,
+}
+
+
+<span class="c-keyword">def</span> redact(text):
+    <span class="c-string">&quot;&quot;&quot;Swaps private data for labels before the model reads it, and keeps the way back.&quot;&quot;&quot;</span>
+    found = {}
+    <span class="c-keyword">for</span> kind, pattern <span class="c-keyword">in</span> patterns.items():
+        <span class="c-keyword">def</span> swap(match):
+            label = <span class="c-string">f&quot;[{kind}_{len(found) + 1}]&quot;</span>
+            found[label] = match.group()
+            <span class="c-keyword">return</span> label
+        text = re.sub(pattern, swap, text)
+    <span class="c-keyword">return</span> text, found
+
+
+<span class="c-keyword">def</span> restore(text, found):
+    <span class="c-keyword">for</span> label, value <span class="c-keyword">in</span> found.items():
+        text = text.replace(label, value)
+    <span class="c-keyword">return</span> text
+
+
+<span class="c-keyword">if</span> __name__ == <span class="c-string">&quot;__main__&quot;</span>:
+    clean, found = redact(<span class="c-string">&quot;I'm Nora, nora@example.com, 06 12 34 56 78. Card 4242 4242 4242 4242.&quot;</span>)
+    print(clean)
+    print(restore(<span class="c-string">&quot;We will write to [EMAIL_1].&quot;</span>, found))</code></pre></figure>
+<figure class="listing output"><pre tabindex="0"><code>I'm Nora, [EMAIL_1], [PHONE_3]. Card [CARD_2].</code></pre></figure>
+<p>Look closely: <strong>&quot;Nora&quot; is still there</strong>. A regular expression finds a number, not a first name. For names and addresses you need a trained detector, such as Presidio, and it misses some too. Masking reduces the damage. It doesn't make anything anonymous.</p>
+<p>The best protection is still <strong>not to send</strong>: does the agent need the passport, or only to know that &quot;the identity has been checked&quot;?</p>
+<h2>The law, roughly</h2>
+<p>In Europe, the <strong>GDPR</strong> applies as soon as data concerns a person: a clear reason, only what's strictly needed, a limited time, and the right to have it all erased. In practice: a contract with your provider, the place where it handles the data, and a delete button that <em>also</em> reaches memories and vectors.</p>
+<p>The European <strong>AI Act</strong> adds rules depending on the risk. Since 2 August 2026, a person must know that they're talking to an AI. &quot;High-risk&quot; uses, such as sorting job applicants or granting a loan, have heavy obligations that arrive in December 2027. This isn't legal advice: for a real product, ask someone whose job it is.</p>
+<aside class="note trap"><strong>The trap</strong><p>A developer copies a hundred real conversations into a test file, and the file goes to GitHub. Mask the data <strong>before</strong> it enters your tests, not after.</p></aside>
+<h2 class="sources">To go further</h2>
+<ul><li><a href="https://microsoft.github.io/presidio/">Presidio</a>: an open source detector of personal data.</li><li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/">Guidance on AI and data protection, by the ICO</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">The AI Act, on the Commission's site</a></li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="private-data-1"><legend>1. Your automatic masking hides emails but lets a first name through. What should you take from it?</legend>
+        <ul><li><button type="button" >It needs a longer expression</button><p class="why">None of them knows every first name.</p></li><li><button type="button" data-right>It reduces the damage without making anything anonymous</button><p class="why">You complete it with a detector, and send less.</p></li><li><button type="button" >Masking is useless</button><p class="why">It hid the card, the mail and the phone.</p></li></ul></fieldset><fieldset class="q" data-q="private-data-2"><legend>2. A customer's identity has been checked. Does the agent need her passport?</legend>
+        <ul><li><button type="button" data-right>No, &quot;identity checked&quot; is enough</button><p class="why">Give it the answer, not the proof.</p></li><li><button type="button" >Yes, but only a copy</button><p class="why">A copy is one more possible leak.</p></li><li><button type="button" >Yes, to be sure</button><p class="why">Sure of what? The more it knows, the more it can say.</p></li></ul></fieldset><fieldset class="q" data-q="private-data-3"><legend>3. A guest asks you to erase their data. Where do you look?</legend>
+        <ul><li><button type="button" >Nowhere, the model forgets by itself</button><p class="why">The model does, your systems don't.</p></li><li><button type="button" >In the database</button><p class="why">That's the start of the list.</p></li><li><button type="button" data-right>In the database, the traces, the memories, the vectors and the tests</button><p class="why">Forgotten copies matter as much as the original.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../learn/guardrails/"><small>Previous lesson</small>Guardrails</a><a class="after" href="../../learn/agent-identity/"><small>Next lesson</small>On whose behalf does it act?</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Free and open source. Facts checked on 24 December 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/en/11-security.md">Correct this page on GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../src/learn.js"></script>
+  </body>
+</html>

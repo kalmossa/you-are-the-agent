@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-page="lesson" data-id="first-call">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your first call to a model | Become an AI agent engineer</title>
+    <meta name="description" content="Install a free model on your computer, send it a message, and look at what it uses." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/first-call/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/first-call/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/first-call/" />
+    <meta property="og:title" content="Your first call to a model | Become an AI agent engineer" />
+    <meta property="og:description" content="Install a free model on your computer, send it a message, and look at what it uses." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/first-call/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/first-call/","@type":"LearningResource","name":"Your first call to a model","description":"Install a free model on your computer, send it a message, and look at what it uses.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Go to the lesson</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../" aria-label="You are the agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 182 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0L15 22L30 0M15 22V44"/><path transform="translate(44 0)" d="M17 0C6 0 0 8 0 22C0 36 6 44 17 44C28 44 34 36 34 22C34 8 28 0 17 0Z"/><path transform="translate(92 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(154 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(200 0)" d="M0 44V0H15C23 0 27 5 27 12C27 19 23 24 15 24H0M14 24L28 44"/><path transform="translate(242 0)" d="M25 0H0V44H25M0 22H20"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V44M29 0V44M0 22H29"/><path transform="translate(87 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(144 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(190 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(236 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(275 0)" d="M0 44V0L29 44V0"/><path transform="translate(318 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
+      <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../fr/cours/first-call/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
+        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 1</span> The job</summary><ol><li data-lesson="the-job" ><a href="../../learn/the-job/" >AI agent engineer: what is this job?</a></li><li data-lesson="what-is-an-agent" ><a href="../../learn/what-is-an-agent/" >What exactly is an agent?</a></li><li data-lesson="agent-or-not" ><a href="../../learn/agent-or-not/" >Do you really need an agent?</a></li><li data-lesson="before-you-start" ><a href="../../learn/before-you-start/" >What to know before you start</a></li><li data-lesson="first-call" class="here"><a href="../../learn/first-call/" aria-current="page">Your first call to a model</a></li></ol></details>
+        <p><a href="../../learn/">The map of the course</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../learn/#job">Chapter 1</a>, lesson 5 of 5 <span>6 min</span></p>
+        <h1>Your first call to a model</h1>
+        <p class="short">Install a free model on your computer, send it a message, and look at what it uses.</p>
+        <article class="prose">
+<p>Every example of this course runs on your own machine, with no key and no bank card. We use <a href="https://ollama.com">Ollama</a>, a small program that runs open models on your computer and talks to them over HTTP.</p>
+<h2>Install</h2>
+<ol><li>Download Ollama from <a href="https://ollama.com">ollama.com</a> and start it.</li><li>In a terminal, get the model we use everywhere on this site (6.6 GB):</li></ol>
+<figure class="listing "><pre tabindex="0"><code>ollama pull qwen3.5:9b</code></pre></figure>
+<p>With less than 8 GB of memory, take a smaller model and change its name in the <code>MODEL</code> variable. It will be wrong more often, which teaches you a lot.</p>
+<h2>The file that talks to the model</h2>
+<p>One function, for the whole course. It sends the entire conversation and returns the message of the model. No library: you can see exactly what goes out.</p>
+<figure class="listing "><figcaption><a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/llm.py">llm.py</a></figcaption><pre tabindex="0"><code><span class="c-string">&quot;&quot;&quot;The only file that talks to the model. All the others use it.&quot;&quot;&quot;</span>
+<span class="c-keyword">import</span> json
+<span class="c-keyword">import</span> os
+<span class="c-keyword">import</span> urllib.request
+
+URL = os.environ.get(<span class="c-string">&quot;LLM_URL&quot;</span>, <span class="c-string">&quot;http://127.0.0.1:11434&quot;</span>)
+MODEL = os.environ.get(<span class="c-string">&quot;MODEL&quot;</span>, <span class="c-string">&quot;qwen3.5:9b&quot;</span>)
+
+
+<span class="c-keyword">def</span> chat(messages, tools=<span class="c-keyword">None</span>, schema=<span class="c-keyword">None</span>, temperature=<span class="c-number">0</span>):
+    <span class="c-string">&quot;&quot;&quot;Sends the whole conversation, returns the message of the model.&quot;&quot;&quot;</span>
+    body = {
+        <span class="c-string">&quot;model&quot;</span>: MODEL,
+        <span class="c-string">&quot;messages&quot;</span>: messages,
+        <span class="c-string">&quot;stream&quot;</span>: <span class="c-keyword">False</span>,
+        <span class="c-string">&quot;think&quot;</span>: <span class="c-keyword">False</span>,
+        <span class="c-string">&quot;options&quot;</span>: {<span class="c-string">&quot;temperature&quot;</span>: temperature, <span class="c-string">&quot;num_ctx&quot;</span>: <span class="c-number">8192</span>},
+    }
+    <span class="c-keyword">if</span> tools:
+        body[<span class="c-string">&quot;tools&quot;</span>] = tools
+    <span class="c-keyword">if</span> schema:
+        body[<span class="c-string">&quot;format&quot;</span>] = schema
+    request = urllib.request.Request(
+        <span class="c-string">f&quot;{URL}/api/chat&quot;</span>, json.dumps(body).encode(), {<span class="c-string">&quot;Content-Type&quot;</span>: <span class="c-string">&quot;application/json&quot;</span>}
+    )
+    <span class="c-keyword">with</span> urllib.request.urlopen(request, timeout=<span class="c-number">120</span>) <span class="c-keyword">as</span> response:
+        answer = json.load(response)
+    <span class="c-comment"># What it cost, counted by the server.</span>
+    chat.tokens = (answer.get(<span class="c-string">&quot;prompt_eval_count&quot;</span>, <span class="c-number">0</span>), answer[<span class="c-string">&quot;eval_count&quot;</span>])
+    <span class="c-keyword">return</span> answer[<span class="c-string">&quot;message&quot;</span>]</code></pre></figure>
+<h2>And the call</h2>
+<figure class="listing "><figcaption><a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/first_call.py">first_call.py</a></figcaption><pre tabindex="0"><code><span class="c-keyword">from</span> llm <span class="c-keyword">import</span> chat
+
+answer = chat([
+    {<span class="c-string">&quot;role&quot;</span>: <span class="c-string">&quot;system&quot;</span>, <span class="c-string">&quot;content&quot;</span>: <span class="c-string">&quot;You are a baker. Answer in one sentence.&quot;</span>},
+    {<span class="c-string">&quot;role&quot;</span>: <span class="c-string">&quot;user&quot;</span>, <span class="c-string">&quot;content&quot;</span>: <span class="c-string">&quot;Why does bread rise?&quot;</span>},
+])
+print(answer[<span class="c-string">&quot;content&quot;</span>])
+print(chat.tokens)  <span class="c-comment"># tokens read, tokens written</span></code></pre></figure>
+<p>Here is what qwen really answered:</p>
+<figure class="listing output"><pre tabindex="0"><code>Bread rises because yeast consumes sugars in the dough and releases carbon dioxide gas, which gets
+trapped in the gluten network to create airy pockets that expand during baking.
+(32, 33)</code></pre></figure>
+<p>The last two numbers matter most for what follows: <strong>32 tokens read, 33 written</strong>. That's what fills up the memory of the model, and what a provider bills you for. The <a href="../../learn/tokens/">lesson on tokens</a> explains where they come from.</p>
+<h2>What about a paid model?</h2>
+<p>Same idea, another address. Every provider takes a list of messages and returns a message, with a few different field names. When you need one:</p>
+<ul><li>read the provider's quickstart page, on the day: model names change several times a year;</li><li>set a spending limit in the console <strong>before</strong> the first call;</li><li>keep your <code>chat</code> function as the only way in. The day you change models, you change one file.</li></ul>
+<aside class="note job"><strong>At work</strong><p>A serious project keeps the call to the model in a single place, as here. That's where you'll later add the retries, the traces and the cost.</p></aside>
+<h2 class="sources">To go further</h2>
+<ul><li><a href="https://docs.ollama.com/api">The Ollama API</a>: every field of the request and the answer.</li><li><a href="https://github.com/kalmossa/you-are-the-agent/tree/main/course/code">The code of the course</a>: all the files, ready to run.</li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="first-call-1"><legend>1. You make exactly the same call again. Does the model remember the first one?</legend>
+        <ul><li><button type="button" data-right>No, it only reads the messages sent this time</button><p class="why">For it to &quot;remember&quot;, your code must send the whole conversation again.</p></li><li><button type="button" >Yes, if the model is local</button><p class="why">Local or remote, it's the same.</p></li><li><button type="button" >Yes, within the same session</button><p class="why">There is no session: each call starts from nothing.</p></li></ul></fieldset><fieldset class="q" data-q="first-call-2"><legend>2. Why send all your calls to the model through a single function?</legend>
+        <ul><li><button type="button" >Because Ollama requires it</button><p class="why">You could call the address from anywhere.</p></li><li><button type="button" data-right>To change models, or add retries and traces, in one place</button><p class="why">The rest of the code stays as it is.</p></li><li><button type="button" >To go faster</button><p class="why">It makes no difference to speed.</p></li></ul></fieldset><fieldset class="q" data-q="first-call-3"><legend>3. Your call function returns the answer, then (32, 33). What do these two numbers mean?</legend>
+        <ul><li><button type="button" >32 tries, 33% of them right</button><p class="why">There was only one call.</p></li><li><button type="button" data-right>32 tokens read and 33 written</button><p class="why">Those two numbers make the bill and fill the window.</p></li><li><button type="button" >32 seconds and 33 words</button><p class="why">They're tokens, not time or words.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../learn/before-you-start/"><small>Previous lesson</small>What to know before you start</a><a class="after" href="../../learn/tokens/"><small>Next lesson</small>Tokens: what the model really reads</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Free and open source. Facts checked on 24 December 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/en/01-job.md">Correct this page on GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../src/learn.js"></script>
+  </body>
+</html>

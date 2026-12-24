@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr" data-page="lesson" data-id="agent-loop">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Construis la boucle toi-même | Devenir ingénieur IA agentique</title>
+    <meta name="description" content="Vingt lignes de Python, sans framework. Quand tu les as écrites une fois, plus aucun outil du métier ne te paraît magique." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/" />
+    <meta property="og:title" content="Construis la boucle toi-même | Devenir ingénieur IA agentique" />
+    <meta property="og:description" content="Vingt lignes de Python, sans framework. Quand tu les as écrites une fois, plus aucun outil du métier ne te paraît magique." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/","@type":"LearningResource","name":"Construis la boucle toi-même","description":"Vingt lignes de Python, sans framework. Quand tu les as écrites une fois, plus aucun outil du métier ne te paraît magique.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <link rel="stylesheet" href="../../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Aller à la leçon</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../../fr/" aria-label="Tu es l'agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 137 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(106 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(145 0)" d="M27 8C24 2 20 0 14 0C6 0 1 4 1 11C1 19 7 21 14 22C22 23 28 26 28 33C28 40 22 44 14 44C7 44 2 41 0 36"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0V44H24"/><path transform="translate(38 0)" d="M1 0V11"/><path transform="translate(54 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(100 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(146 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(185 0)" d="M0 44V0L29 44V0"/><path transform="translate(228 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
+      <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../../learn/agent-loop/" hreflang="en" lang="en" data-lang="en">English</a>
+        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" class="here"><a href="../../../fr/cours/agent-loop/" aria-current="page">Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
+        <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 1 sur 7 <span>4 min</span></p>
+        <h1>Construis la boucle toi-même</h1>
+        <p class="short">Vingt lignes de Python, sans framework. Quand tu les as écrites une fois, plus aucun outil du métier ne te paraît magique.</p>
+        <article class="prose">
+<p>Beaucoup de gens utilisent des agents pendant des mois sans avoir vu la boucle. Écris-la une fois. Elle tient sur un écran.</p>
+<figure class="listing "><figcaption><a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/agent.py">agent.py</a></figcaption><pre tabindex="0"><code><span class="c-comment"># 3. La boucle.</span>
+<span class="c-keyword">def</span> run(task, max_steps=<span class="c-number">8</span>):
+    messages = [
+        {<span class="c-string">&quot;role&quot;</span>: <span class="c-string">&quot;system&quot;</span>, <span class="c-string">&quot;content&quot;</span>: <span class="c-string">&quot;You manage a calendar. Today's event: Pick up Lina, 18:10. Check before you act.&quot;</span>},
+        {<span class="c-string">&quot;role&quot;</span>: <span class="c-string">&quot;user&quot;</span>, <span class="c-string">&quot;content&quot;</span>: task},
+    ]
+    <span class="c-keyword">for</span> step <span class="c-keyword">in</span> range(max_steps):
+        answer = chat(messages, tools)
+        messages.append(answer)
+        <span class="c-keyword">if</span> <span class="c-keyword">not</span> answer.get(<span class="c-string">&quot;tool_calls&quot;</span>):
+            <span class="c-keyword">return</span> answer[<span class="c-string">&quot;content&quot;</span>], messages
+        <span class="c-keyword">for</span> call <span class="c-keyword">in</span> answer[<span class="c-string">&quot;tool_calls&quot;</span>]:
+            name, args = call[<span class="c-string">&quot;function&quot;</span>][<span class="c-string">&quot;name&quot;</span>], call[<span class="c-string">&quot;function&quot;</span>][<span class="c-string">&quot;arguments&quot;</span>]
+            <span class="c-keyword">try</span>:
+                result = code[name](**args)
+            <span class="c-keyword">except</span> Exception <span class="c-keyword">as</span> error:  <span class="c-comment"># le modèle lit l'erreur, et peut réessayer</span>
+                result = <span class="c-string">f&quot;Error: {error}&quot;</span>
+            print(step + <span class="c-number">1</span>, name, args, <span class="c-string">&quot;-&gt;&quot;</span>, result)
+            messages.append({<span class="c-string">&quot;role&quot;</span>: <span class="c-string">&quot;tool&quot;</span>, <span class="c-string">&quot;tool_name&quot;</span>: name, <span class="c-string">&quot;content&quot;</span>: result <span class="c-keyword">if</span> isinstance(result, str) <span class="c-keyword">else</span> json.dumps(result)})
+    <span class="c-keyword">return</span> <span class="c-string">&quot;I stopped: too many steps.&quot;</span>, messages</code></pre></figure>
+<h2>Ce qui se passe, dans l'ordre</h2>
+<ol><li><strong>Raisonner.</strong> On envoie les messages et la liste des outils. Le modèle répond par du texte, ou par une demande d'outil.</li><li><strong>Agir.</strong> Ton code exécute la demande.</li><li><strong>Observer.</strong> Le résultat est ajouté à la liste, et on recommence.</li></ol>
+<p>On appelle ce rythme <em>reason, act, observe</em>, ou <strong>ReAct</strong>. La boucle a deux sorties : le modèle répond sans rien demander, ou on atteint <code>max_steps</code>.</p>
+<h2>Regarde-la tourner</h2>
+<p>Voici une vraie partie, jouée par qwen3.5:9b avec le fichier complet. Avance pas à pas et regarde la liste des messages grandir :</p>
+<div class="demo" data-demo="loop"><noscript><p>Cette démo a besoin de JavaScript.</p></noscript></div>
+<p>Remarque le nombre de tokens lus : 461, puis 525, 603, 714. Le modèle <strong>relit tout</strong> à chaque tour. C'est la raison pour laquelle un agent de quarante étapes coûte bien plus que quatre agents de dix.</p>
+<h2>Trois détails qui comptent</h2>
+<ul><li><strong>On garde la réponse du modèle telle quelle</strong>, avec ses demandes d'outils, avant d'ajouter les résultats. Sinon, il voit des résultats sans savoir qui les a demandés.</li><li><strong>Une erreur ne fait pas planter la boucle.</strong> Elle devient un résultat, que le modèle lit et corrige.</li><li><strong>La limite d'étapes est dans le code</strong>, pas dans le prompt.</li></ul>
+<p>Le fichier entier fait 70 lignes : <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/agent.py">agent.py</a>. Lance-le, puis casse-le : retire un outil, mets <code>max_steps=2</code>, écris une mauvaise description. Tu apprendras plus en dix minutes qu'avec trois tutoriels.</p>
+<aside class="note job"><strong>Au travail</strong><p>« Écris-moi une boucle d'agent au tableau, sans bibliothèque » est une vraie question d'entretien. Entraîne-toi à la réécrire de mémoire.</p></aside>
+<h2 class="sources">Pour aller plus loin</h2>
+<ul><li><a href="https://arxiv.org/abs/2210.03629">ReAct</a> : l'article d'origine.</li><li><a href="https://docs.ollama.com/capabilities/tool-calling">L'appel d'outils avec Ollama</a></li></ul>
+        </article>
+        <a class="play-it" href="../../../fr/#/blind"><span class="pane"><svg xmlns="http://www.w3.org/2000/svg" class="scene lit" viewBox="0 0 480 300" aria-hidden="true">
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.6"/><stop offset="0.45" stop-color="#fff3d6" stop-opacity="0.2"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>
+    <rect x="0" y="0" width="480" height="300" rx="0" fill="#e2a48c" /><rect x="0" y="236" width="480" height="64" rx="0" fill="#9c5f49" /><rect x="0" y="230" width="480" height="7" rx="0" fill="#00000022" /><path d="M0 0h480v26q-240 26-480 0z" fill="#ffffff14"/><path d="M120 0v28" fill="none" stroke="#17201e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 50q4-24 26-24t26 24z" fill="#d9694f"/><path d="M111 50h18a9 9 0 0 1-18 0z" fill="#ffd98c"/><rect x="34" y="96" width="226" height="7" rx="2" fill="#7f4f30" /><rect x="34" y="150" width="226" height="7" rx="2" fill="#7f4f30" /><g transform="translate(52 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#d9694f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#d9694f"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(83 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f4f1e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f4f1e8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(114 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#3a6fd8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#3a6fd8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(145 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#4f9b78" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#4f9b78"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(176 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f0a92b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f0a92b"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(207 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f4f1e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f4f1e8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(238 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#d9694f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#d9694f"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(56 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#4f9b78" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#4f9b78"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(90 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f0a92b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f0a92b"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(124 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f4f1e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f4f1e8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(158 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#d9694f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#d9694f"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(192 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f4f1e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f4f1e8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(226 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#3a6fd8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#3a6fd8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><rect x="300" y="184" width="9" height="94" rx="0" fill="#7f4f30" /><rect x="439" y="184" width="9" height="94" rx="0" fill="#7f4f30" /><rect x="290" y="176" width="168" height="11" rx="3" fill="#b0764a" /><g transform="translate(444 176) rotate(0) scale(0.9)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f0a92b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f0a92b"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g>
+    <rect class="night" width="480" height="300" fill="#101b26"/>
+    <g class="mascot think"><circle class="halo" cx="370" cy="136" r="118" fill="url(#glow)"/><path d="M350 176q2-7 12-8v-12h16v12q10 1 12 8z" fill="#17201e"/><g transform="translate(327 98.6) rotate(0) scale(0.86)"><g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M45 63h11" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g></g></g>
+  </svg></span><span><strong>Joue-le</strong> La même idée, mais cette fois c'est toi l'agent.</span></a>
+        <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="agent-loop-1"><legend>1. Quelles sont les deux façons normales de sortir de la boucle d'un agent ?</legend>
+        <ul><li><button type="button" data-right>Le modèle répond sans demander d'outil, ou on atteint la limite d'étapes</button><p class="why">La première est la fin normale, la seconde protège ta facture.</p></li><li><button type="button" >L'utilisateur ferme la page, ou le serveur redémarre</button><p class="why">Ce sont des accidents, pas une façon de concevoir la boucle.</p></li><li><button type="button" >Le modèle dit « j'ai fini », ou l'outil échoue</button><p class="why">Un échec est un résultat comme un autre : le modèle peut réessayer.</p></li></ul></fieldset><fieldset class="q" data-q="agent-loop-2"><legend>2. Un outil lève une exception. Que fait une bonne boucle ?</legend>
+        <ul><li><button type="button" >Elle s'arrête et affiche l'erreur</button><p class="why">L'agent n'a aucune chance de se corriger.</p></li><li><button type="button" >Elle ignore l'appel et continue</button><p class="why">Le modèle attendrait un résultat qui n'arrive jamais.</p></li><li><button type="button" data-right>Elle rend l'erreur au modèle, comme un résultat</button><p class="why">Il peut corriger un argument ou essayer autrement.</p></li></ul></fieldset><fieldset class="q" data-q="agent-loop-3"><legend>3. Pourquoi le nombre de tokens lus augmente-t-il à chaque étape ?</legend>
+        <ul><li><button type="button" >Le modèle apprend</button><p class="why">Il n'apprend rien pendant une conversation.</p></li><li><button type="button" data-right>Toute la conversation est relue, avec un résultat de plus à chaque fois</button><p class="why">C'est ce qui fait le prix d'un agent long.</p></li><li><button type="button" >Les outils deviennent plus longs</button><p class="why">Leur description ne change pas.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../../fr/cours/images-and-voice/"><small>Leçon précédente</small>Images, documents et voix</a><a class="after" href="../../../fr/cours/tool-calling/"><small>Leçon suivante</small>Comment un modèle appelle un outil</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Gratuit et open source. Faits vérifiés le 24 décembre 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/fr/04-tools.md">Corriger cette page sur GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../../src/learn.js"></script>
+  </body>
+</html>

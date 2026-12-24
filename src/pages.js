@@ -2,9 +2,9 @@
 import { height, width } from "./flat.js";
 import { logo } from "./logo.js";
 import { mascot } from "./mascot.js";
-import { average, best, compared, dailyResult, done, exercises, finished, finishedIn, isDone, isFinished, levels, models, myStars, nextStep, rental, resultOf, resultInAll, recordingOf, roomOf, school, seenEndings, streak, today, total, warmup, work, workshop } from "./progress.js";
-import { experiment, library, scene } from "./scenes.js";
-import { esc, lang, number, save, starsHtml, t, text } from "./ui.js";
+import { average, best, chapters, compared, dailyResult, done, exercises, finished, finishedIn, isDone, isFinished, levels, models, myStars, nextStep, rental, resultOf, resultInAll, recordingOf, roomOf, school, seenEndings, streak, today, total, warmup, work, workshop } from "./progress.js";
+import { experiment, library, scene, skyline } from "./scenes.js";
+import { course, courseAddress, esc, lang, number, save, starsHtml, t, text } from "./ui.js";
 
 export const moodOf = { good: "happy", waiting: "think", bad: "oops" };
 const litRoom = (id, outcome) => scene(id, { lit: true, outcome, mood: moodOf[outcome] });
@@ -136,6 +136,27 @@ function shopsHtml() {
   </ul>`;
 }
 
+/** The two parts of the site: by day the course, by night the game. */
+function doorsHtml(target, label) {
+  const { done } = course();
+  const lessons = chapters.flatMap((chapter) => chapter.lessons);
+  const read = lessons.filter(({ id }) => done.includes(id)).length;
+  const next = lessons.find(({ id }) => !done.includes(id));
+  const d = t().doors;
+  return `<div class="doors">
+    <section class="door day" aria-labelledby="door-course">
+      <span class="pane">${skyline(chapters.map((chapter) => chapter.lessons.map(({ id }) => done.includes(id))))}</span>
+      <h2 id="door-course">${esc(d.course)}</h2><p>${esc(d.courseText(chapters.length, lessons.length))}</p>
+      <p class="row"><a class="button main" href="${courseAddress()}${read && next ? `${next.id}/` : ""}">${esc(read && next ? d.resume : d.begin)}</a><small>${esc(d.read(read, lessons.length))}</small></p>
+    </section>
+    <section class="door" aria-labelledby="door-game">
+      <span class="pane">${scene("night-shift", { lit: true, mood: "happy" })}</span>
+      <h2 id="door-game">${esc(d.game)}</h2><p>${esc(d.gameText)}</p>
+      <p class="row"><a class="button main" href="#/${target}">${esc(label)}</a><a class="button" href="film.html">${esc(t().film)}</a></p>
+    </section>
+  </div>`;
+}
+
 export function homeHtml() {
   const { part, target } = nextStep();
   const next = levels.find((level) => !(best()[level.id] >= 2));
@@ -148,10 +169,10 @@ export function homeHtml() {
       <div>
         <h1><span class="sr-only">${esc(t().title)}</span>${logo(lang)}</h1>
         <p class="pitch">${esc(t().pitch)}</p>
-        <div class="row"><a class="button main" href="#/${target}">${esc(label)}</a><a class="button" href="film.html">${esc(t().film)}</a></div>
       </div>
       ${warmupHtml()}
     </section>
+    ${doorsHtml(target, label)}
     ${pathHtml(part)}
     <div class="houses">${schoolHtml(part === "school" ? target : null)}${flatHtml(part === "rental")}</div>
     <section class="city" aria-labelledby="missions">

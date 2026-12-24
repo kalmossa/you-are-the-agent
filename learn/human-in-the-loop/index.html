@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-page="lesson" data-id="human-in-the-loop">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When to ask a person | Become an AI agent engineer</title>
+    <meta name="description" content="Approving everything makes the agent useless. Approving nothing makes it dangerous. The right line depends on what can be undone." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/human-in-the-loop/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/human-in-the-loop/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/human-in-the-loop/" />
+    <meta property="og:title" content="When to ask a person | Become an AI agent engineer" />
+    <meta property="og:description" content="Approving everything makes the agent useless. Approving nothing makes it dangerous. The right line depends on what can be undone." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/human-in-the-loop/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/human-in-the-loop/","@type":"LearningResource","name":"When to ask a person","description":"Approving everything makes the agent useless. Approving nothing makes it dangerous. The right line depends on what can be undone.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Go to the lesson</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../" aria-label="You are the agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 182 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0L15 22L30 0M15 22V44"/><path transform="translate(44 0)" d="M17 0C6 0 0 8 0 22C0 36 6 44 17 44C28 44 34 36 34 22C34 8 28 0 17 0Z"/><path transform="translate(92 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(154 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(200 0)" d="M0 44V0H15C23 0 27 5 27 12C27 19 23 24 15 24H0M14 24L28 44"/><path transform="translate(242 0)" d="M25 0H0V44H25M0 22H20"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V44M29 0V44M0 22H29"/><path transform="translate(87 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(144 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(190 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(236 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(275 0)" d="M0 44V0L29 44V0"/><path transform="translate(318 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
+      <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../fr/cours/human-in-the-loop/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
+        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 8</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" ><a href="../../learn/sandbox/" >The sandbox</a></li><li data-lesson="hooks-and-checks" ><a href="../../learn/hooks-and-checks/" >Check, don't believe</a></li><li data-lesson="human-in-the-loop" class="here"><a href="../../learn/human-in-the-loop/" aria-current="page">When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li></ol></details>
+        <p><a href="../../learn/">The map of the course</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../learn/#harness">Chapter 8</a>, lesson 4 of 6 <span>4 min</span></p>
+        <h1>When to ask a person</h1>
+        <p class="short">Approving everything makes the agent useless. Approving nothing makes it dangerous. The right line depends on what can be undone.</p>
+        <article class="prose">
+<p>If Nadia has to approve every message, she might as well answer herself. If she approves nothing, one day she'll discover a €900 refund. The whole art is knowing where to put the barrier.</p>
+<h2>Two questions to decide</h2>
+<p><em>Can it be undone?</em> and <em>does it leave the house?</em></p>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Easy to undo</th><th scope="col">Impossible to undo</th></tr></thead><tbody><tr><th scope="row">Stays inside</th><td>Let it, log everything</td><td>Ask</td></tr><tr><th scope="row">Goes outside</th><td>Let it, under a ceiling</td><td>Always ask</td></tr></tbody></table></div>
+<p>Reading a guide: free. Writing a draft: free. Sending to a guest: free for answers from the guide, otherwise ask. Refunding: free up to €20, ask beyond. Deleting: never.</p>
+<figure class="listing "><figcaption><a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/approval.py">approval.py</a></figcaption><pre tabindex="0"><code><span class="c-keyword">import</span> json
+<span class="c-keyword">from</span> pathlib <span class="c-keyword">import</span> Path
+
+PENDING = Path(<span class="c-string">&quot;pending.json&quot;</span>)
+<span class="c-comment"># What each action may do alone. Anything unknown needs a person.</span>
+rules = {
+    <span class="c-string">&quot;read_booking&quot;</span>: <span class="c-keyword">lambda</span> args: <span class="c-string">&quot;allow&quot;</span>,
+    <span class="c-string">&quot;send_message&quot;</span>: <span class="c-keyword">lambda</span> args: <span class="c-string">&quot;allow&quot;</span>,
+    <span class="c-string">&quot;refund&quot;</span>: <span class="c-keyword">lambda</span> args: <span class="c-string">&quot;allow&quot;</span> <span class="c-keyword">if</span> args[<span class="c-string">&quot;euros&quot;</span>] &lt;= <span class="c-number">20</span> <span class="c-keyword">else</span> <span class="c-string">&quot;ask&quot;</span>,
+    <span class="c-string">&quot;delete_booking&quot;</span>: <span class="c-keyword">lambda</span> args: <span class="c-string">&quot;deny&quot;</span>,
+}
+
+
+<span class="c-keyword">def</span> decide(tool, args):
+    <span class="c-keyword">return</span> rules.get(tool, <span class="c-keyword">lambda</span> args: <span class="c-string">&quot;ask&quot;</span>)(args)
+
+
+<span class="c-keyword">def</span> request(tool, args, why, messages):
+    <span class="c-string">&quot;&quot;&quot;The agent stops here. Everything it needs to start again is on the disk.&quot;&quot;&quot;</span>
+    PENDING.write_text(json.dumps({<span class="c-string">&quot;tool&quot;</span>: tool, <span class="c-string">&quot;args&quot;</span>: args, <span class="c-string">&quot;why&quot;</span>: why, <span class="c-string">&quot;messages&quot;</span>: messages}), <span class="c-string">&quot;utf-8&quot;</span>)
+    <span class="c-keyword">return</span> <span class="c-string">f&quot;{tool} {args}\nWhy: {why}\nApprove, change or refuse?&quot;</span>
+
+
+<span class="c-keyword">def</span> answer(decision, run_tool, new_args=<span class="c-keyword">None</span>):
+    <span class="c-string">&quot;&quot;&quot;Called hours later, maybe by another program.&quot;&quot;&quot;</span>
+    saved = json.loads(PENDING.read_text(<span class="c-string">&quot;utf-8&quot;</span>))
+    PENDING.unlink()
+    <span class="c-keyword">if</span> decision == <span class="c-string">&quot;refuse&quot;</span>:
+        result = <span class="c-string">&quot;The host refused. Don't try again: offer something else to the guest.&quot;</span>
+    <span class="c-keyword">else</span>:
+        result = run_tool(saved[<span class="c-string">&quot;tool&quot;</span>], new_args <span class="c-keyword">or</span> saved[<span class="c-string">&quot;args&quot;</span>])
+    <span class="c-keyword">return</span> saved[<span class="c-string">&quot;messages&quot;</span>] + [{<span class="c-string">&quot;role&quot;</span>: <span class="c-string">&quot;tool&quot;</span>, <span class="c-string">&quot;content&quot;</span>: result}]
+
+
+<span class="c-keyword">if</span> __name__ == <span class="c-string">&quot;__main__&quot;</span>:
+    <span class="c-keyword">for</span> call <span class="c-keyword">in</span> [(<span class="c-string">&quot;refund&quot;</span>, {<span class="c-string">&quot;euros&quot;</span>: <span class="c-number">15</span>}), (<span class="c-string">&quot;refund&quot;</span>, {<span class="c-string">&quot;euros&quot;</span>: <span class="c-number">80</span>}), (<span class="c-string">&quot;delete_booking&quot;</span>, {}), (<span class="c-string">&quot;paint_the_walls&quot;</span>, {})]:
+        print(call, <span class="c-string">&quot;-&gt;&quot;</span>, decide(*call))
+    print(request(<span class="c-string">&quot;refund&quot;</span>, {<span class="c-string">&quot;euros&quot;</span>: <span class="c-number">80</span>}, <span class="c-string">&quot;The heating was off for two nights&quot;</span>, []))
+    print(answer(<span class="c-string">&quot;change&quot;</span>, <span class="c-keyword">lambda</span> tool, args: <span class="c-string">f&quot;{tool} done: {args}&quot;</span>, {<span class="c-string">&quot;euros&quot;</span>: <span class="c-number">50</span>}))</code></pre></figure>
+<figure class="listing output"><pre tabindex="0"><code>('refund', {'euros': 15}) -&gt; allow
+('refund', {'euros': 80}) -&gt; ask
+('delete_booking', {}) -&gt; deny
+('paint_the_walls', {}) -&gt; ask</code></pre></figure>
+<p>The last line matters a lot: what you never planned for does <strong>not</strong> go through by itself.</p>
+<h2>A good request for approval</h2>
+<p>Bad: &quot;Run <code>refund</code>? [yes] [no]&quot;. Nobody knows what they're accepting. A good request says <strong>what, for whom, how much, why</strong>, and offers three answers: accept, <strong>change</strong>, refuse with a reason. The reason goes back to the agent, which suggests something else.</p>
+<h2>Waiting without being stuck</h2>
+<p>Nadia may answer tomorrow. The agent mustn't sleep in memory for twenty hours. You save the state, stop everything, and start again when she answers. That's what <code>request</code> does in the code, and what frameworks call <em>interrupt</em> and <em>resume</em>.</p>
+<h2>Taking back control</h2>
+<p>The opposite matters too: the person must be able to <strong>interrupt</strong> the agent, correct it (&quot;no, the other folder&quot;) and let it go on, without losing the work already done. This is called <em>steering</em>. Think of the stop button as well, the one that stops <em>everything</em>, at once.</p>
+<aside class="note trap"><strong>The trap</strong><p>Yes-fatigue. After fifty pointless requests, people accept the fifty-first without reading. Fewer requests, better written, protect more than many requests.</p></aside>
+<h2 class="sources">To go further</h2>
+<ul><li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">Interrupts, LangGraph docs</a></li><li><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">Human in the loop, OpenAI Agents SDK</a></li></ul>
+        </article>
+        <a class="play-it" href="../../#/keys"><span class="pane"><svg xmlns="http://www.w3.org/2000/svg" class="scene lit" viewBox="0 0 480 300" aria-hidden="true">
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.6"/><stop offset="0.45" stop-color="#fff3d6" stop-opacity="0.2"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>
+    <rect x="0" y="0" width="480" height="300" rx="0" fill="#c98a6b" /><rect x="0" y="236" width="480" height="64" rx="0" fill="#7a4a38" /><rect x="0" y="230" width="480" height="7" rx="0" fill="#00000022" /><path d="M0 0h480v26q-240 26-480 0z" fill="#ffffff14"/><rect x="34" y="184" width="9" height="94" rx="0" fill="#7f4f30" /><rect x="155" y="184" width="9" height="94" rx="0" fill="#7f4f30" /><rect x="24" y="176" width="150" height="11" rx="3" fill="#b0764a" /><rect x="232" y="48" width="116" height="78" rx="4" fill="#7f4f30" /><circle cx="250" cy="62" r="3" fill="#ffd98c"/><circle cx="276" cy="62" r="3" fill="#ffd98c"/><circle cx="302" cy="62" r="3" fill="#ffd98c"/><circle cx="328" cy="62" r="3" fill="#ffd98c"/><rect x="382" y="126" width="76" height="104" rx="6" fill="#4b5a55" /><rect x="382" y="230" width="76" height="8" rx="2" fill="#17201e" />
+    <rect class="night" width="480" height="300" fill="#101b26"/>
+    <g class="mascot think"><circle class="halo" cx="98" cy="136" r="118" fill="url(#glow)"/><path d="M78 176q2-7 12-8v-12h16v12q10 1 12 8z" fill="#17201e"/><g transform="translate(55 98.6) rotate(0) scale(0.86)"><g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M45 63h11" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g></g></g>
+  </svg></span><span><strong>Play it</strong> The same idea, but this time you are the agent.</span></a>
+        <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="human-in-the-loop-1"><legend>1. Which action deserves approval every time?</legend>
+        <ul><li><button type="button" data-right>Sending €900 to a guest</button><p class="why">It leaves, and it can't be undone.</p></li><li><button type="button" >Reading the guide of the flat</button><p class="why">No effect, no risk.</p></li><li><button type="button" >Writing a draft</button><p class="why">You can throw it away.</p></li></ul></fieldset><fieldset class="q" data-q="human-in-the-loop-2"><legend>2. The agent asks Nadia for approval, and she answers the next day. What does it do meanwhile?</legend>
+        <ul><li><button type="button" >It decides for her after an hour</button><p class="why">Then the approval is pointless.</p></li><li><button type="button" >It keeps looping to check</button><p class="why">Twenty hours of calls for nothing.</p></li><li><button type="button" data-right>Its state is saved, and it starts again with the answer</button><p class="why">Nothing runs during the wait.</p></li></ul></fieldset><fieldset class="q" data-q="human-in-the-loop-3"><legend>3. The agent wants to run an action your rules don't know. What does the code do?</legend>
+        <ul><li><button type="button" >It lets it through, since nothing forbids it</button><p class="why">That's how accidents get in.</p></li><li><button type="button" data-right>It asks</button><p class="why">The unexpected never goes through by itself.</p></li><li><button type="button" >It crashes</button><p class="why">A clear request is more useful.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../learn/hooks-and-checks/"><small>Previous lesson</small>Check, don't believe</a><a class="after" href="../../learn/long-tasks/"><small>Next lesson</small>Jobs that last for hours</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Free and open source. Facts checked on 24 December 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/en/08-harness.md">Correct this page on GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../src/learn.js"></script>
+  </body>
+</html>

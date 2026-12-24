@@ -16,6 +16,8 @@ let answers = null;
 let guestAnswers = null;
 export let season = null;
 let yearAnswers = null;
+/** The chapters of the course, with the names of their lessons. */
+export let chapters = [];
 
 async function loadJson(path) {
   const response = await fetch(root + path);
@@ -33,7 +35,7 @@ export async function load() {
     ...ids.map((id) => loadJson(`levels/${id}.json`)),
   ]);
   const all = async (folder) => Promise.all((await loadJson(`${folder}/index.json`)).map((id) => loadJson(`${folder}/${id}.json`)));
-  [school, exercises, workshop] = await Promise.all([all("school"), all("exercises"), loadJson("workshop/rental.json")]);
+  [school, exercises, workshop, chapters] = await Promise.all([all("school"), all("exercises"), loadJson("workshop/rental.json"), loadJson("course/index.json")]);
   // A new mission can be played before anyone has recorded a model on it.
   const found = await Promise.all(ids.map((id) => loadJson(`recordings/${id}.json`).catch(() => null)));
   recordings = Object.fromEntries(ids.map((id, i) => [id, found[i]]));

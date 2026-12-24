@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-page="lesson" data-id="cost">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What it costs | Become an AI agent engineer</title>
+    <meta name="description" content="The agent reads everything again at each step. So the price climbs much faster than the number of steps. The cache and limits change everything." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/cost/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/cost/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/cost/" />
+    <meta property="og:title" content="What it costs | Become an AI agent engineer" />
+    <meta property="og:description" content="The agent reads everything again at each step. So the price climbs much faster than the number of steps. The cache and limits change everything." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/cost/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/cost/","@type":"LearningResource","name":"What it costs","description":"The agent reads everything again at each step. So the price climbs much faster than the number of steps. The cache and limits change everything.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Go to the lesson</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../" aria-label="You are the agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 182 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0L15 22L30 0M15 22V44"/><path transform="translate(44 0)" d="M17 0C6 0 0 8 0 22C0 36 6 44 17 44C28 44 34 36 34 22C34 8 28 0 17 0Z"/><path transform="translate(92 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(154 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(200 0)" d="M0 44V0H15C23 0 27 5 27 12C27 19 23 24 15 24H0M14 24L28 44"/><path transform="translate(242 0)" d="M25 0H0V44H25M0 22H20"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V44M29 0V44M0 22H29"/><path transform="translate(87 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(144 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(190 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(236 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(275 0)" d="M0 44V0L29 44V0"/><path transform="translate(318 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
+      <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../fr/cours/cost/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
+        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 12</span> In production</summary><ol><li data-lesson="traces" ><a href="../../learn/traces/" >Seeing what the agent did</a></li><li data-lesson="cost" class="here"><a href="../../learn/cost/" aria-current="page">What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="versions-and-releases" ><a href="../../learn/versions-and-releases/" >Changing without breaking</a></li><li data-lesson="deployment" ><a href="../../learn/deployment/" >Going live</a></li></ol></details>
+        <p><a href="../../learn/">The map of the course</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../learn/#production">Chapter 12</a>, lesson 2 of 6 <span>4 min</span></p>
+        <h1>What it costs</h1>
+        <p class="short">The agent reads everything again at each step. So the price climbs much faster than the number of steps. The cache and limits change everything.</p>
+        <article class="prose">
+<p>A demo costs 2 cents. You multiply by a thousand customers, and announce €20. The bill arrives: €340. What happened? Some requests took forty steps, and at each step, the agent <strong>read everything again</strong>.</p>
+<figure class="listing "><figcaption><a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/cost.py">cost.py</a></figcaption><pre tabindex="0"><code><span class="c-keyword">def</span> cost_of_a_run(steps, start=<span class="c-number">3000</span>, per_step=<span class="c-number">800</span>, written=<span class="c-number">150</span>, price_in=<span class="c-number">1.0</span>, price_out=<span class="c-number">5.0</span>, cached=<span class="c-keyword">None</span>):
+    <span class="c-string">&quot;&quot;&quot;The price of an agent that reads its whole conversation again at every step. Prices are per million tokens.&quot;&quot;&quot;</span>
+    total, window = <span class="c-number">0</span>, start
+    <span class="c-keyword">for</span> step <span class="c-keyword">in</span> range(steps):
+        already_read = window - per_step <span class="c-keyword">if</span> step <span class="c-keyword">else</span> <span class="c-number">0</span>
+        <span class="c-keyword">if</span> cached <span class="c-keyword">is</span> <span class="c-keyword">None</span>:
+            total += window * price_in
+        <span class="c-keyword">else</span>:
+            new = window - already_read
+            total += already_read * price_in * cached + new * price_in * <span class="c-number">1.25</span>
+        total += written * price_out
+        window += per_step
+    <span class="c-keyword">return</span> total / <span class="c-number">1_000_000</span>
+
+
+<span class="c-keyword">if</span> __name__ == <span class="c-string">&quot;__main__&quot;</span>:
+    <span class="c-keyword">for</span> steps <span class="c-keyword">in</span> (<span class="c-number">1</span>, <span class="c-number">10</span>, <span class="c-number">20</span>, <span class="c-number">40</span>):
+        print(<span class="c-string">f&quot;{steps:&gt;2} steps: {cost_of_a_run(steps):.3f}   with a cache: {cost_of_a_run(steps, cached=0.1):.3f}&quot;</span>)</code></pre></figure>
+<figure class="listing output"><pre tabindex="0"><code> 1 steps: 0.004   with a cache: 0.004
+10 steps: 0.073   with a cache: 0.026
+20 steps: 0.227   with a cache: 0.057
+40 steps: 0.774   with a cache: 0.144</code></pre></figure>
+<p>From 10 to 40 steps, the work is multiplied by 4, the price by 10. With a cache, by 5.5. The prices in the example are round figures: put in those of your model.</p>
+<h2>What to act on, from most to least worthwhile</h2>
+<ol><li><strong>Fewer steps.</strong> A better tool, a clearer result, independent calls run together.</li><li><strong>The <a href="../../learn/prompt-caching/">cache</a>.</strong> A stable beginning, nothing that changes in the middle.</li><li><strong>Short results.</strong> A tool that returns 20,000 tokens is paid for at each following step.</li><li><strong>The right model at the right step.</strong> A small one to sort, a large one to decide.</li><li><strong>Batch processing</strong>, when it isn't urgent: often half the price.</li><li><strong>Short answers.</strong> Tokens written cost more than tokens read.</li></ol>
+<p>After each change, run your evaluations again. Halving the price while failing twice as often isn't a saving.</p>
+<h2>Setting ceilings</h2>
+<ul><li><strong>Per request</strong>: steps, tokens and euros.</li><li><strong>Per person and per day</strong>, against abuse.</li><li><strong>Per day, in total</strong>, with an alert at half.</li></ul>
+<p>The ceiling must be in <em>your</em> code. An alert from the provider that arrives the next day will only tell you how much you lost.</p>
+<h2>Is it worth it?</h2>
+<p>Compare with what it replaces. An answer at 8 cents that saves Nadia five minutes is a very good deal. The same answer on a free site with a million visitors isn't. <strong>The economics of the product</strong> are part of the job.</p>
+<aside class="note job"><strong>At work</strong><p>Know how to do this calculation in your head, out loud: &quot;5,000 requests a day, 6 steps, 5,000 tokens read per step on average, so 150 million tokens a day…&quot; You'll be asked for it in design interviews.</p></aside>
+<h2 class="sources">To go further</h2>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching, Claude docs</a></li><li><a href="https://docs.litellm.ai/docs/proxy/users">LiteLLM, budgets</a></li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="cost-1"><legend>1. Why do 40 steps cost far more than four times 10 steps?</legend>
+        <ul><li><button type="button" data-right>At each step, the agent reads the whole conversation again, and it keeps growing</button><p class="why">So the total climbs much faster than the number of steps.</p></li><li><button type="button" >The provider raises its prices</button><p class="why">They don't change along the way.</p></li><li><button type="button" >The last steps are harder</button><p class="why">The price doesn't depend on difficulty.</p></li></ul></fieldset><fieldset class="q" data-q="cost-2"><legend>2. Where do you put the spending ceiling?</legend>
+        <ul><li><button type="button" >In the prompt: &quot;don't spend too much&quot;</button><p class="why">The model doesn't see the bill.</p></li><li><button type="button" data-right>In my program, checked before each call</button><p class="why">It cuts off at once.</p></li><li><button type="button" >In an alert by mail</button><p class="why">You'll read it afterwards.</p></li></ul></fieldset><fieldset class="q" data-q="cost-3"><legend>3. You move to a model that's half the price. What do you look at?</legend>
+        <ul><li><button type="button" >Nothing, it's bound to be a gain</button><p class="why">It may need twice as many steps.</p></li><li><button type="button" >The bill for the month</button><p class="why">Half of the story is missing.</p></li><li><button type="button" data-right>The cost per request solved, and the quality</button><p class="why">It's the only figure that says whether you gained.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../learn/traces/"><small>Previous lesson</small>Seeing what the agent did</a><a class="after" href="../../learn/latency/"><small>Next lesson</small>Waiting time</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Free and open source. Facts checked on 24 December 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/en/12-production.md">Correct this page on GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../src/learn.js"></script>
+  </body>
+</html>

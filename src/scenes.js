@@ -397,6 +397,20 @@ export function library(unlocked) {
   </svg>`;
 }
 
+/** The course: a tower for each chapter, a window for each lesson. A lit window is a finished lesson. */
+export function skyline(chapters) {
+  const wall = ["#5f7f8f", "#7a8f86", "#8a7a8f", "#6d86a3"];
+  const towers = chapters.map((lessons, i) => {
+    const top = 268 - lessons.length * 24 - 14;
+    const windows = lessons.map((lit, floor) => box(9, 268 - (floor + 1) * 24, 13, 15, lit ? "#ffd35c" : "#ffffff38", 2)).join("");
+    return at(20 + i * 34, 0, box(0, top, 31, 268 - top, wall[i % wall.length], 3) + (i % 4 === 1 ? line(`M15 ${top}v-20`, "#5a6b72", 3) : "") + windows);
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="scene lit" viewBox="0 0 480 300" aria-hidden="true">
+    ${box(0, 0, 480, 300, "#cfe6f2")}<circle cx="442" cy="92" r="21" fill="#ffd35c"/>${box(40, 84, 80, 14, "#ffffffc0", 7)}${box(62, 73, 40, 16, "#ffffffc0", 8)}${box(290, 68, 62, 12, "#ffffffb0", 6)}
+    ${box(0, 268, 480, 32, "#7fa07f")}${towers.join("")}
+  </svg>`;
+}
+
 /** The experiment: a blackboard with the share of games passed, without and with the rules. */
 export function experiment(without, withRules) {
   const bar = (x, part, color) => box(x, 176 - 116 * part, 54, 116 * part + 2, color, 3) + label(x + 27, 166 - 116 * part, `${Math.round(100 * part)} %`, 19, "#fff");

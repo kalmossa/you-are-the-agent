@@ -1,0 +1,106 @@
+[
+  {"id": "job", "title": {"en": "The job", "fr": "Le métier"}, "about": {"en": "What people pay you for, and what you need before you start.", "fr": "Ce qu'on te paie pour faire, et ce qu'il te faut avant de commencer."}, "lessons": [
+    {"id": "the-job", "covers": ["Introduction"]},
+    {"id": "what-is-an-agent", "covers": ["What are AI Agents?"], "play": "umbrella"},
+    {"id": "agent-or-not", "covers": ["Workflows vs Agents"]},
+    {"id": "before-you-start", "covers": ["Backend Development", "Git & Terminal Usage", "REST API Knowledge"]},
+    {"id": "first-call", "covers": []}
+  ]},
+  {"id": "model", "title": {"en": "How a model works", "fr": "Comment marche un modèle"}, "about": {"en": "Just enough theory to stop being surprised.", "fr": "Juste assez de théorie pour ne plus être surpris."}, "lessons": [
+    {"id": "tokens", "covers": ["Tokenization", "Token Pricing"]},
+    {"id": "next-token", "covers": ["Transformers & LLMs"]},
+    {"id": "context-window", "covers": ["Context Windows", "Output Limits"], "play": "small-memory"},
+    {"id": "reasoning-models", "covers": ["Reasoning Models"]},
+    {"id": "choose-a-model", "covers": ["Open vs Closed Models", "Choosing Model & Harness"]},
+    {"id": "prompt-or-train", "covers": ["Fine-tuning vs Prompt Eng."]}
+  ]},
+  {"id": "talk", "title": {"en": "Talking to the model", "fr": "Parler au modèle"}, "about": {"en": "Instructions that hold, answers your code can read.", "fr": "Des consignes qui tiennent, des réponses que ton code peut lire."}, "lessons": [
+    {"id": "messages", "covers": ["Streamed Responses"]},
+    {"id": "system-prompt", "covers": ["System Prompts", "Prompt & Context Eng."], "play": "the-brief"},
+    {"id": "prompt-techniques", "covers": []},
+    {"id": "structured-outputs", "covers": ["Structured Outputs"], "play": "bill"},
+    {"id": "failed-calls", "covers": ["Rate Limits", "Retries & Error Recovery"]},
+    {"id": "images-and-voice", "covers": []}
+  ]},
+  {"id": "tools", "title": {"en": "The loop and the tools", "fr": "La boucle et les outils"}, "about": {"en": "The heart of the job: a model that acts, and code that keeps hold of it.", "fr": "Le cœur du métier : un modèle qui agit, et du code qui le tient."}, "lessons": [
+    {"id": "agent-loop", "covers": ["Agentic Loop", "Reason", "Act", "Observe", "Manual (from scratch)"], "play": "blind"},
+    {"id": "tool-calling", "covers": ["Function Calling"], "play": "train"},
+    {"id": "tool-design", "covers": ["Tool Definition", "Name and Description", "Input / Output Schema", "Usage Examples", "Tools"], "play": "toolcard"},
+    {"id": "tool-results", "covers": ["Tool Results & Errors", "Error Handling"], "play": "no-answer"},
+    {"id": "parallel-calls", "covers": ["Parallel Tool Calls"]},
+    {"id": "kinds-of-tools", "covers": ["Web Search", "Bash & Code Execution", "Database Queries", "API Requests", "Email / Slack / SMS", "File System Access", "Computer & Browser Use"]},
+    {"id": "loop-limits", "covers": ["Loop Control & Limits"], "play": "night-shift"}
+  ]},
+  {"id": "context", "title": {"en": "Context and memory", "fr": "Contexte et mémoire"}, "about": {"en": "Deciding what the model sees at every step, and what survives.", "fr": "Décider ce que le modèle voit à chaque étape, et ce qui reste après."}, "lessons": [
+    {"id": "context-engineering", "covers": ["Prompt & Context", "Memory & Context", "Project Instructions"], "play": "card"},
+    {"id": "context-rot", "covers": ["Context Rot"]},
+    {"id": "compaction", "covers": ["Compaction", "Tool Output Offloading"], "play": "small-memory"},
+    {"id": "prompt-caching", "covers": ["Prompt Caching"]},
+    {"id": "kinds-of-memory", "covers": ["What is Agent Memory?", "Short Term", "Long Term", "Episodic vs Semantic"]},
+    {"id": "keeping-memory", "covers": ["User Profile Storage", "File-based Memory", "File System", "Forgetting / Aging Strategies"]}
+  ]},
+  {"id": "knowledge", "title": {"en": "Giving it knowledge", "fr": "Lui donner des connaissances"}, "about": {"en": "Finding the right page among a million, then answering with proof.", "fr": "Trouver la bonne page parmi un million, puis répondre avec des preuves."}, "lessons": [
+    {"id": "embeddings", "covers": ["Embeddings"]},
+    {"id": "vector-search", "covers": ["Vector Search", "RAG & Vector Databases"]},
+    {"id": "chunking", "covers": []},
+    {"id": "hybrid-search", "covers": []},
+    {"id": "rag", "covers": ["RAGs"], "play": "handbook"},
+    {"id": "agentic-search", "covers": []},
+    {"id": "measure-search", "covers": []}
+  ]},
+  {"id": "mcp", "title": {"en": "MCP and Skills", "fr": "MCP et Skills"}, "about": {"en": "Plugging any tool into any agent, without opening the door to everyone.", "fr": "Brancher n'importe quel outil sur n'importe quel agent, sans ouvrir la porte à tout le monde."}, "lessons": [
+    {"id": "why-mcp", "covers": ["MCP", "MCP Hosts", "MCP Client", "MCP Servers"]},
+    {"id": "inside-mcp", "covers": ["Server Primitives", "Client Features", "Transports"]},
+    {"id": "build-an-mcp-server", "covers": ["Creating MCP Servers", "Local Desktop", "Remote / Cloud"]},
+    {"id": "mcp-security", "covers": ["MCP Security", "Authorization (OAuth)"], "play": "keys"},
+    {"id": "mcp-extensions", "covers": ["MCP Apps", "MCP Tasks"]},
+    {"id": "too-many-tools", "covers": ["Managing Tool Overload"]},
+    {"id": "skills", "covers": ["Skills", "SKILL.md", "Progressive Disclosure", "Plugins"]}
+  ]},
+  {"id": "harness", "title": {"en": "The harness", "fr": "Le harnais"}, "about": {"en": "Everything around the model: that is the part you write.", "fr": "Tout ce qui entoure le modèle : c'est la partie que toi, tu écris."}, "lessons": [
+    {"id": "what-is-a-harness", "covers": ["What is Harness Eng.", "Harness", "Model"]},
+    {"id": "sandbox", "covers": ["Sandboxing"]},
+    {"id": "hooks-and-checks", "covers": ["Hooks", "Feedback Loops", "Feedback Loop & Verification"], "play": "blind"},
+    {"id": "human-in-the-loop", "covers": ["Human-in-the-Loop", "Permissions & Approvals", "Steering & Interrupts"], "play": "keys"},
+    {"id": "long-tasks", "covers": ["Long-running Tasks", "Task Lists & Progress", "Ralph Loops", "Scheduled & Triggered Runs", "Background Agents"], "play": "night-shift"},
+    {"id": "resume-and-replay", "covers": []}
+  ]},
+  {"id": "architecture", "title": {"en": "Architectures", "fr": "Architectures"}, "about": {"en": "From one call to a whole team, and why to stay small for as long as you can.", "fr": "D'un seul appel à toute une équipe, et pourquoi rester petit le plus longtemps possible."}, "lessons": [
+    {"id": "workflow-patterns", "covers": ["Prompt Chaining", "Routing", "Parallelization", "Evaluator-Optimizer"], "play": "inbox"},
+    {"id": "agent-patterns", "covers": ["Agent Architectures", "ReAct", "Planner Executor", "Self-critique Agents"]},
+    {"id": "multi-agent", "covers": ["Multi-Agents", "Orchestrator & Workers"]},
+    {"id": "handoffs-and-a2a", "covers": ["Handoffs", "Agent2Agent Protocol"]},
+    {"id": "frameworks", "covers": ["Claude Agent SDK", "OpenAI Agents SDK", "Google ADK", "Microsoft Agent Framework", "Pydantic AI", "LangGraph", "CrewAI", "Mastra", "Vercel AI SDK"]}
+  ]},
+  {"id": "evals", "title": {"en": "Measuring", "fr": "Mesurer"}, "about": {"en": "Knowing whether it works. It is what sets professionals apart.", "fr": "Savoir si ça marche. C'est ce qui fait la différence avec un amateur."}, "lessons": [
+    {"id": "first-eval", "covers": ["Evals Datasets", "Unit & Integration Testing"], "play": "handbook"},
+    {"id": "graders", "covers": ["Trajectory Evaluation"]},
+    {"id": "llm-judge", "covers": ["LLM-as-Judge", "Human in the Loop Evals"]},
+    {"id": "conversations", "covers": ["Multi-turn Evals", "Simulated Users"]},
+    {"id": "luck-or-progress", "covers": []},
+    {"id": "error-analysis", "covers": ["Error Analysis"], "play": "alarm"},
+    {"id": "benchmarks", "covers": ["Benchmarks"]}
+  ]},
+  {"id": "security", "title": {"en": "Security", "fr": "Sécurité"}, "about": {"en": "Your agent will read text written by people who wish you harm.", "fr": "Ton agent lira des textes écrits par des gens qui te veulent du mal."}, "lessons": [
+    {"id": "prompt-injection", "covers": ["Prompt Injection / Jailbreaks"], "play": "who-is-talking"},
+    {"id": "lethal-trifecta", "covers": ["Lethal Trifecta"], "play": "keys"},
+    {"id": "guardrails", "covers": ["Guardrails", "Input & Output Guardrails"]},
+    {"id": "private-data", "covers": ["Data Privacy + PII Redaction"]},
+    {"id": "agent-identity", "covers": ["Agent Identity", "Delegated Auth"]},
+    {"id": "red-team", "covers": []}
+  ]},
+  {"id": "production", "title": {"en": "In production", "fr": "En production"}, "about": {"en": "When real people use it, on a Monday morning, and you are asleep.", "fr": "Quand de vraies personnes s'en servent, un lundi matin, pendant que tu dors."}, "lessons": [
+    {"id": "traces", "covers": ["Observability", "Logging & Tracing", "Metrics to Track", "OpenTelemetry Conventions", "LangSmith", "LangFuse", "DeepEval", "Arize Phoenix"], "play": "alarm"},
+    {"id": "cost", "covers": ["Cost Management"]},
+    {"id": "latency", "covers": ["Latency"]},
+    {"id": "routing-and-gateways", "covers": ["Model Routing", "LLM Gateway", "AI Gateway", "OpenRouter", "LiteLLM"]},
+    {"id": "versions-and-releases", "covers": ["Prompt & Agent Versioning"]},
+    {"id": "deployment", "covers": ["Agents in Production", "Deployment Options"]}
+  ]},
+  {"id": "hired", "title": {"en": "Getting hired", "fr": "Décrocher le poste"}, "about": {"en": "Turning what you know into something others can see.", "fr": "Transformer ce que tu sais en quelque chose que les autres voient."}, "lessons": [
+    {"id": "projects", "covers": []},
+    {"id": "show-your-work", "covers": []},
+    {"id": "design-interview", "covers": []},
+    {"id": "keep-learning", "covers": []}
+  ]}
+]

@@ -4,18 +4,74 @@
 
 [▶ Regarder le film (1 min 20)](https://kalmossa.github.io/you-are-the-agent/fr/film.html) · [English](README.md)
 
-### [▶ Jouer dans le navigateur](https://kalmossa.github.io/you-are-the-agent/fr/)
+### [📖 Suivre le cours](https://kalmossa.github.io/you-are-the-agent/fr/cours/) · [▶ Jouer dans le navigateur](https://kalmossa.github.io/you-are-the-agent/fr/)
 
-**Un jeu gratuit pour apprendre comment marche un agent IA, en prenant sa place.** Tu ne vois que le texte de sa fenêtre
-et quelques outils. Ensuite, tu changes de côté : c'est toi qui construis l'agent. Pas besoin de connaître l'IA ni le code
-pour commencer. Rien à installer, pas de pub, pas de pistage, et aucune IA ne tourne pendant que tu joues. En français et
-en anglais.
+**Un site gratuit pour devenir ingénieur IA agentique, en deux parties.**
+
+- **[Le cours](#le-cours)**, pour comprendre : 13 chapitres, 78 leçons courtes, du code à lancer, des quiz, un examen et un
+  entraînement à l'entretien technique.
+- **[Le jeu](#le-jeu)**, pour le vivre : tu prends la place de l'agent. Tu ne vois que le texte de sa fenêtre et quelques
+  outils. Ensuite, tu changes de côté, et c'est toi qui le construis.
+
+Le jeu ne demande de connaître ni l'IA ni le code. Rien à installer, pas de pub, pas de pistage, et aucune IA ne tourne
+pendant que tu joues. En français et en anglais.
+
+<img src="docs/home.fr.png" width="720" alt="L'accueil : l'enseigne, l'échauffement, et les deux portes du site, le cours et le jeu" />
+
+
+## Le cours
+
+![La carte du cours : treize chapitres, et un bloc qui s'allume par leçon réussie](docs/map.fr.png)
+
+Tout le métier d'ingénieur IA agentique, du premier appel à un modèle jusqu'à l'entretien d'embauche. Il faut savoir coder
+un peu, en Python de préférence. Rien d'autre : pas de maths, pas de diplôme, pas de carte bancaire.
+
+| Chapitre | Leçons | De quoi ça parle |
+|---|---|---|
+| [1. Le métier](https://kalmossa.github.io/you-are-the-agent/fr/cours/the-job/) | 5 | Ce qu'on te paie pour faire, et ce qu'il te faut avant de commencer. |
+| [2. Comment marche un modèle](https://kalmossa.github.io/you-are-the-agent/fr/cours/tokens/) | 6 | Juste assez de théorie pour ne plus être surpris. |
+| [3. Parler au modèle](https://kalmossa.github.io/you-are-the-agent/fr/cours/messages/) | 6 | Des consignes qui tiennent, des réponses que ton code peut lire. |
+| [4. La boucle et les outils](https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/) | 7 | Le cœur du métier : un modèle qui agit, et du code qui le tient. |
+| [5. Contexte et mémoire](https://kalmossa.github.io/you-are-the-agent/fr/cours/context-engineering/) | 6 | Décider ce que le modèle voit à chaque étape, et ce qui reste après. |
+| [6. Lui donner des connaissances](https://kalmossa.github.io/you-are-the-agent/fr/cours/embeddings/) | 7 | Trouver la bonne page parmi un million, puis répondre avec des preuves. |
+| [7. MCP et Skills](https://kalmossa.github.io/you-are-the-agent/fr/cours/why-mcp/) | 7 | Brancher n'importe quel outil sur n'importe quel agent, sans ouvrir la porte à tout le monde. |
+| [8. Le harnais](https://kalmossa.github.io/you-are-the-agent/fr/cours/what-is-a-harness/) | 6 | Tout ce qui entoure le modèle : c'est la partie que toi, tu écris. |
+| [9. Architectures](https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/) | 5 | D'un seul appel à toute une équipe, et pourquoi rester petit le plus longtemps possible. |
+| [10. Mesurer](https://kalmossa.github.io/you-are-the-agent/fr/cours/first-eval/) | 7 | Savoir si ça marche. C'est ce qui fait la différence avec un amateur. |
+| [11. Sécurité](https://kalmossa.github.io/you-are-the-agent/fr/cours/prompt-injection/) | 6 | Ton agent lira des textes écrits par des gens qui te veulent du mal. |
+| [12. En production](https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/) | 6 | Quand de vraies personnes s'en servent, un lundi matin, pendant que tu dors. |
+| [13. Décrocher le poste](https://kalmossa.github.io/you-are-the-agent/fr/cours/projects/) | 4 | Transformer ce que tu sais en quelque chose que les autres voient. |
+
+**Une leçon se lit en trois à six minutes.** Une idée, un exemple concret, un schéma ou du code, le piège classique, puis
+trois questions. Chaque réponse arrive avec son explication, même les mauvaises. Quand tu réussis les questions, la leçon
+s'allume sur la carte.
+
+![Une leçon : la boucle d'un agent, rejouée message par message avec les réponses d'un vrai modèle](docs/lesson.fr.png)
+
+- **Huit démos à manipuler** : la boucle d'un agent message par message, la température avec les vraies probabilités d'un
+  modèle, un document qu'on découpe, une facture avec et sans cache, la chance dans un test…
+- **24 fichiers Python à lancer**, dans [`course/code/`](course/code) : la boucle, une recherche complète, une mémoire, un
+  juge, des traces, un serveur MCP. Ils tournent avec un modèle gratuit sur ton ordinateur, et sans aucune bibliothèque,
+  sauf le serveur MCP.
+- **[Des tests](https://kalmossa.github.io/you-are-the-agent/fr/cours/quiz/)** : 234 questions, par chapitre ou en examen
+  de 40 questions et 45 minutes. Celles que tu rates reviennent après un jour, puis trois, puis une semaine.
+- **[Un entraînement à l'entretien technique](https://kalmossa.github.io/you-are-the-agent/fr/cours/entretien/)** :
+  56 questions de débutant à senior, à dire à voix haute avant de voir ce qu'on attend. Puis 5 études de cas à concevoir de
+  bout en bout, et 6 programmes où trouver l'erreur.
+- **[Un glossaire](https://kalmossa.github.io/you-are-the-agent/fr/cours/glossaire/)** de 121 mots, chacun relié à sa leçon.
+- **Des ponts vers le jeu** : après la leçon sur l'injection de prompt, une mission te met à la place de l'agent qui se fait
+  avoir.
+
+![L'entretien : une question, les points attendus à cocher, et une bonne réponse](docs/interview.fr.png)
+
+Pour être sûr de ne rien oublier, on a comparé le cours à la [feuille de route « AI Agents » de
+roadmap.sh](https://roadmap.sh/ai-agents) : ses 145 sujets ont tous leur leçon, et un test le vérifie. Les textes, eux, sont
+écrits pour ce site, et chaque leçon donne ses sources. Les faits ont été vérifiés le 24 décembre 2026. Ce métier bouge
+vite : si une page a vieilli, le lien en bas te mène droit au fichier à corriger.
+
+## Le jeu
 
 ![Une partie : la banque ne répond pas, le joueur paie encore, et la lumière se rallume sur une facture payée deux fois](docs/demo.fr.gif)
-
-## Ce qu'il y a dedans
-
-<img src="docs/home.fr.png" width="640" alt="L'accueil : l'enseigne, l'échauffement, le chemin en quatre étapes, la maison du didacticiel et le studio à louer" />
 
 Tu suis un chemin en quatre étapes, et tu peux sauter à la suivante quand tu veux :
 
@@ -268,8 +324,8 @@ Avec `--model`, un autre modèle a son propre dossier. `npm run compare` met ens
 
 <img src="docs/account.fr.png" width="480" alt="La création d'un compte : un pseudo, une couleur et un chapeau pour l'agent" />
 
-Tu peux jouer en invité. Avec un compte, ton agent prend ton pseudo, une couleur, et des chapeaux qui se gagnent en jouant.
-On peut jouer à plusieurs sur le même ordinateur, chacun avec ses étoiles.
+Tu peux jouer en invité. Avec un compte, ton agent prend ton pseudo, une couleur, et des chapeaux qui se gagnent en jouant. La toque de diplômé, elle, demande de réussir l'examen du cours.
+On peut jouer à plusieurs sur le même ordinateur, chacun avec ses étoiles et ses leçons.
 
 Il n'y a pas de serveur : le compte est gardé dans ton navigateur, et personne d'autre ne le voit, nous non plus. Pour
 continuer ailleurs, copie ton lien et ouvre-le sur l'autre appareil : tout le compte est dedans. Le code est dans
@@ -285,6 +341,29 @@ npm start
 ```
 
 Puis ouvre http://localhost:4300/fr/.
+
+## Corriger ou ajouter une leçon
+
+Les leçons sont dans [`course/fr/`](course/fr) et [`course/en/`](course/en), un fichier par chapitre, en Markdown. Leur ordre
+et les sujets couverts sont dans [`course/index.json`](course/index.json). Change le texte dans les deux langues, puis :
+
+```
+npm run course
+npm test
+```
+
+La première commande refait les pages de [`learn/`](learn) et [`fr/cours/`](fr/cours), qui ne se modifient pas à la main. La
+seconde vérifie que les deux langues disent la même chose dans le même ordre, que chaque question a une seule bonne réponse,
+qu'aucun lien interne n'est cassé et que tous les exemples Python se lisent. Pour écrire une question :
+
+```
+? Le serveur répond 429. Qu'est-ce que ça veut dire ?
++ Trop de demandes en peu de temps | La bonne réponse commence par un plus, et son explication suit la barre.
+- La clé est fausse | Les deux autres commencent par un tiret, et ont aussi leur explication.
+- Le serveur est en panne | Le site les mélange tout seul.
+```
+
+Les pages restent lisibles sans JavaScript. Il n'ajoute que la progression, les quiz et les démos.
 
 ## Ajouter un exercice
 
@@ -345,10 +424,11 @@ avec l'IA, pas des jeux pour la comprendre. Mais ceux-là s'en approchent, et il
   modèle, ou tu le défends, avec des prompts.
 - [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) : un cours complet de Microsoft, avec du
   code.
+- [roadmap.sh](https://roadmap.sh/ai-agents) : la carte des sujets à connaître, avec des liens pour chacun.
 - [Awesome AI-built games](https://github.com/lappemic/awesome-ai-built-games) : une liste de jeux faits avec l'aide de
   l'IA.
 
-Ici, tu as exactement ce que voit un agent, tu peux te comparer à une vraie IA, et ensuite tu construis le tien.
+Ici, le cours et le jeu vont ensemble : tu lis une idée, puis tu la vis à la place de l'agent, à côté d'une vraie IA.
 
-Idées, corrections et nouvelles missions sont les bienvenues : [ouvre une
+Idées, corrections, nouvelles leçons et nouvelles missions sont les bienvenues : [ouvre une
 discussion](https://github.com/kalmossa/you-are-the-agent/issues).

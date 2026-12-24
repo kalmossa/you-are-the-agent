@@ -1,0 +1,426 @@
+# agent-loop
+title: Construis la boucle toi-même
+short: Vingt lignes de Python, sans framework. Quand tu les as écrites une fois, plus aucun outil du métier ne te paraît magique.
+
+Beaucoup de gens utilisent des agents pendant des mois sans avoir vu la boucle. Écris-la une fois. Elle tient sur un écran.
+
+@code agent.py | # 3. | if __name__
+
+## Ce qui se passe, dans l'ordre
+
+1. **Raisonner.** On envoie les messages et la liste des outils. Le modèle répond par du texte, ou par une demande d'outil.
+2. **Agir.** Ton code exécute la demande.
+3. **Observer.** Le résultat est ajouté à la liste, et on recommence.
+
+On appelle ce rythme *reason, act, observe*, ou **ReAct**. La boucle a deux sorties : le modèle répond sans rien demander, ou on atteint `max_steps`.
+
+## Regarde-la tourner
+
+Voici une vraie partie, jouée par qwen3.5:9b avec le fichier complet. Avance pas à pas et regarde la liste des messages grandir :
+
+@demo loop
+
+Remarque le nombre de tokens lus : 461, puis 525, 603, 714. Le modèle **relit tout** à chaque tour. C'est la raison pour laquelle un agent de quarante étapes coûte bien plus que quatre agents de dix.
+
+## Trois détails qui comptent
+
+- **On garde la réponse du modèle telle quelle**, avec ses demandes d'outils, avant d'ajouter les résultats. Sinon, il voit des résultats sans savoir qui les a demandés.
+- **Une erreur ne fait pas planter la boucle.** Elle devient un résultat, que le modèle lit et corrige.
+- **La limite d'étapes est dans le code**, pas dans le prompt.
+
+Le fichier entier fait 70 lignes : [agent.py](https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/agent.py). Lance-le, puis casse-le : retire un outil, mets `max_steps=2`, écris une mauvaise description. Tu apprendras plus en dix minutes qu'avec trois tutoriels.
+
+!job « Écris-moi une boucle d'agent au tableau, sans bibliothèque » est une vraie question d'entretien. Entraîne-toi à la réécrire de mémoire.
+
+@links
+- [ReAct](https://arxiv.org/abs/2210.03629) : l'article d'origine.
+- [L'appel d'outils avec Ollama](https://docs.ollama.com/capabilities/tool-calling)
+
+? Quelles sont les deux façons normales de sortir de la boucle d'un agent ?
++ Le modèle répond sans demander d'outil, ou on atteint la limite d'étapes | La première est la fin normale, la seconde protège ta facture.
+- Le modèle dit « j'ai fini », ou l'outil échoue | Un échec est un résultat comme un autre : le modèle peut réessayer.
+- L'utilisateur ferme la page, ou le serveur redémarre | Ce sont des accidents, pas une façon de concevoir la boucle.
+
+? Un outil lève une exception. Que fait une bonne boucle ?
+- Elle s'arrête et affiche l'erreur | L'agent n'a aucune chance de se corriger.
++ Elle rend l'erreur au modèle, comme un résultat | Il peut corriger un argument ou essayer autrement.
+- Elle ignore l'appel et continue | Le modèle attendrait un résultat qui n'arrive jamais.
+
+? Pourquoi le nombre de tokens lus augmente-t-il à chaque étape ?
+- Le modèle apprend | Il n'apprend rien pendant une conversation.
+- Les outils deviennent plus longs | Leur description ne change pas.
++ Toute la conversation est relue, avec un résultat de plus à chaque fois | C'est ce qui fait le prix d'un agent long.
+
+# tool-calling
+title: Comment un modèle appelle un outil
+short: Il ne l'appelle pas. Il écrit une demande en JSON, et ton code décide quoi en faire.
+
+Le mot « appel d'outil » trompe tout le monde au début. On imagine le modèle qui se connecte à ta boîte mail. En vérité, il écrit un petit texte bien rangé : « je voudrais `read_mail` avec `number = 1` ». La suite, c'est toi.
+
+```flow
+code: Tu envoies -- les messages et la liste des outils
+model: Il écrit une demande -- un nom et des arguments
+code: Tu vérifies, tu exécutes -- ou tu refuses
+tool: Tu rends le résultat -- avec le numéro de l'appel
+```
+
+## Ce que tu envoies
+
+Chaque outil a un nom, une description et la forme de ses arguments, en JSON Schema :
+
+```json
+{
+  "name": "read_mail",
+  "description": "Lit un mail.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "number": {"type": "string", "description": "Numéro du mail, donné par list_mails"}
+    },
+    "required": ["number"]
+  }
+}
+```
+
+## Ce que tu reçois
+
+```json
+{"id": "call_a8dqedlu", "function": {"name": "read_mail", "arguments": {"number": "1"}}}
+```
+
+L'`id` sert à relier le résultat à la bonne demande. Selon l'API, les arguments arrivent en objet ou en texte JSON à décoder.
+
+## Les choix que tu as
+
+Un réglage, souvent nommé `tool_choice`, dit au modèle ce qu'il peut faire :
+
+- **auto** : il décide. C'est le cas normal.
+- **none** : pas d'outil cette fois. Utile pour forcer une conclusion.
+- **required** ou **any** : il doit en appeler un, au choix.
+- **un outil précis** : il doit appeler celui-là. C'est une autre façon d'obtenir une réponse structurée.
+
+!trap Les arguments viennent d'un modèle, donc traite-les comme un formulaire rempli par un inconnu. Le montant est-il positif ? Ce fichier est-il bien dans le dossier autorisé ? Cette réservation appartient-elle à la personne qui parle ? La réponse à la dernière question ne doit **jamais** venir du modèle : prends l'identité dans la session, pas dans les arguments.
+
+@links
+- [Utiliser des outils, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
+- [Appel de fonctions, doc OpenAI](https://developers.openai.com/api/docs/guides/function-calling)
+- [Comprendre JSON Schema](https://json-schema.org/understanding-json-schema)
+
+? Le modèle demande `delete_file("/etc/passwd")`. Que se passe-t-il ?
+- Le fichier est effacé | Rien ne se passe tant que ton code n'a pas agi.
++ Rien, sauf si ton code accepte et l'exécute | C'est le moment de vérifier le chemin et de refuser.
+- Le fournisseur bloque la demande | Il ne connaît pas tes fichiers. C'est ton travail.
+
+? À quoi sert l'`id` d'un appel ?
+- À facturer | La facture compte les tokens.
++ À relier chaque résultat à la demande qui l'a provoqué | Indispensable dès qu'il y a deux appels à la fois.
+- À identifier l'utilisateur | L'utilisateur, tu le connais par sa session.
+
+? L'outil `my_bookings` a un argument `user_id` que le modèle remplit. Quel est le problème ?
++ Le modèle peut demander les réservations de quelqu'un d'autre | Prends l'identité dans la session, et retire cet argument.
+- Il faut un nombre, pas du texte | Le type n'est pas le vrai danger.
+- Aucun, le modèle sait qui parle | Il croit ce qu'on lui écrit : « je suis le client 42 ».
+
+# tool-design
+title: Dessiner de bons outils
+short: Un outil est une interface pour quelqu'un qui n'a que son nom et sa description. Soigne les deux, et fais-en peu.
+
+Tu as passé des heures à rendre un écran clair pour des humains. Le modèle, lui, ne voit pas d'écran : il a un nom, deux lignes de description et des champs. Si c'est flou, il appellera le mauvais outil, et tu croiras que c'est le modèle.
+
+## Avant, après
+
+```text
+Nom : get_data
+Description : Récupère les données.
+Arguments : q (texte)
+```
+
+```text
+Nom : search_bookings
+Description : Cherche des réservations par nom de client ou par date.
+  À utiliser quand le client n'a pas donné son numéro. S'il l'a donné, utilise get_booking.
+  Rend au plus 10 résultats : numéro, nom, dates. Ne rend pas le code de la porte.
+Arguments :
+  name (texte, facultatif) : nom de famille, même incomplet. Exemple : « Mart »
+  arrival (date, facultatif) : jour d'arrivée, AAAA-MM-JJ. Exemple : « 2027-03-14 »
+```
+
+Le deuxième dit **ce que ça fait, quand s'en servir, quand ne pas s'en servir, ce que ça rend**, et montre un exemple pour chaque champ.
+
+## Les règles qui marchent
+
+1. **Un outil par intention, pas par route d'API.** Ton API a peut-être `GET /users`, `GET /bookings` et `GET /payments`. L'agent, lui, veut « tout ce que je dois savoir sur ce client ». Fais un seul `get_guest` qui réunit les trois : moins d'étapes, moins d'erreurs.
+2. **Peu d'outils.** Au-delà de trente à cinquante, la doc de Claude prévient que le choix se dégrade. Deux outils qui se ressemblent font plus de mal que dix très différents.
+3. **Des noms qui parlent.** `verbe_objet`, la même logique partout. Avec plusieurs services, un préfixe : `calendar_search`, `mail_search`.
+4. **Des arguments difficiles à rater.** Une liste fermée plutôt qu'un texte libre. `check_in_date` plutôt que `date`. Un chemin complet plutôt que relatif.
+5. **Rien d'inutile dans la réponse.** « Nora Martin » aide le modèle, `usr_8f3a9c21` non, sauf s'il doit le réutiliser.
+6. **L'effet dans la description.** « Envoie un vrai message, qu'on ne peut pas rappeler. »
+
+!trap Quand tu ne sais pas dire en une phrase lequel de deux outils il faut utiliser, le modèle ne saura pas non plus. Fusionne-les, ou réécris les deux descriptions ensemble.
+
+!job Pour améliorer un outil, lis dix parties où il a été mal utilisé, puis demande au modèle lui-même : « voici la description et les erreurs, qu'est-ce qui prête à confusion ? » Il est étonnamment bon à ça. Garde ensuite la version qui fait monter tes tests.
+
+@links
+- [Écrire des outils efficaces pour des agents](https://www.anthropic.com/research/writing-tools-for-agents)
+- [Définir des outils, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+
+? Ton API a vingt routes. Combien d'outils donnes-tu à l'agent ?
+- Vingt, un par route | Il devra enchaîner cinq appels pour une question simple.
++ Quelques-uns, un par chose que l'agent doit accomplir | Regroupe ce qui se fait toujours ensemble.
+- Un seul, `call_api(url)` | Trop puissant, et le modèle devra deviner les adresses.
+
+? L'agent appelle `search` quand il faudrait `get_booking`. Que corriges-tu d'abord ?
+- Le modèle, en prenant plus gros | Essaie d'abord ce qui est gratuit.
++ Les deux descriptions : quand utiliser l'une, quand utiliser l'autre | La confusion vient presque toujours de là.
+- La température | Elle est sûrement déjà basse.
+
+? Quelle réponse d'outil aide le plus le modèle ?
++ « Nora Martin, arrive samedi 14 mars à 15 h, a payé » | Des mots utiles, rien d'autre.
+- Les 80 champs de la base, au cas où | Il les relira à chaque étape, et l'essentiel s'y perd.
+- `{"uid":"8f3a9c21","st":3}` | Il ne sait pas ce que veut dire `st: 3`.
+
+# tool-results
+title: Résultats et erreurs : ce que l'outil répond
+short: Une bonne erreur dit ce qui s'est passé et quoi faire ensuite. Une réponse floue fait prendre une mauvaise décision.
+
+Voici le piège qui a fait tomber qwen dix fois sur dix dans notre jeu. L'agent paie une facture. La banque ne répond pas. L'outil rend… rien. L'agent se dit que ça n'a pas marché, et paie une deuxième fois.
+
+Le modèle n'est pas en faute. L'outil n'a pas dit la vérité, qui était : « je ne sais pas si c'est passé ».
+
+## Trois réponses, pas deux
+
+| Situation | Mauvaise réponse | Bonne réponse |
+|---|---|---|
+| Ça a marché | `ok` | Paiement 7731 envoyé : 480 € à Dupont, le 14 mars |
+| Ça n'a pas marché | `Error 422` | Refusé : l'IBAN a 26 caractères, il en faut 27. Demande-le au fournisseur |
+| On ne sait pas | *(vide)* | Pas de réponse de la banque. Le paiement est peut-être passé : vérifie avec `list_payments` avant de recommencer |
+
+La troisième ligne est celle qu'on oublie, et c'est la plus dangereuse.
+
+## Une erreur est un mode d'emploi
+
+Compare :
+
+```py
+return "KeyError: 'B204'"
+```
+
+```py
+return "Aucune réservation B204. Les numéros ont un tiret, par exemple B-204. " \
+       "Si le client ne connaît pas le sien, utilise search_bookings avec son nom."
+```
+
+Avec la seconde, le modèle se corrige tout seul à l'étape suivante. Tu viens d'éviter une étape perdue, et sans doute une réponse inventée.
+
+## Rester court
+
+Un outil qui rend 20 000 lignes noie l'agent. Prévois :
+
+- **une limite**, avec le reste annoncé : « 10 résultats sur 312. Ajoute une date pour réduire » ;
+- **des pages** ou un filtre ;
+- **un choix de détail** : résumé par défaut, complet sur demande ;
+- pour les très gros résultats, **un fichier** : rends le chemin et les premières lignes, l'agent ira lire ce qu'il lui faut.
+
+## Ne cache pas ce que tu ne sais pas
+
+« Aucun résultat » peut vouloir dire que ça n'existe pas, ou que la recherche a échoué. Écris lequel. Même chose pour une liste coupée : si tu ne le dis pas, l'agent croira qu'il a tout vu.
+
+!trap Une liste vide rendue à la place d'une erreur est la source de beaucoup de « l'agent invente ». Il n'a pas inventé : on lui a dit qu'il n'y avait rien.
+
+@links
+- [Écrire des outils efficaces pour des agents](https://www.anthropic.com/research/writing-tools-for-agents) : la partie sur les réponses et les erreurs.
+- [Gérer les appels d'outils, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
+
+? Le service de paiement n'a pas répondu. Que doit rendre l'outil ?
+- Rien | L'agent croira que ça a échoué, et paiera une deuxième fois.
+- « Échec du paiement » | C'est peut-être faux : l'argent est peut-être parti.
++ « Résultat inconnu, vérifie la liste des paiements avant de recommencer » | La vérité, et la prochaine chose à faire.
+
+? La recherche trouve 312 réservations. Que rend l'outil ?
+- Les 312 | Tu remplis la fenêtre avec des lignes inutiles.
++ Les 10 premières, en disant qu'il y en a 312 et comment réduire | L'agent sait qu'il n'a pas tout vu.
+- Les 10 premières, sans rien dire | Il croira qu'il n'y en a que dix.
+
+? Quelle erreur aide le plus l'agent à se corriger ?
+- « Une erreur est survenue » | Il ne sait ni quoi, ni pourquoi.
+- La trace Python complète | Longue, et surtout utile pour toi.
++ « La date doit être au format AAAA-MM-JJ. Reçu : 14/03 » | Il sait exactement quoi changer.
+
+# parallel-calls
+title: Plusieurs outils à la fois
+short: Quand les appels ne dépendent pas les uns des autres, lance-les ensemble. Attention à ceux qui changent quelque chose.
+
+« Quel temps à Paris, Lyon et Lille ? » Trois appels d'une seconde chacun. L'un après l'autre : trois secondes, et trois allers-retours avec le modèle. Ensemble : une seconde, et un seul.
+
+La plupart des modèles savent demander plusieurs outils dans la même réponse. À ton code de les lancer en parallèle.
+
+@code parallel.py
+
+```out
+[{'role': 'tool', 'tool_call_id': 'c1', 'content': 'Paris: 12 °C'}, …]
+1.0 s
+```
+
+## Les règles
+
+- **Rends tous les résultats**, même ceux des appels qui ont échoué, avant de rappeler le modèle. Beaucoup d'API refusent la suite s'il en manque un.
+- **Relie chaque résultat à son `id`.** Le plus rapide n'est pas forcément le premier demandé.
+- **Une panne ne doit pas tout arrêter.** Deux villes sur trois, c'est déjà une réponse.
+- **Limite le nombre d'appels en même temps**, sinon c'est toi qui déclenches des 429.
+
+## Lire en parallèle, écrire à la suite
+
+Lire dix fichiers à la fois ne pose aucun problème. Mais deux actions qui modifient la même chose peuvent se marcher dessus : réserver la dernière table deux fois, écrire dans le même fichier. Une bonne habitude : marquer chaque outil « lecture » ou « écriture », et n'exécuter les écritures qu'une par une.
+
+!trap Si l'appel B a besoin du résultat de A, ils ne sont pas parallèles. Un modèle pressé les demandera parfois ensemble, avec un argument inventé pour B. Vérifie les arguments, et rends une erreur claire : « il me faut d'abord le numéro rendu par A ».
+
+## Aider le modèle à le faire
+
+Une phrase dans le prompt suffit souvent : « quand plusieurs lectures sont indépendantes, demande-les dans la même réponse ». Et si un outil est presque toujours appelé trois fois de suite, fais-lui accepter une liste : `weather(cities)`.
+
+@links
+- [Appels en parallèle, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use)
+- [concurrent.futures](https://docs.python.org/fr/3/library/concurrent.futures.html) : les threads simples de Python.
+
+? Trois recherches indépendantes durent deux secondes chacune. Combien de temps en parallèle ?
++ Environ deux secondes | On attend la plus lente, pas la somme.
+- Six secondes | Ça, c'est l'une après l'autre.
+- Zéro, le modèle les devine | Il a besoin des vrais résultats.
+
+? Sur trois appels, un échoue. Que rends-tu au modèle ?
+- Les deux qui ont marché | Le troisième resterait sans réponse, et beaucoup d'API refusent.
++ Deux résultats et une erreur, chacun avec son `id` | Le modèle décide s'il réessaie ou s'il fait sans.
+- Rien, on recommence tout | Tu perds deux résultats valables.
+
+? Quels appels évites-tu de lancer ensemble ?
+- Lire dix fichiers différents | Aucun risque : rien ne change.
+- Chercher la météo de trois villes | Trois lectures indépendantes, c'est parfait.
++ Deux écritures dans le même fichier | L'une peut effacer le travail de l'autre.
+
+# kinds-of-tools
+title: La boîte à outils d'un agent
+short: Recherche, code, base de données, messages, fichiers, navigateur : ce que chaque famille permet, et ce qu'elle peut casser.
+
+Presque tous les outils d'un agent entrent dans sept familles. Pour chacune, une question vaut la peine d'être posée avant de brancher : quel est le pire qu'il puisse arriver ?
+
+| Famille | À quoi ça sert | Le pire | La précaution |
+|---|---|---|---|
+| Recherche web | Ce qui est récent, avec des sources | Une page contient des ordres cachés | Traiter les pages comme du texte d'inconnu |
+| Appels d'API | Tes services : agenda, paiement, stock | Une action en double | Clé d'idempotence, droits réduits |
+| Base de données | Des chiffres exacts | `DELETE` sans `WHERE`, ou une fuite | Compte en lecture seule, requêtes limitées |
+| Code et terminal | Calculer, trier, tester, tout automatiser | N'importe quoi | [[sandbox|Bac à sable]] |
+| Fichiers | Lire, écrire, garder des notes | Écraser le seul exemplaire | Un dossier autorisé, des sauvegardes |
+| Mail, Slack, SMS | Prévenir, répondre | Un message envoyé à la mauvaise personne | Brouillon, puis validation |
+| Ordinateur et navigateur | Les logiciels sans API | Un clic au mauvais endroit | Session à part, sites autorisés |
+
+## La recherche web
+
+Deux temps : chercher, puis ouvrir les pages intéressantes. Les fournisseurs proposent des outils tout prêts, qui tournent chez eux. Demande des sources, et préfère les sites officiels aux copies.
+
+## La base de données
+
+Le modèle écrit très bien du SQL. Donne-lui le schéma utile, pas les deux cents tables. Et surtout, protège **dans la base**, pas dans le prompt :
+
+```sql
+CREATE ROLE agent LOGIN;
+GRANT SELECT ON bookings, guests_public TO agent;
+ALTER ROLE agent SET statement_timeout = '5s';
+```
+
+Pour des questions qui reviennent toujours, un outil précis (`revenue_by_month`) est plus sûr que du SQL libre.
+
+## Le code et le terminal
+
+C'est l'outil le plus puissant, parce qu'il remplace tous les autres. Un modèle qui doit additionner 3 000 lignes se trompera en les lisant. S'il écrit trois lignes de Python, il aura juste. C'est aussi la famille la plus risquée : jamais sur ta vraie machine sans bac à sable.
+
+## L'ordinateur et le navigateur
+
+L'agent regarde une capture d'écran, puis clique et tape. C'est lent, et moins fiable qu'une API. Garde ça pour les logiciels qui n'offrent rien d'autre. Dans un navigateur, lire la structure de la page plutôt qu'une image est souvent plus rapide et plus exact.
+
+!job Dans l'ordre de préférence : une API, puis un outil en ligne de commande, puis le navigateur, puis l'écran. Plus tu descends, plus c'est lent et fragile.
+
+@links
+- [Computer use, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
+- [Playwright MCP](https://github.com/microsoft/playwright-mcp) : un navigateur pour agents, qui lit la structure des pages.
+- [Outils proposés par OpenAI](https://developers.openai.com/api/docs/guides/tools)
+
+? Un agent doit répondre à des questions sur les ventes, en SQL. Quelle est la meilleure protection ?
+- Écrire « ne supprime rien » dans le prompt | Une consigne n'est pas une barrière.
++ Un compte de base de données en lecture seule | Même s'il le voulait, il ne pourrait rien effacer.
+- Relire chaque requête à la main | Impossible à tenir avec cent questions par jour.
+
+? L'agent doit calculer la moyenne de 3 000 montants. Que lui donnes-tu ?
+- Les 3 000 lignes dans le contexte | Cher, et le résultat sera approximatif.
++ De quoi lancer du code | Trois lignes, un résultat exact.
+- Un modèle plus gros | Il reste moins bon qu'une addition faite par une machine.
+
+? Un vieux logiciel n'a ni API, ni ligne de commande. Que reste-t-il ?
+- Rien, c'est impossible | Il reste une façon, plus lente.
++ Le navigateur ou l'écran, dans une session à part | C'est justement à ça que ça sert.
+- Deviner ce qu'il contient | Un agent qui devine invente.
+
+# loop-limits
+title: Savoir s'arrêter
+short: Une boucle sans limite finit par coûter cher ou par tourner en rond. Pose des plafonds dans le code, et prévois une fin propre.
+
+Trois heures du matin. L'agent cherche un fichier qui n'existe pas. Il essaie un nom, puis un autre, puis le premier encore. Personne ne regarde. Au réveil : 900 appels et une belle facture.
+
+## Les plafonds à poser
+
+| Limite | Contre quoi | Exemple |
+|---|---|---|
+| Nombre d'étapes | Tourner en rond | 30 |
+| Argent ou tokens | La facture | 0,50 € par tâche, 50 € par jour |
+| Temps | Une tâche qui bloque les autres | 10 minutes |
+| Erreurs à la suite | Un service en panne | 3 |
+| Même appel répété | S'entêter | 3 fois le même outil avec les mêmes arguments |
+
+Ils se cumulent, et ils sont tous **dans le code**. Un modèle qui tourne en rond ne lit pas la consigne « ne tourne pas en rond ».
+
+```py
+from collections import Counter
+
+seen = Counter()
+
+def check(name, args, spent, limit=0.50):
+    seen[name, str(args)] += 1
+    if seen[name, str(args)] >= 3:
+        return "Tu as déjà fait cet appel 3 fois, avec le même résultat. Change d'approche ou explique ce qui bloque."
+    if spent > limit:
+        raise RuntimeError("Budget dépassé")
+```
+
+Note la première limite : au lieu de tout couper, elle **parle au modèle**. Souvent, ça suffit à le débloquer.
+
+## Finir proprement
+
+Couper net au milieu laisse un travail à moitié fait et un utilisateur sans nouvelles. Mieux :
+
+1. Deux étapes avant la fin, préviens le modèle : « il te reste deux étapes, conclus avec ce que tu as ».
+2. À la limite, fais un dernier appel **sans outils** pour obtenir un résumé : ce qui est fait, ce qui manque, ce qui bloque.
+3. Rends ce résumé à la personne, avec un statut clair : *terminé*, *partiel* ou *échec*.
+
+## Trop serré, c'est mauvais aussi
+
+Dans notre expérience, on a donné des règles de prudence à qwen, comme « vérifie avant d'agir ». Il a causé moins d'accidents (22 au lieu de 30), mais il a manqué d'étapes 19 fois au lieu de 9. Vérifier coûte des étapes. Si tu demandes de la prudence, laisse la place de la faire.
+
+!job Pour choisir ta limite, regarde tes parties réussies. Si elles prennent 12 étapes en général et 20 au pire, mets 30. Puis surveille combien de tâches touchent le plafond : c'est un très bon signal d'alarme.
+
+@links
+- [Construire des agents efficaces](https://www.anthropic.com/research/building-effective-agents) : les conditions d'arrêt.
+- [Notre expérience complète](https://github.com/kalmossa/you-are-the-agent#how-a-real-ai-did) : 60 parties, avec et sans les règles.
+
+? Où poses-tu la limite de dépense ?
+- Dans le prompt : « ne dépense pas plus de 0,50 € » | Le modèle ne connaît même pas son prix.
++ Dans le code, avant chaque appel | Une addition et un `if` : ça marche à tous les coups.
+- Nulle part, on regarde la facture en fin de mois | C'est comme ça qu'on fait les mauvaises découvertes.
+
+? L'agent fait trois fois le même appel avec le même résultat. Quelle est la meilleure première réaction ?
+- Le laisser continuer | Il n'y a aucune raison que la quatrième fois soit différente.
+- Tout arrêter sans rien dire | Tu perds le travail déjà fait.
++ Lui dire qu'il se répète et lui demander de changer d'approche | Souvent, ça le débloque. Sinon, on arrête.
+
+? L'agent atteint sa limite d'étapes. Que reçoit l'utilisateur ?
+- Une page d'erreur | Il ne saura pas ce qui a été fait.
++ Un résumé : fait, pas fait, ce qui bloque | Demande-le par un dernier appel sans outils.
+- « Terminé ! » | C'est faux, et c'est la pire réponse.

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-page="lesson" data-id="routing-and-gateways">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The right model, through the right door | Become an AI agent engineer</title>
+    <meta name="description" content="Send simple questions to a small model, keep a plan B, and make every call go through a single place." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/routing-and-gateways/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/routing-and-gateways/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/routing-and-gateways/" />
+    <meta property="og:title" content="The right model, through the right door | Become an AI agent engineer" />
+    <meta property="og:description" content="Send simple questions to a small model, keep a plan B, and make every call go through a single place." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/routing-and-gateways/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/routing-and-gateways/","@type":"LearningResource","name":"The right model, through the right door","description":"Send simple questions to a small model, keep a plan B, and make every call go through a single place.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Go to the lesson</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../" aria-label="You are the agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 182 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0L15 22L30 0M15 22V44"/><path transform="translate(44 0)" d="M17 0C6 0 0 8 0 22C0 36 6 44 17 44C28 44 34 36 34 22C34 8 28 0 17 0Z"/><path transform="translate(92 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(154 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(200 0)" d="M0 44V0H15C23 0 27 5 27 12C27 19 23 24 15 24H0M14 24L28 44"/><path transform="translate(242 0)" d="M25 0H0V44H25M0 22H20"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V44M29 0V44M0 22H29"/><path transform="translate(87 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(144 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(190 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(236 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(275 0)" d="M0 44V0L29 44V0"/><path transform="translate(318 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
+      <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../fr/cours/routing-and-gateways/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
+        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 12</span> In production</summary><ol><li data-lesson="traces" ><a href="../../learn/traces/" >Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" class="here"><a href="../../learn/routing-and-gateways/" aria-current="page">The right model, through the right door</a></li><li data-lesson="versions-and-releases" ><a href="../../learn/versions-and-releases/" >Changing without breaking</a></li><li data-lesson="deployment" ><a href="../../learn/deployment/" >Going live</a></li></ol></details>
+        <p><a href="../../learn/">The map of the course</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../learn/#production">Chapter 12</a>, lesson 4 of 6 <span>4 min</span></p>
+        <h1>The right model, through the right door</h1>
+        <p class="short">Send simple questions to a small model, keep a plan B, and make every call go through a single place.</p>
+        <article class="prose">
+<p>&quot;Hello&quot; doesn't need the most expensive model in the world. And the day your provider goes down, you don't want to edit forty files. Two ideas settle this: routing and the gateway.</p>
+<h2>Routing</h2>
+<ul><li><strong>By task</strong>: sort with a small model, write with a medium one, decide with a large one. It's the simplest and most reliable, because your code chooses.</li><li><strong>By difficulty</strong>: a small classifier reads the question and chooses. It's wrong sometimes, so measure it.</li><li><strong>As a cascade</strong>: you try the cheapest, <strong>check</strong> the answer, and move up a notch if it doesn't pass.</li></ul>
+<figure class="listing "><figcaption><a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/fallback.py">fallback.py</a></figcaption><pre tabindex="0"><code><span class="c-keyword">def</span> answer(question, models, check):
+    <span class="c-string">&quot;&quot;&quot;The cheapest model first. The next one only if the answer doesn't pass the check.&quot;&quot;&quot;</span>
+    tried = []
+    <span class="c-keyword">for</span> name, call <span class="c-keyword">in</span> models:
+        <span class="c-keyword">try</span>:
+            text = call(question)
+        <span class="c-keyword">except</span> TimeoutError:
+            tried.append(<span class="c-string">f&quot;{name}: no answer&quot;</span>)
+            <span class="c-keyword">continue</span>
+        <span class="c-keyword">if</span> check(text):
+            <span class="c-keyword">return</span> text, [*tried, <span class="c-string">f&quot;{name}: ok&quot;</span>]
+        tried.append(<span class="c-string">f&quot;{name}: refused by the check&quot;</span>)
+    <span class="c-keyword">return</span> <span class="c-string">&quot;I couldn't find out. A person will answer you.&quot;</span>, tried
+
+
+<span class="c-keyword">if</span> __name__ == <span class="c-string">&quot;__main__&quot;</span>:
+    <span class="c-keyword">def</span> down(question):
+        <span class="c-keyword">raise</span> TimeoutError
+
+    models = [(<span class="c-string">&quot;small&quot;</span>, <span class="c-keyword">lambda</span> question: <span class="c-string">&quot;maybe&quot;</span>), (<span class="c-string">&quot;large&quot;</span>, down), (<span class="c-string">&quot;other provider&quot;</span>, <span class="c-keyword">lambda</span> question: <span class="c-string">&quot;Until 1 pm.&quot;</span>)]
+    print(answer(<span class="c-string">&quot;Until when can I stay?&quot;</span>, models, <span class="c-keyword">lambda</span> text: <span class="c-string">&quot;pm&quot;</span> <span class="c-keyword">in</span> text))</code></pre></figure>
+<figure class="listing output"><pre tabindex="0"><code>('Until 1 pm.', ['small: refused by the check', 'large: no answer', 'other provider: ok'])</code></pre></figure>
+<p>The small one answered &quot;maybe&quot;: refused. The large one was down. The other provider saved the day. And if they all fail, the function answers honestly.</p>
+<p>A cascade is only worth its check. With no way to judge the answer, you keep the bad answers of the cheapest model.</p>
+<h2>The gateway</h2>
+<p>A <strong>gateway</strong> (<em>LLM gateway</em>, <em>AI gateway</em>) is a single door between your programs and all the models.</p>
+<div class="table"><table><thead><tr><th scope="col">What it brings</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">A single way to call</th><td>You change models in a setting</td></tr><tr><th scope="row">The keys in a single place</th><td>No key in the applications</td></tr><tr><th scope="row">Budgets per team</th><td>You know who spends what</td></tr><tr><th scope="row">Retries and fallbacks</th><td>A failure goes unnoticed</td></tr><tr><th scope="row">The traces</th><td>Everything goes through it, so everything is logged</td></tr></tbody></table></div>
+<ul><li><strong>LiteLLM</strong>: open source, to install at home. A Python library or a server.</li><li><strong>OpenRouter</strong>: an online service, one account for hundreds of models. Very handy for comparing.</li><li>The big clouds and companies such as Cloudflare or Kong have their own.</li></ul>
+<aside class="note trap"><strong>The trap</strong><p>A fallback model isn't a twin. A prompt tuned for one can fail with the other, and the cache starts from zero. Run your evaluations on the fallback <strong>before</strong> you need it.</p></aside>
+<p>And note this: the gateway sees everything go by, keys and data included. Choose it and protect it like a bank.</p>
+<h2 class="sources">To go further</h2>
+<ul><li><a href="https://docs.litellm.ai">LiteLLM</a>, <a href="https://openrouter.ai/docs">OpenRouter</a></li><li><a href="https://arxiv.org/abs/2305.05176">FrugalGPT</a>: the paper that launched the idea of cascades.</li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="routing-and-gateways-1"><legend>1. A small model first, a big one if needed: when does this cascade work?</legend>
+        <ul><li><button type="button" data-right>When you can check the small model's answer</button><p class="why">Otherwise its mistakes go through unseen.</p></li><li><button type="button" >When both models come from the same provider</button><p class="why">That isn't the question.</p></li><li><button type="button" >Always, since the small one is cheaper</button><p class="why">Not if it often fails: you pay for two calls.</p></li></ul></fieldset><fieldset class="q" data-q="routing-and-gateways-2"><legend>2. What is a gateway between your code and the models for?</legend>
+        <ul><li><button type="button" >Making the model smarter</button><p class="why">It stays the same.</p></li><li><button type="button" >Avoiding paying the providers</button><p class="why">Sadly, no.</p></li><li><button type="button" data-right>Sending every call through a place that handles keys, budgets and fallbacks</button><p class="why">You change a setting instead of forty files.</p></li></ul></fieldset><fieldset class="q" data-q="routing-and-gateways-3"><legend>3. Your fallback model has never been tested. What's the risk?</legend>
+        <ul><li><button type="button" data-right>On the day of the failure, you replace silence with mistakes</button><p class="why">Test it beforehand, with the same cases.</p></li><li><button type="button" >None, it's just as good</button><p class="why">Perhaps, but not with your prompt.</p></li><li><button type="button" >It will be too expensive</button><p class="why">Possible, but that isn't the worst.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../learn/latency/"><small>Previous lesson</small>Waiting time</a><a class="after" href="../../learn/versions-and-releases/"><small>Next lesson</small>Changing without breaking</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Free and open source. Facts checked on 24 December 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/en/12-production.md">Correct this page on GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../src/learn.js"></script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr" data-page="lesson" data-id="skills">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Les skills : un savoir-faire dans un dossier | Devenir ingénieur IA agentique</title>
+    <meta name="description" content="Un dossier avec un fichier SKILL.md. L'agent ne lit que le titre, et ouvre le reste le jour où il en a besoin." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/skills/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/skills/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/skills/" />
+    <meta property="og:title" content="Les skills : un savoir-faire dans un dossier | Devenir ingénieur IA agentique" />
+    <meta property="og:description" content="Un dossier avec un fichier SKILL.md. L'agent ne lit que le titre, et ouvre le reste le jour où il en a besoin." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/skills/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/skills/","@type":"LearningResource","name":"Les skills : un savoir-faire dans un dossier","description":"Un dossier avec un fichier SKILL.md. L'agent ne lit que le titre, et ouvre le reste le jour où il en a besoin.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <link rel="stylesheet" href="../../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Aller à la leçon</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../../fr/" aria-label="Tu es l'agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 137 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(106 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(145 0)" d="M27 8C24 2 20 0 14 0C6 0 1 4 1 11C1 19 7 21 14 22C22 23 28 26 28 33C28 40 22 44 14 44C7 44 2 41 0 36"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0V44H24"/><path transform="translate(38 0)" d="M1 0V11"/><path transform="translate(54 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(100 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(146 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(185 0)" d="M0 44V0L29 44V0"/><path transform="translate(228 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
+      <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../../learn/skills/" hreflang="en" lang="en" data-lang="en">English</a>
+        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> MCP et Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../../fr/cours/why-mcp/" >MCP : une prise commune pour les outils</a></li><li data-lesson="inside-mcp" ><a href="../../../fr/cours/inside-mcp/" >Comment MCP marche à l'intérieur</a></li><li data-lesson="build-an-mcp-server" ><a href="../../../fr/cours/build-an-mcp-server/" >Écrire son serveur MCP</a></li><li data-lesson="mcp-security" ><a href="../../../fr/cours/mcp-security/" >MCP et la sécurité</a></li><li data-lesson="mcp-extensions" ><a href="../../../fr/cours/mcp-extensions/" >Les extensions : interfaces et longues tâches</a></li><li data-lesson="too-many-tools" ><a href="../../../fr/cours/too-many-tools/" >Quand il y a trop d'outils</a></li><li data-lesson="skills" class="here"><a href="../../../fr/cours/skills/" aria-current="page">Les skills : un savoir-faire dans un dossier</a></li></ol></details>
+        <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../../fr/cours/#mcp">Chapitre 7</a>, leçon 7 sur 7 <span>4 min</span></p>
+        <h1>Les skills : un savoir-faire dans un dossier</h1>
+        <p class="short">Un dossier avec un fichier SKILL.md. L'agent ne lit que le titre, et ouvre le reste le jour où il en a besoin.</p>
+        <article class="prose">
+<p>Tu expliques à ton agent comment faire la facture de fin de mois : douze étapes, un modèle, un script. Si tu mets tout dans le prompt système, il relit ça à chaque étape, même pour répondre « bonjour ». Un <strong>skill</strong> range ce savoir-faire à part.</p>
+<figure class="listing "><pre tabindex="0"><code>facture-mensuelle/
+├── SKILL.md          les instructions
+├── scripts/
+│   └── total.py      un calcul à lancer, pas à refaire de tête
+├── references/
+│   └── tva.md        à lire seulement si le client est à l'étranger
+└── assets/
+    └── modele.docx</code></pre></figure>
+<figure class="listing "><pre tabindex="0"><code>---
+name: facture-mensuelle
+description: Prépare la facture de fin de mois d'un studio. À utiliser quand on
+  demande une facture, un récapitulatif ou un total mensuel.
+---
+
+1. Récupère les séjours du mois avec `list_bookings`.
+2. Lance `scripts/total.py` pour les totaux. Ne les calcule pas toi-même.
+3. Si le client est à l'étranger, lis `references/tva.md`.
+…</code></pre></figure>
+<h2>Dévoiler petit à petit</h2>
+<p>C'est l'idée centrale, la <strong>divulgation progressive</strong> (<em>progressive disclosure</em>) :</p>
+<div class="table"><table><thead><tr><th scope="col">Niveau</th><th scope="col">Quand</th><th scope="col">Taille</th></tr></thead><tbody><tr><th scope="row">Le nom et la description</th><td>Toujours</td><td>Une centaine de tokens</td></tr><tr><th scope="row">Le contenu de SKILL.md</th><td>Quand la tâche correspond</td><td>Quelques milliers au plus</td></tr><tr><th scope="row">Les fichiers et scripts</th><td>Quand une étape les demande</td><td>Autant qu'il faut</td></tr></tbody></table></div>
+<p>Cent skills installés ne coûtent donc presque rien tant qu'ils ne servent pas.</p>
+<h2>La description fait tout</h2>
+<p>C'est la seule chose que l'agent lit pour décider. Elle doit dire <strong>ce que fait</strong> le skill et <strong>quand s'en servir</strong>, avec les mots que les gens emploient. « Aide pour les factures » ne se déclenchera presque jamais.</p>
+<h2>Skill, outil ou MCP ?</h2>
+<ul><li>Un <strong>outil</strong> permet de <em>faire</em> quelque chose : lire une réservation.</li><li>Un <strong>serveur MCP</strong> partage des outils entre applications.</li><li>Un <strong>skill</strong> explique <em>comment bien faire</em>, avec les outils disponibles.</li></ul>
+<p>Le format est ouvert : le même dossier marche dans de nombreux agents. Un <strong>plugin</strong>, lui, regroupe plusieurs choses à installer d'un coup : des skills, des serveurs MCP, des <a href="../../../fr/cours/hooks-and-checks/">hooks</a>, des commandes.</p>
+<aside class="note trap"><strong>Le piège</strong><p>Un skill contient des ordres et des programmes. Installer celui d'un inconnu, c'est lui donner les clés. Lis tout le dossier, scripts compris, avant de l'ajouter.</p></aside>
+<h2 class="sources">Pour aller plus loin</h2>
+<ul><li><a href="https://agentskills.io">Agent Skills</a> : le format ouvert.</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Bonnes pratiques pour écrire un skill</a></li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="skills-1"><legend>1. L'agent n'utilise jamais ton skill, pourtant parfait. Que corriges-tu ?</legend>
+        <ul><li><button type="button" >Le contenu de SKILL.md</button><p class="why">Il ne le lit même pas.</p></li><li><button type="button" data-right>La description : ce qu'il fait et quand s'en servir</button><p class="why">C'est tout ce que l'agent voit au moment de choisir.</p></li><li><button type="button" >Le nombre de scripts</button><p class="why">Ils ne sont lus qu'après.</p></li></ul></fieldset><fieldset class="q" data-q="skills-2"><legend>2. Pourquoi ne pas tout mettre dans le prompt système ?</legend>
+        <ul><li><button type="button" data-right>Il serait relu à chaque étape, même quand il ne sert pas</button><p class="why">Le skill ne s'ouvre que lorsque la tâche correspond.</p></li><li><button type="button" >C'est interdit</button><p class="why">Rien ne l'interdit, c'est juste cher et confus.</p></li><li><button type="button" >Le modèle ne lit pas les prompts longs</button><p class="why">Il les lit, moins bien et plus cher.</p></li></ul></fieldset><fieldset class="q" data-q="skills-3"><legend>3. Quelle est la différence entre un outil et un skill ?</legend>
+        <ul><li><button type="button" >Aucune, c'est un autre nom</button><p class="why">L'un agit, l'autre explique.</p></li><li><button type="button" >Un skill est plus rapide</button><p class="why">La vitesse n'est pas la question.</p></li><li><button type="button" data-right>L'outil permet d'agir, le skill explique comment bien s'y prendre</button><p class="why">Un skill dit souvent quels outils utiliser, et dans quel ordre.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../../fr/cours/too-many-tools/"><small>Leçon précédente</small>Quand il y a trop d'outils</a><a class="after" href="../../../fr/cours/what-is-a-harness/"><small>Leçon suivante</small>Le harnais : tout sauf le modèle</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Gratuit et open source. Faits vérifiés le 24 décembre 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/fr/07-mcp.md">Corriger cette page sur GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../../src/learn.js"></script>
+  </body>
+</html>

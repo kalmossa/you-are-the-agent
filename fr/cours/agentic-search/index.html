@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr" data-page="lesson" data-id="agentic-search">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laisser l'agent chercher | Devenir ingénieur IA agentique</title>
+    <meta name="description" content="Au lieu d'une seule recherche avant de répondre, l'agent cherche, lit, reformule et recommence. Plus lent, mais il s'en sort sur les questions difficiles." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agentic-search/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agentic-search/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agentic-search/" />
+    <meta property="og:title" content="Laisser l'agent chercher | Devenir ingénieur IA agentique" />
+    <meta property="og:description" content="Au lieu d'une seule recherche avant de répondre, l'agent cherche, lit, reformule et recommence. Plus lent, mais il s'en sort sur les questions difficiles." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/agentic-search/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agentic-search/","@type":"LearningResource","name":"Laisser l'agent chercher","description":"Au lieu d'une seule recherche avant de répondre, l'agent cherche, lit, reformule et recommence. Plus lent, mais il s'en sort sur les questions difficiles.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <link rel="stylesheet" href="../../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Aller à la leçon</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../../fr/" aria-label="Tu es l'agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 137 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(106 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(145 0)" d="M27 8C24 2 20 0 14 0C6 0 1 4 1 11C1 19 7 21 14 22C22 23 28 26 28 33C28 40 22 44 14 44C7 44 2 41 0 36"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0V44H24"/><path transform="translate(38 0)" d="M1 0V11"/><path transform="translate(54 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(100 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(146 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(185 0)" d="M0 44V0L29 44V0"/><path transform="translate(228 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
+      <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../../learn/agentic-search/" hreflang="en" lang="en" data-lang="en">English</a>
+        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" class="here"><a href="../../../fr/cours/agentic-search/" aria-current="page">Laisser l'agent chercher</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
+        <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 6</a>, leçon 6 sur 7 <span>3 min</span></p>
+        <h1>Laisser l'agent chercher</h1>
+        <p class="short">Au lieu d'une seule recherche avant de répondre, l'agent cherche, lit, reformule et recommence. Plus lent, mais il s'en sort sur les questions difficiles.</p>
+        <article class="prose">
+<p>« Est-ce que les clients qui ont eu une panne de chauffage en janvier sont revenus ? » Aucune page ne contient la réponse. Il faut trouver les pannes, puis les clients, puis leurs séjours suivants. Un RAG classique fait <em>une</em> recherche et répond avec ce qu'il a. Un agent en fait dix.</p>
+<h2>La même chose, avec une boucle</h2>
+<p>Donne au modèle un outil <code>search(query)</code> et un outil <code>open(page)</code>. Il cherche, lit, comprend qu'il lui manque un nom, relance avec ce nom. C'est la boucle que tu connais, appliquée à des documents. On parle de <strong>recherche agentique</strong>, ou <em>agentic RAG</em>.</p>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Une recherche, puis la réponse</th><th scope="col">L'agent cherche</th></tr></thead><tbody><tr><th scope="row">Question simple</th><td>Rapide, peu cher</td><td>Trop pour ce que c'est</td></tr><tr><th scope="row">Question en plusieurs étapes</th><td>Échoue souvent</td><td>C'est fait pour</td></tr><tr><th scope="row">Délai</th><td>Une à trois secondes</td><td>Dix secondes à plusieurs minutes</td></tr><tr><th scope="row">Coût</th><td>Fixe</td><td>Variable, à plafonner</td></tr></tbody></table></div>
+<h2>Pas toujours besoin de vecteurs</h2>
+<p>Les agents qui codent cherchent souvent avec de simples commandes : lister les fichiers, chercher un mot avec <code>grep</code>, ouvrir le bon. Pas d'index à construire, rien de périmé. Quand la première recherche rate, l'agent essaie un autre mot, comme toi. Sur des millions de documents ou des textes où les mots varient, un bon moteur redevient indispensable.</p>
+<h2>Les graphes</h2>
+<p>Pour des questions sur des <em>relations</em> (« quels fournisseurs dépendent de cette usine ? »), certains construisent un graphe : des entités reliées entre elles. <strong>GraphRAG</strong> en est l'exemple le plus connu. C'est puissant, mais long à construire et à tenir à jour. Commence sans, et regarde si tes questions le réclament vraiment.</p>
+<h2>Aider l'agent à bien chercher</h2>
+<ul><li>Un résultat de recherche contient <strong>un titre, une date et un extrait</strong>, pas la page entière.</li><li>Une recherche vide dit quoi essayer : « aucun résultat pour <em>chaudière</em>, essaie <em>chauffage</em> ».</li><li>Une limite de recherches, et la consigne de <strong>répondre avec ce qu'il a</strong> en disant ce qui manque.</li></ul>
+<aside class="note job"><strong>Au travail</strong><p>Beaucoup de produits combinent les deux : une recherche simple d'abord, et si rien de convaincant ne sort, on passe la question à l'agent. La plupart des questions restent rapides.</p></aside>
+<h2 class="sources">Pour aller plus loin</h2>
+<ul><li><a href="https://www.anthropic.com/research/multi-agent-research-system">Un système de recherche à plusieurs agents</a></li><li><a href="https://microsoft.github.io/graphrag/">GraphRAG</a></li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="agentic-search-1"><legend>1. Quelle question réclame une recherche agentique ?</legend>
+        <ul><li><button type="button" data-right>« Les clients qui ont eu une panne sont-ils revenus ? »</button><p class="why">Chaque recherche dépend du résultat de la précédente.</p></li><li><button type="button" >« À quelle heure est le départ ? »</button><p class="why">Une seule page, une seule recherche.</p></li><li><button type="button" >« Quel est le code du wifi ? »</button><p class="why">Pareil.</p></li></ul></fieldset><fieldset class="q" data-q="agentic-search-2"><legend>2. Pourquoi un agent qui code peut-il se passer d'index vectoriel ?</legend>
+        <ul><li><button type="button" >Les vecteurs ne marchent pas sur du code</button><p class="why">Ils marchent, mais on peut souvent s'en passer.</p></li><li><button type="button" data-right>Il cherche un mot, regarde, et recommence avec un autre</button><p class="why">Les fichiers sont là, à jour, et il peut faire plusieurs essais.</p></li><li><button type="button" >Il connaît déjà le code par cœur</button><p class="why">Il ne l'a jamais vu.</p></li></ul></fieldset><fieldset class="q" data-q="agentic-search-3"><legend>3. L'agent a fait 15 recherches sans trouver. Que doit-il faire ?</legend>
+        <ul><li><button type="button" >Donner la réponse la plus probable</button><p class="why">C'est inventer, avec 15 recherches de retard.</p></li><li><button type="button" >Continuer jusqu'à trouver</button><p class="why">Ça peut ne jamais arriver, et chaque essai coûte.</p></li><li><button type="button" data-right>Répondre avec ce qu'il a, et dire ce qui manque</button><p class="why">Une réponse partielle et honnête est utile.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../../fr/cours/rag/"><small>Leçon précédente</small>Le RAG : répondre avec des preuves</a><a class="after" href="../../../fr/cours/measure-search/"><small>Leçon suivante</small>Mesurer sa recherche</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Gratuit et open source. Faits vérifiés le 24 décembre 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/fr/06-knowledge.md">Corriger cette page sur GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../../src/learn.js"></script>
+  </body>
+</html>

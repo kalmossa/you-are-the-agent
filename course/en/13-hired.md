@@ -1,0 +1,231 @@
+# projects
+title: Six projects that prove something
+short: A good project solves a real problem, measures its result and shows its failures. One finished project beats eight you've started.
+
+"I made a chatbot with LangChain." The recruiter has seen thirty of those this week. "I made an agent that files my club's invoices. It files 91 out of 100, and here are the 9 it gets wrong." Now they ask a question.
+
+## What makes the difference
+
+1. **A real problem**, even a small one, with a real person who uses it.
+2. **A figure**, with the number of trials.
+3. **The failures**, told honestly.
+4. **Something to try** in less than a minute.
+
+Notice that the framework isn't on the list.
+
+## Six ideas, in order
+
+Each adds a brick to the one before. Take a subject you know: your sport, your club, a relative's job.
+
+| | Project | What it proves | It's finished when |
+|---|---|---|---|
+| 1 | An agent loop with no framework, with three tools | You understand what goes on underneath | It handles a tool error and always stops |
+| 2 | An assistant that answers from fifty pages, with its sources | Search, citations, "I don't know" | Thirty questions marked, ten of them with no answer |
+| 3 | An MCP server for a service you use | Tool design, the protocol | Someone else has installed it |
+| 4 | An agent that acts, with human approval | Rights, restarts, security | It survives a sudden stop, and ten attacks fail |
+| 5 | A test bench: the same agent, three models | Measuring and statistics | A table with success, price, duration and ranges |
+| 6 | One of the above, online for a month | Production | You can tell the story of a failure and its repair |
+
+You don't need all six. Numbers 2 and 4, properly finished, cover most interviews.
+
+## The method that keeps you from giving up
+
+- **A version online on the first weekend**, even a ridiculous one.
+- **Ten test cases on the second day**, before you improve anything.
+- **One thing a week.**
+- **Write down what you learn as you go.** It will be your README.
+
+!trap The oversized project. "An assistant that runs my whole life" will never be finished. "An agent that makes my shopping list from what's in the fridge" will be done on Sunday.
+
+@links
+- [AI Engineering Hub](https://github.com/patchy631/ai-engineering-hub): dozens of examples to read for ideas.
+- [12-Factor Agents](https://github.com/humanlayer/12-factor-agents)
+
+? Which of these projects gets the most attention?
+- A general chatbot, with six frameworks | You see them everywhere, and nobody knows whether they work.
++ A small agent, with a real user, a figure and the list of its failures | It shows how you work.
+- A brilliant idea, not started yet | You can't test an idea.
+
+? What do you do before improving your project?
++ I write about ten test cases | Without them, you can't tell improving from breaking.
+- I redo the logo | Tempting, but no.
+- I add a second agent | You complicate things before you know what's missing.
+
+? Your project fails 9 cases out of 100. Do you mention it?
+- No, it looks bad | You'll be asked, and silence will look worse.
+- I write "about 100%" | No.
++ Yes, with the explanation | Knowing where a system fails is exactly what they're looking for.
+
+# show-your-work
+title: Showing your work
+short: A README people understand in thirty seconds, a demo that works, and a CV that says what it changed.
+
+Someone opens your repository between two meetings. They have a minute. They must understand what it does, see that it works, and find a figure. They'll read the rest if those three things are there.
+
+## The order of a good README
+
+1. **One sentence**: what it does, for whom.
+2. **A picture or a short video.**
+3. **A link to try it**, with nothing to install if possible.
+4. **The measured result**: how many cases, how many passed, with which model.
+5. **How it works**: a diagram, ten lines.
+6. **What doesn't work yet.**
+7. **How to run it**, in three commands tested on a clean machine.
+
+No keys in the repository, nor in its history. Check before you publish: deleting a file doesn't delete it from Git.
+
+## The CV
+
+| Before | After |
+|---|---|
+| "Developed an AI chatbot with LangChain" | "Welcome agent for a guest house: 84% of questions handled without help over 200 chats, the rest passed on to the owner" |
+| "Mastery of prompt engineering" | "A set of 60 test cases run at every change" |
+| "Passionate about AI" | *(delete)* |
+
+Only write figures that are true, and that you can explain. A modest, solid figure beats a superb one whose origin you can't tell.
+
+Use the words of the advert too, when they're true: *RAG*, *MCP*, *evaluation*, *LangGraph*. Many CVs are first sorted by searching for words.
+
+## Writing in public
+
+An article that tells the story of **one** problem and its solution is worth ten posts about "the future of AI". "My agent paid twice, here's why": that's a good title. It serves you three times: you understand better, people find you, and you have a story ready for the interview.
+
+Contributing to an open source project works very well too. Start by correcting wrong documentation or reproducing a reported bug.
+
+!job Prepare three two-minute stories: a difficult bug, a choice you regret, a time when the figures proved you wrong. Almost every question about your experience can be answered with one of the three.
+
+@links
+- [Oh Shit, Git!?!](https://ohshitgit.com): to repair a repository without crying.
+- [Removing a secret from Git, GitHub docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+
+? What goes at the very top of a README?
++ One sentence that says what it does and for whom | People decide in a few seconds whether to go on.
+- The list of technologies | It comes later: people first want to know what it's for.
+- The history of the project | Very nice, but further down.
+
+? You published an API key, then deleted the file. Is it settled?
+- Yes, the file is gone | It's still in the history.
+- Yes, if nobody saw it | Robots look for those keys all the time.
++ No: I revoke the key, then clean the history | Revoking it is the only thing that really protects you.
+
+? Which line do you choose for your CV?
+- "Expert in generative AI" | It can't be checked.
++ "84% of questions handled without help, over 200 chats" | It's precise, and it starts the conversation.
+- "100% satisfaction" | Nobody believes it.
+
+# design-interview
+title: The design interview
+short: You're given a vague problem and forty-five minutes. What they look at is how you think. Here's an order that works.
+
+"Design a support agent for a train company." Silence. The temptation is to draw five agents and a vector database at once. Resist. Good candidates start by asking questions.
+
+## A plan in eight steps
+
+1. **Clarify** (5 min). Who uses it? How many requests? What counts as a success? What's the worst possible mistake?
+2. **Does it need an agent?** (2 min). Say out loud what can remain plain code.
+3. **The path of a request** (10 min). From the message to the answer, on the board, for the most common case.
+4. **Tools and rights** (5 min). Three to six tools, with their arguments. Which ones change something? Which ones need approval?
+5. **Context and data** (5 min). What the model sees, where it comes from, what is kept.
+6. **Measuring** (7 min). The first test cases, the graders, the monitoring.
+7. **What can break** (6 min). Injection, failure, loop, wrong answer, angry customer.
+8. **Price and speed** (5 min). A quick calculation, out loud.
+
+Steps 6 and 7 are the ones most people forget. They're also the ones that get remembered.
+
+## Sentences that help
+
+- "Before I draw anything, I'd like to know what happens if the agent is wrong."
+- "I'll start with the simplest version, then tell you what would make me complicate it."
+- "This goes in the code, not in the prompt, because it has to be true every time."
+- "I don't know. Here's how I'd find out."
+
+The last one is among the best answers there are.
+
+## The other tests
+
+- **Code**: often writing an agent loop, a tool call, a small grader. Practise doing it again without help.
+- **A take-home exercise**: hand in fewer features, with tests and a paragraph on what you'd do next.
+- **Reading a broken agent**: read the trace in order, find the *first* mistake.
+- **Your projects**: they'll dig until you say "I don't know". That's normal, that's the point.
+
+!job The [Interview](../interview/) page has dozens of questions with what's expected, five design cases with answers, and bugs to find. Answer **out loud**, before you read. It's unpleasant, and it's what works.
+
+@links
+- [AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/), the book by Chip Huyen: the best overview to prepare for an interview.
+- [Designing Data-Intensive Applications](https://dataintensive.net), by Martin Kleppmann: for everything that isn't AI.
+
+? "Design a support agent." What's your first sentence?
+- "I'd use LangGraph and a vector database" | You're answering before you know the problem.
++ "Who uses it, how often, and what's the worst mistake?" | Everything that follows depends on those answers.
+- "I'll start with the orchestrator agent" | Perhaps none is needed.
+
+? You're asked something you don't know. What do you say?
++ "I don't know, here's how I'd find out" | It's what you'd do at work.
+- I make something up with confidence | That's exactly what people blame models for.
+- I change the subject | It always shows.
+
+? In a design interview, which steps do people forget most often?
+- The drawing and the tools | That's where everyone rushes.
+- The name of the project | You can do very well without.
++ Measuring, and what can break | Bringing them up without being asked sets you apart.
+
+# keep-learning
+title: Keeping up without burning out
+short: Tools change every month, ideas much less. Learn the ideas, and filter the tools.
+
+On Monday, a new framework "changes everything". On Wednesday, a model "crushes the competition". On Friday, a protocol is "dead". If you follow it all, you learn nothing. You need a filter.
+
+## What doesn't move
+
+The loop. Limited context. Rights. Repeated trials. Traces. Reading your failures. A developer who masters these picks up any new tool in two days. This whole course is built on them.
+
+## Four questions about anything new
+
+1. **What problem does it solve?** Do I have it?
+2. **Who says so?** Someone who sells it, or someone who uses it?
+3. **Does it work on my twenty cases?** An hour is enough to find out.
+4. **Will it be here in six months?** If not, wait.
+
+## A routine you can keep up
+
+- **Ten minutes a day**: one or two sources, not twenty.
+- **An hour a week**: try *one* thing, with your own cases.
+- **An afternoon a month**: read the release notes of the tools you really use.
+
+## Sources worth the time
+
+| Source | For |
+|---|---|
+| [Simon Willison](https://simonwillison.net) | Honest trials, almost every day |
+| [Anthropic Engineering](https://www.anthropic.com/engineering) | Real agents, mistakes included |
+| [Hamel Husain](https://hamel.dev) | Measuring and improving |
+| [Latent Space](https://latent.space) | The job, by the people who do it |
+| [The MCP docs](https://modelcontextprotocol.io) | The protocol, at the source |
+| [Hugging Face, agents course](https://huggingface.co/learn/agents-course) | Another free course, with exercises |
+
+And the best one of all: the traces of your own agent.
+
+## What now?
+
+You've read the course. That's the easy half. Choose **one** annoying problem around you, and put a first version online this weekend. It will be wobbly. You'll write ten test cases, read its mistakes, repair it. By the third repair, you're doing this job.
+
+!nadia Thank you for coming this far with me. My flat is running, the saucepans are in their place, and I sleep at night. Now it's your turn to build something. And if this course helped you, a star on GitHub helps others find it.
+
+@links
+- [The code of this course](https://github.com/kalmossa/you-are-the-agent): a mistake, an idea? Open an issue.
+- [The AI Agents roadmap on roadmap.sh](https://roadmap.sh/ai-agents): to check what you already know.
+
+? A new framework is all the rage. What's your first question?
+- How many stars does it have? | They measure curiosity.
++ What problem does it solve, and do I have it? | Most of the time, you can go on with your day.
+- How do I rewrite my project with it? | Wait until you have a reason.
+
+? What will stay true the longest?
++ Limited context, reduced rights, repeated trials | Tools come and go, these ideas stay.
+- The syntax of a framework | It will probably change before the summer.
+- The ranking of the models | It changes almost every month.
+
+? You've finished the course. What's the best next step?
+- Reading it a second time | Rereading gives the impression of knowing.
+- Waiting for the next version of the models | There will always be another one.
++ Building one small useful thing, and putting it online | You learn the rest by repairing its mistakes.

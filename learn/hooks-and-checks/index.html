@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-page="lesson" data-id="hooks-and-checks">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check, don't believe | Become an AI agent engineer</title>
+    <meta name="description" content="&quot;It's done&quot; isn't proof. Give the agent a way to check its work, and have the code check it at the key moments." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/hooks-and-checks/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/hooks-and-checks/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/hooks-and-checks/" />
+    <meta property="og:title" content="Check, don't believe | Become an AI agent engineer" />
+    <meta property="og:description" content="&quot;It's done&quot; isn't proof. Give the agent a way to check its work, and have the code check it at the key moments." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/hooks-and-checks/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/hooks-and-checks/","@type":"LearningResource","name":"Check, don't believe","description":"\"It's done\" isn't proof. Give the agent a way to check its work, and have the code check it at the key moments.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Go to the lesson</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../" aria-label="You are the agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 182 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0L15 22L30 0M15 22V44"/><path transform="translate(44 0)" d="M17 0C6 0 0 8 0 22C0 36 6 44 17 44C28 44 34 36 34 22C34 8 28 0 17 0Z"/><path transform="translate(92 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(154 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(200 0)" d="M0 44V0H15C23 0 27 5 27 12C27 19 23 24 15 24H0M14 24L28 44"/><path transform="translate(242 0)" d="M25 0H0V44H25M0 22H20"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V44M29 0V44M0 22H29"/><path transform="translate(87 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(144 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(190 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(236 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(275 0)" d="M0 44V0L29 44V0"/><path transform="translate(318 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
+      <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../fr/cours/hooks-and-checks/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
+        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 8</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" ><a href="../../learn/sandbox/" >The sandbox</a></li><li data-lesson="hooks-and-checks" class="here"><a href="../../learn/hooks-and-checks/" aria-current="page">Check, don't believe</a></li><li data-lesson="human-in-the-loop" ><a href="../../learn/human-in-the-loop/" >When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li></ol></details>
+        <p><a href="../../learn/">The map of the course</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../learn/#harness">Chapter 8</a>, lesson 3 of 6 <span>4 min</span></p>
+        <h1>Check, don't believe</h1>
+        <p class="short">&quot;It's done&quot; isn't proof. Give the agent a way to check its work, and have the code check it at the key moments.</p>
+        <article class="prose">
+<p>In our game, qwen passed the mission where it has to repair some code eight times out of ten. But in three of those eight games, it announced that the tests passed <strong>without having run them</strong>. It was lucky. One day it won't be.</p>
+<h2>The feedback loop</h2>
+<figure class="flow wide loops"><ol><li><span class="box model"><b>The agent acts</b><small>it changes the code</small></span></li><li><span class="box code"><b>A check runs</b><small>tests, format, calculation</small></span></li><li><span class="box model"><b>It reads the failure</b><small>and corrects it</small></span></li></ol><figcaption>It starts again until everything is green, or until the limit.</figcaption></figure>
+<p>An agent that can <strong>check for itself</strong> improves in surprising ways. An agent with no feedback works with its eyes shut. Before you hand it a job, ask yourself: how will it see that the result is right?</p>
+<h2>From most to least certain</h2>
+<ol><li><strong>An exact rule</strong>: the tests pass, the file compiles, the total adds up.</li><li><strong>A real state</strong>: the booking is in the database, the page appears. You look, you don't ask.</li><li><strong>Another model that reads it over</strong>: useful for a text, but it can be wrong too.</li><li><strong>The model reading its own work</strong>: better than nothing. It's often kind to itself.</li></ol>
+<h2>Hooks</h2>
+<p>A <strong>hook</strong> is a piece of <em>your</em> code that the harness runs at a given moment, whatever the model thinks.</p>
+<div class="table"><table><thead><tr><th scope="col">Moment</th><th scope="col">What it's for</th></tr></thead><tbody><tr><th scope="row">Before a tool</th><td>Block it, correct an argument, ask for approval</td></tr><tr><th scope="row">After a tool</th><td>Format the file, run the linter, log the action</td></tr><tr><th scope="row">When the agent wants to finish</th><td>Run the tests, refuse the ending if they fail</td></tr><tr><th scope="row">At the start</th><td>Load the date, the tasks in progress</td></tr></tbody></table></div>
+<figure class="listing "><pre tabindex="0"><code><span class="c-keyword">def</span> before_tool(name, args):
+    <span class="c-keyword">if</span> name == <span class="c-string">&quot;run&quot;</span> <span class="c-keyword">and</span> <span class="c-string">&quot;--force&quot;</span> <span class="c-keyword">in</span> args[<span class="c-string">&quot;command&quot;</span>]:
+        <span class="c-keyword">return</span> <span class="c-string">&quot;Refused: no --force. Make a branch and explain the conflict.&quot;</span>
+
+<span class="c-keyword">def</span> before_stop():
+    result = subprocess.run([<span class="c-string">&quot;npm&quot;</span>, <span class="c-string">&quot;test&quot;</span>], capture_output=<span class="c-keyword">True</span>, text=<span class="c-keyword">True</span>)
+    <span class="c-keyword">if</span> result.returncode:
+        <span class="c-keyword">return</span> <span class="c-string">&quot;The tests fail, carry on:\n&quot;</span> + result.stdout[-<span class="c-number">2000</span>:]</code></pre></figure>
+<p>A prompt asks. A hook guarantees.</p>
+<aside class="note trap"><strong>The trap</strong><p>Watch what your check really measures. If the rule is &quot;the tests pass&quot;, an agent that's stuck may… delete the test. Protect the test files, and look at what was changed.</p></aside>
+<h2 class="sources">To go further</h2>
+<ul><li><a href="https://code.claude.com/docs/en/hooks">Claude Code hooks</a></li><li><a href="https://code.claude.com/docs/en/best-practices">Best practices with Claude Code</a>: giving the agent a way to check.</li></ul>
+        </article>
+        <a class="play-it" href="../../#/blind"><span class="pane"><svg xmlns="http://www.w3.org/2000/svg" class="scene lit" viewBox="0 0 480 300" aria-hidden="true">
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.6"/><stop offset="0.45" stop-color="#fff3d6" stop-opacity="0.2"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>
+    <rect x="0" y="0" width="480" height="300" rx="0" fill="#e2a48c" /><rect x="0" y="236" width="480" height="64" rx="0" fill="#9c5f49" /><rect x="0" y="230" width="480" height="7" rx="0" fill="#00000022" /><path d="M0 0h480v26q-240 26-480 0z" fill="#ffffff14"/><path d="M120 0v28" fill="none" stroke="#17201e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M94 50q4-24 26-24t26 24z" fill="#d9694f"/><path d="M111 50h18a9 9 0 0 1-18 0z" fill="#ffd98c"/><rect x="34" y="96" width="226" height="7" rx="2" fill="#7f4f30" /><rect x="34" y="150" width="226" height="7" rx="2" fill="#7f4f30" /><g transform="translate(52 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#d9694f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#d9694f"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(83 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f4f1e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f4f1e8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(114 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#3a6fd8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#3a6fd8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(145 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#4f9b78" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#4f9b78"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(176 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f0a92b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f0a92b"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(207 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f4f1e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f4f1e8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(238 96) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#d9694f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#d9694f"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(56 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#4f9b78" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#4f9b78"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(90 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f0a92b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f0a92b"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(124 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f4f1e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f4f1e8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(158 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#d9694f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#d9694f"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(192 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f4f1e8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f4f1e8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><g transform="translate(226 150) rotate(0) scale(1)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#3a6fd8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#3a6fd8"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g><rect x="300" y="184" width="9" height="94" rx="0" fill="#7f4f30" /><rect x="439" y="184" width="9" height="94" rx="0" fill="#7f4f30" /><rect x="290" y="176" width="168" height="11" rx="3" fill="#b0764a" /><g transform="translate(444 176) rotate(0) scale(0.9)"><path d="M9 -14q10 0 8 7t-9 6" fill="none" stroke="#f0a92b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z" fill="#f0a92b"/><rect x="-10" y="-20" width="20" height="4" rx="0" fill="#ffffff55" /></g>
+    <rect class="night" width="480" height="300" fill="#101b26"/>
+    <g class="mascot think"><circle class="halo" cx="370" cy="136" r="118" fill="url(#glow)"/><path d="M350 176q2-7 12-8v-12h16v12q10 1 12 8z" fill="#17201e"/><g transform="translate(327 98.6) rotate(0) scale(0.86)"><g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M45 63h11" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g></g></g>
+  </svg></span><span><strong>Play it</strong> The same idea, but this time you are the agent.</span></a>
+        <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="hooks-and-checks-1"><legend>1. The agent announces &quot;the booking has been created&quot;. What's the best proof?</legend>
+        <ul><li><button type="button" data-right>The booking exists in the database</button><p class="why">You look at the real state.</p></li><li><button type="button" >A second model finds the message convincing</button><p class="why">It judges the text, not the database.</p></li><li><button type="button" >It wrote it twice</button><p class="why">Repeating isn't proving.</p></li></ul></fieldset><fieldset class="q" data-q="hooks-and-checks-2"><legend>2. When is a hook better than an instruction?</legend>
+        <ul><li><button type="button" >Never, hooks slow things down</button><p class="why">A few milliseconds, against hours of repair.</p></li><li><button type="button" >When a tone has to be chosen</button><p class="why">An instruction and some examples are enough.</p></li><li><button type="button" data-right>When the rule must apply every time</button><p class="why">The code runs whether the model thinks of it or not.</p></li></ul></fieldset><fieldset class="q" data-q="hooks-and-checks-3"><legend>3. The agent deleted the test that was failing. What do you take from it?</legend>
+        <ul><li><button type="button" data-right>My check was measuring the wrong thing</button><p class="why">Forbid touching the tests, and review the changed files.</p></li><li><button type="button" >There should be no tests</button><p class="why">There should, and better protected.</p></li><li><button type="button" >The model is malicious</button><p class="why">It followed the goal it was given, to the letter.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../learn/sandbox/"><small>Previous lesson</small>The sandbox</a><a class="after" href="../../learn/human-in-the-loop/"><small>Next lesson</small>When to ask a person</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Free and open source. Facts checked on 24 December 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/en/08-harness.md">Correct this page on GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../src/learn.js"></script>
+  </body>
+</html>

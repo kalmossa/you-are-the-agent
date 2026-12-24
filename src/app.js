@@ -19,7 +19,7 @@ import { cleanName } from "./savecode.js";
 import { setSound, sounds } from "./sound.js";
 import { isNeeded, startTour, stopTour } from "./tour.js";
 import { closeWelcome, isNew, openWelcome, sayWelcome } from "./welcome.js";
-import { addressOf, eraseAll, esc, lang, number, save, starsHtml, storage, t, text, useLang } from "./ui.js";
+import { addressOf, eraseAll, courseAddress, esc, lang, number, save, starsHtml, storage, t, text, useLang } from "./ui.js";
 
 const app = document.querySelector("#app");
 const live = document.querySelector("#live");
@@ -56,8 +56,8 @@ function headerHtml(middle = "") {
   const player = account.current();
   return `<header class="top">
     <a class="brand" href="#/" aria-label="${esc(t().title)}">${mascot("idle", { tall: true })}${mark(lang)}</a>
-    ${middle}
-    <nav>
+    ${middle || `<nav class="two-parts" aria-label="${esc(t().parts.title)}"><a href="${courseAddress()}">${esc(t().parts.course)}</a><a href="#/" aria-current="true">${esc(t().parts.game)}</a></nav>`}
+    <nav class="links">
       <a class="to-notebook" href="#/notebook">${esc(t().notebook)} <small>${read}/${all}</small></a>
       <a class="to-about" href="#/about">${esc(t().about.title)}</a>
       <span class="langs">${language("en", "English")}${language("fr", "Français")}</span>

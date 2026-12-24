@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr" data-page="lesson" data-id="handoffs-and-a2a">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Se passer la main | Devenir ingénieur IA agentique</title>
+    <meta name="description" content="Un agent peut demander un service à un autre, ou lui confier la conversation. Entre deux entreprises, un protocole existe : A2A." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/handoffs-and-a2a/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/handoffs-and-a2a/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/handoffs-and-a2a/" />
+    <meta property="og:title" content="Se passer la main | Devenir ingénieur IA agentique" />
+    <meta property="og:description" content="Un agent peut demander un service à un autre, ou lui confier la conversation. Entre deux entreprises, un protocole existe : A2A." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/handoffs-and-a2a/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/handoffs-and-a2a/","@type":"LearningResource","name":"Se passer la main","description":"Un agent peut demander un service à un autre, ou lui confier la conversation. Entre deux entreprises, un protocole existe : A2A.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <link rel="stylesheet" href="../../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Aller à la leçon</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../../fr/" aria-label="Tu es l'agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 137 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(106 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(145 0)" d="M27 8C24 2 20 0 14 0C6 0 1 4 1 11C1 19 7 21 14 22C22 23 28 26 28 33C28 40 22 44 14 44C7 44 2 41 0 36"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0V44H24"/><path transform="translate(38 0)" d="M1 0V11"/><path transform="translate(54 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(100 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(146 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(185 0)" d="M0 44V0L29 44V0"/><path transform="translate(228 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
+      <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../../learn/handoffs-and-a2a/" hreflang="en" lang="en" data-lang="en">English</a>
+        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 9</span> Architectures</summary><ol><li data-lesson="workflow-patterns" ><a href="../../../fr/cours/workflow-patterns/" >Les cinq schémas de workflow</a></li><li data-lesson="agent-patterns" ><a href="../../../fr/cours/agent-patterns/" >Les façons de faire raisonner un agent</a></li><li data-lesson="multi-agent" ><a href="../../../fr/cours/multi-agent/" >Plusieurs agents</a></li><li data-lesson="handoffs-and-a2a" class="here"><a href="../../../fr/cours/handoffs-and-a2a/" aria-current="page">Se passer la main</a></li><li data-lesson="frameworks" ><a href="../../../fr/cours/frameworks/" >Quel framework choisir ?</a></li></ol></details>
+        <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../../fr/cours/#architecture">Chapitre 9</a>, leçon 4 sur 5 <span>3 min</span></p>
+        <h1>Se passer la main</h1>
+        <p class="short">Un agent peut demander un service à un autre, ou lui confier la conversation. Entre deux entreprises, un protocole existe : A2A.</p>
+        <article class="prose">
+<p>Tu appelles un standard. Deux possibilités. Soit la personne pose la question à un collègue et te répond elle-même. Soit elle te <strong>transfère</strong>, et tu parles désormais à quelqu'un d'autre. Avec des agents, on a exactement ces deux choix.</p>
+<h2>L'agent comme outil, ou le passage de relais</h2>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">L'agent comme outil</th><th scope="col">Le passage de relais (<em>handoff</em>)</th></tr></thead><tbody><tr><th scope="row">Qui parle à la personne ?</th><td>Toujours le premier</td><td>Le nouveau</td></tr><tr><th scope="row">Que voit le second ?</th><td>Une demande précise</td><td>La conversation, ou un résumé</td></tr><tr><th scope="row">Bien pour</th><td>Une recherche, un calcul</td><td>Changer de service, de ton, de droits</td></tr></tbody></table></div>
+<p>Dans le code, un relais est un outil comme un autre, par exemple <code>transfer_to_billing</code>. Quand le modèle l'appelle, ton programme change les consignes et les outils, et continue la même conversation.</p>
+<p>Ce qu'on rate le plus souvent, c'est <strong>ce qu'on transmet</strong>. Trop peu, et le client doit tout répéter. Tout, et le second se perd. Un bon relais contient : qui est la personne, ce qu'elle veut, ce qui a déjà été fait, ce qui reste.</p>
+<aside class="note trap"><strong>Le piège</strong><p>Deux agents trop polis peuvent se renvoyer un client sans fin. Compte les relais, et au troisième, passe à une personne.</p></aside>
+<h2>A2A : entre des agents qui ne se connaissent pas</h2>
+<p>Ton agent veut commander à celui d'un fournisseur. Pas le même code, pas la même entreprise. <strong>A2A</strong>, pour <em>Agent2Agent</em>, est un protocole ouvert pour ça.</p>
+<ul><li><strong>La carte d'agent</strong> (<em>agent card</em>) : une page publique qui dit qui il est, ce qu'il sait faire et comment s'identifier.</li><li><strong>La tâche</strong> : une demande avec un état, qui peut durer des heures.</li><li><strong>Le message</strong> : un échange pendant la tâche, comme une question.</li><li><strong>L'artefact</strong> : ce qui est livré à la fin.</li></ul>
+<p>L'agent d'en face reste une boîte noire. Tu ne vois ni ses outils ni son raisonnement, seulement ce qu'il répond.</p>
+<h2>MCP ou A2A ?</h2>
+<p>MCP relie un agent à des <strong>outils</strong>. A2A relie un agent à <strong>d'autres agents</strong>. Ils se complètent. Et si tous tes agents vivent dans le même programme, tu n'as besoin d'aucun des deux : un appel de fonction suffit.</p>
+<p>Traite un agent extérieur comme un inconnu : ses réponses sont du texte à vérifier, et ses demandes n'ont que les droits que tu lui as donnés.</p>
+<h2 class="sources">Pour aller plus loin</h2>
+<ul><li><a href="https://a2a-protocol.org">A2A</a> : le protocole.</li><li><a href="https://openai.github.io/openai-agents-python/handoffs/">Les relais, SDK OpenAI Agents</a></li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="handoffs-and-a2a-1"><legend>1. Le client doit parler au service facturation jusqu'à la fin de l'échange. Que choisis-tu ?</legend>
+        <ul><li><button type="button" >L'agent comme outil</button><p class="why">Le premier garderait la parole et ferait l'intermédiaire à chaque phrase.</p></li><li><button type="button" >A2A</button><p class="why">Inutile si les deux vivent dans le même programme.</p></li><li><button type="button" data-right>Un passage de relais</button><p class="why">Le nouvel agent prend la conversation, avec ses consignes et ses droits.</p></li></ul></fieldset><fieldset class="q" data-q="handoffs-and-a2a-2"><legend>2. Que transmets-tu dans un relais ?</legend>
+        <ul><li><button type="button" data-right>Qui, quoi, ce qui est fait, ce qui reste</button><p class="why">Assez pour continuer sans rien répéter.</p></li><li><button type="button" >Tous les messages et tous les résultats d'outils</button><p class="why">Souvent trop : l'essentiel s'y perd.</p></li><li><button type="button" >Rien, le nouvel agent redemandera</button><p class="why">Le client va adorer.</p></li></ul></fieldset><fieldset class="q" data-q="handoffs-and-a2a-3"><legend>3. À quoi sert une carte d'agent dans A2A ?</legend>
+        <ul><li><button type="button" >À montrer son raisonnement</button><p class="why">Il reste privé.</p></li><li><button type="button" data-right>À annoncer ce qu'il sait faire et comment s'identifier</button><p class="why">C'est ce qu'on lit avant de lui parler.</p></li><li><button type="button" >À payer l'agent</button><p class="why">Ce n'est pas une carte bancaire.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../../fr/cours/multi-agent/"><small>Leçon précédente</small>Plusieurs agents</a><a class="after" href="../../../fr/cours/frameworks/"><small>Leçon suivante</small>Quel framework choisir ?</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Gratuit et open source. Faits vérifiés le 24 décembre 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/fr/09-architecture.md">Corriger cette page sur GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../../src/learn.js"></script>
+  </body>
+</html>

@@ -110,6 +110,6 @@ test("the film exists in both languages, and the README opens with it", () => {
 
 test("every picture of the README exists", () => {
   for (const readme of ["README.md", "README.fr.md"]) {
-    for (const [, path] of text(readme).matchAll(/["(]((?:docs|examples|exercises|levels|recordings|school|src|workshop)\/?[^\s")]*)[")]/g)) assert.ok(existsSync(file(path)), `${readme}: ${path}`);
+    for (const [, path] of text(readme).matchAll(/["(]((?:course|learn|fr\/cours|scripts|docs|examples|exercises|levels|recordings|school|src|workshop)\/?[^\s")]*)[")]/g)) assert.ok(existsSync(file(path)), `${readme}: ${path}`);
   }
 });

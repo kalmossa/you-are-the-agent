@@ -2,9 +2,9 @@
 import { colors, hats, plainLook, wear } from "./mascot.js";
 import { exercises, finishedIn, levels, rental, school, streak, workshop } from "./progress.js";
 import { clean, cleanName, merge, pack, unpack } from "./savecode.js";
-import { addressOf, lang, save, storage } from "./ui.js";
+import { addressOf, lang, newCourse, save, storage } from "./ui.js";
 
-const parts = { best: {}, endings: {}, office: {}, daily: {}, rental: { done: [] } };
+const parts = { best: {}, endings: {}, office: {}, daily: {}, rental: { done: [] }, course: newCourse() };
 
 export const accounts = () => storage.get("accounts", {});
 export const current = () => {
@@ -89,6 +89,7 @@ const earned = {
   helmet: ({ office }) => Object.keys(office).length >= 3,
   porter: () => (rental().stars ?? 0) >= 2,
   party: () => streak() >= 3,
+  graduate: ({ course }) => (course.tests?.exam ?? 0) >= 80,
   crown: ({ best }) => levels.every(({ id }) => best[id] === 3),
 };
 export const wardrobe = () => Object.keys(earned).filter((hat) => earned[hat](readParts()));

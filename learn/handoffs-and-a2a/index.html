@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-page="lesson" data-id="handoffs-and-a2a">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Handing over | Become an AI agent engineer</title>
+    <meta name="description" content="An agent can ask another for a service, or give it the conversation. Between two companies, a protocol exists: A2A." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/handoffs-and-a2a/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/handoffs-and-a2a/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/handoffs-and-a2a/" />
+    <meta property="og:title" content="Handing over | Become an AI agent engineer" />
+    <meta property="og:description" content="An agent can ask another for a service, or give it the conversation. Between two companies, a protocol exists: A2A." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/handoffs-and-a2a/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/handoffs-and-a2a/","@type":"LearningResource","name":"Handing over","description":"An agent can ask another for a service, or give it the conversation. Between two companies, a protocol exists: A2A.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Go to the lesson</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../" aria-label="You are the agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 182 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0L15 22L30 0M15 22V44"/><path transform="translate(44 0)" d="M17 0C6 0 0 8 0 22C0 36 6 44 17 44C28 44 34 36 34 22C34 8 28 0 17 0Z"/><path transform="translate(92 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(154 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(200 0)" d="M0 44V0H15C23 0 27 5 27 12C27 19 23 24 15 24H0M14 24L28 44"/><path transform="translate(242 0)" d="M25 0H0V44H25M0 22H20"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V44M29 0V44M0 22H29"/><path transform="translate(87 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(144 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(190 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(236 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(275 0)" d="M0 44V0L29 44V0"/><path transform="translate(318 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
+      <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../fr/cours/handoffs-and-a2a/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
+        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 9</span> Architectures</summary><ol><li data-lesson="workflow-patterns" ><a href="../../learn/workflow-patterns/" >The five workflow patterns</a></li><li data-lesson="agent-patterns" ><a href="../../learn/agent-patterns/" >Ways to make an agent reason</a></li><li data-lesson="multi-agent" ><a href="../../learn/multi-agent/" >Several agents</a></li><li data-lesson="handoffs-and-a2a" class="here"><a href="../../learn/handoffs-and-a2a/" aria-current="page">Handing over</a></li><li data-lesson="frameworks" ><a href="../../learn/frameworks/" >Which framework to choose?</a></li></ol></details>
+        <p><a href="../../learn/">The map of the course</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../learn/#architecture">Chapter 9</a>, lesson 4 of 5 <span>3 min</span></p>
+        <h1>Handing over</h1>
+        <p class="short">An agent can ask another for a service, or give it the conversation. Between two companies, a protocol exists: A2A.</p>
+        <article class="prose">
+<p>You call a switchboard. Two possibilities. Either the person asks a colleague and answers you themselves. Or they <strong>transfer</strong> you, and you're now talking to someone else. With agents, you have exactly these two choices.</p>
+<h2>The agent as a tool, or the handoff</h2>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">The agent as a tool</th><th scope="col">The handoff</th></tr></thead><tbody><tr><th scope="row">Who talks to the person?</th><td>Always the first one</td><td>The new one</td></tr><tr><th scope="row">What does the second one see?</th><td>A precise request</td><td>The conversation, or a summary</td></tr><tr><th scope="row">Good for</th><td>A search, a calculation</td><td>Changing department, tone, rights</td></tr></tbody></table></div>
+<p>In the code, a handoff is a tool like any other, for example <code>transfer_to_billing</code>. When the model calls it, your program changes the instructions and the tools, and carries on with the same conversation.</p>
+<p>What goes wrong most often is <strong>what you pass on</strong>. Too little, and the customer has to repeat everything. All of it, and the second one gets lost. A good handoff holds: who the person is, what they want, what has been done, what is left.</p>
+<aside class="note trap"><strong>The trap</strong><p>Two agents that are too polite can send a customer back and forth for ever. Count the handoffs, and at the third, move to a person.</p></aside>
+<h2>A2A: between agents that don't know each other</h2>
+<p>Your agent wants to order from a supplier's agent. Not the same code, not the same company. <strong>A2A</strong>, for <em>Agent2Agent</em>, is an open protocol for that.</p>
+<ul><li><strong>The agent card</strong>: a public page that says who it is, what it can do and how to identify yourself.</li><li><strong>The task</strong>: a request with a status, which can last for hours.</li><li><strong>The message</strong>: an exchange during the task, such as a question.</li><li><strong>The artifact</strong>: what is delivered at the end.</li></ul>
+<p>The agent on the other side stays a black box. You see neither its tools nor its reasoning, only what it answers.</p>
+<h2>MCP or A2A?</h2>
+<p>MCP links an agent to <strong>tools</strong>. A2A links an agent to <strong>other agents</strong>. They complete each other. And if all your agents live in the same program, you need neither: a function call is enough.</p>
+<p>Treat an outside agent as a stranger: its answers are text to check, and its requests only have the rights you gave it.</p>
+<h2 class="sources">To go further</h2>
+<ul><li><a href="https://a2a-protocol.org">A2A</a>: the protocol.</li><li><a href="https://openai.github.io/openai-agents-python/handoffs/">Handoffs, OpenAI Agents SDK</a></li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="handoffs-and-a2a-1"><legend>1. The customer must talk to billing until the end of the exchange. What do you choose?</legend>
+        <ul><li><button type="button" >The agent as a tool</button><p class="why">The first one would keep the floor and act as a go-between for each sentence.</p></li><li><button type="button" >A2A</button><p class="why">Pointless if both live in the same program.</p></li><li><button type="button" data-right>A handoff</button><p class="why">The new agent takes over the conversation, with its own instructions and rights.</p></li></ul></fieldset><fieldset class="q" data-q="handoffs-and-a2a-2"><legend>2. What do you pass on in a handoff?</legend>
+        <ul><li><button type="button" data-right>Who, what, what is done, what is left</button><p class="why">Enough to carry on without repeating anything.</p></li><li><button type="button" >Every message and every tool result</button><p class="why">Often too much: what matters gets lost.</p></li><li><button type="button" >Nothing, the new agent will ask again</button><p class="why">The customer will love that.</p></li></ul></fieldset><fieldset class="q" data-q="handoffs-and-a2a-3"><legend>3. What is an agent card for in A2A?</legend>
+        <ul><li><button type="button" >Showing its reasoning</button><p class="why">That stays private.</p></li><li><button type="button" data-right>Announcing what it can do and how to identify yourself</button><p class="why">It's what you read before talking to it.</p></li><li><button type="button" >Paying the agent</button><p class="why">It isn't a bank card.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../learn/multi-agent/"><small>Previous lesson</small>Several agents</a><a class="after" href="../../learn/frameworks/"><small>Next lesson</small>Which framework to choose?</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Free and open source. Facts checked on 24 December 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/en/09-architecture.md">Correct this page on GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../src/learn.js"></script>
+  </body>
+</html>
