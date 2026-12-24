@@ -1,11 +1,14 @@
 // What the recording scripts share: asking a local model, and saving its answers as they come.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 export const { values: options } = parseArgs({
   options: { model: { type: "string", default: "qwen3.5:9b" }, parallel: { type: "string", default: "2" }, limit: { type: "string", default: "0" } },
 });
+
+/** The answers of the model of the game are in recordings/, those of another one in a folder of its own. */
+export const folder = options.model === "qwen3.5:9b" ? "recordings" : `recordings/${options.model.replace(/[^\w.]+/g, "-")}`;
 
 const file = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 export const read = (path) => JSON.parse(readFileSync(file(path), "utf8"));
@@ -35,6 +38,7 @@ export async function chat(system, user, length, more = {}) {
 export async function record(jobs, path, saved) {
   if (Number(options.limit)) jobs.length = Math.min(jobs.length, Number(options.limit));
   const save = () => writeFileSync(file(path), `${JSON.stringify(saved, null, 1)}\n`);
+  mkdirSync(file(folder), { recursive: true });
   const from = Date.now();
   const seconds = () => Math.round((Date.now() - from) / 1000);
   let done = 0;

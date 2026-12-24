@@ -94,10 +94,11 @@ export function settingsHtml() {
       ${group("sound", s.sound, yesNo, storage.get("sound", true))}
       ${group("motion", s.motion, yesNo, storage.get("motion", true))}
       ${group("size", s.size, s.sizes.map((name, i) => [i, name]), storage.get("size", 0))}
+      <li><h2>${esc(s.tutorial)}</h2><button class="button" data-do="tutorial">${esc(s.tutorialGo)}</button></li>
       <li><h2>${esc(s.tour)}</h2><button class="button" data-do="tourAgain" ${save.get("tour", false) ? "" : "disabled"}>${esc(save.get("tour", false) ? s.tourAgain : s.tourReady)}</button></li>
       <li><h2>${esc(words().title)}</h2><a class="button" href="#/account">${esc(current()?.name ?? words().create)}</a></li>
     </ul></section>
-    <section><h2>${esc(s.about)}</h2><p>${esc(s.aboutText)}</p><div class="row"><a class="button" href="film.html">${esc(t().film)}</a><a class="button" href="https://github.com/kalmossa/you-are-the-agent">${esc(t().seeCode)}</a></div></section>
+    <section><h2>${esc(s.about)}</h2><p>${esc(s.aboutText)}</p><div class="row"><a class="button" href="#/about">${esc(t().about.title)}</a><a class="button" href="film.html">${esc(t().film)}</a></div></section>
     <section><h2>${esc(s.erase)}</h2><p>${esc(s.eraseText)}</p>${sureHtml("erase", "eraseAll", s.eraseIt, s.sure)}</section>
   </main>`;
 }

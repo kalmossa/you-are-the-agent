@@ -2,15 +2,19 @@
 import { mascot } from "./mascot.js";
 import { courseHtml, moodOf } from "./pages.js";
 import { rental, workshop, workshopAnswers } from "./progress.js";
-import { portrait, scene } from "./scenes.js";
-import { esc, lang, starsHtml, t, text } from "./ui.js";
+import { face as pixelFace } from "./pixels.js";
+import { scene } from "./scenes.js";
+import { lessonBox, talkHtml } from "./talk.js";
+import { say } from "./engine.js";
+import { esc, lang, starsHtml, storage, t, text } from "./ui.js";
 import { answersTo, atTheDoor, endingOf, form, handsOver, promptOf } from "./workshop.js";
+import { startYear, yearHtml } from "./year.js";
 
 const words = () => t().rental;
 const stepIds = () => workshop.steps.map(({ id }) => id);
 const mark = (right) => `<i class="mark ${right ? "yes" : "no"}" role="img" aria-label="${esc(right ? t().office.right : t().office.wrong)}">${right ? "✓" : "✗"}</i>`;
 const nameOf = (name) => (name === "?" ? words().stranger : name);
-const face = (name) => (name === "?" ? portrait("stranger") : portrait(name));
+const face = (name) => pixelFace(name === "?" ? "stranger" : name);
 
 export const startShop = () => ({
   step: "door",
@@ -22,6 +26,7 @@ export const startShop = () => ({
   report: null,
   weekend: null,
   ending: null, // the name of the ending, once the weekend is over
+  year: startYear(),
 });
 
 /* What the buttons do */
@@ -66,6 +71,9 @@ export function nextEvent(shop) {
   shop.ending = endingOf(weekend.results, weekend.choices);
 }
 export const endingDetails = (shop) => workshop.endings[shop.ending];
+
+/** What the picture of the home page shows: more and more things, step after step. */
+export const ownedAtHome = () => ["house", "area", "breakdowns", "pans", "towels", "blankets"].slice(0, rental().done.length).concat(rental().year ? ["fan", "cot", "keybox", "sensor", "earplugs", "languages"] : []);
 
 /* The page */
 
@@ -149,7 +157,7 @@ const sides = {
     const right = report.filter(({ verdict }) => verdict === "right").length;
     return `<div class="window-head"><h2>${esc(words().report)}</h2></div>
       <p class="total"><b>${right}/${report.length}</b> ${esc(t().office.rightAnswers)}</p>
-      <ul class="rows talk">${report
+      <ul class="rows guest-messages">${report
         .map((one) => {
           const { message, answer, verdict } = one;
           return `<li class="${verdict === "right" ? "good" : "bad"}">${mark(verdict === "right")}<div><p class="guest"><b>${esc(nameOf(message.from))}</b> ${text(message.text)}</p>
@@ -192,15 +200,15 @@ function weekendHtml({ weekend }) {
 function endHtml(shop, lightsOff) {
   const ending = endingDetails(shop);
   const good = ending.stars >= 2;
-  const buttons = `<button class="button ${good ? "" : "main"}" data-do="shopStep" data-id="agent">${esc(words().again)}</button><button class="button ${good ? "main" : ""}" data-do="shopStep" data-id="real">${esc(words().toReal)}</button>`;
+  const buttons = `<button class="button ${good ? "" : "main"}" data-do="shopStep" data-id="agent">${esc(words().again)}</button><button class="button ${good ? "main" : ""}" data-do="shopStep" data-id="year">${esc(words().toYear)}</button>`;
   return `<main class="end"><section class="verdict">
       <div class="curtain ${lightsOff ? "lights" : ""}">${scene("rental", { lit: true, outcome: ending.scene, mood: moodOf[ending.scene] })}</div>
       ${starsHtml(ending.stars, true)}
       <h1 tabindex="-1" id="verdict">${text(ending.title)}</h1><p>${text(ending.text)}</p>
       <div class="after"><h2>${esc(t().after)}</h2>${ending.after.map((message, i) => `<p style="--i:${i}"><b>${esc(nameOf(message.from))}</b><span>${text(message.text)}</span></p>`).join("")}</div>
       <div class="row">${buttons}</div></section>
-    <section class="lesson"><h2>${esc(t().lesson)}</h2>${courseHtml(workshop)}</section>
-    <div class="row"><button class="button" data-do="shopShare">${esc(t().share)}</button><button class="button main" data-do="shopStep" data-id="real">${esc(words().toReal)}</button></div></main>`;
+    ${lessonBox(courseHtml(workshop))}
+    <div class="row"><button class="button" data-do="shopShare">${esc(t().share)}</button><button class="button main" data-do="shopStep" data-id="year">${esc(words().toYear)}</button></div></main>`;
 }
 
 /* The recipe */
@@ -208,6 +216,48 @@ function endHtml(shop, lightsOff) {
 /** The best settings of the game: that is the prompt worth copying. */
 export const recipe = () => promptOf(workshop, { sheet: 1, unknown: true, approve: true, urgent: true }, lang);
 export const formText = () => JSON.stringify(form, null, 2);
+
+/** The heart of the program, in the two languages people ask for most. */
+const programs = {
+  js: {
+    name: "JavaScript",
+    file: "examples/rental.mjs",
+    run: "node",
+    heart: `const response = await fetch("http://127.0.0.1:11434/api/chat", {
+  method: "POST",
+  body: JSON.stringify({ model, format: form, stream: false,
+    messages: [{ role: "system", content: instructions }, ...conversation] }),
+});
+const answer = JSON.parse((await response.json()).message.content);
+
+if (answer.action === "reply") send(answer.to_guest);
+else askTheHost(answer.to_host);`,
+  },
+  py: {
+    name: "Python",
+    file: "examples/rental.py",
+    run: "python",
+    heart: `body = {"model": model, "format": form, "stream": False,
+        "messages": [{"role": "system", "content": instructions}, *conversation]}
+request = urllib.request.Request("http://127.0.0.1:11434/api/chat", json.dumps(body).encode())
+with urllib.request.urlopen(request) as response:
+    answer = json.loads(json.load(response)["message"]["content"])
+
+if answer["action"] == "reply":
+    send(answer["to_guest"])
+else:
+    ask_the_host(answer["to_host"])`,
+  },
+};
+
+function codeHtml() {
+  const chosen = storage.get("program", "js");
+  const { file, run, heart } = programs[chosen];
+  return `<section id="code"><h2>${esc(words().code)}</h2><p>${esc(words().codeText)}</p>
+    <div class="switch" role="group" aria-label="${esc(words().codeIn)}">${Object.entries(programs).map(([id, { name }]) => `<button data-do="shopProgram" data-id="${id}" aria-pressed="${id === chosen}">${name}</button>`).join("")}</div>
+    <pre class="hood">${esc(heart)}</pre><p>${esc(words().codeRun)}</p><pre class="hood">${run} ${file}${lang === "fr" ? " fr" : ""}</pre>
+    <a class="button" href="https://github.com/kalmossa/you-are-the-agent/blob/main/${file}">${esc(words().codeLink)}</a></section>`;
+}
 
 function realHtml() {
   const { real } = workshop;
@@ -218,7 +268,7 @@ function realHtml() {
     ${block("prompt", real.prompt, real.promptHint, recipe())}
     ${block("form", real.form, real.formHint, formText())}
     <section><h2>${text(real.tools)}</h2><dl class="words">${real.toolRows.map(([name, about]) => `<dt>${text(name)}</dt><dd>${text(about)}</dd>`).join("")}</dl></section>
-    <section><h2>${esc(words().code)}</h2><p>${esc(words().codeText)}</p><pre class="hood">node examples/rental.mjs${lang === "fr" ? " fr" : ""}</pre><a class="button" href="https://github.com/kalmossa/you-are-the-agent/blob/main/examples/rental.mjs">${esc(words().codeLink)}</a></section>
+    ${codeHtml()}
     <section><h2>${text(real.todo)}</h2><ol class="todo">${real.todoSteps.map((step) => `<li>${text(step)}</li>`).join("")}</ol></section>
     <div class="row"><a class="button main" href="#/">${esc(t().backHome)}</a></div></main>`;
 }
@@ -230,10 +280,11 @@ const stepsHtml = ({ step }) => `<nav class="shop-steps" aria-label="${esc(words
 export function shopHtml(shop, lightsOff) {
   const top = stepsHtml(shop);
   if (shop.step === "real") return top + realHtml();
+  if (shop.step === "year") return top + yearHtml(shop.year);
   if (shop.step === "weekend") return top + (shop.ending ? endHtml(shop, lightsOff) : weekendHtml(shop));
   const step = workshop[shop.step];
   return `${top}<main class="shop-page"><section class="bench"><p class="kicker">${esc(words().step(stepIds().indexOf(shop.step) + 1, workshop.steps.length))}</p><h1>${text(step.title)}</h1>
-      <div class="brief">${portrait(workshop.from)}<p><b>${esc(workshop.from)}</b> ${shop.step === "door" && !shop.guests ? `${text(workshop.intro)}<br><br>` : ""}${text(step.teach)}</p></div>
+      ${talkHtml(workshop.from, `${shop.step === "door" && !shop.guests ? `${say(workshop.intro, lang)} ` : ""}${say(step.teach, lang)}`, { mood: shop.report || isSafe(shop) ? "happy" : "idle" })}
       ${benches[shop.step](shop)}</section>
     <section class="window report" aria-live="polite"><div class="inside">${sides[shop.step](shop)}</div></section></main>`;
 }

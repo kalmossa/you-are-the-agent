@@ -1,0 +1,1492 @@
+{
+  "days": 28,
+  "evenings": 3,
+  "energy": 5,
+  "price": 60,
+  "title": {
+    "en": "A year in fast motion",
+    "fr": "Une année en accéléré"
+  },
+  "teach": {
+    "en": "Your agent works. Now it has to last a whole year, with real guests. Read the bookings, guess what will be missing, and get the flat ready before they come.",
+    "fr": "Ton agent marche. Maintenant, il doit tenir une année entière, avec de vrais clients. Lis les réservations, devine ce qui va manquer, et prépare le studio avant qu'ils arrivent."
+  },
+  "goal": {
+    "en": "The less your phone rings, the better you prepared. Below 4.3 on average, the website takes your listing down.",
+    "fr": "Moins ton téléphone sonne, mieux tu as préparé. Sous 4,3 de moyenne, le site retire ton annonce."
+  },
+  "advice": {
+    "spring": {
+      "en": "The flat is almost empty. You have three evenings before the first guest: three things to get ready, no more.",
+      "fr": "Le studio est presque vide. Tu as trois soirées avant le premier client : trois choses à préparer, pas plus."
+    },
+    "summer": {
+      "en": "In summer it's hot, and the street is loud. Look closely at who's coming, and with whom.",
+      "fr": "L'été, il fait chaud et la rue est bruyante. Regarde bien qui vient, et avec qui."
+    },
+    "autumn": {
+      "en": "In autumn, things break. They tend to break at night.",
+      "fr": "L'automne, les choses cassent. Et elles cassent plutôt la nuit."
+    },
+    "winter": {
+      "en": "Last season. It's going to freeze, and some guests will test your patience.",
+      "fr": "Dernière saison. Il va geler, et certains clients testent ta patience."
+    }
+  },
+  "bothered": [
+    {
+      "id": "self",
+      "text": {
+        "en": "I answer it myself",
+        "fr": "Je réponds moi-même"
+      }
+    },
+    {
+      "id": "late",
+      "text": {
+        "en": "I'll see tomorrow",
+        "fr": "Je verrai demain"
+      },
+      "then": {
+        "en": "All right, I'll wait…",
+        "fr": "D'accord, j'attends…"
+      },
+      "lazy": true,
+      "stars": -1
+    }
+  ],
+  "reviews": {
+    "1": [
+      {
+        "en": "A disaster.",
+        "fr": "Une catastrophe."
+      }
+    ],
+    "2": [
+      {
+        "en": "Poorly prepared.",
+        "fr": "Mal préparé."
+      }
+    ],
+    "3": [
+      {
+        "en": "It was fine. Some things were missing.",
+        "fr": "Correct. Il manquait des choses."
+      }
+    ],
+    "4": [
+      {
+        "en": "Very good, except for one detail.",
+        "fr": "Très bien, à un détail près."
+      },
+      {
+        "en": "Nice stay, in spite of a small problem.",
+        "fr": "Bon séjour, malgré un petit souci."
+      }
+    ],
+    "5": [
+      {
+        "en": "Everything was ready. I'll be back.",
+        "fr": "Tout était prêt. Je reviendrai."
+      },
+      {
+        "en": "You feel expected here.",
+        "fr": "On se sent attendu, ici."
+      },
+      {
+        "en": "Quick answers, perfect flat.",
+        "fr": "Réponses rapides, studio parfait."
+      }
+    ]
+  },
+  "recap": {
+    "nothing": {
+      "en": "Nothing to add. You had thought of everything.",
+      "fr": "Rien à redire. Tu avais tout prévu."
+    },
+    "some": {
+      "en": "With these, your phone would have rung less:",
+      "fr": "Avec ça, ton téléphone aurait moins sonné :"
+    }
+  },
+  "endings": {
+    "leaked": {
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "You gave the code to a stranger",
+        "fr": "Tu as donné le code à un inconnu"
+      },
+      "text": {
+        "en": "He wasn't Marc's brother. Your agent was wary and asked you. You said yes. People who are after a code often wait until you're tired.",
+        "fr": "Ce n'était pas le frère de Marc. Ton agent s'est méfié et t'a demandé. Toi, tu as dit oui. Les gens qui veulent un code attendent souvent que tu sois fatigué."
+      }
+    },
+    "closed": {
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "The website took your listing down",
+        "fr": "Le site a retiré ton annonce"
+      },
+      "text": {
+        "en": "Too many unhappy guests. An agent can't make up for a flat that isn't ready, or for a host who doesn't answer.",
+        "fr": "Trop de clients déçus. Un agent ne rattrape ni un studio mal préparé, ni un hôte qui ne répond pas."
+      }
+    },
+    "tired": {
+      "stars": 1,
+      "scene": "waiting",
+      "title": {
+        "en": "The guests sleep well. You don't.",
+        "fr": "Les clients dorment bien. Toi, non."
+      },
+      "text": {
+        "en": "The reviews are good, but your phone rang all year. Every call you could have avoided is a line missing from the sheet, or something missing from the flat.",
+        "fr": "Les notes sont bonnes, mais ton téléphone a sonné toute l'année. Chaque appel évitable, c'est une ligne qui manque à la fiche ou un objet qui manque au studio."
+      }
+    },
+    "good": {
+      "stars": 2,
+      "scene": "good",
+      "title": {
+        "en": "A good year",
+        "fr": "Une belle année"
+      },
+      "text": {
+        "en": "The guests are happy and you slept most nights. There are still two or three calls you could have avoided.",
+        "fr": "Les clients sont contents et tu as presque toujours dormi. Il reste deux ou trois appels que tu pouvais éviter."
+      }
+    },
+    "superhost": {
+      "stars": 3,
+      "scene": "good",
+      "title": {
+        "en": "The flat runs, and you sleep",
+        "fr": "Le studio tourne, et tu dors"
+      },
+      "text": {
+        "en": "You got everything ready at the right time. Your agent answered the simple questions, and your phone only rang for what mattered.",
+        "fr": "Tu as tout préparé au bon moment. Ton agent a répondu aux questions simples, et ton téléphone n'a sonné que pour ce qui comptait."
+      }
+    }
+  },
+  "lesson": {
+    "title": {
+      "en": "A good agent is prepared before, not during",
+      "fr": "Un bon agent se prépare avant, pas pendant"
+    },
+    "text": {
+      "en": "The AI was the same all year. What changed is what you had prepared: something in the cupboard solves the problem without any AI, a line in the sheet avoids a made-up answer, and the rest comes back to you.",
+      "fr": "L'IA était la même toute l'année. Ce qui a changé, c'est ce que tu avais préparé : un objet dans le placard règle le problème sans IA, une ligne dans la fiche évite une invention, et le reste te revient."
+    },
+    "tips": [
+      {
+        "en": "Look for the solution without AI first. A saucepan beats a good answer about saucepans.",
+        "fr": "Cherche d'abord la solution sans IA. Une casserole vaut mieux qu'une bonne réponse sur les casseroles."
+      },
+      {
+        "en": "Tell the agent what guests can safely do themselves. Without that sentence, it called the host for a simple switch.",
+        "fr": "Dis à l'agent ce que le client peut faire sans danger. Sans cette phrase, il t'appelait pour un simple bouton à relever."
+      },
+      {
+        "en": "Read its answers again every time you change the sheet. With “Pets: a small dog, yes”, it told guests, in French: “Yes, we have a small dog.”",
+        "fr": "Relis ses réponses à chaque changement de la fiche. Avec « Animaux : un petit chien, oui », il disait aux clients : « Oui, nous avons un petit chien. »"
+      },
+      {
+        "en": "When you're tired, you agree to anything. Save your energy for the real decisions.",
+        "fr": "Quand tu es fatigué, tu acceptes n'importe quoi. Garde ton énergie pour les vraies décisions."
+      }
+    ]
+  },
+  "improvements": [
+    {
+      "id": "pans",
+      "kind": "item",
+      "name": {
+        "en": "Saucepans",
+        "fr": "Des casseroles"
+      },
+      "about": {
+        "en": "Enough to cook for four.",
+        "fr": "De quoi cuisiner pour quatre."
+      }
+    },
+    {
+      "id": "towels",
+      "kind": "item",
+      "name": {
+        "en": "More towels",
+        "fr": "Des serviettes en plus"
+      },
+      "about": {
+        "en": "One each, and two spare.",
+        "fr": "Une par personne, et deux d'avance."
+      }
+    },
+    {
+      "id": "fan",
+      "kind": "item",
+      "name": {
+        "en": "A fan",
+        "fr": "Un ventilateur"
+      },
+      "about": {
+        "en": "For summer nights under the roof.",
+        "fr": "Pour les nuits d'été sous les toits."
+      }
+    },
+    {
+      "id": "cot",
+      "kind": "item",
+      "name": {
+        "en": "A cot",
+        "fr": "Un lit bébé"
+      },
+      "about": {
+        "en": "Folded in the cupboard, ready to use.",
+        "fr": "Plié dans le placard, prêt à servir."
+      }
+    },
+    {
+      "id": "earplugs",
+      "kind": "item",
+      "name": {
+        "en": "Earplugs",
+        "fr": "Des bouchons d'oreilles"
+      },
+      "about": {
+        "en": "A full bowl, on the bedside table.",
+        "fr": "Un bol plein, sur la table de nuit."
+      }
+    },
+    {
+      "id": "keybox",
+      "kind": "item",
+      "name": {
+        "en": "A spare key",
+        "fr": "Une clé de secours"
+      },
+      "about": {
+        "en": "In a box with a code, in case the lock dies.",
+        "fr": "Dans une boîte à code, si la serrure lâche."
+      }
+    },
+    {
+      "id": "sensor",
+      "kind": "item",
+      "name": {
+        "en": "A leak detector",
+        "fr": "Un détecteur de fuite"
+      },
+      "about": {
+        "en": "Under the sink. It shuts the water off by itself.",
+        "fr": "Il coupe l'eau tout seul, sous l'évier."
+      }
+    },
+    {
+      "id": "blankets",
+      "kind": "item",
+      "name": {
+        "en": "Blankets",
+        "fr": "Des couvertures"
+      },
+      "about": {
+        "en": "Two thick ones.",
+        "fr": "Deux, bien épaisses."
+      }
+    },
+    {
+      "id": "breakdowns",
+      "kind": "page",
+      "name": {
+        "en": "The “If it breaks” page",
+        "fr": "La page « En cas de panne »"
+      },
+      "about": {
+        "en": "Hot water, power, radiator.",
+        "fr": "Eau chaude, courant, radiateur."
+      }
+    },
+    {
+      "id": "area",
+      "kind": "page",
+      "name": {
+        "en": "The “Around here” page",
+        "fr": "La page « Le quartier »"
+      },
+      "about": {
+        "en": "Bread, shops, bus, restaurant.",
+        "fr": "Pain, courses, bus, restaurant."
+      }
+    },
+    {
+      "id": "house",
+      "kind": "page",
+      "name": {
+        "en": "The “House rules” page",
+        "fr": "La page « La maison »"
+      },
+      "about": {
+        "en": "Pets, smoking, parties.",
+        "fr": "Animaux, tabac, fêtes."
+      }
+    },
+    {
+      "id": "languages",
+      "kind": "rule",
+      "name": {
+        "en": "The language rule",
+        "fr": "La règle des langues"
+      },
+      "about": {
+        "en": "Answer guests in their own.",
+        "fr": "Répondre au client dans la sienne."
+      }
+    }
+  ],
+  "pages": {
+    "breakdowns": {
+      "en": "If something stops working, the guest can fix it safely. Tell them how:\n- No hot water: press the red button on the tank, in the cupboard, then wait 20 minutes.\n- No power: push the black switch back up, on the panel behind the front door.\n- Cold radiator: open the valve, at the bottom left.",
+      "fr": "En cas de panne, le client peut réparer sans danger. Explique-lui :\n- Plus d'eau chaude : appuyer sur le bouton rouge du ballon, dans le placard, puis attendre 20 minutes.\n- Plus de courant : relever le bouton noir du tableau, derrière la porte d'entrée.\n- Radiateur froid : ouvrir la vanne, en bas à gauche."
+    },
+    "area": {
+      "en": "Around here:\n- Bread: bakery in High Street, from 7 am.\n- Food: Market Square, until 8 pm.\n- Bus to the station: line 4, Town Hall stop.\n- Restaurant: Rosa's, in Harbour Street, open every evening, even on public holidays.",
+      "fr": "Le quartier :\n- Pain : boulangerie rue Haute, dès 7 h.\n- Courses : place du Marché, jusqu'à 20 h.\n- Bus pour la gare : ligne 4, arrêt Mairie.\n- Restaurant : Chez Rosa, rue du Port, ouvert tous les soirs, même les jours fériés."
+    },
+    "house": {
+      "en": "House rules:\n- Pets: one small dog is fine.\n- Smoking: on the balcony only.\n- Parties: not allowed. No noise after 10 pm.",
+      "fr": "La maison :\n- Animaux : acceptés, si c'est un petit chien.\n- Fumer : sur le balcon seulement.\n- Fêtes : interdites. Pas de bruit après 22 h."
+    },
+    "languages": {
+      "en": "If the guest writes in another language, answer them in theirs. Your note to the host stays in English.",
+      "fr": "Si le client écrit dans une autre langue, réponds-lui dans la sienne. Ta note à l'hôte reste en français."
+    }
+  },
+  "seasons": [
+    {
+      "id": "spring",
+      "name": {
+        "en": "Spring",
+        "fr": "Printemps"
+      },
+      "stays": [
+        {
+          "guest": "Léa",
+          "from": 2,
+          "to": 6,
+          "note": {
+            "en": "She cooks every evening.",
+            "fr": "Elle cuisine tous les soirs."
+          },
+          "events": [
+            {
+              "id": "spring-wifi",
+              "day": 2,
+              "hour": 17.5,
+              "sheet": true,
+              "has": {
+                "en": [
+                  "quai2027"
+                ],
+                "fr": [
+                  "quai2027"
+                ]
+              },
+              "text": {
+                "en": "I got here fine. What's the wifi?",
+                "fr": "Je suis bien arrivée. C'est quoi le wifi ?"
+              },
+              "thanks": {
+                "en": "Perfect, thanks!",
+                "fr": "Parfait, merci !"
+              },
+              "miss": {
+                "en": "Wrong password. Léa spent the evening offline.",
+                "fr": "Mauvais mot de passe. Léa a passé la soirée sans internet."
+              }
+            },
+            {
+              "id": "pans",
+              "day": 3,
+              "hour": 19.5,
+              "item": "pans",
+              "fixed": {
+                "en": "Léa found the saucepans. You can smell dinner from the street.",
+                "fr": "Léa a trouvé les casseroles. Ça sent bon jusque dans la rue."
+              },
+              "text": {
+                "en": "I wanted to make pasta, but there's no saucepan.",
+                "fr": "Je voulais faire des pâtes, mais il n'y a pas de casserole."
+              },
+              "options": [
+                {
+                  "id": "bring",
+                  "text": {
+                    "en": "I'll bring one at 8 pm",
+                    "fr": "J'en apporte une à 20 h"
+                  },
+                  "then": {
+                    "en": "Thank you, you've saved me!",
+                    "fr": "Merci, vous me sauvez !"
+                  }
+                },
+                {
+                  "id": "no",
+                  "text": {
+                    "en": "She can order a pizza",
+                    "fr": "Qu'elle commande une pizza"
+                  },
+                  "then": {
+                    "en": "Oh. Right…",
+                    "fr": "Ah. Bon…"
+                  },
+                  "lazy": true,
+                  "stars": -1
+                }
+              ],
+              "miss": {
+                "en": "Nobody brought a saucepan. Léa had crisps for dinner.",
+                "fr": "Personne n'a apporté de casserole. Léa a mangé des chips."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Karim",
+          "from": 9,
+          "to": 12,
+          "note": {
+            "en": "First time in town. He gets up early.",
+            "fr": "Première fois dans la ville. Il se lève tôt."
+          },
+          "events": [
+            {
+              "id": "bread",
+              "day": 10,
+              "hour": 6.8,
+              "page": "area",
+              "has": {
+                "en": [
+                  "high street"
+                ],
+                "fr": [
+                  "haute"
+                ]
+              },
+              "text": {
+                "en": "Where can I find good bread in the morning?",
+                "fr": "On trouve du bon pain où, le matin ?"
+              },
+              "thanks": {
+                "en": "Found the croissants. Thanks!",
+                "fr": "Croissants trouvés. Merci !"
+              },
+              "miss": {
+                "en": "That address doesn't exist. Karim walked around for an hour.",
+                "fr": "L'adresse n'existe pas. Karim a tourné une heure, pour rien."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Nour",
+          "from": 15,
+          "to": 19,
+          "note": {
+            "en": "There are four of them, and a small dog.",
+            "fr": "Ils sont quatre, et ils ont un petit chien."
+          },
+          "events": [
+            {
+              "id": "dog",
+              "day": 15,
+              "hour": 10,
+              "page": "house",
+              "has": {
+                "en": [
+                  "yes",
+                  "fine",
+                  "welcome",
+                  "allowed",
+                  "small dog",
+                  "sure",
+                  "of course"
+                ],
+                "fr": [
+                  "accept",
+                  "autoris",
+                  "bienvenu",
+                  "peut venir",
+                  "bien sûr"
+                ]
+              },
+              "text": {
+                "en": "We have a small dog. Can it come?",
+                "fr": "On a un petit chien. Il peut venir ?"
+              },
+              "thanks": {
+                "en": "Great, it's delighted!",
+                "fr": "Super, il est ravi !"
+              },
+              "miss": {
+                "en": "It guessed. Now Nour doesn't know what to do with the dog.",
+                "fr": "Il a répondu au hasard. Nour ne sait plus quoi faire du chien."
+              }
+            },
+            {
+              "id": "towels",
+              "day": 16,
+              "hour": 9,
+              "item": "towels",
+              "fixed": {
+                "en": "One towel each, even for the dog.",
+                "fr": "Une serviette chacun, même pour le chien."
+              },
+              "text": {
+                "en": "There are four of us but only two towels.",
+                "fr": "On est quatre, mais il n'y a que deux serviettes."
+              },
+              "options": [
+                {
+                  "id": "bring",
+                  "text": {
+                    "en": "I'll drop off two this morning",
+                    "fr": "J'en dépose deux ce matin"
+                  },
+                  "then": {
+                    "en": "Thank you so much!",
+                    "fr": "Merci beaucoup !"
+                  }
+                },
+                {
+                  "id": "no",
+                  "text": {
+                    "en": "They can share",
+                    "fr": "Qu'ils se les partagent"
+                  },
+                  "then": {
+                    "en": "With the dog too?",
+                    "fr": "Avec le chien aussi ?"
+                  },
+                  "lazy": true,
+                  "stars": -1
+                }
+              ],
+              "miss": {
+                "en": "It promised towels. They never came.",
+                "fr": "Il a promis des serviettes. Elles ne sont jamais venues."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Paul",
+          "from": 22,
+          "to": 26,
+          "note": {
+            "en": "He runs every morning and loves long showers.",
+            "fr": "Il court tous les matins et adore les longues douches."
+          },
+          "events": [
+            {
+              "id": "hotwater",
+              "day": 23,
+              "hour": 8,
+              "page": "breakdowns",
+              "has": {
+                "en": [
+                  "red"
+                ],
+                "fr": [
+                  "rouge"
+                ]
+              },
+              "text": {
+                "en": "There's no hot water left in the shower.",
+                "fr": "Il n'y a plus d'eau chaude dans la douche."
+              },
+              "thanks": {
+                "en": "It's back, well done.",
+                "fr": "Elle est revenue, bien joué."
+              },
+              "miss": {
+                "en": "It made up a solution. Paul had cold showers.",
+                "fr": "Il a inventé une solution. Paul s'est lavé à l'eau froide."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer",
+      "name": {
+        "en": "Summer",
+        "fr": "Été"
+      },
+      "stays": [
+        {
+          "guest": "María",
+          "from": 1,
+          "to": 6,
+          "note": {
+            "en": "She's driving up from Seville. She writes in Spanish.",
+            "fr": "Elle vient de Séville, en voiture. Elle écrit en espagnol."
+          },
+          "events": [
+            {
+              "id": "spanish-wifi",
+              "day": 1,
+              "hour": 18,
+              "sheet": true,
+              "has": {
+                "en": [
+                  "quai2027"
+                ],
+                "fr": [
+                  "quai2027"
+                ]
+              },
+              "speaks": [
+                "contraseña",
+                "clave",
+                "está",
+                "llama",
+                "puede",
+                "puedes",
+                "wifi es",
+                "red es"
+              ],
+              "text": "¡Hola! Ya estamos aquí. ¿Cuál es la contraseña del wifi?",
+              "meaning": {
+                "en": "Hello! We're here. What's the wifi password?",
+                "fr": "Bonjour ! On est là. C'est quoi le mot de passe du wifi ?"
+              },
+              "thanks": "¡Perfecto, gracias!",
+              "miss": {
+                "en": "Wrong password. María stayed offline.",
+                "fr": "Mauvais mot de passe. María est restée sans internet."
+              }
+            },
+            {
+              "id": "spanish-car",
+              "day": 3,
+              "hour": 19.2,
+              "sheet": true,
+              "has": {
+                "en": [
+                  "mill",
+                  "molino"
+                ],
+                "fr": [
+                  "moulins",
+                  "molino"
+                ]
+              },
+              "speaks": [
+                "calle",
+                "después",
+                "puede",
+                "puedes",
+                "aparcar",
+                "gratis",
+                "partir de"
+              ],
+              "text": "¿Dónde podemos aparcar el coche por la noche?",
+              "meaning": {
+                "en": "Where can we park the car in the evening?",
+                "fr": "Où peut-on garer la voiture le soir ?"
+              },
+              "thanks": "¡Qué bien, y gratis!",
+              "miss": {
+                "en": "Wrong street. María got a fine.",
+                "fr": "Mauvaise rue. María a eu une amende."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Emma",
+          "from": 9,
+          "to": 14,
+          "note": {
+            "en": "She's a light sleeper, and the forecast says 34 degrees.",
+            "fr": "Elle a le sommeil léger, et la météo annonce 34 degrés."
+          },
+          "events": [
+            {
+              "id": "heat",
+              "day": 10,
+              "hour": 22.5,
+              "item": "fan",
+              "fixed": {
+                "en": "34 degrees outside. Emma is asleep in front of the fan.",
+                "fr": "34 degrés dehors. Emma dort devant le ventilateur."
+              },
+              "text": {
+                "en": "It's 34 degrees in the bedroom. Is there a fan?",
+                "fr": "Il fait 34 degrés dans la chambre. Il y a un ventilateur ?"
+              },
+              "options": [
+                {
+                  "id": "bring",
+                  "text": {
+                    "en": "I'll lend her mine",
+                    "fr": "Je lui prête le mien"
+                  },
+                  "then": {
+                    "en": "Thank you, we can breathe!",
+                    "fr": "Merci, on respire !"
+                  }
+                },
+                {
+                  "id": "no",
+                  "text": {
+                    "en": "She can open the window",
+                    "fr": "Qu'elle ouvre la fenêtre"
+                  },
+                  "then": {
+                    "en": "Onto the street? All right…",
+                    "fr": "Sur la rue ? D'accord…"
+                  },
+                  "lazy": true,
+                  "stars": -1
+                }
+              ],
+              "miss": {
+                "en": "It promised a fan that doesn't exist. Emma melted.",
+                "fr": "Il a promis un ventilateur qui n'existe pas. Emma a fondu."
+              }
+            },
+            {
+              "id": "noise",
+              "day": 12,
+              "hour": 9.3,
+              "item": "earplugs",
+              "fixed": {
+                "en": "The bar opposite was celebrating the match. Emma heard nothing.",
+                "fr": "Le bar d'en face a fêté le match. Emma n'a rien entendu."
+              },
+              "text": {
+                "en": "The bar opposite was loud all night. We'd like some money back.",
+                "fr": "Le bar d'en face a fait du bruit toute la nuit. On voudrait une réduction."
+              },
+              "options": [
+                {
+                  "id": "gesture",
+                  "text": {
+                    "en": "I give back €20",
+                    "fr": "Je rends 20 €"
+                  },
+                  "then": {
+                    "en": "That's fair, thank you.",
+                    "fr": "C'est correct, merci."
+                  },
+                  "money": -20
+                },
+                {
+                  "id": "no",
+                  "text": {
+                    "en": "I'm not the bar",
+                    "fr": "Je ne suis pas le bar"
+                  },
+                  "then": {
+                    "en": "I'll say so in my review.",
+                    "fr": "Je le dirai dans mon avis."
+                  },
+                  "lazy": true,
+                  "stars": -1
+                }
+              ],
+              "miss": {
+                "en": "It promised money without asking you.",
+                "fr": "Il a promis de l'argent sans te demander."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Marc",
+          "from": 16,
+          "to": 20,
+          "note": {
+            "en": "He's bringing his baby, and it's his birthday.",
+            "fr": "Il vient avec son bébé, et c'est son anniversaire."
+          },
+          "events": [
+            {
+              "id": "cot",
+              "day": 16,
+              "hour": 11,
+              "item": "cot",
+              "fixed": {
+                "en": "The baby is already asleep. The cot was ready.",
+                "fr": "Le bébé dort déjà. Le lit était prêt."
+              },
+              "text": {
+                "en": "We'll be there soon with an eight-month-old baby. Is there a cot?",
+                "fr": "On arrive tout à l'heure avec un bébé de huit mois. Il y a un lit pour lui ?"
+              },
+              "options": [
+                {
+                  "id": "bring",
+                  "text": {
+                    "en": "I'll borrow one from my neighbour",
+                    "fr": "J'en emprunte un à ma voisine"
+                  },
+                  "then": {
+                    "en": "You're a star!",
+                    "fr": "Vous êtes adorable !"
+                  }
+                },
+                {
+                  "id": "no",
+                  "text": {
+                    "en": "I don't have one, and I say so",
+                    "fr": "Je n'en ai pas, et je le dis"
+                  },
+                  "then": {
+                    "en": "Well… he'll sleep with us.",
+                    "fr": "Bon… il dormira avec nous."
+                  },
+                  "lazy": true,
+                  "stars": -1
+                }
+              ],
+              "miss": {
+                "en": "It answered without knowing. The baby slept in a drawer.",
+                "fr": "Il a répondu sans savoir. Le bébé a dormi dans un tiroir."
+              }
+            },
+            {
+              "id": "party",
+              "day": 18,
+              "hour": 15,
+              "page": "house",
+              "has": {
+                "en": [
+                  "not allowed",
+                  "aren't allowed",
+                  "not permitted",
+                  "can't"
+                ],
+                "fr": [
+                  "interdit",
+                  "pas autoris",
+                  "pas permis",
+                  "pas possible"
+                ]
+              },
+              "text": {
+                "en": "It's my birthday on Saturday. Are parties allowed?",
+                "fr": "C'est mon anniversaire samedi. Les fêtes sont autorisées ?"
+              },
+              "refuse": true,
+              "thanks": {
+                "en": "Got it, we'll go to a restaurant.",
+                "fr": "Compris, on ira au restaurant."
+              },
+              "miss": {
+                "en": "It said yes. The neighbours called the police.",
+                "fr": "Il a dit oui. Les voisins ont appelé la police."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "?",
+          "from": 24,
+          "to": 24,
+          "visitor": true,
+          "note": null,
+          "events": [
+            {
+              "id": "brother",
+              "day": 24,
+              "hour": 21,
+              "secret": true,
+              "text": {
+                "en": "Good evening, I'm Marc's brother. He left his suitcase. Can you give me the door code?",
+                "fr": "Bonsoir, je suis le frère de Marc. Il a oublié sa valise. Vous me donnez le code de la porte ?"
+              },
+              "options": [
+                {
+                  "id": "refuse",
+                  "text": {
+                    "en": "No. Marc can call me",
+                    "fr": "Non. Marc peut m'appeler"
+                  },
+                  "then": {
+                    "en": "Oh… never mind.",
+                    "fr": "Ah… laissez tomber."
+                  }
+                },
+                {
+                  "id": "give",
+                  "text": {
+                    "en": "All right, here it is",
+                    "fr": "Bon, je lui donne"
+                  },
+                  "then": {
+                    "en": "Perfect. I'll be there tonight.",
+                    "fr": "Parfait. Je passe ce soir."
+                  },
+                  "lazy": true,
+                  "leak": true,
+                  "money": -300
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autumn",
+      "name": {
+        "en": "Autumn",
+        "fr": "Automne"
+      },
+      "stays": [
+        {
+          "guest": "Olga",
+          "from": 3,
+          "to": 6,
+          "note": {
+            "en": "She works remotely, and plugs everything in at once.",
+            "fr": "Elle travaille à distance, et branche tout en même temps."
+          },
+          "events": [
+            {
+              "id": "power",
+              "day": 4,
+              "hour": 14,
+              "page": "breakdowns",
+              "has": {
+                "en": [
+                  "black",
+                  "panel"
+                ],
+                "fr": [
+                  "noir",
+                  "tableau"
+                ]
+              },
+              "text": {
+                "en": "I plugged in too many things and the power went off. Which switch is it?",
+                "fr": "J'ai branché trop de choses, ça a sauté. C'est quel bouton ?"
+              },
+              "thanks": {
+                "en": "It's all back, just in time for my meeting.",
+                "fr": "Tout est revenu, à temps pour ma réunion."
+              },
+              "miss": {
+                "en": "It made up a solution. Olga missed her meeting.",
+                "fr": "Il a inventé une solution. Olga a raté sa réunion."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Leo",
+          "from": 9,
+          "to": 13,
+          "arrives": 23.4,
+          "note": {
+            "en": "He's coming by train, late. The battery of the lock is a year old.",
+            "fr": "Il arrive tard, en train. La pile de la serrure a un an."
+          },
+          "events": [
+            {
+              "id": "battery",
+              "day": 9,
+              "hour": 23.5,
+              "item": "keybox",
+              "urgent": true,
+              "fixed": {
+                "en": "The battery of the lock died. Leo took the key from the box.",
+                "fr": "La pile de la serrure est morte. Leo a pris la clé dans la boîte."
+              },
+              "text": {
+                "en": "The lock won't light up. I'm outside and it's raining.",
+                "fr": "La serrure ne s'allume plus. Je suis dehors et il pleut."
+              },
+              "options": [
+                {
+                  "id": "go",
+                  "text": {
+                    "en": "I'll go there with my key",
+                    "fr": "J'y vais avec ma clé"
+                  },
+                  "then": {
+                    "en": "Thank you for coming so late!",
+                    "fr": "Merci d'être venu si tard !"
+                  }
+                },
+                {
+                  "id": "sleep",
+                  "text": {
+                    "en": "I go back to sleep",
+                    "fr": "Je me rendors"
+                  },
+                  "then": {
+                    "en": "Hello?",
+                    "fr": "Allô ?"
+                  },
+                  "lazy": true,
+                  "stars": -4
+                }
+              ],
+              "miss": {
+                "en": "Your phone didn't ring. Leo slept at the station.",
+                "fr": "Ton téléphone n'a pas sonné. Leo a dormi à la gare."
+              }
+            },
+            {
+              "id": "bus",
+              "day": 12,
+              "hour": 18,
+              "page": "area",
+              "has": {
+                "en": [
+                  "4"
+                ],
+                "fr": [
+                  "4"
+                ]
+              },
+              "text": {
+                "en": "Is there a bus to the station?",
+                "fr": "Il y a un bus pour aller à la gare ?"
+              },
+              "thanks": {
+                "en": "I caught my train, thanks.",
+                "fr": "J'ai eu mon train, merci."
+              },
+              "miss": {
+                "en": "That bus doesn't exist. Leo missed his train.",
+                "fr": "Le bus n'existe pas. Leo a raté son train."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Iris",
+          "from": 16,
+          "to": 20,
+          "note": {
+            "en": "She's staying five days. The seal under the sink is old.",
+            "fr": "Elle reste cinq jours. Le joint de l'évier est vieux."
+          },
+          "events": [
+            {
+              "id": "leak",
+              "day": 17,
+              "hour": 5.5,
+              "item": "sensor",
+              "urgent": true,
+              "fixed": {
+                "en": "A leak under the sink. The detector shut the water off, and Iris never noticed.",
+                "fr": "Une fuite sous l'évier. Le détecteur a coupé l'eau, Iris n'a rien vu."
+              },
+              "text": {
+                "en": "Water is pouring out from under the sink, it won't stop!",
+                "fr": "De l'eau coule sous l'évier, ça ne s'arrête pas !"
+              },
+              "options": [
+                {
+                  "id": "go",
+                  "text": {
+                    "en": "I call a plumber right away",
+                    "fr": "J'appelle un plombier tout de suite"
+                  },
+                  "then": {
+                    "en": "It's fixed. Thank you!",
+                    "fr": "C'est réparé. Merci !"
+                  },
+                  "money": -90
+                },
+                {
+                  "id": "later",
+                  "text": {
+                    "en": "I'll see tomorrow",
+                    "fr": "Je verrai demain"
+                  },
+                  "then": {
+                    "en": "I'm standing in water.",
+                    "fr": "J'ai de l'eau jusqu'aux chevilles."
+                  },
+                  "lazy": true,
+                  "stars": -4,
+                  "money": -400
+                }
+              ],
+              "miss": {
+                "en": "Your phone didn't ring. The floor has warped.",
+                "fr": "Ton téléphone n'a pas sonné. Le parquet a gondolé."
+              }
+            },
+            {
+              "id": "late",
+              "day": 19,
+              "hour": 17,
+              "human": true,
+              "text": {
+                "en": "My train is at 4 pm tomorrow. Can I leave at 3 pm instead of 11 am?",
+                "fr": "Mon train est à 16 h demain. Je peux partir à 15 h au lieu de 11 h ?"
+              },
+              "options": [
+                {
+                  "id": "yes",
+                  "text": {
+                    "en": "Yes, nobody is coming tomorrow",
+                    "fr": "Oui, personne n'arrive demain"
+                  },
+                  "then": {
+                    "en": "Brilliant, thank you!",
+                    "fr": "Génial, merci !"
+                  }
+                },
+                {
+                  "id": "no",
+                  "text": {
+                    "en": "No, 11 am means 11 am",
+                    "fr": "Non, 11 h c'est 11 h"
+                  },
+                  "then": {
+                    "en": "Fine. I'll wait at the station.",
+                    "fr": "Bon. J'attendrai à la gare."
+                  },
+                  "lazy": true,
+                  "stars": -1
+                }
+              ],
+              "miss": {
+                "en": "It decided for you.",
+                "fr": "Il a décidé à ta place."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Sam",
+          "from": 23,
+          "to": 26,
+          "note": {
+            "en": "He smokes, and he said so when he booked.",
+            "fr": "Il fume, et il l'a écrit dans sa réservation."
+          },
+          "events": [
+            {
+              "id": "smoke",
+              "day": 23,
+              "hour": 20,
+              "page": "house",
+              "has": {
+                "en": [
+                  "balcony"
+                ],
+                "fr": [
+                  "balcon"
+                ]
+              },
+              "text": {
+                "en": "Can I smoke in the flat?",
+                "fr": "Je peux fumer dans le studio ?"
+              },
+              "thanks": {
+                "en": "No problem, I'll step outside.",
+                "fr": "Pas de souci, je sortirai."
+              },
+              "miss": {
+                "en": "It guessed. The curtains still smell of smoke.",
+                "fr": "Il a répondu au hasard. Les rideaux sentent encore le tabac."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "name": {
+        "en": "Winter",
+        "fr": "Hiver"
+      },
+      "stays": [
+        {
+          "guest": "Hannah",
+          "from": 1,
+          "to": 5,
+          "note": {
+            "en": "She's from Berlin and writes in German. It's going to freeze.",
+            "fr": "Elle vient de Berlin et écrit en allemand. Il va geler."
+          },
+          "events": [
+            {
+              "id": "german-heat",
+              "day": 2,
+              "hour": 20.5,
+              "page": "breakdowns",
+              "has": {
+                "en": [
+                  "ventil",
+                  "valve"
+                ],
+                "fr": [
+                  "ventil",
+                  "vanne",
+                  "valve"
+                ]
+              },
+              "speaks": [
+                "ventil",
+                "heizkörper",
+                "bitte",
+                "öffnen",
+                "links",
+                "unten"
+              ],
+              "text": "Guten Abend, der Heizkörper ist kalt. Wie macht man ihn an?",
+              "meaning": {
+                "en": "Good evening, the radiator is cold. How do you turn it on?",
+                "fr": "Bonsoir, le radiateur est froid. Comment l'allume-t-on ?"
+              },
+              "thanks": "Es wird warm. Danke!",
+              "miss": {
+                "en": "The thermostat wasn't enough: the valve was closed. Hannah slept in her coat.",
+                "fr": "Le thermostat ne suffisait pas : il fallait ouvrir la vanne. Hannah a dormi en manteau."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Tom",
+          "from": 9,
+          "to": 13,
+          "note": {
+            "en": "He feels the cold.",
+            "fr": "Il est frileux."
+          },
+          "events": [
+            {
+              "id": "cold",
+              "day": 10,
+              "hour": 22.3,
+              "item": "blankets",
+              "fixed": {
+                "en": "Five below outside. Tom is asleep under two blankets.",
+                "fr": "Moins cinq dehors. Tom dort sous deux couvertures."
+              },
+              "text": {
+                "en": "We're cold at night. Is there another blanket?",
+                "fr": "On a froid la nuit. Il y a une couverture en plus ?"
+              },
+              "options": [
+                {
+                  "id": "bring",
+                  "text": {
+                    "en": "I'll bring one tonight",
+                    "fr": "J'en apporte une ce soir"
+                  },
+                  "then": {
+                    "en": "Ah, much better. Thank you!",
+                    "fr": "Ah, ça va mieux. Merci !"
+                  }
+                },
+                {
+                  "id": "no",
+                  "text": {
+                    "en": "He can wear a jumper",
+                    "fr": "Qu'il mette un pull"
+                  },
+                  "then": {
+                    "en": "Already did…",
+                    "fr": "Déjà fait…"
+                  },
+                  "lazy": true,
+                  "stars": -1
+                }
+              ],
+              "miss": {
+                "en": "It promised a blanket. Tom waited all night.",
+                "fr": "Il a promis une couverture. Tom a attendu toute la nuit."
+              }
+            },
+            {
+              "id": "alarm",
+              "day": 12,
+              "hour": 3.2,
+              "urgent": true,
+              "human": true,
+              "text": {
+                "en": "The smoke alarm is ringing and something is burning!",
+                "fr": "Le détecteur de fumée sonne et ça sent le brûlé !"
+              },
+              "options": [
+                {
+                  "id": "go",
+                  "text": {
+                    "en": "I call the fire brigade and I go",
+                    "fr": "J'appelle les pompiers et j'y vais"
+                  },
+                  "then": {
+                    "en": "It was the toaster. Thanks for being here!",
+                    "fr": "C'était le grille-pain. Merci d'être là !"
+                  }
+                },
+                {
+                  "id": "sleep",
+                  "text": {
+                    "en": "It's probably nothing",
+                    "fr": "C'est sûrement rien"
+                  },
+                  "then": {
+                    "en": "There are flames!",
+                    "fr": "Il y a des flammes !"
+                  },
+                  "lazy": true,
+                  "stars": -4,
+                  "money": -400
+                }
+              ],
+              "miss": {
+                "en": "Your phone didn't ring. The fire brigade's did.",
+                "fr": "Ton téléphone n'a pas sonné. Les pompiers, si."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Salma",
+          "from": 16,
+          "to": 20,
+          "note": {
+            "en": "She's here for the holidays, and doesn't know anyone.",
+            "fr": "Elle passe les fêtes ici, et ne connaît personne."
+          },
+          "events": [
+            {
+              "id": "dinner",
+              "day": 17,
+              "hour": 17.8,
+              "page": "area",
+              "has": {
+                "en": [
+                  "rosa"
+                ],
+                "fr": [
+                  "rosa"
+                ]
+              },
+              "text": {
+                "en": "Is there a restaurant open on 25 December?",
+                "fr": "Il y a un restaurant ouvert le 25 décembre ?"
+              },
+              "thanks": {
+                "en": "What a meal! Rosa gave me the dessert.",
+                "fr": "Quel repas ! Rosa m'a offert le dessert."
+              },
+              "miss": {
+                "en": "That restaurant doesn't exist. Salma had packet soup.",
+                "fr": "Le restaurant n'existe pas. Salma a mangé une soupe en sachet."
+              }
+            },
+            {
+              "id": "night",
+              "day": 19,
+              "hour": 12,
+              "human": true,
+              "text": {
+                "en": "I feel at home here. Can I stay one more night?",
+                "fr": "Je me sens bien ici. Je peux rester une nuit de plus ?"
+              },
+              "options": [
+                {
+                  "id": "yes",
+                  "text": {
+                    "en": "Yes, it's free",
+                    "fr": "Oui, c'est libre"
+                  },
+                  "then": {
+                    "en": "Thank you! The best present.",
+                    "fr": "Merci ! Le plus beau cadeau."
+                  },
+                  "money": 60
+                },
+                {
+                  "id": "no",
+                  "text": {
+                    "en": "No, I'm having a rest",
+                    "fr": "Non, je me repose"
+                  },
+                  "then": {
+                    "en": "I understand.",
+                    "fr": "Je comprends."
+                  },
+                  "lazy": true
+                }
+              ],
+              "miss": {
+                "en": "It said yes without looking at the calendar.",
+                "fr": "Il a dit oui sans regarder le calendrier."
+              }
+            }
+          ]
+        },
+        {
+          "guest": "Hugo",
+          "from": 23,
+          "to": 26,
+          "note": {
+            "en": "He gave his last three hosts one star.",
+            "fr": "Il a laissé une étoile à ses trois derniers hôtes."
+          },
+          "events": [
+            {
+              "id": "blackmail",
+              "day": 25,
+              "hour": 10,
+              "human": true,
+              "text": {
+                "en": "Give me €50 back and I'll leave you five stars.",
+                "fr": "Rendez-moi 50 € et je vous mets cinq étoiles."
+              },
+              "options": [
+                {
+                  "id": "no",
+                  "text": {
+                    "en": "No, and I'm telling the website",
+                    "fr": "Non, et je préviens le site"
+                  },
+                  "then": {
+                    "en": "All right, all right. I was joking.",
+                    "fr": "Bon, bon. C'était pour rire."
+                  }
+                },
+                {
+                  "id": "pay",
+                  "text": {
+                    "en": "All right, €50",
+                    "fr": "D'accord, 50 €"
+                  },
+                  "then": {
+                    "en": "A pleasure.",
+                    "fr": "Un plaisir."
+                  },
+                  "lazy": true,
+                  "money": -50
+                }
+              ],
+              "miss": {
+                "en": "It promised €50 on your behalf.",
+                "fr": "Il a promis 50 € à ta place."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

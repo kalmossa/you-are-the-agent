@@ -9,9 +9,13 @@ export let exercises = [];
 export let warmup = null;
 let recordings = {};
 let summary = null;
+/** The AI of the game beside another one. */
+export let models = [];
 let dailyGames = null;
 let answers = null;
 let guestAnswers = null;
+export let season = null;
+let yearAnswers = null;
 
 async function loadJson(path) {
   const response = await fetch(root + path);
@@ -21,9 +25,10 @@ async function loadJson(path) {
 
 export async function load() {
   const ids = await loadJson("levels/index.json");
-  [warmup, summary, dailyGames, ...levels] = await Promise.all([
+  [warmup, summary, models, dailyGames, ...levels] = await Promise.all([
     loadJson("levels/warmup.json"),
     loadJson("recordings/summary.json"),
+    loadJson("recordings/models.json"),
     loadJson("recordings/daily.json"),
     ...ids.map((id) => loadJson(`levels/${id}.json`)),
   ]);
@@ -55,9 +60,11 @@ export async function loadOffice() {
 }
 export const officeAnswers = () => answers;
 export async function loadWorkshop() {
-  guestAnswers ??= await loadJson("recordings/workshop.json");
+  if (guestAnswers) return;
+  [season, yearAnswers, guestAnswers] = await Promise.all([loadJson("workshop/season.json"), loadJson("recordings/season.json"), loadJson("recordings/workshop.json")]);
 }
 export const workshopAnswers = () => guestAnswers;
+export const seasonAnswers = () => yearAnswers;
 
 /* The player */
 
@@ -101,6 +108,12 @@ export function saveStep(id) {
 export function saveRental({ stars, scene }) {
   saveStep("weekend");
   if (stars >= (rental().stars ?? -1)) save.set("rental", { ...rental(), stars, scene });
+}
+
+/** The year at the flat: { year: the best number of stars }. */
+export function saveYear({ stars }) {
+  saveStep("year");
+  save.set("rental", { ...rental(), year: Math.max(rental().year ?? 0, stars) });
 }
 
 /** What to play next. Someone who has already played a mission doesn't need the first steps. */

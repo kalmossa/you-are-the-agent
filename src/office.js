@@ -4,6 +4,7 @@ import { mascot } from "./mascot.js";
 import { courseHtml, moodOf } from "./pages.js";
 import { exercises, officeAnswers } from "./progress.js";
 import { portrait, scene } from "./scenes.js";
+import { lessonBox } from "./talk.js";
 import { esc, lang, number, starsHtml, t, text } from "./ui.js";
 
 const euros = (value) => `${lang === "fr" ? "" : "€"}${Math.round(value).toLocaleString(lang)}${lang === "fr" ? " €" : ""}`;
@@ -273,7 +274,7 @@ export function labEndHtml(lab, lightsOff) {
       <div class="row"><button class="button ${retryStyle}" data-do="retry">${esc(t().retry)}</button>${goOn}</div>
     </section>
     ${result ? `<section class="report"><h2>${esc(t().office.live[exercise.id])}</h2>${reports[exercise.id](lab, result, null)}${sourceHtml(lab)}</section>` : ""}
-    <section class="lesson"><h2>${esc(t().lesson)}</h2>${courseHtml(exercise)}</section>
+    ${lessonBox(courseHtml(exercise))}
     <div class="row"><button class="button" data-do="shareLab">${esc(t().share)}</button>${goOn}</div>
   </main>`;
 }

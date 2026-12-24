@@ -2,6 +2,7 @@
 //   npm run record -- [--model qwen3.5:9b] [--games 10] [--parallel 2] [--rules] [--think] [level ids]
 // --rules adds the rules of the notebook to the instructions, --think lets the model think before each move.
 // Those games are saved apart, in recordings/rules/ and recordings/think/.
+// The games of another model are saved in a folder of its own, such as recordings/ministral-3-8b/.
 // --daily 100 plays the challenges of the next 100 days instead, one game each.
 // The model sees what a player sees: the window, the steps left, and the possible moves.
 // It has no other memory between two moves.
@@ -22,7 +23,9 @@ const { values: options, positionals: only } = parseArgs({
   },
 });
 const { model, games, parallel } = options;
-const folder = options.think ? "recordings/think" : options.rules ? "recordings/rules" : "recordings";
+const reference = "qwen3.5:9b";
+const home = model === reference ? "recordings" : `recordings/${model.replace(/[^\w.]+/g, "-")}`;
+const folder = home + (options.think ? "/think" : options.rules ? "/rules" : "");
 const host = process.env.OLLAMA_URL ?? "http://127.0.0.1:11434";
 const file = (path) => new URL(`../${path}`, import.meta.url);
 const read = (path) => JSON.parse(readFileSync(file(path)));
@@ -168,4 +171,4 @@ function summarise(from) {
 
 if (options.daily) await recordDaily(Number(options.daily));
 else await recordMissions();
-save("recordings/summary.json", { plain: summarise("recordings"), rules: summarise("recordings/rules") });
+save(`${home}/summary.json`, { model, plain: summarise(home), rules: summarise(`${home}/rules`) });

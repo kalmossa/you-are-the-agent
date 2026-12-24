@@ -1,7 +1,8 @@
 // Every page except the game itself: the building, the notebook, the experiment and the licence.
+import { height, width } from "./flat.js";
 import { logo } from "./logo.js";
 import { mascot } from "./mascot.js";
-import { average, best, compared, dailyResult, done, exercises, finished, finishedIn, isDone, isFinished, levels, myStars, nextStep, rental, resultOf, resultInAll, recordingOf, roomOf, school, seenEndings, streak, today, total, warmup, work, workshop } from "./progress.js";
+import { average, best, compared, dailyResult, done, exercises, finished, finishedIn, isDone, isFinished, levels, models, myStars, nextStep, rental, resultOf, resultInAll, recordingOf, roomOf, school, seenEndings, streak, today, total, warmup, work, workshop } from "./progress.js";
 import { experiment, library, scene } from "./scenes.js";
 import { esc, lang, number, save, starsHtml, t, text } from "./ui.js";
 
@@ -50,9 +51,9 @@ function schoolHtml(next) {
 }
 
 function flatHtml(isNext) {
-  const { done, stars, scene: outcome } = rental();
+  const { done, stars } = rental();
   return `<section class="house flat"><div class="rooms"><a class="${isNext ? "next" : ""}" href="#/rental">
-    <span class="pane">${outcome ? litRoom("rental", outcome) : scene("rental")}</span>
+    <span class="pane"><canvas id="flat" width="${width}" height="${height}" role="img" aria-label="${esc(t().year.picture)}"></canvas></span>
     <strong id="rental">${text(workshop.title)}</strong>
     <span>${text(workshop.teaser)}</span>
     <ol class="todo-list">${workshop.steps.map(({ id, name, about }) => `<li class="${done.includes(id) ? "done" : ""}"><b>${text(name)}</b> ${text(about)}</li>`).join("")}</ol>
@@ -167,7 +168,7 @@ export function homeHtml() {
       </div>
     </section>
   </main>
-  <footer class="street"><p>${esc(t().openSource)} <a href="https://github.com/kalmossa/you-are-the-agent">${esc(t().seeCode)}</a></p></footer>`;
+  <footer class="street"><p>${esc(t().openSource)} <a href="#/about">${esc(t().about.title)}</a> <a href="https://github.com/kalmossa/you-are-the-agent">${esc(t().seeCode)}</a></p></footer>`;
 }
 
 /* Notebook */
@@ -228,6 +229,20 @@ export const notebookHtml = () => `<main class="end notebook">
 
 /* Experiment */
 
+/** The model of the game beside another one. Each number is a pair: how many, out of how many. */
+function otherModelHtml() {
+  if (models.length < 2) return "";
+  const { title, text: about, rows, lessons } = t().otherModel;
+  const bar = ([n, all], kind) => `<div class="bar ${kind}"><span><i style="--part:${n / all}"></i></span><b>${Math.round((100 * n) / all)}\u00a0%</b></div>`;
+  return `<section>
+      <h2>${esc(title)}</h2>
+      <p>${esc(about)}</p>
+      <p class="columns models" aria-hidden="true">${models.map(({ model }) => `<span>${esc(model)}</span>`).join("")}</p>
+      <ul class="bars">${Object.entries(rows).map(([key, name]) => `<li><strong>${esc(name)}</strong>${bar(models[0][key], "rules")}${bar(models[1][key], "plain")}</li>`).join("")}</ul>
+      ${lessons.map((lesson) => `<p>${esc(lesson)}</p>`).join("")}
+    </section>`;
+}
+
 export function experimentHtml() {
   const plain = resultInAll("plain");
   const rules = resultInAll("rules");
@@ -249,7 +264,10 @@ export function experimentHtml() {
       <h2>${esc(t().byMission)}</h2>
       ${columns}
       <ul class="bars">${compared().map((level) => row(text(level.title), resultOf("plain", level), resultOf("rules", level))).join("")}</ul>
-      <h3>${esc(t().redoIt)}</h3>
+    </section>
+    ${otherModelHtml()}
+    <section>
+      <h2>${esc(t().redoIt)}</h2>
       <pre class="hood">npm run record -- --rules</pre>
     </section>
   </main>`;

@@ -63,6 +63,17 @@
       }
     },
     {
+      "id": "year",
+      "name": {
+        "en": "The year",
+        "fr": "L'année"
+      },
+      "about": {
+        "en": "Real guests, real problems",
+        "fr": "De vrais clients, de vrais soucis"
+      }
+    },
+    {
       "id": "real",
       "name": {
         "en": "For real",

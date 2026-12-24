@@ -14,14 +14,14 @@ start. Nothing to install, no ads, no tracking, no AI running while you play. In
 
 ## What's inside
 
-<img src="docs/home.png" width="640" alt="The home page: the sign, the warm-up, the path in four stops, the house of the first steps and the flat to rent" />
+<img src="docs/home.png" width="640" alt="The home page: the sign, the warm-up, the path in four stops, the house of the tutorial and the flat to rent" />
 
 You follow a path in four stops, and you can skip ahead whenever you like:
 
-1. **[First steps](#first-steps)**: four tiny games with the agent beside you, for people who have never touched any of this.
+1. **[The tutorial](#the-tutorial)**: four tiny games with the agent beside you, for people who have never touched any of this.
 2. **[The missions](#the-missions)**: six longer ones, one idea each, from tools to prompt injection. You are the agent.
-3. **[Your first agent](#your-first-agent-a-flat-to-rent)**: a teacher helps you build the one that looks after a flat to rent, from the door
-   code to the tools to do it for real.
+3. **[Your first agent](#your-first-agent-a-flat-to-rent)**: Nadia, the teacher, helps you build the one that looks after a
+   flat to rent. Then it has to last a whole year, with guests and their problems.
 4. **[At the office](#at-the-office)**: six exercises from the job of an AI engineer.
 
 And around it:
@@ -29,7 +29,7 @@ And around it:
 - **Help that never costs a star**: a guide in the first game, code explained in plain words, and a *Show me* button that
   points at the next move from wherever you are.
 - **A building that lights up**: finish a game to turn on the lights in its room and see what your work really did.
-- **98 endings to find**, good and bad. The notebook keeps the ones you've seen.
+- **103 endings to find**, good and bad. The notebook keeps the ones you've seen.
 - **[Accounts](#your-account)** without an email or a password, with an agent to dress up.
 - **A new challenge every day**, the same for everybody, with your streak and a result to share.
 - **A real AI on the same missions**: 60 recorded games to watch move by move, with the reasons it gave.
@@ -38,8 +38,11 @@ And around it:
 - **A warm-up**: guess the next word, then compare with the chances a real model gave to each one.
 - **An agent licence** to download, with your stars next to the AI's.
 - **Settings**: language, sound, animations, size of the text. It works on a phone and with a keyboard.
+- **A page about the project**: what you'll learn, how it's made, and what happens to your data.
 
-## First steps
+On your first visit, Nadia asks for your language, then offers the tutorial.
+
+## The tutorial
 
 ![The third step: the window is full, the agent asks you to summarise the long email, and the right button is lit](docs/school.png)
 
@@ -69,7 +72,7 @@ each move.
 ## Your first agent: a flat to rent
 
 You rent out a small flat. Messages come in at any time, and you'd like to sleep. Nadia shows you how to build the agent
-that answers for you, in five steps:
+that answers for you, in six steps:
 
 | Step | What you do | What you learn |
 |---|---|---|
@@ -77,7 +80,8 @@ that answers for you, in five steps:
 | 2. Who answers | Sort eight messages: the agent answers, it asks you first, or it calls you | The human in the loop |
 | 3. The agent | Choose what it knows and its rules, then try it on eight messages | The system prompt, and what a model makes up |
 | 4. The weekend | It works, you go out. Your phone buzzes when it needs you: will you bring that saucepan? | What your settings do to real people |
-| 5. For real | Copy the instructions and the form it fills in, and follow seven steps | Which tools to use, and in what order |
+| 5. The year | Get the flat ready before each season, then watch the guests live in it | What can be settled beforehand, without AI, and what comes back to you |
+| 6. For real | Copy the instructions and the form it fills in, and follow seven steps | Which tools to use, and in what order |
 
 ![The weekend: the agent answers about the wifi, then your phone buzzes because there's no saucepan](docs/rental.png)
 
@@ -91,14 +95,42 @@ settings you can choose in each language. What we saw with `qwen3.5:9b`:
 
 ![The agent knows the door code, and gives it to a stranger who asks nicely](docs/rental-agent.png)
 
+### A year at the flat
+
+![Spring at the flat: three things to get ready, the guests arrive, the agent answers, and the phone rings about the towels](docs/year.gif)
+
+Before each season, you read the bookings and guess what will be missing. You have three evenings, so three things to get
+ready: saucepans, a cot, a leak detector, or one more page in the agent's sheet. Then time goes by. You can watch, speed it
+up, or jump **to the next problem**.
+
+- **25 things happen in the year**: a leak, a power cut, a fire alarm, guests who write in Spanish or German, someone who
+  wants €50 for five stars, a stranger who asks for the code.
+- **What you prepared doesn't bother you any more.** Something in the cupboard settles the problem without AI. Write a page,
+  and the agent answers. Everything else makes your phone ring.
+- **Each call costs you a heart, two at night.** With no hearts left, you can only pick the easy way out.
+- **Five endings**, from “The flat runs, and you sleep” to “You gave the code to a stranger”. If you prepare at random and
+  answer well, you get the best one about one time in eight.
+
+The AI is real here too: 800 answers, in [`recordings/season.json`](recordings/season.json), for everything you can write in
+its sheet. Two things we learnt while building it:
+
+- **A line that is too short gets misread.** With “Pets: a small dog, yes” in French, the agent told guests: “Yes, we have a
+  small dog.” With “Pets: welcome, if it's a small dog”, it answers properly.
+- **Say what guests can safely do themselves.** Without that sentence, the agent called the host for a simple switch, even
+  though its sheet explained what to do.
+
 ### Try the real thing
 
-[`examples/rental.mjs`](examples/rental.mjs) is that same agent in one short file, with a free model and no account. You
-write as a guest, then you answer as the host. With [Node.js](https://nodejs.org) and [Ollama](https://ollama.com):
+It's that same agent, in one short file, with a free model and no account. You write as a guest, then you answer as the
+host. It comes in two languages, with nothing to install but [Ollama](https://ollama.com):
+
+- in JavaScript, [`examples/rental.mjs`](examples/rental.mjs), with [Node.js](https://nodejs.org);
+- in Python, [`examples/rental.py`](examples/rental.py), with [Python](https://www.python.org) 3.8 or newer.
 
 ```
 ollama pull qwen3.5:9b
 node examples/rental.mjs
+python examples/rental.py
 ```
 
 ```
@@ -199,7 +231,10 @@ the challenges of the next 30 days. The chances shown in the warm-up are measure
 The answers of the exercises are recorded with `npm run office`. It keeps the ones it already has, so you can stop it and
 start it again.
 
-The answers of the flat to rent are recorded the same way, with `npm run workshop`.
+The answers of the flat to rent are recorded the same way, with `npm run workshop` for the workshop and `npm run season`
+for the year.
+
+With `--model`, another model gets a folder of its own.
 
 ## Your account
 
@@ -229,9 +264,19 @@ The texts of an exercise are in [`exercises/`](exercises), its rules in [`src/ex
 screen in [`src/office.js`](src/office.js). The tests try every setting: they check that three stars can be earned in both
 languages and that no ending is out of reach.
 
+## Add a guest, or a problem
+
+The year is in [`workshop/season.json`](workshop/season.json): the seasons, the guests, what happens to them, what you can
+get ready, and the endings. The rules are in [`src/season.js`](src/season.js). When a text the agent reads changes, its
+answers have to be recorded again with `npm run season`. The tests check that all five endings can still be reached in both
+languages, and that everything you can prepare is useful for something.
+
+The people and the things are drawn pixel by pixel in [`src/pixels.js`](src/pixels.js), and the flat with its seasons in
+[`src/flat.js`](src/flat.js). There is no picture to load.
+
 ## Add a mission
 
-A mission is one JSON file in [`levels/`](levels), with no code to write. The first steps work the same way, in
+A mission is one JSON file in [`levels/`](levels), with no code to write. The tutorial works the same way, in
 [`school/`](school). Copy an existing one, add its name to the `index.json` next to it, then run:
 
 ```
@@ -259,13 +304,16 @@ recordings. The challenges are built in [`src/daily.js`](src/daily.js); the test
 
 ## Similar projects
 
-We looked for a game that does the same thing and didn't find one, but these are close, and worth a visit:
+We looked for a game that does the same thing and didn't find one. On GitHub, the topic
+[ai-game-development](https://github.com/topics/ai-game-development) is mostly about tools to make games with AI, not games
+to understand it. But these are close, and worth a visit:
 
 - [Just Enough](https://github.com/mimurchison/just-enough-toronto): you choose which facts a robot gets, a few at a time.
 - [Role Swap: You Are the AI](https://agentbernd.itch.io/role-swap-you-are-the-ai): you answer what people ask an AI, against the clock.
 - [Gandalf](https://gandalf.lakera.ai) and [Tensor Trust](https://github.com/HumanCompatibleAI/tensor-trust): you attack a
   model, or defend it, with prompts.
 - [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners): a full course from Microsoft, with code.
+- [Awesome AI-built games](https://github.com/lappemic/awesome-ai-built-games): a list of games made with the help of AI.
 
 Here, you get exactly what an agent gets, you can compare yourself with a real one, and then you build your own.
 

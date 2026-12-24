@@ -1,6 +1,8 @@
+import { aboutHtml } from "./about.js";
 import * as account from "./account.js";
 import { dailyLevel } from "./daily.js";
 import { choices, known, legal, matches, memoryOf, missing, play, say, start, used } from "./engine.js";
+import { paintFlat, spotOf } from "./flat.js";
 import { nextMove } from "./guide.js";
 import { drawLicence } from "./licence.js";
 import { logo, mark } from "./logo.js";
@@ -8,12 +10,15 @@ import { followPointer, mascot } from "./mascot.js";
 import { accountHtml, applySettings, form, openForm, settingsHtml } from "./me.js";
 import { endingsHtml, experimentHtml, homeHtml, lessonHtml, licenceHtml, moodOf, notebookHtml, pagesRead, rank, round, rulesOf, warmupHtml } from "./pages.js";
 import { decide, labEndHtml, labHtml, nextStage, shipLab, startLab, tryLab } from "./office.js";
-import { average, best, dailyGameOf, dailyResult, done, exercises, isPassed, levels, load, loadOffice, loadWorkshop, myStars, recordingOf, saveDaily, saveEnding, saveRental, saveStep, saveWork, school, streak, today, warmup, workshop, workStars } from "./progress.js";
+import { average, best, dailyGameOf, dailyResult, done, exercises, isPassed, levels, load, loadOffice, loadWorkshop, myStars, recordingOf, saveDaily, saveEnding, saveRental, saveStep, saveWork, saveYear, school, streak, today, warmup, workshop, workStars } from "./progress.js";
 import * as rental from "./rental.js";
+import * as simulation from "./year.js";
 import { scene } from "./scenes.js";
+import { lessonBox } from "./talk.js";
 import { cleanName } from "./savecode.js";
 import { setSound, sounds } from "./sound.js";
 import { isNeeded, startTour, stopTour } from "./tour.js";
+import { closeWelcome, isNew, openWelcome, sayWelcome } from "./welcome.js";
 import { addressOf, eraseAll, esc, lang, number, save, starsHtml, storage, t, text, useLang } from "./ui.js";
 
 const app = document.querySelector("#app");
@@ -54,6 +59,7 @@ function headerHtml(middle = "") {
     ${middle}
     <nav>
       <a class="to-notebook" href="#/notebook">${esc(t().notebook)} <small>${read}/${all}</small></a>
+      <a class="to-about" href="#/about">${esc(t().about.title)}</a>
       <span class="langs">${language("en", "English")}${language("fr", "Français")}</span>
       <a class="who" href="#/account" title="${esc(t().account.title)}">${player ? esc(player.name) : esc(t().account.guest)}</a>
       <a class="gear" href="#/settings" aria-label="${esc(t().settings.title)}" title="${esc(t().settings.title)}">
@@ -315,7 +321,7 @@ function endHtml() {
     </section>
     ${
       lessonsOnly
-        ? `<section class="lesson"><h2>${esc(t().lesson)}</h2>${lessonHtml(level)}</section><section>${endingsHtml(level, ending)}</section></main>`
+        ? `${lessonBox(lessonHtml(level))}<section>${endingsHtml(level, ending)}</section></main>`
         : detailsHtml(goOn)
     }`;
 }
@@ -337,7 +343,7 @@ function detailsHtml(goOn) {
     ${
       isDaily(level)
         ? ""
-        : `<section class="lesson"><h2>${esc(t().lesson)}</h2>${lessonHtml(level)}</section>
+        : `${lessonBox(lessonHtml(level))}
            ${aiHtml(level)}
            <section>${endingsHtml(level, ending)}</section>`
     }
@@ -362,8 +368,8 @@ function celebrate() {
 
 /* Wiring */
 
-const pages = { home: homeHtml, notebook: notebookHtml, experiment: experimentHtml, licence: licenceHtml, account: accountHtml, settings: settingsHtml };
-const isPlaying = () => (page === "lab" ? !lab.ending : page === "shop" ? !shop.ending && shop.step !== "real" : page === "mission" && Boolean(watching || !state.ending));
+const pages = { home: homeHtml, notebook: notebookHtml, experiment: experimentHtml, licence: licenceHtml, account: accountHtml, settings: settingsHtml, about: aboutHtml };
+const isPlaying = () => (page === "lab" ? !lab.ending : page === "shop" ? shop.step !== "real" && !(shop.step === "weekend" && shop.ending) && !(shop.step === "year" && (shop.year.ending || shop.year.phase === "review")) : page === "mission" && Boolean(watching || !state.ending));
 const nameOf = () =>
   ({
     home: "",
@@ -372,6 +378,7 @@ const nameOf = () =>
     licence: t().licence,
     account: t().account.title,
     settings: t().settings.title,
+    about: t().about.title,
     mission: state && say(state.level.title, lang),
     lab: lab && say(lab.exercise.title, lang),
     shop: say(workshop.title, lang),
@@ -391,6 +398,17 @@ function render() {
   app.innerHTML = contentHtml();
   for (const [name, top] of scrolls) document.querySelector(name)?.scrollTo(0, top);
   if (page === "licence") paintLicence();
+  if (page === "shop" && shop.step === "year") showFlat();
+  if (page === "home") paintHome();
+}
+
+/** On the home page, the flat lives at the hour and in the season of the player. */
+function paintHome() {
+  const now = new Date();
+  const hour = now.getHours() + now.getMinutes() / 60;
+  const asleep = hour >= 23 || hour < 7.5;
+  const season = ["winter", "spring", "summer", "autumn"][Math.floor(((now.getMonth() + 1) % 12) / 3)];
+  paintFlat(document.querySelector("#flat").getContext("2d"), { season, hour, guest: "Nadia", x: Math.max(spotOf(hour), 84), asleep, owned: rental.ownedAtHome(), time: 4200 });
 }
 
 function paintLicence() {
@@ -562,6 +580,8 @@ async function open(target, more = "") {
   window.scrollTo(0, 0);
   if (places.includes(target)) document.querySelector(`#${target}`).scrollIntoView();
   if (level && !isDaily(level) && isNeeded()) startTour();
+  if (page === "home" && !target && isNew()) openWelcome();
+  else if (page !== "home") closeWelcome();
 }
 
 /** An exercise has ended: keep the result, then light the room. */
@@ -607,6 +627,20 @@ const actions = {
     sounds.click();
     render();
     document.querySelector(`[data-do=setting][data-id="${id}"][data-value="${CSS.escape(value)}"]`).focus({ preventScroll: true });
+  },
+  welcomeLang({ value }) {
+    actions.lang({ value });
+    sayWelcome();
+  },
+  welcomeClose: () => closeWelcome(),
+  welcomeGo() {
+    closeWelcome();
+    location.hash = `#/${school[0].id}`;
+  },
+  /** From the start, with the guide. */
+  tutorial() {
+    save.remove("tour");
+    location.hash = `#/${school[0].id}`;
   },
   tour: () => startTour(),
   tourAgain() {
@@ -904,8 +938,115 @@ Object.assign(actions, {
   shopCopy({ id }, button) {
     copy(id === "prompt" ? rental.recipe() : rental.formText(), button);
   },
+  shopProgram({ id }) {
+    storage.set("program", id);
+    sounds.click();
+    render();
+    document.querySelector(`[data-do=shopProgram][data-id="${id}"]`).focus({ preventScroll: true });
+  },
   shopShare(_, button) {
     copy(t().rental.share(rental.endingDetails(shop).stars, `${addressOf(lang)}#/rental`), button);
+  },
+});
+
+/* The year at the flat */
+
+let frame = null; // the next picture of the simulation, or null when it is stopped
+let painted = 0;
+
+/** Paints the flat, and keeps it alive while a season is running. */
+function showFlat() {
+  const canvas = document.querySelector("#flat");
+  if (!canvas) return;
+  if (!simulation.isRunning(shop.year)) return simulation.paintStill(canvas, shop.year);
+  simulation.paintYear(shop.year, canvas, painted, 0);
+  if (frame !== null) return;
+  let before = null;
+  const next = (now) => {
+    const picture = page === "shop" && shop.step === "year" && simulation.isRunning(shop.year) && document.querySelector("#flat");
+    if (!picture) return (frame = null);
+    frame = requestAnimationFrame(next);
+    const passed = Math.min(now - (before ?? now), 100);
+    before = now;
+    painted = now;
+    const news = isCalm() ? null : simulation.tick(shop.year, passed);
+    simulation.paintYear(shop.year, picture, isCalm() ? 4200 : now, isCalm() ? 1e6 : passed);
+    simulation.refresh(shop.year);
+    if (news) tell(news);
+  };
+  frame = requestAnimationFrame(next);
+}
+
+/** Something happens in the flat: the page is drawn again, and the player is called if needed. */
+function tell(news) {
+  if (news === "end") {
+    simulation.endSeason(shop.year);
+    sounds.lights();
+    render();
+    window.scrollTo(0, 0);
+    return document.querySelector("#verdict").focus({ preventScroll: true });
+  }
+  if (news === "ring" || news === "trouble") sounds.full();
+  else sounds.star(0, 0);
+  render();
+  document.querySelector("#notice")?.focus({ preventScroll: true });
+}
+
+Object.assign(actions, {
+  yearPick({ id }) {
+    simulation.pickItem(shop.year, id);
+    sounds.click();
+    render();
+    document.querySelector(`[data-do=yearPick][data-id="${id}"]`).focus({ preventScroll: true });
+  },
+  yearStart() {
+    simulation.startSeason(shop.year);
+    sounds.win(0);
+    render();
+    window.scrollTo(0, 0);
+    document.querySelector("[data-do=yearSkip]").focus({ preventScroll: true });
+  },
+  yearSpeed({ id }) {
+    shop.year.speed = Number(id);
+    sounds.click();
+    render();
+    document.querySelector(`[data-do=yearSpeed][data-id="${id}"]`).focus({ preventScroll: true });
+  },
+  yearSkip() {
+    shop.year.speed ||= 1;
+    tell(simulation.skip(shop.year));
+  },
+  yearAnswer({ id }) {
+    simulation.answer(shop.year, id);
+    sounds.star(0, 0);
+    render();
+    document.querySelector("[data-do=yearSkip]").focus({ preventScroll: true });
+  },
+  yearGoOn() {
+    simulation.goOn(shop.year);
+    sounds.click();
+    render();
+    document.querySelector("[data-do=yearSkip]").focus({ preventScroll: true });
+  },
+  yearNext() {
+    simulation.nextSeason(shop.year);
+    if (!shop.year.ending) {
+      sounds.click();
+      render();
+      return window.scrollTo(0, 0);
+    }
+    const ending = simulation.yearEnding(shop.year);
+    keep(() => saveYear(ending));
+    turnOnLights(ending);
+  },
+  yearAgain() {
+    shop.year = simulation.startYear();
+    sounds.click();
+    render();
+    window.scrollTo(0, 0);
+  },
+  yearShare(_, button) {
+    copy(t().year.share(simulation.yearEnding(shop.year).stars, `${addressOf(lang)}#/rental`), button);
   },
 });
 

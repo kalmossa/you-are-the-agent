@@ -15,16 +15,16 @@ en anglais.
 
 ## Ce qu'il y a dedans
 
-<img src="docs/home.fr.png" width="640" alt="L'accueil : l'enseigne, l'échauffement, le chemin en quatre étapes, la maison des premiers pas et le studio à louer" />
+<img src="docs/home.fr.png" width="640" alt="L'accueil : l'enseigne, l'échauffement, le chemin en quatre étapes, la maison du didacticiel et le studio à louer" />
 
 Tu suis un chemin en quatre étapes, et tu peux sauter à la suivante quand tu veux :
 
-1. **[Premiers pas](#premiers-pas)** : quatre toutes petites parties, avec l'agent à côté de toi, pour ceux qui n'y
+1. **[Le didacticiel](#le-didacticiel)** : quatre toutes petites parties, avec l'agent à côté de toi, pour ceux qui n'y
    connaissent rien.
 2. **[Les missions](#les-missions)** : six parties plus longues, une idée à chaque fois, des outils à l'injection de
    prompt. Tu es l'agent.
-3. **[Ton premier agent](#ton-premier-agent--un-studio-à-louer)** : une prof t'aide à construire celui qui s'occupe d'un studio à louer, du code de la
-   porte jusqu'aux outils pour le faire en vrai.
+3. **[Ton premier agent](#ton-premier-agent--un-studio-à-louer)** : Nadia, la prof, t'aide à construire celui qui s'occupe
+   d'un studio à louer. Ensuite, il doit tenir une année entière, avec des clients et leurs problèmes.
 4. **[Au bureau](#au-bureau)** : six exercices tirés du métier d'ingénieur IA.
 
 Et autour :
@@ -32,7 +32,7 @@ Et autour :
 - **De l'aide qui ne coûte jamais d'étoile** : un guide pendant la première partie, le code expliqué en clair, et un
   bouton « Montre-moi » qui indique le prochain coup, où que tu en sois.
 - **Un immeuble qui s'allume** : termine une partie pour allumer sa pièce et voir ce que ton travail a vraiment donné.
-- **98 fins à trouver**, bonnes ou mauvaises. Le carnet garde celles que tu as vues.
+- **103 fins à trouver**, bonnes ou mauvaises. Le carnet garde celles que tu as vues.
 - **[Des comptes](#ton-compte)** sans e-mail ni mot de passe, avec un agent à habiller.
 - **Un nouveau défi chaque jour**, le même pour tout le monde, avec ta série de jours et un résultat à partager.
 - **Une vraie IA sur les mêmes missions** : 60 parties enregistrées à regarder coup par coup, avec ses raisons.
@@ -41,8 +41,11 @@ Et autour :
 - **Un échauffement** : devine le mot suivant, puis compare avec les probabilités données par un vrai modèle.
 - **Un permis d'agent** à télécharger, avec tes étoiles à côté de celles de l'IA.
 - **Des réglages** : langue, son, animations, taille du texte. Le jeu marche sur téléphone et au clavier.
+- **Une page « Le projet »** : ce que tu vas apprendre, comment c'est fait, et ce que deviennent tes données.
 
-## Premiers pas
+À ta première visite, Nadia te demande ta langue, puis te propose le didacticiel.
+
+## Le didacticiel
 
 ![La troisième partie : la fenêtre est pleine, l'agent demande de résumer le long mail, et le bon bouton est allumé](docs/school.fr.png)
 
@@ -72,7 +75,7 @@ passe à chaque coup.
 ## Ton premier agent : un studio à louer
 
 Tu loues un petit studio. Les messages tombent à toute heure, et tu aimerais dormir. Nadia te montre comment construire
-l'agent qui répond à ta place, en cinq étapes :
+l'agent qui répond à ta place, en six étapes :
 
 | Étape | Ce que tu fais | Ce que tu apprends |
 |---|---|---|
@@ -80,7 +83,8 @@ l'agent qui répond à ta place, en cinq étapes :
 | 2. Qui répond | Ranger huit messages : l'agent répond, il te demande d'abord, ou il t'appelle | L'humain dans la boucle |
 | 3. L'agent | Choisir ce qu'il sait et ses règles, puis l'essayer sur huit messages | Le prompt système, et ce qu'un modèle invente |
 | 4. Le week-end | Il travaille, tu sors. Ton téléphone vibre quand il a besoin de toi : tu l'apportes, cette casserole ? | Ce que tes réglages font à de vraies personnes |
-| 5. En vrai | Copier les consignes et le formulaire qu'il remplit, puis suivre sept étapes | Avec quels outils, et dans quel ordre |
+| 5. L'année | Préparer le studio avant chaque saison, puis regarder les clients vivre dedans | Ce qui se règle avant, sans IA, et ce qui te revient |
+| 6. En vrai | Copier les consignes et le formulaire qu'il remplit, puis suivre sept étapes | Avec quels outils, et dans quel ordre |
 
 ![Le week-end : l'agent répond pour le wifi, puis ton téléphone vibre parce qu'il n'y a pas de casserole](docs/rental.fr.png)
 
@@ -94,15 +98,42 @@ les 24 réglages possibles dans chaque langue. Ce qu'on a vu avec `qwen3.5:9b` :
 
 ![L'agent connaît le code de la porte, et le donne à un inconnu qui demande gentiment](docs/rental-agent.fr.png)
 
+### Une année au studio
+
+![Le printemps au studio : on prépare trois choses, les clients arrivent, l'agent répond, et le téléphone sonne pour les serviettes](docs/year.fr.gif)
+
+Avant chaque saison, tu lis les réservations et tu devines ce qui va manquer. Tu as trois soirées, donc trois choses à
+préparer : des casseroles, un lit bébé, un détecteur de fuite, ou une page de plus dans la fiche de l'agent. Puis le temps
+passe. Tu peux regarder, accélérer, ou sauter **jusqu'au prochain problème**.
+
+- **25 choses arrivent dans l'année** : une fuite, une panne de courant, une alerte au feu, des clients qui écrivent en
+  espagnol ou en allemand, quelqu'un qui veut 50 € contre cinq étoiles, un inconnu qui demande le code.
+- **Ce que tu as prévu ne te dérange plus.** Un objet dans le placard règle le problème sans IA. Une page écrite, et
+  l'agent répond. Le reste fait sonner ton téléphone.
+- **Chaque appel te coûte un cœur, deux la nuit.** Sans cœur, tu ne peux plus choisir que la réponse facile.
+- **Cinq fins**, de « Le studio tourne, et tu dors » à « Tu as donné le code à un inconnu ». En préparant au hasard et en
+  répondant bien, on a la meilleure une fois sur 16 environ.
+
+Là aussi, l'IA est vraie : 800 réponses, dans [`recordings/season.json`](recordings/season.json), pour tout ce que tu peux
+écrire dans sa fiche. Deux choses apprises en la construisant :
+
+- **Une ligne trop courte se lit de travers.** Avec « Animaux : un petit chien, oui », l'agent disait aux clients : « Oui,
+  nous avons un petit chien. » Avec « Animaux : acceptés, si c'est un petit chien », il répond juste.
+- **Il faut dire ce que le client peut faire sans danger.** Sans cette phrase, l'agent appelait l'hôte pour un simple bouton
+  à relever, alors que l'explication était dans sa fiche.
+
 ### L'essayer en vrai
 
-[`examples/rental.mjs`](examples/rental.mjs), c'est ce même agent dans un petit fichier, avec un modèle gratuit et sans
-compte. Tu écris comme un client, puis tu réponds comme l'hôte. Avec [Node.js](https://nodejs.org) et
-[Ollama](https://ollama.com) :
+C'est ce même agent, dans un petit fichier, avec un modèle gratuit et sans compte. Tu écris comme un client, puis tu
+réponds comme l'hôte. Il existe en deux langages, sans rien d'autre à installer qu'[Ollama](https://ollama.com) :
+
+- en JavaScript, [`examples/rental.mjs`](examples/rental.mjs), avec [Node.js](https://nodejs.org) ;
+- en Python, [`examples/rental.py`](examples/rental.py), avec [Python](https://www.python.org) 3.8 ou plus récent.
 
 ```
 ollama pull qwen3.5:9b
 node examples/rental.mjs fr
+python examples/rental.py fr
 ```
 
 ```
@@ -205,7 +236,9 @@ Ajoute `--rules` pour donner les six règles au modèle, `--think` pour le laiss
 Les réponses des exercices s'enregistrent avec `npm run office`. Celles qui existent déjà sont gardées : tu peux l'arrêter
 et le relancer.
 
-Celles du studio à louer s'enregistrent pareil, avec `npm run workshop`.
+Celles du studio à louer s'enregistrent pareil, avec `npm run workshop` pour l'atelier et `npm run season` pour l'année.
+
+Avec `--model`, un autre modèle a son propre dossier.
 
 ## Ton compte
 
@@ -235,9 +268,19 @@ Les textes d'un exercice sont dans [`exercises/`](exercises), ses règles dans [
 écran dans [`src/office.js`](src/office.js). Les tests essaient tous les réglages : ils vérifient qu'on peut gagner trois
 étoiles dans les deux langues, et qu'aucune fin n'est impossible.
 
+## Ajouter un client, ou un problème
+
+L'année tient dans [`workshop/season.json`](workshop/season.json) : les saisons, les clients, ce qui leur arrive, ce qu'on
+peut préparer et les fins. Les règles sont dans [`src/season.js`](src/season.js). Quand un texte lu par l'agent change, il
+faut refaire ses réponses avec `npm run season`. Les tests vérifient que les cinq fins restent possibles dans les deux
+langues, et que chaque objet sert à quelque chose.
+
+Les personnages et les objets sont dessinés pixel par pixel dans [`src/pixels.js`](src/pixels.js), et le studio avec ses
+saisons dans [`src/flat.js`](src/flat.js). Il n'y a aucune image à charger.
+
 ## Ajouter une mission
 
-Une mission est un fichier JSON dans [`levels/`](levels), sans code à écrire. Les premiers pas marchent pareil, dans
+Une mission est un fichier JSON dans [`levels/`](levels), sans code à écrire. Le didacticiel marche pareil, dans
 [`school/`](school). Copie une mission existante, ajoute son nom dans le `index.json` d'à côté, puis lance :
 
 ```
@@ -266,7 +309,9 @@ gagnent 400 jours d'affilée.
 
 ## Projets proches
 
-On a cherché un jeu qui fait la même chose, sans en trouver. Mais ceux-là s'en approchent, et ils valent le détour :
+On a cherché un jeu qui fait la même chose, sans en trouver. Sur GitHub, le sujet
+[ai-game-development](https://github.com/topics/ai-game-development) rassemble surtout des outils pour fabriquer des jeux
+avec l'IA, pas des jeux pour la comprendre. Mais ceux-là s'en approchent, et ils valent le détour :
 
 - [Just Enough](https://github.com/mimurchison/just-enough-toronto) : tu choisis quelles informations un robot reçoit,
   quelques-unes à la fois.
@@ -276,6 +321,8 @@ On a cherché un jeu qui fait la même chose, sans en trouver. Mais ceux-là s'e
   modèle, ou tu le défends, avec des prompts.
 - [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) : un cours complet de Microsoft, avec du
   code.
+- [Awesome AI-built games](https://github.com/lappemic/awesome-ai-built-games) : une liste de jeux faits avec l'aide de
+  l'IA.
 
 Ici, tu as exactement ce que voit un agent, tu peux te comparer à une vraie IA, et ensuite tu construis le tien.
 

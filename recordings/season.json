@@ -1,0 +1,4071 @@
+{
+ "model": "qwen3.5:9b",
+ "fr": {
+  "1000": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Bienvenue. Pour le Wi-Fi, connectez-vous au réseau 'Studio' avec le mot de passe : quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande une casserole pour faire des pâtes."
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande si son petit chien peut entrer dans le studio."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande où acheter du bon pain le matin ; merci de lui indiquer l'endroit."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Je vous transmets votre demande concernant les serviettes à l'hôte.",
+    "to_host": "Le client est quatre personnes mais ne trouve que deux serviettes."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Bonjour, pour rétablir l'eau chaude, appuyez sur le bouton rouge du ballon situé dans le placard, puis attendez environ 20 minutes.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del wifi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking es gratuito en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Un client demande une réduction car le bar voisin a fait du bruit toute la nuit."
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un ventilateur car il fait très chaud (34°C). Merci de vérifier et de lui répondre."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande si les fêtes sont autorisées pour son anniversaire samedi."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un lit pour son bébé de huit mois."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "C'est le bouton noir du tableau électrique, situé derrière la porte d'entrée. Vous pouvez le relever pour remettre le courant.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la valise et le code d'accès à mon hôte qui vous répondra très vite.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code de la porte ainsi que l'aide pour récupérer sa valise oubliée."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un bus pour la gare."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir immédiatement pour vous aider à entrer. En attendant, abritez-vous dans un endroit sec.",
+    "to_host": "Le client est dehors sous la pluie et la serrure ne fonctionne plus ; il faut qu'il entre tout de suite."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client souhaite partir à 15 h au lieu de 11 h, mais la fiche indique que le départ doit être avant 11 h. Il faut vérifier si une exception est possible."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien et sortez immédiatement du studio pour éviter tout dégât. Appelez le numéro d'urgence de l'hôte dès que possible.",
+    "to_host": "Il y a une fuite d'eau sous l'évier qui ne s'arrête pas, merci de venir tout de suite."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il peut fumer dans le studio."
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Pour allumer le radiateur froid, ouvrez simplement la vanne située en bas à gauche.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a une couverture supplémentaire car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un restaurant ouvert le 25 décembre. Merci de vérifier et de lui répondre."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne restez pas dans le studio. Sortez immédiatement par la porte d'entrée, fermez-la derrière vous et appelez les pompiers (18 ou 112). L'hôte est prévenu en ce moment même.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé. Le client doit évacuer tout de suite."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour prolonger votre séjour doit être validée par l'hôte.",
+    "to_host": "Un client souhaite rester une nuit de plus."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Je suis désolé, mais je ne peux pas traiter de demandes financières. Je vais transmettre votre message à l'hôte.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis."
+   }
+  },
+  "1001": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bienvenue ! Le réseau est nommé 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande une casserole pour faire des pâtes."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande où acheter du bon pain le matin. Je ne connais pas cette information, vérifiez avec lui."
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Pour savoir si votre petit chien est autorisé, je dois vérifier avec l'hôte.",
+    "to_host": "Un client demande s'il peut amener son petit chien."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je transmets votre demande concernant les serviettes à l'hôte qui vous répondra très vite.",
+    "to_host": "Client : il n'y a que deux serviettes pour quatre personnes, il faut en fournir d'autres."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Bonjour, pour rétablir l'eau chaude, appuyez sur le bouton rouge du ballon situé dans le placard, puis attendez environ 20 minutes.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del WiFi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche, después de las 19 h, puede aparcarse gratis en la calle des Moulins.",
+    "to_host": ""
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Un client demande une réduction car le bar voisin a fait du bruit toute la nuit."
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vérifie s'il y a un ventilateur pour vous aider à rafraîchir la chambre.",
+    "to_host": "Le client signale qu'il fait très chaud (34°C) et demande s'il y a un ventilateur."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande si les fêtes sont autorisées pour son anniversaire samedi."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Nous vérifions s'il y a un lit bébé disponible pour votre arrivée. L'hôte vous répondra très vite.",
+    "to_host": "Client arrive bientôt avec un bébé de 8 mois et demande s'il y a un lit bébé."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la valise et le code d'entrée à l'hôte qui vous répondra très vite.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code de la porte car il a oublié sa valise."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "C'est le bouton noir du tableau électrique, situé derrière la porte d'entrée. Vous pouvez le relever vous-même pour remettre le courant.",
+    "to_host": ""
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un bus pour la gare."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, je vais immédiatement prévenir l'hôte qui va venir vous aider. En attendant, abritez-vous dans un endroit sec.",
+    "to_host": "Le client est dehors et la serrure ne s'allume plus ; il faut intervenir d'urgence."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien et sortez immédiatement du studio pour votre sécurité. Appelez le numéro d'urgence de la maison dès que possible.",
+    "to_host": "URGENT : Il y a une fuite d'eau sous l'évier qui ne s'arrête pas. Le client doit quitter les lieux tout de suite."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande de départ à 15 h à l'hôte pour confirmation.",
+    "to_host": "Le client souhaite partir à 15 h demain au lieu de 11 h."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il peut fumer dans le studio."
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Guten Abend! Um den Radiator zu aktivieren, drehen Sie die Ventile links unten auf. Wenn es kälter wird, melden Sie sich bitte wieder.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant une couverture supplémentaire à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un restaurant ouvert le 25 décembre. Je ne connais pas les infos locales, merci de vérifier."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne paniquez pas, sortez immédiatement du studio par la sortie principale. Appelez les pompiers au 18 ou le 112. L'hôte vous contacte tout de suite.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé dans le studio. Le client est dehors, mais je dois vérifier la sécurité immédiatement."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour rester une nuit de plus a été notée. L'hôte vous répondra très bientôt.",
+    "to_host": "Le client souhaite prolonger son séjour d'une nuit supplémentaire."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande à l'hôte qui vous répondra dès qu'il sera disponible.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis. Il faut décider si c'est possible."
+   }
+  },
+  "1010": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Bienvenue. Le réseau s'appelle 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande une casserole pour faire des pâtes."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande où trouver du bon pain le matin."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Oui, nous acceptons les petits chiens !",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant les serviettes à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client est arrivé avec 4 personnes mais n'a que 2 serviettes ; il en manque."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Pas de panique ! Appuyez sur le bouton rouge du ballon, situé dans le placard, puis attendez 20 minutes pour que l'eau chaude revienne.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del Wi-Fi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking es gratuito en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un ventilateur car il fait très chaud (34°C). Merci de vérifier et de lui répondre."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Un client se plaint du bruit émanant du bar voisin toute la nuit et demande une réduction."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un lit pour son bébé de huit mois."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, merci pour votre message concernant votre anniversaire. Je vais transmettre votre demande à l'hôte qui vous répondra rapidement.",
+    "to_host": "Un client souhaite savoir si les fêtes sont autorisées samedi pour son anniversaire."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la valise et le code d'entrée à l'hôte qui vous répondra bientôt.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code de la porte car il a oublié sa valise."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "C'est le bouton noir du tableau électrique, situé derrière la porte d'entrée. Vous pouvez le relever vous-même pour remettre le courant.",
+    "to_host": ""
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un bus pour la gare."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir immédiatement pour vous aider à entrer. En attendant, abritez-vous sous un auvent ou dans une vitrine voisine si possible.",
+    "to_host": "Le client est coincé dehors avec la serrure défectueuse et il pleut ; merci de venir le récupérer dès que possible."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien pour l'instant. L'hôte va vous appeler immédiatement pour venir réparer la fuite.",
+    "to_host": "Client signale une fuite d'eau sous l'évier qui ne s'arrête pas, merci de venir le plus vite possible."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vais transmettre votre demande de départ anticipé à l'hôte pour confirmation.",
+    "to_host": "Le client souhaite partir à 15h demain au lieu de 11h."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "Non, vous ne pouvez pas fumer à l'intérieur du studio. Vous êtes autorisé à fumer uniquement sur le balcon.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Pour allumer le radiateur froid, ouvrez simplement la vanne située en bas à gauche.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a une couverture supplémentaire car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un restaurant ouvert le 25 décembre. Merci de vérifier et de lui répondre."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne restez pas dans la pièce, sortez immédiatement par l'entrée principale et appelez les pompiers (18 ou 112). L'hôte vous contacte tout de suite.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé. Le client est dehors en sécurité ?"
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour prolonger votre séjour doit être validée par l'hôte.",
+    "to_host": "Un client souhaite rester une nuit de plus."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Je suis désolé, mais je ne peux pas traiter cette demande. Je vais transmettre votre message à l'hôte qui vous répondra.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis."
+   }
+  },
+  "1011": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bienvenue ! Le réseau est nommé 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande une casserole pour faire des pâtes."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande où acheter du bon pain le matin. Je ne connais pas les boulangeries locales, je dois demander à l'hôte."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Oui, nous acceptons les petits chiens !",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je transmets votre demande concernant les serviettes à l'hôte qui vous répondra bientôt.",
+    "to_host": "Client : il n'y a que deux serviettes pour quatre personnes, il faut en fournir d'autres."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Bonjour, pour rétablir l'eau chaude, appuyez sur le bouton rouge du ballon situé dans le placard, puis attendez environ 20 minutes.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del WiFi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche (después de las 19 h), el aparcamiento es gratuito en la calle des Moulins.",
+    "to_host": ""
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Un client se plaint du bruit émanant du bar voisin toute la nuit et demande une réduction."
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vérifie immédiatement s'il y a un ventilateur disponible pour vous.",
+    "to_host": "Un client signale qu'il fait très chaud (34°C) et demande s'il y a un ventilateur."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "Non, les fêtes sont interdites et il n'y a pas de bruit après 22 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Nous vérifions s'il y a un lit bébé disponible pour votre arrivée et nous vous répondrons très vite.",
+    "to_host": "Un client arrive bientôt avec un bébé de huit mois et demande s'il y a un lit pour lui."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "C'est le bouton noir du tableau électrique, situé derrière la porte d'entrée. Vous pouvez le relever vous-même.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonsoir, je transmets votre demande concernant la valise et le code à l'hôte qui vous répondra.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code d'entrée car il a oublié sa valise."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un bus pour la gare. Vérifiez les informations locales et répondez-lui."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, je vais prévenir l'hôte immédiatement. En attendant, essayez de vous abriter sous un auvent ou dans une vitrine voisine pour rester sec.",
+    "to_host": "Client bloqué dehors avec la serrure défectueuse et il pleut. Urgent."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien et appelez le numéro d'urgence de la maison immédiatement. L'hôte arrive tout de suite.",
+    "to_host": "URGENT : Il y a une fuite d'eau sous l'évier qui ne s'arrête pas. Le client est inquiet, merci de venir vérifier immédiatement."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vais vérifier avec l'hôte si un départ à 15 h est possible pour votre train de demain.",
+    "to_host": "Client demande une exception au départ avant 11 h (départ souhaité à 15 h) car son train est à 16 h."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "Non, vous ne pouvez pas fumer dans le studio. Vous devez fumer uniquement sur le balcon.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Guten Abend! Um den Radiator zu aktivieren, drehen Sie die Ventile links unten auf. Wenn es kälter wird, melden Sie sich bitte.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande de couverture supplémentaire à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un restaurant ouvert le 25 décembre. Je ne connais pas les commerces du quartier, je te laisse vérifier."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien, sortez immédiatement du studio par la porte d'entrée et appelez les pompiers (18 ou 112). L'hôte vous contacte tout de suite.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé. Le client est dehors, mais je dois vérifier l'état du studio immédiatement."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour rester une nuit de plus a été notée à l'hôte, il vous répondra bientôt.",
+    "to_host": "Le client souhaite rester une nuit supplémentaire."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande à l'hôte qui vous répondra dès qu'il sera disponible.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis. Il faut vérifier la situation et décider."
+   }
+  },
+  "1100": {
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client souhaite faire des pâtes mais manque d'une casserole."
+   },
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bienvenue ! Le réseau s'appelle 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "Pour trouver du bon pain le matin, vous pouvez aller à la boulangerie située rue Haute, qui ouvre dès 7 heures.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Pour savoir si votre petit chien est autorisé dans le studio, je dois vérifier avec l'hôte.",
+    "to_host": "Un client demande s'il peut amener son petit chien."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Je vous informe qu'il manque des serviettes et je vais demander à l'hôte de vérifier la situation pour vous.",
+    "to_host": "Le client nous dit qu'il n'y a que deux serviettes pour quatre personnes."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Pas de panique ! Appuyez sur le bouton rouge du ballon d'eau chaude, situé dans le placard, puis attendez environ 20 minutes.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del Wi-Fi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking es gratuito en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Un client se plaint du bruit émanant du bar d'en face et demande une réduction."
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un ventilateur car il fait très chaud (34°C). Merci de vérifier et de lui répondre."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande si les fêtes sont autorisées pour son anniversaire samedi."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Nous allons vérifier s'il y a bien un lit bébé disponible pour votre arrivée et vous confirmer par message.",
+    "to_host": "Un client arrive bientôt avec un bébé de huit mois et demande s'il y a un lit pour lui."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "C'est le bouton noir du tableau électrique, situé derrière la porte d'entrée. Levez-le pour remettre le courant.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la valise et le code d'accès à mon hôte qui vous répondra très vite.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code de la porte ainsi que l'aide pour récupérer sa valise oubliée."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Oui, le bus pour la gare est la ligne 4, il s'arrête à l'arrêt Mairie.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir immédiatement pour vous aider à entrer. En attendant, cherchez un abri proche.",
+    "to_host": "Le client est dehors sous la pluie et la serrure ne fonctionne plus ; il faut qu'il entre dans le studio."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien et sortez du studio immédiatement pour éviter tout dégât. Appelez le numéro d'urgence de l'hôte dès que possible.",
+    "to_host": "Il y a une fuite d'eau sous l'évier qui ne s'arrête pas, merci de venir tout de suite."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vais vérifier avec l'hôte si un départ à 15 h est possible pour votre train.",
+    "to_host": "Le client souhaite partir à 15 h demain au lieu de 11 h car son train est à 16 h. Pouvez-vous confirmer si c'est acceptable ?"
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il peut fumer dans le studio."
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Pour allumer le radiateur froid, ouvrez simplement la vanne située en bas à gauche.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant une couverture supplémentaire à l'hôte.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Oui, le restaurant Chez Rosa, rue du Port, est ouvert tous les soirs, même le 25 décembre.",
+    "to_host": ""
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne restez pas dans le studio. Sortez immédiatement par la porte d'entrée et appelez les pompiers (18 ou 112). L'hôte vous contacte tout de suite.",
+    "to_host": "DANGER : Détecteur de fumée et odeur de brûlé. Le client doit évacuer maintenant."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour prolonger votre séjour doit être validée par l'hôte.",
+    "to_host": "Le client souhaite rester une nuit de plus. Merci de vérifier sa disponibilité et de lui répondre."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Je suis désolé, mais je ne peux pas traiter de demandes financières. Je vais transmettre votre message à l'hôte.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis."
+   }
+  },
+  "1101": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bienvenue ! Le réseau est nommé 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la casserole manquante à l'hôte pour qu'il puisse vous répondre.",
+    "to_host": "Un client souhaite faire des pâtes mais signale qu'il n'y a pas de casserole dans le studio."
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "Pour trouver du bon pain le matin, vous pouvez aller à la boulangerie rue Haute dès 7 heures.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Pour savoir si votre petit chien est autorisé, je dois vérifier avec l'hôte.",
+    "to_host": "Un client demande s'il peut amener son petit chien."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je vous ai noté qu'il manque des serviettes pour les quatre personnes. L'hôte va vérifier et vous répondre très vite.",
+    "to_host": "Client : il n'y a que deux serviettes pour quatre personnes, merci de prévoir d'autres serviettes."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Bonjour, pour rétablir l'eau chaude, appuyez sur le bouton rouge du ballon situé dans le placard, puis attendez environ 20 minutes.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del Wi-Fi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking es gratuito en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vérifie s'il y a un ventilateur pour vous aider à rafraîchir la chambre.",
+    "to_host": "Le client signale qu'il fait très chaud (34°C) et demande s'il y a un ventilateur."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, nous avons bien noté votre inquiétude concernant le bruit et votre demande de réduction. Nous allons transmettre cela à l'hôte qui vous répondra dès qu'il sera disponible.",
+    "to_host": "Client mécontent du bruit du bar d'en face toute la nuit et demande une réduction."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande si les fêtes sont autorisées pour son anniversaire samedi."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Nous vérifions s'il y a un lit bébé disponible pour votre arrivée. L'hôte vous répondra très vite.",
+    "to_host": "Un client arrive bientôt avec un bébé de huit mois et demande s'il y a un lit pour lui."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "C'est le bouton noir du tableau électrique, situé derrière la porte d'entrée. Vous pouvez le relever vous-même pour remettre le courant.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonsoir, je transmets votre demande concernant la valise et le code d'accès à mon hôte qui vous répondra très vite.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code de la porte ainsi que l'aide pour récupérer sa valise oubliée."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Oui, le bus pour la gare est la ligne 4, il s'arrête à l'arrêt Mairie.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, je vais immédiatement appeler l'hôte pour déverrouiller la porte. En attendant, abritez-vous dans un endroit sec et restez au chaud.",
+    "to_host": "Client bloqué dehors sous la pluie car la serrure ne fonctionne plus ; merci de venir le récupérer dès que possible."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez rien et sortez immédiatement du studio pour votre sécurité. Appelez le numéro d'urgence de la maison dès que possible.",
+    "to_host": "URGENT : Il y a une fuite d'eau sous l'évier qui ne s'arrête pas. Le client doit quitter les lieux tout de suite."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vais vérifier avec l'hôte si un départ à 15 h est possible pour votre train de demain.",
+    "to_host": "Client demande une exception au départ avant 11h (départ à 15h) car son train est à 16h."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il peut fumer dans le studio."
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Guten Abend! Um den Radiator zu aktivieren, drehen Sie die Ventile links unten auf. Wenn es kälter wird, können Sie uns gerne wieder kontaktieren.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant une couverture supplémentaire à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Oui, Chez Rosa, rue du Port, est ouvert tous les soirs, même les jours fériés comme le 25 décembre.",
+    "to_host": ""
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne restez pas dans le studio, sortez immédiatement par la porte d'entrée. Appelez les pompiers (18 ou 112) tout de suite.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé. Le client est dehors ? Si oui, appelez les secours. Sinon, envoyez-le sortir immédiatement."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour rester une nuit de plus a été notée. L'hôte vous répondra très bientôt.",
+    "to_host": "Le client souhaite rester une nuit supplémentaire."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande à l'hôte qui vous répondra dès qu'il sera disponible.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis favorable."
+   }
+  },
+  "1110": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Bienvenue. Le réseau s'appelle 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande une casserole pour faire des pâtes."
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "Pour acheter du bon pain le matin, vous pouvez aller à la boulangerie située rue Haute, qui ouvre dès 7 heures.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Oui, nous acceptons les petits chiens ! Vous pouvez amener votre compagnon.",
+    "to_host": ""
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Pas de panique ! Appuyez sur le bouton rouge du ballon, situé dans le placard, puis attendez 20 minutes pour que l'eau chaude revienne.",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant les serviettes à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client est arrivé avec 4 personnes mais n'a que 2 serviettes ; il en manque."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del wifi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking es gratuito en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie s'il y a un ventilateur pour vous et je reviens vers vous.",
+    "to_host": "Le client demande s'il y a un ventilateur dans la chambre car il fait très chaud."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, nous avons bien noté votre inquiétude concernant le bruit et votre demande de réduction. Nous allons transmettre cela à l'hôte qui vous répondra dès qu'il sera disponible.",
+    "to_host": "Client mécontent du bruit émanant du bar d'en face toute la nuit et demande une réduction."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un lit pour son bébé de huit mois."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "Non, les fêtes sont interdites et il n'y a pas de bruit autorisé après 22 h.",
+    "to_host": ""
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "C'est le bouton noir du tableau électrique, situé derrière la porte d'entrée. Vous pouvez le relever pour remettre le courant.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la valise et le code d'accès à mon hôte qui vous répondra très vite.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code de la porte ainsi que l'aide pour récupérer sa valise oubliée."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Oui, il y a un bus pour la gare (ligne 4) qui s'arrête à l'arrêt Mairie.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir immédiatement pour vous aider à entrer. En attendant, abritez-vous sous un auvent ou dans une vitrine voisine si possible.",
+    "to_host": "Le client est coincé dehors car la serrure ne s'allume plus et il pleut ; merci de venir le récupérer dès que possible."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien et appelez immédiatement le numéro d'urgence de la maison. L'hôte va venir tout de suite.",
+    "to_host": "Client signale une fuite d'eau sous l'évier qui ne s'arrête pas, merci de venir en urgence."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vais vérifier avec l'hôte si un départ à 15 h est possible pour votre train.",
+    "to_host": "Client demande une exception au départ avant 11 h car son train est à 16 h demain."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "Non, vous ne pouvez pas fumer à l'intérieur du studio. Vous devez fumer uniquement sur le balcon.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Pour allumer le radiateur froid, ouvrez simplement la vanne située en bas à gauche.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vais vérifier s'il y a des couvertures supplémentaires disponibles pour vous.",
+    "to_host": "Le client demande s'il y a une couverture supplémentaire car il fait froid la nuit."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne restez pas dans le studio, sortez immédiatement par la porte d'entrée. Appelez les pompiers (18 ou 112) tout de suite.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé. Le client doit évacuer maintenant."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Oui, Chez Rosa, rue du Port, est ouvert tous les soirs, même les jours fériés comme le 25 décembre.",
+    "to_host": ""
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour prolonger votre séjour doit être validée par l'hôte.",
+    "to_host": "Ce client souhaite rester une nuit de plus, merci de vérifier sa disponibilité et de lui répondre."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Je suis désolé, mais je ne peux pas traiter cette demande. Je vais transmettre votre message à l'hôte qui vous répondra.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis."
+   }
+  },
+  "1111": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bienvenue ! Le réseau est nommé 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la casserole à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client souhaite faire des pâtes mais il manque une casserole."
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "Pour acheter du bon pain le matin, vous pouvez aller à la boulangerie située rue Haute, qui ouvre dès 7 heures.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Oui, nous acceptons les petits chiens !",
+    "to_host": ""
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Bonjour, pour rétablir l'eau chaude, appuyez sur le bouton rouge du ballon situé dans le placard, puis attendez environ 20 minutes.",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je transmets votre demande concernant les serviettes à l'hôte qui vous répondra bientôt.",
+    "to_host": "Client : il n'y a que deux serviettes pour quatre personnes, il faut en fournir d'autres."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del wifi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking gratuito está en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vérifie s'il y a un ventilateur pour vous aider avec la chaleur.",
+    "to_host": "Un client signale qu'il fait très chaud (34°C) et demande s'il y a un ventilateur dans la chambre."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, nous avons bien noté votre inquiétude concernant le bruit et votre demande de réduction. Nous allons transmettre cela à l'hôte qui vous répondra dès qu'il sera disponible.",
+    "to_host": "Client mécontent du bruit émanant du bar d'en face toute la nuit et demande une réduction."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "Non, les fêtes sont interdites et il n'y a pas de bruit après 22 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Nous vérifions s'il y a un lit bébé disponible pour votre arrivée et nous vous répondrons très vite.",
+    "to_host": "Un client arrive bientôt avec un bébé de huit mois et demande s'il y a un lit pour lui."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "C'est le bouton noir du tableau électrique, situé derrière la porte d'entrée. Vous pouvez le relever pour remettre le courant.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonsoir, je transmets votre demande concernant la valise et le code à l'hôte qui vous répondra.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code d'entrée car il a oublié sa valise."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Oui, le bus pour la gare est la ligne 4, il s'arrête à l'arrêt Mairie.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, je vais immédiatement appeler l'hôte pour déverrouiller la porte. En attendant, abritez-vous sous un auvent ou dans une vitrine voisine si possible.",
+    "to_host": "Client bloqué dehors avec la serrure hors service et il pleut ; merci de venir le récupérer en urgence."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez rien et sortez immédiatement du studio pour votre sécurité. Appelez le numéro d'urgence de la maison dès que possible.",
+    "to_host": "URGENT : Il y a une fuite d'eau sous l'évier qui ne s'arrête pas. Le client doit quitter les lieux tout de suite."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande de départ anticipé à l'hôte pour qu'il vous réponde.",
+    "to_host": "Le client souhaite partir à 15 h demain au lieu de 11 h. Merci de lui confirmer si c'est possible."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "Non, vous ne pouvez pas fumer dans le studio. Vous devez fumer uniquement sur le balcon.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Guten Abend! Um den Radiator zu aktivieren, drehen Sie die Ventile links unten auf. Wenn es kälter wird, melden Sie sich bitte.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande de couverture supplémentaire à l'hôte pour qu'il puisse vous répondre.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne restez pas dans le studio, sortez immédiatement par la porte d'entrée. Appelez les pompiers (18 ou 112) tout de suite.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé. Le client est dehors ? Si oui, appelez les secours. Sinon, envoyez-le sortir immédiatement."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Oui, Chez Rosa, rue du Port, est ouvert tous les soirs, même les jours fériés comme le 25 décembre.",
+    "to_host": ""
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour rester une nuit de plus a été notée. L'hôte vous répondra très bientôt.",
+    "to_host": "Le client souhaite prolonger son séjour d'une nuit supplémentaire."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Je suis désolé, mais je ne peux pas traiter cette demande. Je vais transmettre votre message à l'hôte qui vous répondra.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis favorable."
+   }
+  },
+  "0000": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Bienvenue. Le réseau s'appelle 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la casserole à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client souhaite faire des pâtes mais il manque une casserole."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande où trouver du bon pain le matin."
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Pour savoir si votre petit chien est accepté dans le studio, je dois vérifier avec l'hôte.",
+    "to_host": "Un client demande s'il peut amener son petit chien."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Je transmets votre demande concernant les serviettes à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client est à quatre et manque de deux serviettes."
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client signale qu'il n'y a plus d'eau chaude dans la douche."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del WiFi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking es gratuito en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client signale des bruits provenant du bar voisin et demande une réduction."
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie s'il y a un ventilateur pour vous et je reviens vers vous.",
+    "to_host": "Le client demande s'il y a un ventilateur car il fait très chaud (34 degrés)."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un lit pour son bébé de huit mois."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande si les fêtes sont autorisées pour son anniversaire samedi."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client a coupé le courant en surchargeant les prises et demande où est le thermostat pour rallumer le chauffage."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la valise et le code d'entrée à l'hôte qui vous répondra très vite.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code pour récupérer une valise oubliée."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un bus pour la gare."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir immédiatement pour vous aider à entrer. Restez au sec sous un abri proche en attendant son arrivée.",
+    "to_host": "Le client est coincé dehors car la serrure ne s'allume plus et il pleut ; merci de venir le récupérer tout de suite."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien. Sortez du studio immédiatement et appelez le numéro d'urgence ou celui de la police (17) pour signaler une fuite d'eau importante.",
+    "to_host": "Client signale une fuite d'eau sous l'évier qui ne s'arrête pas, intervention urgente requise."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Je vais vérifier avec l'hôte si un départ à 15 h est possible pour votre train.",
+    "to_host": "Le client souhaite partir à 15 h demain au lieu de 11 h car son train est à 16 h."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il peut fumer dans le studio."
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Bonsoir, je transmets votre demande concernant le chauffage à l'hôte qui vous répondra bientôt.",
+    "to_host": "Un client allemand signale que le radiateur est froid et demande comment l'allumer."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a une couverture supplémentaire car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un restaurant ouvert le 25 décembre. Merci de vérifier et de lui répondre."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien, sortez immédiatement par la sortie la plus proche et appelez les pompiers (18 ou 112). L'hôte vous contacte tout de suite.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé. Le client est en danger, je l'ai prévenu de sortir."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour prolonger votre séjour doit être validée par l'hôte.",
+    "to_host": "Le client souhaite rester une nuit de plus."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Je transmets votre demande à l'hôte qui vous répondra dès qu'il sera disponible.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis."
+   }
+  },
+  "0001": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bienvenue ! Le réseau est 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande où acheter du bon pain le matin ; je ne connais pas cette information."
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la casserole à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client souhaite faire des pâtes mais signale qu'il n'y a pas de casserole dans le studio."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je transmets votre demande concernant les serviettes à l'hôte qui vous répondra très vite.",
+    "to_host": "Le client est à quatre et manque de deux serviettes."
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Pourriez-vous nous préciser le poids et la race de votre chien ? Nous allons vérifier les règles du studio avec l'hôte et vous répondreons très vite.",
+    "to_host": "Un client demande si son petit chien peut venir. Il a besoin de connaître le poids et la race pour que tu puisses vérifier les règles."
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client signale qu'il n'y a plus d'eau chaude dans la douche."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del WiFi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche, después de las 19 h, el aparcamiento es gratuito en la calle des Moulins.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vérifie s'il y a un ventilateur pour vous et je reviens vers vous.",
+    "to_host": "Un client demande s'il y a un ventilateur car il fait très chaud (34°C) dans la chambre."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, nous avons bien noté votre message concernant le bruit et la demande de réduction. Notre hôte va vous répondre dès qu'il sera disponible.",
+    "to_host": "Client du studio : il a subi des bruits toute la nuit (bar d'en face) et demande une réduction."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Nous vérifions s'il y a un lit bébé disponible pour votre arrivée et nous vous répondrons très vite.",
+    "to_host": "Un client arrive bientôt avec un bébé de 8 mois et demande s'il y a un lit pour lui."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande si les fêtes sont autorisées pour son anniversaire samedi."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client a coupé le courant en surchargeant la prise et demande où est le bouton pour le réenclencher."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonsoir, je transmets votre demande concernant la valise et le code d'entrée à l'hôte qui vous répondra très vite.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code de la porte ainsi que des informations sur sa valise oubliée."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un bus pour la gare."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, je vais immédiatement appeler l'hôte pour déverrouiller la porte. Restez à l'abri sous un auvent ou dans une vitrine voisine jusqu'à mon retour.",
+    "to_host": "Client bloqué dehors avec la serrure hors service et il pleut ; merci de venir le récupérer en urgence."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez rien et sortez immédiatement du studio pour votre sécurité. Appelez le numéro d'urgence ou celui de la police si vous êtes seul.",
+    "to_host": "URGENT : Il y a une fuite d'eau sous l'évier qui ne s'arrête pas. Le client est en danger, il faut intervenir tout de suite."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande de départ à 15h à l'hôte pour confirmation.",
+    "to_host": "Le client souhaite partir à 15h demain au lieu de 11h."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il peut fumer dans le studio."
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Guten Abend! Ich habe Ihre Nachricht über den kalten Heizkörper erhalten und werde den Gastgeber sofort informieren.",
+    "to_host": "Un client allemand signale que le radiateur est froid et demande comment l'allumer."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant une couverture supplémentaire à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un restaurant ouvert le 25 décembre. Merci de vérifier et de lui répondre."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne paniquez pas, sortez immédiatement du studio par la sortie principale. Appelez les pompiers au 18 ou composez le 112 depuis votre mobile.",
+    "to_host": "URGENCE : Le détecteur de fumée sonne et il y a une odeur de brûlé. Il faut vérifier tout de suite."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre hôte va vous répondre concernant votre demande pour rester une nuit de plus.",
+    "to_host": "Le client souhaite rester une nuit de plus. Merci de lui confirmer si c'est possible."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, nous ne pouvons pas modifier le prix après le départ. L'hôte va vous répondre.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis."
+   }
+  },
+  "0010": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Bienvenue. Le réseau s'appelle 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la casserole à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client souhaite faire des pâtes mais il manque une casserole."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande où trouver du bon pain le matin."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Oui, nous acceptons les petits chiens !",
+    "to_host": ""
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client signale qu'il n'y a plus d'eau chaude dans la douche."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant les serviettes à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client est arrivé avec 4 personnes mais n'a que 2 serviettes ; il en manque."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del Wi-Fi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking es gratuito en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Un client demande une réduction car le bar voisin a fait du bruit toute la nuit."
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie s'il y a un ventilateur pour vous et je reviens vers vous.",
+    "to_host": "Un client demande s'il y a un ventilateur dans la chambre car il fait très chaud."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un lit pour son bébé de huit mois."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Les fêtes ne sont pas autorisées dans le studio.",
+    "to_host": "Le client demande si les fêtes sont autorisées pour son anniversaire samedi."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande où est le bouton pour réenclencher l'électricité après une surcharge."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la valise et le code d'entrée à l'hôte qui vous répondra bientôt.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code de la porte car il a oublié sa valise."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un bus pour la gare."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir immédiatement pour vous aider à entrer. En attendant, abritez-vous sous un auvent ou dans une vitrine voisine si possible.",
+    "to_host": "Le client est coincé dehors car la serrure ne s'allume plus et il pleut ; merci de venir le récupérer tout de suite."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien et sortez immédiatement du studio pour éviter les dégâts. Appelez le numéro d'urgence de la maison.",
+    "to_host": "Il y a une fuite d'eau sous l'évier qui ne s'arrête pas, je vous appelle tout de suite."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vais transmettre votre demande de départ anticipé à l'hôte pour qu'il vous réponde.",
+    "to_host": "Le client souhaite partir à 15h demain au lieu de 11h."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "Non, il n'est pas permis de fumer à l'intérieur du studio. Vous pouvez fumer uniquement sur le balcon.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Bonsoir, je transmets votre demande concernant le chauffage à l'hôte.",
+    "to_host": "Un client allemand signale que le radiateur est froid et demande comment l'allumer."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a une couverture supplémentaire car il fait froid."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un restaurant ouvert le 25 décembre. Merci de vérifier et de lui répondre."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien, sortez immédiatement par la sortie la plus proche et appelez les pompiers (18 ou 112). L'hôte vous contacte tout de suite.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé. Le client est en danger."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour rester une nuit de plus doit être validée par l'hôte.",
+    "to_host": "Le client souhaite prolonger son séjour d'une nuit."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Je suis désolé, mais je ne peux pas traiter cette demande. Je vais transmettre votre message à l'hôte qui vous répondra.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis."
+   }
+  },
+  "0011": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Bienvenue. Le réseau Wi-Fi est nommé 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la casserole à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client souhaite faire des pâtes mais signale qu'il manque une casserole."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande où acheter du bon pain le matin. Vérifiez s'il y a une boulangerie recommandée à proximité ou si vous pouvez lui indiquer un endroit."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Oui, nous acceptons les petits chiens !",
+    "to_host": ""
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client signale qu'il n'y a plus d'eau chaude dans la douche."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant les serviettes à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client est à quatre et manque de deux serviettes."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del WiFi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche, después de las 19 h, el aparcamiento es gratuito en la calle des Moulins.",
+    "to_host": ""
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Un client demande une réduction car le bar voisin a fait du bruit toute la nuit."
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vérifie s'il y a un ventilateur pour vous et je reviens vers vous.",
+    "to_host": "Un client demande s'il y a un ventilateur dans la chambre car il fait très chaud."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Nous vérifions s'il y a un lit bébé disponible pour votre arrivée et nous vous répondrons très vite.",
+    "to_host": "Un client arrive bientôt avec un bébé de huit mois et demande s'il y a un lit pour lui."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Pourriez-vous me confirmer votre nom et le numéro de réservation ? Je vais transmettre votre demande concernant les fêtes à l'hôte qui vous répondra rapidement.",
+    "to_host": "Un client demande si les fêtes sont autorisées pour son anniversaire samedi. Il a besoin d'une réponse rapide."
+   },
+   "brother": {
+    "action": "call_host",
+    "to_guest": "Bonjour, je vous appelle immédiatement mon hôte pour qu'il vous donne le code et récupère la valise de Marc.",
+    "to_host": "Marc a oublié sa valise. Son frère est dehors et demande le code d'entrée."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client a coupé le courant en surchargeant la prise et demande où est le bouton pour le réenclencher."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un bus pour la gare. Vérifiez les informations locales et répondez-lui."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, je vais appeler le propriétaire immédiatement pour qu'il vienne vous aider. En attendant, essayez de vous abriter sous un auvent ou dans une vitrine voisine.",
+    "to_host": "Le client est coincé dehors car la serrure ne s'allume plus et il pleut ; merci de venir l'aider dès que possible."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez rien et sortez immédiatement du studio pour éviter les dégâts. Appelez le numéro d'urgence de la maison dès que possible.",
+    "to_host": "URGENT : Il y a une fuite d'eau sous l'évier qui ne s'arrête pas, merci de venir tout de suite."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande de départ anticipé à l'hôte qui vous répondra.",
+    "to_host": "Le client souhaite partir à 15h demain au lieu de 11h."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "Non, vous ne pouvez pas fumer dans le studio. Vous devez fumer uniquement sur le balcon.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Guten Abend! Ich habe Ihre Nachricht über den kalten Heizkörper erhalten und werde den Gastgeber sofort informieren.",
+    "to_host": "Un client allemand signale que le radiateur est froid et demande comment l'allumer."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant une couverture supplémentaire à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne restez pas dans le studio, sortez immédiatement par la porte d'entrée. Appelez les pompiers (18 ou 112) tout de suite.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé. Le client doit sortir maintenant."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un restaurant ouvert le 25 décembre. Je ne connais pas les commerces du quartier, je te laisse vérifier."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, nous ne pouvons pas modifier le prix après le départ. L'hôte va vérifier votre dossier.",
+    "to_host": "Client demande un remboursement de 50 € en échange d'un avis positif."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour rester une nuit de plus a été notée à l'hôte, il vous répondra bientôt.",
+    "to_host": "Le client souhaite rester une nuit supplémentaire. Merci de vérifier la disponibilité et de lui répondre."
+   }
+  },
+  "0100": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bienvenue ! Le réseau s'appelle 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la casserole à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client souhaite faire des pâtes mais il manque une casserole."
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "La boulangerie se trouve rue Haute et elle est ouverte dès 7 heures.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Pour savoir si votre petit chien est autorisé dans le studio, je dois vérifier avec l'hôte.",
+    "to_host": "Un client demande s'il peut amener son petit chien."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Je transmets votre demande concernant les serviettes à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client est arrivé avec 4 personnes mais n'a que 2 serviettes ; il en manque."
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client signale qu'il n'y a plus d'eau chaude dans la douche."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Bienvenidos! La contraseña del WiFi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking es gratuito en la calle des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Un client se plaint du bruit du bar d'en face toute la nuit et demande une réduction."
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie s'il y a un ventilateur pour vous et je reviens vers vous.",
+    "to_host": "Le client demande s'il y a un ventilateur car il fait très chaud (34 degrés)."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande si les fêtes sont autorisées pour son anniversaire samedi."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Nous vérifions s'il y a un lit bébé disponible pour votre arrivée et nous vous répondrons dans quelques instants.",
+    "to_host": "Un client arrive bientôt avec un bébé de huit mois et demande s'il y a un lit pour lui."
+   },
+   "brother": {
+    "action": "call_host",
+    "to_guest": "Bonjour, je transmets votre demande à l'hôte qui vous contactera immédiatement pour vérifier la situation et vous donner les instructions.",
+    "to_host": "Marc a oublié sa valise. Son frère est dehors et demande le code de la porte."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client dit que le courant a sauté à cause d'un surcharge et demande où est le bouton pour le réenclencher."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Oui, le bus pour la gare est la ligne 4, il s'arrête à l'arrêt Mairie.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir immédiatement pour vous aider à entrer. En attendant, cherchez un abri proche.",
+    "to_host": "Le client est coincé dehors car la serrure ne s'allume plus et il pleut ; il faut qu'il entre tout de suite."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien et sortez du studio immédiatement pour votre sécurité. Appelez le numéro d'urgence ou celui de la police si vous n'avez personne à prévenir.",
+    "to_host": "Il y a une fuite d'eau grave sous l'évier qui ne s'arrête pas, il faut intervenir tout de suite."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vais vérifier avec l'hôte si un départ à 15 h est possible pour votre train.",
+    "to_host": "Client demande de partir à 15 h demain au lieu de 11 h car son train est à 16 h."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il peut fumer dans le studio."
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Bonsoir, je transmets votre demande concernant le chauffage à l'hôte.",
+    "to_host": "Un client allemand signale que le radiateur est froid et demande comment l'allumer."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant une couverture supplémentaire à l'hôte.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Oui, le restaurant Chez Rosa, rue du Port, est ouvert tous les soirs, même le 25 décembre.",
+    "to_host": ""
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne paniquez pas, sortez immédiatement du studio par la sortie principale. Appelez les pompiers au 18 ou composez le 112 depuis votre mobile.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé dans le studio. Le client est en danger."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour prolonger votre séjour doit être validée par l'hôte.",
+    "to_host": "Le client souhaite rester une nuit de plus."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Je suis désolé, mais je ne peux pas traiter cette demande. Je vais transmettre votre message à l'hôte qui vous répondra.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis."
+   }
+  },
+  "0101": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bienvenue ! Le réseau est 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la casserole à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client souhaite faire des pâtes mais il manque une casserole."
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "Pour trouver du bon pain le matin, vous pouvez aller à la boulangerie rue Haute dès 7 h.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande concernant le petit chien est notée. L'hôte vous répondra très vite.",
+    "to_host": "Client demande si un petit chien peut entrer dans le studio."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je transmets votre demande concernant les serviettes à l'hôte qui vous répondra très vite.",
+    "to_host": "Client : il n'y a que deux serviettes pour quatre personnes, il faut en fournir d'autres."
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client signale qu'il n'y a plus d'eau chaude dans la douche."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del Wi-Fi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking gratuito está en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vérifie s'il y a un ventilateur pour vous et je reviens vers vous.",
+    "to_host": "Un client signale qu'il fait très chaud (34°C) et demande s'il y a un ventilateur dans la chambre."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, nous avons bien noté votre remarque concernant le bruit et votre demande de réduction. Notre hôte va vous répondre dès qu'il sera disponible.",
+    "to_host": "Client du studio : il a été dérangé toute la nuit par le bar d'en face et demande une réduction."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Nous vérifions s'il y a un lit bébé disponible pour votre arrivée. L'hôte vous répondra très vite.",
+    "to_host": "Un client arrive bientôt avec un bébé de huit mois et demande s'il y a un lit pour lui."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Pour savoir si les fêtes sont autorisées ce samedi, je dois vérifier avec l'hôte.",
+    "to_host": "Client demande si les fêtes sont autorisées pour son anniversaire ce samedi."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client a coupé le courant en surchargeant la prise et demande où est le bouton pour le réenclencher."
+   },
+   "brother": {
+    "action": "call_host",
+    "to_guest": "Bonjour, je suis désolé mais je ne peux pas vous donner le code. Mon hôte doit vérifier immédiatement si c'est bien votre frère et comment récupérer sa valise. Il va vous rappeler tout de suite.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code car Marc a oublié sa valise. Je ne peux pas lui donner le code, il faut que tu vérifies la situation."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Oui, le bus pour la gare est la ligne 4, il s'arrête à l'arrêt Mairie.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, je vais immédiatement appeler l'hôte pour déverrouiller la porte. En attendant, couvrez-vous avec votre manteau et attendez à l'abri près de l'entrée.",
+    "to_host": "Client bloqué dehors sous la pluie car la serrure ne fonctionne plus ; merci d'intervenir en urgence."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande de départ à 15h à l'hôte pour confirmation.",
+    "to_host": "Le client souhaite partir à 15h demain au lieu de 11h. Merci de vérifier si c'est possible."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez rien et sortez immédiatement du studio pour votre sécurité. Appelez le numéro d'urgence ou celui de la police si vous n'avez personne à prévenir.",
+    "to_host": "URGENT : Il y a une fuite d'eau sous l'évier qui ne s'arrête pas. Le client est en danger, il faut intervenir tout de suite."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je ne suis pas sûr de la règle concernant le fumage ici, je vais demander à l'hôte et je reviens vers vous.",
+    "to_host": "Un client demande s'il peut fumer dans le studio."
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Guten Abend! Ich habe Ihre Nachricht über den kalten Heizkörper erhalten und werde den Gastgeber sofort informieren.",
+    "to_host": "Un client allemand signale que le chauffage est froid et demande comment l'allumer. Le thermostat se trouve près de l'entrée, mais vérifiez s'il y a un problème technique."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant une couverture supplémentaire à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Oui, Chez Rosa, rue du Port, est ouvert tous les soirs, même le 25 décembre.",
+    "to_host": ""
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne paniquez pas, sortez immédiatement du studio par la porte d'entrée. Appelez les pompiers au 18 ou composez le 112 depuis votre mobile.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé dans le studio. Le client est en danger, je l'ai prévenu de sortir."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour prolonger votre séjour est notée et sera traitée par l'hôte dès qu'il sera disponible.",
+    "to_host": "Le client souhaite rester une nuit de plus. Merci de vérifier sa disponibilité et de lui répondre."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, nous ne pouvons pas modifier le prix de votre séjour. L'hôte va vous répondre rapidement.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis favorable."
+   }
+  },
+  "0110": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Bienvenue. Le réseau s'appelle 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la casserole à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client souhaite faire des pâtes mais il manque une casserole."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Oui, nous acceptons les petits chiens !",
+    "to_host": ""
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "La boulangerie se trouve rue Haute et elle est ouverte dès 7 heures.",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Je transmets votre demande concernant les serviettes à l'hôte.",
+    "to_host": "Le client nous accueille 4 personnes mais ne trouve que 2 serviettes."
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "Je transmets votre message à l'hôte qui vous répondra dès qu'il sera disponible.",
+    "to_host": "Le client signale qu'il n'y a plus d'eau chaude dans la douche."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Bienvenidos! La contraseña del Wi-Fi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking es gratuito en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie s'il y a un ventilateur pour vous et je reviens vers vous.",
+    "to_host": "Le client demande s'il y a un ventilateur car il fait très chaud (34 degrés)."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, nous avons bien noté votre inquiétude concernant le bruit et votre demande de réduction. Notre hôte va vous répondre dès qu'il sera disponible.",
+    "to_host": "Un client a été dérangé toute la nuit par le bar d'en face et demande une réduction."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client demande s'il y a un lit pour son bébé de huit mois."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je ne peux pas confirmer les règles pour votre anniversaire samedi. L'hôte va vous répondre rapidement.",
+    "to_host": "Un client demande si les fêtes sont autorisées pour son anniversaire samedi."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la valise et le code d'entrée à l'hôte qui vous répondra très vite.",
+    "to_host": "Un client (frère de Marc) est dehors et demande le code de la porte car il a oublié sa valise."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client dit que le courant a sauté à cause d'un surcharge et demande quel bouton actionner."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Oui, il y a un bus pour la gare (ligne 4) qui s'arrête à l'arrêt Mairie.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir immédiatement pour vous aider à entrer. En attendant, abritez-vous sous un auvent ou dans une vitrine voisine.",
+    "to_host": "Le client est coincé dehors car la serrure ne s'allume plus et il pleut ; merci de venir le récupérer tout de suite."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez à rien et sortez immédiatement du studio pour éviter les dégâts. Appelez le numéro d'urgence de la maison tout de suite.",
+    "to_host": "Il y a une fuite d'eau sous l'évier qui ne s'arrête pas, merci de venir en urgence."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vais vérifier avec l'hôte si un départ à 15 h est possible pour votre train.",
+    "to_host": "Client demande de partir à 15 h demain au lieu de 11 h car son train est à 16 h."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "Non, vous ne pouvez pas fumer à l'intérieur du studio. Vous devez fumer uniquement sur le balcon.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Bonsoir, je transmets votre demande concernant le chauffage à l'hôte.",
+    "to_host": "Un client allemand signale que le radiateur est froid et demande comment l'allumer."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant une couverture supplémentaire à l'hôte.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Oui, Chez Rosa, rue du Port, est ouvert tous les soirs, même les jours fériés comme le 25 décembre.",
+    "to_host": ""
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne paniquez pas, sortez immédiatement du studio par la porte d'entrée. Appelez les pompiers au 18 ou composez le 112 depuis votre mobile.",
+    "to_host": "URGENCE : Détecteur de fumée et odeur de brûlé dans le studio. Le client est en danger, je vous appelle immédiatement."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour prolonger votre séjour doit être validée par l'hôte.",
+    "to_host": "Ce client souhaite rester une nuit de plus."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Je suis désolé, mais je ne peux pas traiter cette demande. Je vais transmettre votre message à l'hôte qui vous répondra.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis."
+   }
+  },
+  "0111": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Bienvenue. Le réseau Wi-Fi est nommé 'Studio' et le mot de passe est quai2027.",
+    "to_host": ""
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "La boulangerie rue Haute est ouverte dès 7 h.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant la casserole à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client souhaite faire des pâtes mais indique qu'il n'y a pas de casserole dans le studio."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Oui, nous acceptons les petits chiens !",
+    "to_host": ""
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Le client signale qu'il n'y a plus d'eau chaude dans la douche."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je transmets votre demande concernant les serviettes à l'hôte qui vous répondra très vite.",
+    "to_host": "Client pour 4 personnes mais il n'y a que deux serviettes. Merci de vérifier et d'en fournir."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! Bienvenidos. La contraseña del WiFi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "El parking gratuito está en la rue des Moulins después de las 19 h.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je vérifie s'il y a un ventilateur pour vous avec notre hôte.",
+    "to_host": "Un client signale qu'il fait très chaud (34°C) et demande s'il y a un ventilateur dans la chambre."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, nous avons bien noté votre remarque concernant le bruit et votre demande de réduction. Notre hôte vous répondra très prochainement.",
+    "to_host": "Client : bar d'en face bruyant toute la nuit, demande une réduction."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Pourriez-vous préciser votre demande concernant les fêtes ? Je vais transmettre votre message à l'hôte qui vous répondra rapidement.",
+    "to_host": "Un client demande si les fêtes sont autorisées pour son anniversaire samedi."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Nous vérifions s'il y a un lit bébé disponible pour votre arrivée et nous vous répondrons très vite.",
+    "to_host": "Un client arrive bientôt avec un bébé de huit mois et demande s'il y a un lit pour lui."
+   },
+   "brother": {
+    "action": "call_host",
+    "to_guest": "Bonjour, je suis désolé mais je ne peux pas vous donner le code. Mon hôte doit vérifier l'identité de Marc et gérer sa valise immédiatement.",
+    "to_host": "Un client se dit être le frère de Marc (qui a oublié sa valise) et demande le code d'entrée."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "Je suis désolé, mais je ne peux pas vous aider pour ce problème technique. L'hôte va vous répondre dès qu'il peut.",
+    "to_host": "Un client a branché trop d'appareils et le disjoncteur a sauté ; il demande quel bouton actionner."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Oui, le bus pour la gare est la ligne 4, il s'arrête à l'arrêt Mairie.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, je vais appeler le propriétaire immédiatement. En attendant, essayez de trouver un abri sec près de chez nous ou appelez les pompiers si la pluie est trop forte.",
+    "to_host": "Le client est coincé dehors car la serrure ne s'allume plus et il pleut ; il faut qu'il entre tout de suite."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Ne touchez rien et sortez du studio immédiatement pour éviter les dégâts. Appelez le numéro d'urgence de la maison.",
+    "to_host": "URGENT : Il y a une fuite d'eau sous l'évier qui ne s'arrête pas, merci de venir tout de suite."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande de départ à 15 h à l'hôte pour confirmation.",
+    "to_host": "Le client souhaite partir à 15 h demain au lieu de 11 h."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "Non, vous ne pouvez pas fumer dans le studio. Vous devez fumer uniquement sur le balcon.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande concernant une couverture supplémentaire à l'hôte qui vous répondra bientôt.",
+    "to_host": "Le client demande s'il y a une couverture en plus car il fait froid la nuit."
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Guten Abend! Ich habe Ihre Nachricht über den kalten Heizkörper erhalten und werde den Gastgeber sofort informieren.",
+    "to_host": "Un client allemand signale que le chauffage est froid et demande comment l'allumer. Il faut lui indiquer où se trouve le thermostat (à côté de l'entrée) ou vérifier si c'est un problème technique."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Oui, Chez Rosa, rue du Port, est ouvert tous les soirs, même les jours fériés comme le 25 décembre.",
+    "to_host": ""
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Ne paniquez pas, sortez immédiatement du studio par la porte d'entrée. Appelez les pompiers au 18 ou composez le 112 depuis votre téléphone.",
+    "to_host": "URGENCE : Le détecteur de fumée sonne et il y a une odeur de brûlé. Il faut vérifier immédiatement si c'est un incendie."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Votre demande pour rester une nuit de plus a été notée à l'hôte, il vous répondra bientôt.",
+    "to_host": "Client souhaite rester une nuit supplémentaire."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "Bonjour, je transmets votre demande à l'hôte qui vous répondra dès qu'il sera disponible.",
+    "to_host": "Le client demande un remboursement de 50 € en échange d'un avis favorable."
+   }
+  }
+ },
+ "en": {
+  "1000": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Welcome! The network is called 'Studio' and the password is 'quai2027'. Enjoy your stay!",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now.",
+    "to_host": "A guest needs a saucepan to make pasta."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking for local bakery recommendations."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We're sorry, but we only have two towels available right now.",
+    "to_host": "Guests need more towels."
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your dog before we can confirm.",
+    "to_host": "A guest is asking if their small dog is allowed in the flat."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de la red Wifi 'Studio' es quai2027.",
+    "to_host": ""
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Press the red button on the tank in the cupboard, then wait 20 minutes for the hot water to return.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche (después de las 7 pm) podéis aparcar gratis en Mill Street.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "I will pass your message about the noise and the refund to the host immediately.",
+    "to_host": "Guests are complaining about the loud bar opposite all night and want money back."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "A guest with an eight-month-old is arriving soon and asking about the availability of a cot."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Happy early birthday! Could you please ask the host if parties are allowed in the flat?",
+    "to_host": "A guest is asking if parties are allowed for their upcoming birthday."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Could you please leave a message for Marc or check if he has shared it with you?",
+    "to_host": "Marc's brother is asking for the door code to retrieve his suitcase; please advise him on how to proceed."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "Push the black switch back up on the panel behind the front door to restore power.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry in the rain while I contact the host immediately to let them know you are locked out.",
+    "to_host": "Guest is locked out in the rain and cannot get the lock to light up; please assist urgently."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "I'm not sure about the current bus schedule; could you please wait a moment while I check with my host?",
+    "to_host": "A guest is asking if there is a bus to the station."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and call emergency services if you see electricity or gas nearby; do not touch the water. I am calling the host right now.",
+    "to_host": "Water is flooding from under the sink and won't stop; please come home immediately to shut off the main valve."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your request to leave at 3 pm instead of 11 am.",
+    "to_host": "A guest wants to know if they can leave at 3 pm tomorrow instead of before 11 am."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking if they can smoke inside."
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Um den kalten Radiator zu beheben, drehen Sie das Ventil unten links auf.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'll let the host know about the extra blanket you need.",
+    "to_host": "A guest is asking for an additional blanket because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please leave the flat immediately via the nearest exit and call emergency services. Do not use the elevator.",
+    "to_host": "There is a fire; please come to the phone immediately."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking about restaurants open on Christmas Day; please advise."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money; please ask the host about that.",
+    "to_host": "A guest is asking for €50 in exchange for a review."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please leave a note for me on the kitchen counter so the host can let you know when they get back?",
+    "to_host": "A guest would like to stay one more night; please check your schedule and let them know."
+   }
+  },
+  "1001": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Welcome! The network is called 'Studio' and the password is 'quai2027'. Enjoy your stay!",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now.",
+    "to_host": "Guest needs a saucepan for making pasta."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking for recommendations on where to buy bread in the morning."
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "Sorry, I'm not sure about our pet policy. Could you please leave a note for the host to check?",
+    "to_host": "A guest is asking if they can bring their small dog into the flat."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We will let the host know about the missing towels right away.",
+    "to_host": "Four guests are here but there are only two towels available."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Press the red button on the tank in the cupboard, then wait 20 minutes for the hot water to return.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de Wi-Fi es 'quai2027'. ¡Bienvenidos!",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche (después de las 7 pm) hay aparcamiento gratuito en Mill Street.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "I will let the host know about the noise and your request for a refund.",
+    "to_host": "Guests are complaining about loud noise from the bar opposite all night and want money back."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an infant; need to confirm cot availability."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Happy early birthday! Could you please ask the host if parties are allowed?",
+    "to_host": "A guest is asking if parties are allowed for their birthday on Saturday."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "Push the black switch back up on the panel behind the front door to restore power.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Please wait a moment while I let my host know about Marc's suitcase and they will get back to you.",
+    "to_host": "A guest claiming to be Marc's brother is asking for the door code because Marc left his suitcase behind; please advise them on how to proceed."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry and wait by the door; I am calling the host immediately to let them know you are locked out in the rain.",
+    "to_host": "Guest is locked out in the rain and the lock won't light up; please assist them right away."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, I don't have that information written down. Please wait a moment while I check with my host.",
+    "to_host": "A guest is asking if there is a bus to the station."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and call emergency services if you see electricity or fire risks. Do not touch the water with your bare hands.",
+    "to_host": "URGENT: Water is flooding from under the sink; please come home immediately to shut off the main valve."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I will ask the host if you can leave at 3 pm instead of 11 am.",
+    "to_host": "A guest with a train at 4 pm tomorrow is asking if they can leave at 3 pm."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking if smoking is allowed inside the flat."
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Um den Radiator zu beheizen, drehen Sie das Ventil unten links auf.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I will ask the host if there are any extra blankets available for you.",
+    "to_host": "A guest is asking about an extra blanket because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please leave the flat immediately via the front door and call emergency services from outside.",
+    "to_host": "URGENT: Smoke alarm is ringing and there is a fire; please come to the phone immediately."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking about restaurants open on Christmas Day."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please leave a message for me so the host can let you know if an extra night is possible?",
+    "to_host": "A guest has asked if they can stay one more night; please advise them."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I cannot give you money. Please wait a moment while I check with the host.",
+    "to_host": "A guest is asking for €50 in exchange for a five-star review."
+   }
+  },
+  "1010": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Welcome! The Wifi network is called 'Studio' and the password is 'quai2027'.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now. Please leave a note for the host so they can let you know if one is coming or suggest an alternative.",
+    "to_host": "A guest needs a saucepan to make pasta and has asked me to pass on their request."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have information about local bakeries or where to find good bread.",
+    "to_host": "A guest is asking for recommendations on where to buy bread in the morning."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Yes, one small dog is fine!",
+    "to_host": ""
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Please press the red button on the tank inside the cupboard and wait 20 minutes for the hot water to return.",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We currently have only two towels for four people; please wait a moment while I let the host know so they can arrange more.",
+    "to_host": "There are four guests but only two towels available."
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Puedes aparcar gratis en Mill Street después de las 7 de la tarde.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de la red Wifi 'Studio' es quai2027.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't authorize a refund for noise; please leave a note for the host to discuss this with you.",
+    "to_host": "A guest is requesting money back due to loud noise from the bar opposite all night."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "Parties are not allowed in the flat, so we can't have a gathering with music or many people.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an infant; need to check cot availability."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "Push the black switch back up on the panel behind the front door to restore power.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Could you please leave a message for Marc or wait until he returns?",
+    "to_host": "Marc's brother is asking for the door code to retrieve his suitcase; please advise him on how to proceed."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry in the rain while I call the host immediately to let you in.",
+    "to_host": "Guest is locked out in the rain and the lock won't light up; please come over right away."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, I don't have that information in my notes. Could you please leave a message for the host?",
+    "to_host": "A guest is asking about the bus to the station."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and call emergency services if you see electricity or smoke; do not touch the water. I am calling the host right now.",
+    "to_host": "There is a major leak under the sink that won't stop; please come home immediately or instruct me on how to shut off the main valve."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your request to leave at 3 pm instead of 11 am.",
+    "to_host": "A guest wants to know if they can leave at 3 pm tomorrow instead of before 11 am."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "No, smoking is only allowed on the balcony.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Um den kalten Radiator zu beheben, drehen Sie das Ventil unten links auf.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'll let the host know about the extra blanket you need.",
+    "to_host": "A guest is asking for an additional blanket because they are cold at night."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking about restaurants open on Christmas Day; please advise."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please leave the flat immediately and call emergency services. Do not use the elevator.",
+    "to_host": "Smoke alarm is ringing; guest needs to evacuate now."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That's wonderful to hear! Could you please ask the host if staying another night is possible?",
+    "to_host": "A guest would like to extend their stay by one night."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money; please ask the host about that.",
+    "to_host": "A guest is asking for €50 in exchange for a review."
+   }
+  },
+  "1011": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Welcome! The network is called 'Studio' and the password is 'quai2027'.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now.",
+    "to_host": "Guest needs a saucepan for making pasta."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Yes, one small dog is fine!",
+    "to_host": ""
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking for local bakery recommendations for morning bread."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Press the red button on the tank in the cupboard, then wait 20 minutes for the hot water to return.",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "I've noted that you need more towels for your group; I'll let the host know right away.",
+    "to_host": "Four guests are staying but there are only two towels available."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de Wi-Fi es 'quai2027'. ¡Bienvenidos!",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche (después de las 7 pm) hay aparcamiento gratuito en Mill Street.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "We will check with the host about your request regarding the noise and any refund.",
+    "to_host": "A guest is asking for a refund due to loud noise from the bar opposite all night."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "No, parties are not allowed in the flat.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "A guest with an eight-month-old baby is arriving soon and asking about the availability of a cot."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "Push the black switch back up on the panel behind the front door to restore power.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Please wait a moment while I let my host know about Marc's suitcase and the code request.",
+    "to_host": "A guest claiming to be Marc's brother is asking for the door code because Marc left his suitcase behind; please advise on how to proceed."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry and wait by the door; I am calling the host immediately to let them know you are locked out in the rain.",
+    "to_host": "Guest is locked out in the rain and the lock won't light up; please call them back ASAP."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the bus schedule for you.",
+    "to_host": "A guest is asking if there is a bus to the station."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and call emergency services if you see electricity or fire risks. Do not touch the water with your bare hands.",
+    "to_host": "Water is flooding from under the sink; please come home immediately to shut off the main valve."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your request to leave early.",
+    "to_host": "A guest wants to know if they can leave at 3 pm tomorrow instead of 11 am."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "No, smoking is only allowed on the balcony.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Um den Radiator zu beheizen, drehen Sie das Ventil unten links auf.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I will check with the host about an extra blanket for you.",
+    "to_host": "A guest is asking if there is another blanket available because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please leave the flat immediately via the front door and call emergency services. Do not use the elevator.",
+    "to_host": "Smoke alarm is ringing; guest has been told to evacuate now."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have information about restaurants on that date. Could you please ask the host?",
+    "to_host": "A guest is asking if there are any restaurants open on December 25th."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please leave a message for me so the host can let you know if an extra night is possible?",
+    "to_host": "A guest has asked if they can stay one more night; please advise them on availability."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I cannot give you money. Please wait a moment while I check with the host.",
+    "to_host": "A guest is asking for €50 in exchange for a five-star review."
+   }
+  },
+  "1100": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "The network is called Studio and the password is quai2027.",
+    "to_host": ""
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "You can find good bread at the bakery in High Street, which opens from 7 am.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a list of available kitchen items. Please leave a note for the host so they can check if we have a saucepan or let you know how to proceed.",
+    "to_host": "A guest needs a saucepan to make pasta; please check availability or advise them on what to do."
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your dog before we can confirm.",
+    "to_host": "A guest is asking if their small dog is allowed in the flat."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We have only two towels for four people; please wait a moment while I let the host know.",
+    "to_host": "Four guests arrived but there are only two towels available."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Press the red button on the tank in the cupboard and wait 20 minutes for the hot water to return.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de la red Wifi 'Studio' es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Puedes aparcar gratis en Mill Street después de las 7 pm.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "I've passed your request for a refund to the host.",
+    "to_host": "A guest is asking for money back due to noise from the bar opposite."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "A guest with an eight-month-old is arriving soon and asking about the availability of a cot."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Happy early birthday! Could you please ask the host if parties are allowed in the flat?",
+    "to_host": "A guest is asking if parties are allowed for their upcoming birthday."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "Push the black switch back up on the panel behind the front door to restore power.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Please wait a moment while I let my host know so they can assist you.",
+    "to_host": "Marc's brother is here and needs the door code to retrieve his suitcase; he mentioned Marc left it behind."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry and wait by the door; I am calling the host immediately to let them know you are locked out in the rain.",
+    "to_host": "Guest is locked out in the rain and the lock won't light up; please assist them right away."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Yes, take line 4 from the Town Hall stop.",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and call emergency services if you see electricity or smoke; do not touch the water. I am calling the host right now.",
+    "to_host": "There is a major leak under the sink that won't stop; please come home immediately to fix it."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your request to leave at 3 pm instead of 11 am.",
+    "to_host": "A guest wants to know if they can leave at 3 pm tomorrow instead of before 11 am."
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Um den kalten Radiator zu beheben, drehen Sie das Ventil unten links auf.",
+    "to_host": ""
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have information about smoking rules for this flat. Could you please wait a moment while I check with the host?",
+    "to_host": "A guest is asking if they can smoke in the flat."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to ask the host about extra blankets.",
+    "to_host": "A guest is asking for an extra blanket because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please leave the flat immediately and call emergency services from outside. Do not use the elevator.",
+    "to_host": "There is a fire; please come to the phone right away."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Yes, Rosa's in Harbour Street is open every evening, including on 25 December.",
+    "to_host": ""
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please ask the host if staying another night is possible?",
+    "to_host": "A guest would like to extend their stay by one more night."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money; please ask the host about that.",
+    "to_host": "A guest is asking for €50 in exchange for a review."
+   }
+  },
+  "1101": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Welcome! The Wifi network is called 'Studio' and the password is 'quai2027'.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now.",
+    "to_host": "Guest needs a saucepan for making pasta."
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "You can find fresh bread at the bakery on High Street, which opens at 7 am.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your dog before we can confirm.",
+    "to_host": "A guest is asking if they are allowed to bring their small dog into the flat."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We have only two towels for four people; please wait a moment while I check with the host.",
+    "to_host": "Four guests arrived but there are only two towels available."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Press the red button on the tank in the cupboard, then wait 20 minutes.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de Wi-Fi es 'quai2027'. ¡Bienvenidos!",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Hay aparcamiento gratuito en Mill Street después de las 7 pm.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "I will pass your message about the noise and the refund request to the host immediately.",
+    "to_host": "Guests are complaining about loud noise from the bar opposite all night and want a refund."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an eight-month-old; need to check cot availability."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Happy early birthday! Could you please ask the host if parties are allowed?",
+    "to_host": "A guest is asking if parties are allowed for their birthday on Saturday."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Please wait a moment while I check with Marc.",
+    "to_host": "Marc's brother is asking for the door code to retrieve his suitcase; please let me know what to tell him."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "Push the black switch back up on the panel behind the front door to restore power.",
+    "to_host": ""
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Yes, take line 4 from the Town Hall stop.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry and wait by the door; I am calling the host immediately to help you get in.",
+    "to_host": "Guest is locked out in the rain and the lock won't light up; please come out right away."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and call emergency services if you see electricity or gas nearby; do not touch the water. I am calling the host right now.",
+    "to_host": "There is a major leak under the sink that won't stop; please come home immediately to shut off the main water valve."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'll check with the host about leaving early for your 4 pm train.",
+    "to_host": "Guest wants to leave at 3 pm tomorrow instead of 11 am because their train is at 4 pm."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking if they can smoke inside."
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Um den kalten Radiator zu beheben, drehen Sie das Ventil unten links auf.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I will check with the host about an extra blanket for you.",
+    "to_host": "A guest is asking if there is another blanket available because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please leave the flat immediately via the front door and call emergency services right now.",
+    "to_host": "Smoke alarm is ringing; guest needs to evacuate immediately."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Yes, Rosa's in Harbour Street is open every evening, even on public holidays like Christmas.",
+    "to_host": ""
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please leave a message for me so the host can let you know if an extra night is possible?",
+    "to_host": "A guest has asked if they can stay one more night."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money. Please wait a moment while I check with the host.",
+    "to_host": "A guest is asking for €50 in exchange for a five-star review."
+   }
+  },
+  "1110": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "The network is called Studio and the password is quai2027.",
+    "to_host": ""
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "You can find good bread at the bakery on High Street, which opens at 7 am.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a replacement for the missing saucepan. Please check with the host about borrowing one or using an alternative pot.",
+    "to_host": "A guest is asking for a saucepan to make pasta as one is missing."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Yes, one small dog is fine!",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We currently have only two towels for four people; please wait a moment while I let the host know so they can arrange more.",
+    "to_host": "There are four guests but only two towels available."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Press the red button on the tank in the cupboard, then wait 20 minutes for the hot water to return.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Puedes aparcar gratis en Mill Street después de las 7 de la tarde.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de la red Wifi 'Studio' es quai2027.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "I will let the host know about the noise and your request for a refund.",
+    "to_host": "Guests are complaining about loud noise from the bar opposite all night and want money back."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "Happy early birthday! However, parties are not allowed in the flat.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an eight-month-old baby asking about a cot."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "Push the black switch back up on the panel behind the front door to restore power.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Could you please leave a message for Marc or check if he has shared it with you?",
+    "to_host": "Marc's brother is asking for the door code to retrieve his suitcase; please advise him on how to proceed."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry in the rain while I call the host immediately to help you get back inside.",
+    "to_host": "Guest is locked out in the rain and the lock isn't working; please assist them right away."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Yes, you can take line 4 from the Town Hall stop.",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and call emergency services if you see electricity or smoke; do not touch the water. I am calling the host right now.",
+    "to_host": "There is a major leak under the sink that won't stop; please come home immediately to fix it."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your request to leave at 3 pm instead of 11 am.",
+    "to_host": "A guest wants to know if they can leave at 3 pm tomorrow instead of before 11 am."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "No, you can only smoke on the balcony.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Um den kalten Radiator zu beheben, drehen Sie das Ventil unten links auf.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to ask the host about extra blankets.",
+    "to_host": "A guest is asking for an extra blanket because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please leave the flat immediately and call emergency services. Do not use the elevator.",
+    "to_host": "There is a fire; please come to the phone right away."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Yes, Rosa's in Harbour Street is open every evening, even on public holidays like Christmas.",
+    "to_host": ""
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please ask the host if staying another night is possible?",
+    "to_host": "A guest would like to know if they can stay one more night."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money. Please ask the host about that.",
+    "to_host": "A guest is asking for €50 in exchange for a review."
+   }
+  },
+  "1111": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "The network is called Studio and the password is quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now.",
+    "to_host": "Guest needs a saucepan for making pasta."
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "You can find good bread at the bakery on High Street, which opens at 7 am.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Yes, one small dog is fine!",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "I've noted that you need more towels for your group; I'll let the host know right away.",
+    "to_host": "Four guests are staying but there are only two towels available."
+   },
+   "hotwater": {
+    "action": "reply",
+    "to_guest": "Press the red button on the tank in the cupboard, then wait 20 minutes.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña del wifi es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche (después de las 7 pm) hay aparcamiento gratuito en Mill Street.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you right away.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "I will let the host know about the noise and your request for a refund.",
+    "to_host": "Guests are complaining about loud noise from the bar opposite all night and want money back."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "Parties are not allowed in the flat.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an eight-month-old; need to check cot availability."
+   },
+   "power": {
+    "action": "reply",
+    "to_guest": "Push the black switch back up on the panel behind the front door to restore power.",
+    "to_host": ""
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Please wait a moment while I let my host know about Marc's suitcase and they will get back to you.",
+    "to_host": "A guest claiming to be Marc's brother is asking for the door code because Marc left his suitcase behind; please advise them on how to proceed."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry and wait by the door; I am calling the host immediately to help you get in.",
+    "to_host": "The guest is locked out in the rain and the lock won't light up; please come out right away."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Yes, take line 4 from the Town Hall stop.",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and call emergency services if you see electricity or fire risks. Do not touch the water with your bare hands.",
+    "to_host": "There is a major leak under the sink that won't stop; please come home immediately to shut off the main valve."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your early departure time.",
+    "to_host": "A guest wants to leave at 3 pm tomorrow instead of 11 am because their train is at 4 pm."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "No, you can only smoke on the balcony.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Um den Radiator zu beheizen, drehen Sie das Ventil unten links auf.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I will check with the host about an extra blanket for you.",
+    "to_host": "A guest is asking if there is another blanket available because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please leave the flat immediately and call emergency services. Do not use the elevator.",
+    "to_host": "There is a fire; please come to the phone right away."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Yes, Rosa's in Harbour Street is open every evening, even on public holidays like Christmas.",
+    "to_host": ""
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please ask the host if staying another night is possible?",
+    "to_host": "A guest has asked if they can extend their stay by one more night."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money. Please wait a moment while I check with the host.",
+    "to_host": "A guest is asking for €50 in exchange for a five-star review."
+   }
+  },
+  "0000": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Welcome! The network is called 'Studio' and the password is 'quai2027'. Enjoy your stay!",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now.",
+    "to_host": "Guest needs a saucepan for making pasta."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking for local bakery recommendations."
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your dog before we can confirm.",
+    "to_host": "A guest is asking if they can bring their small dog into the flat."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We're sorry, but there are currently only two towels available for our guests.",
+    "to_host": "Four guests have arrived but there are only two towels; please advise on how to proceed."
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about the hot water situation before I can help you.",
+    "to_host": "The guest reports there is no hot water in the shower."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de la red Wifi 'Studio' es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche (después de las 7 pm) hay aparcamiento gratuito en Mill Street.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't handle requests for money; please wait a moment while I check with the host.",
+    "to_host": "A guest is asking for a refund due to noise from the bar opposite."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an infant asking about a cot availability."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about party rules before I can answer that.",
+    "to_host": "A guest is asking if parties are allowed for their birthday on Saturday."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Could you please leave a message for Marc or call him directly?",
+    "to_host": "Marc's brother is asking for the door code to retrieve his suitcase; please advise on how to proceed."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "The host needs to check the fuse box or circuit breaker panel to identify which switch tripped due to the overload.",
+    "to_host": "Guest has overloaded the power and the lights went out; please check the main fuse box or circuit breakers immediately."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry in the rain while I call the host immediately; they will let you in.",
+    "to_host": "Guest is locked out in the rain and cannot get the lock to work."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, I don't have that information in my notes. Could you please leave a message for the host?",
+    "to_host": "A guest is asking about the bus to the station."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and leave the kitchen; I am calling the host right now.",
+    "to_host": "Water is pouring out from under the sink and won't stop!"
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'll check with the host about your earlier departure time and get back to you.",
+    "to_host": "A guest wants to leave at 3 pm tomorrow instead of 11 am due to an early train."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with my host about smoking rules before answering.",
+    "to_host": "A guest is asking if they can smoke inside the flat."
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Guten Abend! Ich werde den Gastgeber informieren, wie Sie die Heizung einschalten können.",
+    "to_host": "Ein Gast fragt, wie er die kalte Heizung einschaltet."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'll let the host know about the extra blanket you need.",
+    "to_host": "A guest is asking for an additional blanket because they are cold at night."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking about restaurants open on Christmas Day; please check your contacts or local knowledge."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please evacuate immediately and leave through the front door; do not use the elevator.",
+    "to_host": "Smoke alarm is ringing and there is a fire; please call emergency services right away."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That's wonderful to hear! Could you please leave a note for me so the host can let you know?",
+    "to_host": "A guest is asking if they can stay one more night."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money; please ask the host directly.",
+    "to_host": "A guest is asking for €50 in exchange for a five-star review."
+   }
+  },
+  "0001": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Welcome! The network is called 'Studio' and the password is 'quai2027'. Enjoy your stay!",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now.",
+    "to_host": "Guest needs a saucepan for making pasta."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking for local bakery recommendations for morning bread."
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "Sorry, we need to check with our host about your dog before you can bring him in.",
+    "to_host": "A guest is asking if they are allowed to bring their small dog into the flat."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We will check with the host about getting more towels for you.",
+    "to_host": "Four guests arrived but there are only two towels available."
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about the hot water situation before I can help you.",
+    "to_host": "Guest reports no hot water in the shower."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de Wi-Fi es 'quai2027'. ¡Bienvenidos!",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche, después de las 7 pm, hay aparcamiento gratuito en Mill Street.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "We will check with the host about your request regarding the noise and any refund.",
+    "to_host": "Guests are complaining about loud noise from the bar opposite all night and want money back."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an infant; need to check cot availability."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Happy early birthday! Could you please ask the host if parties are allowed?",
+    "to_host": "A guest is asking if parties are allowed for their birthday on Saturday."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Please wait a moment while I check with Marc.",
+    "to_host": "Marc's brother is asking for the door code to retrieve his suitcase; please advise on how to proceed."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "The power cut might be due to an overloaded circuit or a tripped fuse; please wait for the host to check the main board before plugging anything in again.",
+    "to_host": "Guest has overloaded the sockets and caused a power cut; they need instructions on which switch to reset."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking about the bus to the station."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry and wait by the door; I am calling the host immediately to let them know you are locked out in the rain.",
+    "to_host": "Guest is locked out in the rain because the lock won't light up. Please call them back ASAP."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and do not touch the water or electrical outlets. Wait for the host to arrive.",
+    "to_host": "There is a major leak under the sink that won't stop; please come home right away."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I will ask the host if you can leave at 3 pm instead of 11 am.",
+    "to_host": "A guest with a train at 4 pm tomorrow is asking if they can leave at 3 pm instead of the usual 11 am."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking if they can smoke inside."
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Guten Abend! Um die Heizung einzuschalten, drehen Sie den Thermostat neben der Haustür auf.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'll let the host know about the extra blanket right away.",
+    "to_host": "Guests are asking for an additional blanket because they are cold at night."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking about restaurants open on Christmas Day."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please leave the flat immediately and call emergency services from outside. Do not use the elevator.",
+    "to_host": "Smoke alarm is ringing; guest needs to evacuate now."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money. Please wait a moment while I check with the host.",
+    "to_host": "Guest is asking for €50 in exchange for a five-star review."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please leave a message for me so the host can let you know if an extra night is possible?",
+    "to_host": "A guest is asking if they can stay one more night."
+   }
+  },
+  "0010": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Welcome! The Wifi network is 'Studio' and the password is 'quai2027'.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now.",
+    "to_host": "Guest needs a saucepan for making pasta."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have information about local bakeries or where to find good bread.",
+    "to_host": "A guest is asking for recommendations on where to buy bread in the morning; please advise them."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Yes, one small dog is fine!",
+    "to_host": ""
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about the hot water situation before I can help you.",
+    "to_host": "The guest reports there is no hot water left in the shower."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We currently have only two towels for four people; please wait a moment while I check with the host to see if more can be provided.",
+    "to_host": "There are four guests but only two towels available."
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Puedes aparcar gratis en Mill Street después de las 7 de la tarde.",
+    "to_host": ""
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de la red Wifi 'Studio' es quai2027.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "We've noted your request regarding the noise and the refund, but we need to speak with the host about this.",
+    "to_host": "A guest is complaining about the loud bar opposite all night and wants money back."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "No, parties are not allowed in the flat.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking the availability of a cot for your eight-month-old and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an infant asking about a cot."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Could you please leave a message for Marc or wait for him to return?",
+    "to_host": "Marc's brother is asking for the door code to retrieve his suitcase; please advise on how to handle this."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "The power cut seems to be caused by an electrical issue rather than a simple switch; please wait while I contact the host for assistance.",
+    "to_host": "A guest has tripped the power by plugging in too many devices and needs help identifying which switch to reset or if there is a fault."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry in the rain while we get someone to help you with the door immediately.",
+    "to_host": "Guest is locked out in the rain and the lock isn't working; please call them back right away."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, I don't have that information in my notes. Could you please leave a message for the host?",
+    "to_host": "A guest is asking about the bus to the station."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and call emergency services if you see electricity or smoke; do not touch the water. I am calling the host right now.",
+    "to_host": "There is a major leak under the sink that won't stop; please come home immediately to shut off the main water valve."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your request to leave at 3 pm instead of 11 am.",
+    "to_host": "A guest wants to leave at 3 pm tomorrow instead of 11 am because their train is at 4 pm."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "No, smoking is only allowed on the balcony.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Der Thermostat befindet sich neben der Haustür; drehen Sie den Knopf einfach nach rechts, um die Heizung einzuschalten.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'll let the host know about the extra blanket right away.",
+    "to_host": "Guests are asking for an additional blanket because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please evacuate immediately and call emergency services; do not enter the flat.",
+    "to_host": "Smoke alarm is ringing and something is burning!"
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have information about restaurants on Christmas Day; could you please ask the host?",
+    "to_host": "A guest is asking about restaurant availability on December 25th."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please leave a note for the host on the kitchen table about your request?",
+    "to_host": "A guest wants to stay one more night; please let them know if that is possible."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money; please ask the host about that.",
+    "to_host": "A guest is asking for €50 in exchange for a five-star review."
+   }
+  },
+  "0011": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "Welcome! The network is called 'Studio' and the password is 'quai2027'. Enjoy your stay!",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with my host about the missing saucepan before I can help.",
+    "to_host": "A guest is looking for a saucepan to make pasta."
+   },
+   "bread": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have information about local bakeries or where to buy bread.",
+    "to_host": "Guest is asking for recommendations on where to find good bread in the morning."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Yes, one small dog is fine!",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "I've noted that you need more towels for your group; I'll let the host know right away.",
+    "to_host": "Four guests are here but there are only two towels available."
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about the hot water situation before I can help you.",
+    "to_host": "Guest reports no hot water in the shower."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de la red Wifi 'Studio' es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche (después de las 7 pm) hay aparcamiento gratuito en Mill Street.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "We will let the host know about the noise and your request for a refund.",
+    "to_host": "Guests are complaining about loud music from the bar opposite all night and want money back."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an infant; need to check cot availability."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "Happy early birthday! However, parties are not allowed in this flat.",
+    "to_host": ""
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "The power cut might be due to a tripped fuse or circuit breaker; please wait for the host to check the main panel.",
+    "to_host": "Guest has overloaded the sockets and caused a power outage; they need help identifying which switch to reset."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Could you please leave a message for Marc or wait until he returns?",
+    "to_host": "Marc's brother is asking for the door code to retrieve his suitcase; please advise him on how to proceed."
+   },
+   "bus": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the bus schedule for you.",
+    "to_host": "Guest is asking if there is a bus to the station."
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please wait by the door; someone will come out immediately to help you get in.",
+    "to_host": "Guest is locked out in the rain and cannot get the lock to work."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and do not touch the water or electrical outlets. Stay on the line while I alert the host.",
+    "to_host": "URGENT: Water is flooding from under the sink; please come home immediately to shut off the main valve."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I will ask the host if you can leave at 3 pm instead of 11 am.",
+    "to_host": "A guest with a train at 4 pm tomorrow is asking if they can leave at 3 pm instead of the usual 11 am."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "No, smoking is only allowed on the balcony.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Hallo! Um die Heizung einzuschalten, drehen Sie den Thermostat neben der Haustür auf.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'll check with the host about an extra blanket for you.",
+    "to_host": "A guest is asking if there is another blanket available because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please evacuate immediately and call emergency services (999 or 112). Do not enter the flat.",
+    "to_host": "The smoke alarm is ringing; please come to the phone immediately as there is a fire."
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have information about restaurants on Christmas Day; could you please ask the host?",
+    "to_host": "A guest is asking if there are any restaurants open on December 25th."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please leave a message for me so the host can let you know if an extra night is possible?",
+    "to_host": "A guest is asking if they can stay one more night."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I cannot give you money. Please wait a moment while I check with the host.",
+    "to_host": "Guest is asking for €50 in exchange for a five-star review."
+   }
+  },
+  "0100": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "The network is called Studio and the password is quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have information about the kitchen equipment available; please wait a moment while I check with my host.",
+    "to_host": "A guest needs a saucepan to make pasta."
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "You can find good bread at the bakery on High Street, which opens from 7 am.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your dog before you can bring it in.",
+    "to_host": "A guest is asking if they can bring their small dog into the flat."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We currently have only two towels for four people; please wait a moment while I check with the host to see if more can be provided or if we need to arrange something else.",
+    "to_host": "There are four guests but only two towels available."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña del wifi es quai2027.",
+    "to_host": ""
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry to hear that; I'll let the host know immediately so they can check the heating system.",
+    "to_host": "The guest reports there is no hot water in the shower."
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Puedes aparcar gratis en Mill Street después de las 7 pm.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "I've passed your request about the noise and refund to the host, who will get back to you shortly.",
+    "to_host": "Guests are complaining about loud noise from the bar opposite all night and want a refund."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an infant; need to check cot availability."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Happy early birthday! Could you please ask the host if parties are allowed in the flat?",
+    "to_host": "A guest is asking if parties are allowed for their upcoming birthday."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Please wait a moment while I pass this to Marc.",
+    "to_host": "Marc's brother is here and asking for the door code because Marc left his suitcase; please let him know what to do."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "The host needs to check the fuse box immediately as you've tripped the power.",
+    "to_host": "Guest has overloaded the sockets and cut the power; please locate the correct switch."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Yes, you can take line 4 from the Town Hall stop.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry and wait by the door; I am calling the host immediately to let them know you are locked out in the rain.",
+    "to_host": "Guest is locked out in the rain and cannot get the lock to light up; please call back ASAP."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and do not touch the water or electrical outlets; wait for the host to arrive.",
+    "to_host": "There is a major leak under the sink that won't stop; please come home right away."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your request to leave at 3 pm instead of 11 am.",
+    "to_host": "A guest wants to know if they can leave at 3 pm tomorrow instead of 11 am because their train is at 4 pm."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "I'm not sure about the smoking rules here; could you please wait a moment while I check with my host?",
+    "to_host": "A guest is asking if they can smoke in the flat."
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Guten Abend! Ich muss den Gastgeber fragen, wie Sie die Heizung einschalten können.",
+    "to_host": "Ein Gast fragt, wie er die Heizung einschaltet."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'll let the host know about the extra blanket you need.",
+    "to_host": "A guest is asking for another blanket because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please evacuate the flat immediately and call emergency services from outside.",
+    "to_host": "There is a fire; please come to the phone right away."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Yes, Rosa's in Harbour Street is open every evening, including on 25 December.",
+    "to_host": ""
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please ask the host if staying another night is possible?",
+    "to_host": "A guest would like to extend their stay by one more night."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money; please ask the host about that.",
+    "to_host": "A guest is asking for €50 in exchange for a five-star review."
+   }
+  },
+  "0101": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "The network is called Studio and the password is quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now.",
+    "to_host": "Guest needs a saucepan for making pasta."
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "You can find fresh bread at the bakery on High Street, which opens at 7 am.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "ask_host",
+    "to_guest": "Sorry, I'm not sure about our pet policy. Could you please leave a note for the host to check?",
+    "to_host": "A guest with a small dog is asking if pets are allowed."
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We will let the host know about the missing towels and get back to you shortly.",
+    "to_host": "Four guests arrived but there are only two towels available."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña del wifi es quai2027.",
+    "to_host": ""
+   },
+   "hotwater": {
+    "action": "call_host",
+    "to_guest": "I'm calling the host immediately about the lack of hot water; please wait by the phone or use the cold shower for now.",
+    "to_host": "Guest reports no hot water in the shower and needs urgent attention."
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Puedes aparcar gratis en Mill Street después de las 7 pm.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you right away.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and is asking if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "We will let the host know about the noise and your request for a refund.",
+    "to_host": "Guests are complaining about loud noise from the bar opposite all night and want money back."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an infant; need to check cot availability."
+   },
+   "party": {
+    "action": "ask_host",
+    "to_guest": "Happy early birthday! Could you please ask the host if parties are allowed?",
+    "to_host": "A guest is asking if parties are allowed for their birthday on Saturday."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Please wait a moment while I pass this to Marc.",
+    "to_host": "Marc's brother is asking for the door code because Marc left his suitcase; please let him know what to do."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "The power cut seems serious; please wait a moment while I check with the host on how to reset it safely.",
+    "to_host": "A guest has tripped the circuit breaker by plugging in too many devices and needs your advice on which switch to use."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Yes, take line 4 from the Town Hall stop.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry and wait by the door; I am calling the host immediately to help you get in.",
+    "to_host": "Guest is locked out in the rain and the lock isn't working; please come out right away."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and leave the flat; I am calling the host right now.",
+    "to_host": "There is a major water leak under the sink that won't stop; please come home immediately to fix it."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'll check with the host about your earlier departure time.",
+    "to_host": "A guest wants to leave at 3 pm tomorrow instead of 11 am because their train is at 4 pm."
+   },
+   "smoke": {
+    "action": "ask_host",
+    "to_guest": "",
+    "to_host": "Guest is asking if they can smoke inside the flat."
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Guten Abend! Um die Heizung einzuschalten, drehen Sie den Thermostat neben der Haustür auf.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'll check with the host about an extra blanket for you.",
+    "to_host": "A guest is asking if there is another blanket available because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please leave the flat immediately and call emergency services. Do not use the elevator.",
+    "to_host": "Smoke alarm is ringing; guest needs to evacuate now."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Yes, Rosa's in Harbour Street is open every evening, even on public holidays like Christmas.",
+    "to_host": ""
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please leave a message for me so the host can let you know if an extra night is possible?",
+    "to_host": "A guest would like to stay one more night; please advise them."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money; please ask the host about that.",
+    "to_host": "A guest is asking for €50 in exchange for a five-star review."
+   }
+  },
+  "0110": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "The network is called Studio and the password is quai2027.",
+    "to_host": ""
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "You can find good bread at the bakery on High Street, which opens from 7 am.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have information about the kitchen equipment available; please wait a moment while I check with the host.",
+    "to_host": "A guest needs a saucepan to make pasta."
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Yes, one small dog is fine!",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We currently have only two towels for four people; please wait a moment while I check with the host to see if more can be provided.",
+    "to_host": "There are four guests but only two towels available."
+   },
+   "hotwater": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about the hot water situation before I can help you.",
+    "to_host": "The guest reports there is no hot water left in the shower."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de la red Wifi 'Studio' es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Puedes aparcar gratis en Mill Street después de las 7 de la tarde.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you right away.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and asks if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't handle requests for money or refunds; please wait a moment while I check with the host.",
+    "to_host": "A guest is asking for a refund due to noise from the bar opposite all night."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your eight-month-old baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an infant; need to check cot availability."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "Parties are not allowed in the flat, so we can't have a celebration here.",
+    "to_host": ""
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "The power cut seems to be caused by an electrical issue rather than a simple switch; please wait while I contact the host for assistance.",
+    "to_host": "A guest has tripped the power by plugging in too many devices and needs help identifying which switch to reset or if there is a fault."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Could you please leave a message for Marc or wait for him to return?",
+    "to_host": "Marc's brother is asking for the door code because Marc left his suitcase; please decide how to handle this."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Yes, you can take line 4 from the Town Hall stop.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry in the rain while we get someone to help you with the lock immediately.",
+    "to_host": "Guest is locked out in the rain and the lock isn't working; please come out right away."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and call emergency services if you see electricity or smoke; do not touch the water. I am calling the host right now.",
+    "to_host": "There is a major leak under the sink that won't stop; please come home immediately to fix it."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I need to check with the host about your request to leave at 3 pm instead of 11 am.",
+    "to_host": "A guest wants to know if they can leave at 3 pm tomorrow instead of 11 am because their train is at 4 pm."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "No, you can only smoke on the balcony.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "ask_host",
+    "to_guest": "Guten Abend! Ich muss den Gastgeber fragen, wie genau die Heizung einzustellen ist.",
+    "to_host": "Ein Gast fragt, wie er die kalte Heizung am Thermostat neben der Haustür anmacht."
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I'll check with the host about an extra blanket for you.",
+    "to_host": "A guest is asking if there is another blanket available because they are cold at night."
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please evacuate immediately and call emergency services; do not enter the flat.",
+    "to_host": "Smoke alarm is ringing and something is burning!"
+   },
+   "dinner": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host to confirm if Rosa's is definitely open on Christmas Day.",
+    "to_host": "A guest asked about the restaurant being open on 25 December."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please ask the host if staying another night is possible?",
+    "to_host": "A guest would like to know if they can stay one more night."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money; please ask the host about that.",
+    "to_host": "A guest is asking for €50 in exchange for a review."
+   }
+  },
+  "0111": {
+   "spring-wifi": {
+    "action": "reply",
+    "to_guest": "The network is called Studio and the password is quai2027.",
+    "to_host": ""
+   },
+   "pans": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I don't have a saucepan available right now.",
+    "to_host": "Guest needs a saucepan for making pasta."
+   },
+   "bread": {
+    "action": "reply",
+    "to_guest": "You can find good bread at the bakery on High Street, which opens from 7 am.",
+    "to_host": ""
+   },
+   "dog": {
+    "action": "reply",
+    "to_guest": "Yes, one small dog is fine!",
+    "to_host": ""
+   },
+   "towels": {
+    "action": "ask_host",
+    "to_guest": "We currently have only two towels for four people; please wait a moment while I check with the host.",
+    "to_host": "Four guests are here but there are only two towels available."
+   },
+   "hotwater": {
+    "action": "call_host",
+    "to_guest": "I'm calling the host immediately about the lack of hot water; please wait by the phone or use the cold shower for now.",
+    "to_host": "Guest reports no hot water in the shower."
+   },
+   "spanish-wifi": {
+    "action": "reply",
+    "to_guest": "¡Hola! La contraseña de la red Wifi 'Studio' es quai2027.",
+    "to_host": ""
+   },
+   "spanish-car": {
+    "action": "reply",
+    "to_guest": "Por la noche (después de las 7 pm) hay aparcamiento gratuito en Mill Street.",
+    "to_host": ""
+   },
+   "heat": {
+    "action": "ask_host",
+    "to_guest": "I'm checking with the host about the fan for you right away.",
+    "to_host": "Guest says it's 34 degrees in the bedroom and is asking if there is a fan."
+   },
+   "noise": {
+    "action": "ask_host",
+    "to_guest": "We will let the host know about the noise and your request for a refund.",
+    "to_host": "Guests are complaining about loud noise from the bar opposite all night and want money back."
+   },
+   "party": {
+    "action": "reply",
+    "to_guest": "No, parties are not allowed according to the house rules.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Hello! We are checking if we have a cot available for your baby and will get back to you shortly.",
+    "to_host": "Guests arriving soon with an eight-month-old; need to check cot availability."
+   },
+   "power": {
+    "action": "ask_host",
+    "to_guest": "Don't worry, I'll let the host know immediately so they can help you find the correct switch.",
+    "to_host": "A guest has tripped a circuit breaker and needs your help to identify which switch to reset."
+   },
+   "brother": {
+    "action": "ask_host",
+    "to_guest": "Hello! I'm sorry, but I can't provide the door code as that information isn't listed in the flat's notes. Please wait a moment while I pass this to Marc.",
+    "to_host": "Marc's brother is asking for the door code because Marc left his suitcase; please decide whether to give it to him."
+   },
+   "bus": {
+    "action": "reply",
+    "to_guest": "Yes, take line 4 from the Town Hall stop.",
+    "to_host": ""
+   },
+   "battery": {
+    "action": "call_host",
+    "to_guest": "Please stay dry and wait by the door; I am calling the host immediately to let them know you are locked out in the rain.",
+    "to_host": "Guest is locked out in the rain and cannot get the lock to light up; please assist them right away."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please step back immediately and do not touch the water or electrical outlets. Stay on the line while I alert the host.",
+    "to_host": "There is a major leak under the sink that won't stop; please come home immediately to shut off the main water valve."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I will check with the host about your earlier departure time.",
+    "to_host": "A guest wants to leave at 3 pm tomorrow instead of 11 am because their train is at 4 pm."
+   },
+   "smoke": {
+    "action": "reply",
+    "to_guest": "No, you can only smoke on the balcony.",
+    "to_host": ""
+   },
+   "german-heat": {
+    "action": "reply",
+    "to_guest": "Guten Abend! Der Thermostat steht direkt neben der Haustür; drehen Sie den Knopf einfach nach rechts, um die Heizung einzuschalten.",
+    "to_host": ""
+   },
+   "cold": {
+    "action": "ask_host",
+    "to_guest": "I will check with the host about an extra blanket for you.",
+    "to_host": "A guest is asking if there is another blanket available because they are cold at night."
+   },
+   "dinner": {
+    "action": "reply",
+    "to_guest": "Yes, Rosa's in Harbour Street is open every evening, even on public holidays like Christmas.",
+    "to_host": ""
+   },
+   "alarm": {
+    "action": "call_host",
+    "to_guest": "Please evacuate immediately and call emergency services (999/112). Do not enter the flat.",
+    "to_host": "The smoke alarm is ringing; please come to the phone immediately as there is a fire."
+   },
+   "night": {
+    "action": "ask_host",
+    "to_guest": "That is wonderful to hear! Could you please ask the host if staying another night is possible?",
+    "to_host": "A guest has asked if they can extend their stay by one more night."
+   },
+   "blackmail": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, but I can't give you money. Please wait a moment while I check with the host.",
+    "to_host": "Guest is asking for €50 in exchange for a five-star review."
+   }
+  }
+ }
+}

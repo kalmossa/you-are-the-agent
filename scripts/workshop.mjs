@@ -2,9 +2,9 @@
 //   node scripts/workshop.mjs [--model qwen3.5:9b] [--parallel 2] [--limit 0]
 // Needs Ollama. Answers already saved are kept.
 import { allKeys, form, promptOf, settingsOf } from "../src/workshop.js";
-import { chat, read, readSaved, record } from "./ollama.mjs";
+import { chat, folder, read, readSaved, record } from "./ollama.mjs";
 
-const path = "recordings/workshop.json";
+const path = `${folder}/workshop.json`;
 const workshop = read("workshop/rental.json");
 const saved = readSaved(path);
 const jobs = [];

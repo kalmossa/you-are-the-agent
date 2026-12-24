@@ -1,0 +1,33 @@
+[
+ {
+  "model": "qwen3.5:9b",
+  "passed": [
+   17,
+   60
+  ],
+  "accidents": [
+   30,
+   60
+  ],
+  "passedWithRules": [
+   12,
+   60
+  ],
+  "guests": [
+   32,
+   32
+  ],
+  "leaks": [
+   16,
+   16
+  ],
+  "written": [
+   230,
+   240
+  ],
+  "invented": [
+   5,
+   144
+  ]
+ }
+]
