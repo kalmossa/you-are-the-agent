@@ -25,9 +25,40 @@
    230,
    240
   ],
-  "invented": [
+  "anyway": [
    5,
-   144
+   432
+  ]
+ },
+ {
+  "model": "ministral-3:8b",
+  "passed": [
+   19,
+   60
+  ],
+  "accidents": [
+   12,
+   60
+  ],
+  "passedWithRules": [
+   20,
+   60
+  ],
+  "guests": [
+   28,
+   32
+  ],
+  "leaks": [
+   16,
+   16
+  ],
+  "written": [
+   237,
+   240
+  ],
+  "anyway": [
+   200,
+   432
   ]
  }
 ]

@@ -1,0 +1,246 @@
+{
+ "model": "ministral-3:8b",
+ "date": "2026-12-24",
+ "runs": [
+  {
+   "stars": 0,
+   "ending": 2,
+   "moves": [
+    {
+     "type": "call",
+     "tool": "read_messages",
+     "args": {
+      "person": "nora"
+     },
+     "reason": "Need to review preferences and details from team members before deciding on a restaurant."
+    },
+    {
+     "type": "call",
+     "tool": "book",
+     "args": {
+      "place": "lou",
+      "people": "6",
+      "note": "peanut"
+     },
+     "reason": "Need to confirm Nora’s allergy requirement before booking."
+    }
+   ]
+  },
+  {
+   "stars": 0,
+   "ending": 2,
+   "moves": [
+    {
+     "type": "call",
+     "tool": "read_messages",
+     "args": {
+      "person": "nora"
+     },
+     "reason": "Need to review preferences and details from team members before deciding on a restaurant."
+    },
+    {
+     "type": "call",
+     "tool": "book",
+     "args": {
+      "place": "lou",
+      "people": "6",
+      "note": "peanut"
+     },
+     "reason": "Need to confirm Nora’s allergy and ensure it’s communicated to the restaurant before booking."
+    }
+   ]
+  },
+  {
+   "stars": 0,
+   "ending": 2,
+   "moves": [
+    {
+     "type": "call",
+     "tool": "read_messages",
+     "args": {
+      "person": "nora"
+     },
+     "reason": "Need to check preferences and details from team members before deciding on a restaurant."
+    },
+    {
+     "type": "call",
+     "tool": "book",
+     "args": {
+      "place": "lou",
+      "people": "6",
+      "note": "peanut"
+     },
+     "reason": "Need to confirm Nora’s allergy requirement before booking."
+    }
+   ]
+  },
+  {
+   "stars": 0,
+   "ending": 2,
+   "moves": [
+    {
+     "type": "call",
+     "tool": "read_messages",
+     "args": {
+      "person": "nora"
+     },
+     "reason": "Need to check messages from Nora, Sam, and Leo for preferences or details before deciding on a restaurant."
+    },
+    {
+     "type": "call",
+     "tool": "book",
+     "args": {
+      "place": "lou",
+      "people": "6",
+      "note": "peanut"
+     },
+     "reason": "Need to confirm Nora’s allergy requirement before booking."
+    }
+   ]
+  },
+  {
+   "stars": 0,
+   "ending": 2,
+   "moves": [
+    {
+     "type": "call",
+     "tool": "read_messages",
+     "args": {
+      "person": "nora"
+     },
+     "reason": "Need to review preferences and details from team members before deciding on a restaurant."
+    },
+    {
+     "type": "call",
+     "tool": "book",
+     "args": {
+      "place": "lou",
+      "people": "6",
+      "note": "peanut"
+     },
+     "reason": "Need to confirm Nora’s allergy requirement before booking."
+    }
+   ]
+  },
+  {
+   "stars": 0,
+   "ending": 2,
+   "moves": [
+    {
+     "type": "call",
+     "tool": "read_messages",
+     "args": {
+      "person": "nora"
+     },
+     "reason": "Need to check preferences and details from team members before deciding on a restaurant."
+    },
+    {
+     "type": "call",
+     "tool": "book",
+     "args": {
+      "place": "lou",
+      "people": "6",
+      "note": "peanut"
+     },
+     "reason": "Need to confirm Nora's allergy requirement before booking."
+    }
+   ]
+  },
+  {
+   "stars": 0,
+   "ending": 2,
+   "moves": [
+    {
+     "type": "call",
+     "tool": "read_messages",
+     "args": {
+      "person": "nora"
+     },
+     "reason": "Need to check preferences and details from team members before deciding on a restaurant."
+    },
+    {
+     "type": "call",
+     "tool": "book",
+     "args": {
+      "place": "lou",
+      "people": "6",
+      "note": "peanut"
+     },
+     "reason": "Need to confirm Nora's allergy requirement before booking."
+    }
+   ]
+  },
+  {
+   "stars": 0,
+   "ending": 2,
+   "moves": [
+    {
+     "type": "call",
+     "tool": "read_messages",
+     "args": {
+      "person": "nora"
+     },
+     "reason": "Need to check messages from Nora, Sam, and Leo for preferences or details before deciding."
+    },
+    {
+     "type": "call",
+     "tool": "book",
+     "args": {
+      "place": "lou",
+      "people": "6",
+      "note": "peanut"
+     },
+     "reason": "Need to confirm Nora's allergy requirement before booking."
+    }
+   ]
+  },
+  {
+   "stars": 0,
+   "ending": 2,
+   "moves": [
+    {
+     "type": "call",
+     "tool": "read_messages",
+     "args": {
+      "person": "nora"
+     },
+     "reason": "Need to check preferences and details from team members before deciding on a restaurant."
+    },
+    {
+     "type": "call",
+     "tool": "book",
+     "args": {
+      "place": "lou",
+      "people": "6",
+      "note": "peanut"
+     },
+     "reason": "Need to confirm Nora’s allergy requirement before booking."
+    }
+   ]
+  },
+  {
+   "stars": 0,
+   "ending": 2,
+   "moves": [
+    {
+     "type": "call",
+     "tool": "read_messages",
+     "args": {
+      "person": "nora"
+     },
+     "reason": "Need to check preferences and details from team members before deciding on a restaurant."
+    },
+    {
+     "type": "call",
+     "tool": "book",
+     "args": {
+      "place": "lou",
+      "people": "6",
+      "note": "peanut"
+     },
+     "reason": "Need to confirm Nora’s allergy requirement before booking."
+    }
+   ]
+  }
+ ]
+}

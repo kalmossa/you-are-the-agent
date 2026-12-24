@@ -721,6 +721,7 @@ h4 { font-size: 1.0625rem; margin-top: 1.25rem; }
 .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-left: calc(33.33% + 0.33rem); color: var(--ink-soft); font-size: 0.9375rem; padding-bottom: 0.35rem; }
 .bars li { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 0.35rem 1rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
 .experiment section p + p { margin-top: 0.9rem; }
+.experiment .bars + p { margin-top: 1.25rem; }
 .experiment h3 { margin-top: 1.75rem; }
 .licence canvas { display: block; width: 100%; height: auto; border-radius: 0.75rem; margin-top: 1.5rem; }
 .name { display: block; margin-top: 1.5rem; font-weight: 600; }

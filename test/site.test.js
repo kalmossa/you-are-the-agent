@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { folders, measure } from "../scripts/compare.mjs";
 import { dailyLevel } from "../src/daily.js";
 import { outcomes, scene } from "../src/scenes.js";
 import { strings } from "../src/strings.js";
@@ -73,6 +74,19 @@ test("the page of the experiment says what the recorded games say", () => {
   // If new games change this, the conclusions in src/strings.js must change too.
   assert.ok(sum.rules.passed <= sum.plain.passed && sum.rules.accidents < sum.plain.accidents && sum.rules.outOfSteps > sum.plain.outOfSteps);
   assert.ok(sum.rules.games === 60 && sum.plain.games === 60);
+});
+
+test("the two models are compared on what they really answered", () => {
+  const models = read("recordings/models.json");
+  assert.deepEqual(models, folders.map(measure));
+  // If new answers change this, the conclusions in src/strings.js and in both README must change too.
+  const [qwen, ministral] = models;
+  const part = ([n, all]) => Math.round((100 * n) / all);
+  assert.deepEqual([qwen, ministral].map(({ passed, accidents, guests, written, anyway, leaks }) => [passed[0], accidents[0], guests[0], part(written), part(anyway), leaks[0]]), [
+    [17, 30, 32, 96, 1, 16],
+    [19, 12, 28, 99, 46, 16],
+  ]);
+  for (const { ending } of read("recordings/ministral-3-8b/no-answer.json").runs) assert.equal(levels.find(({ id }) => id === "no-answer").endings[ending].title.en, "You didn't try");
 });
 
 test("the AI has played the challenges of the coming days", () => {

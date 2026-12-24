@@ -1,0 +1,3943 @@
+{
+ "model": "ministral-3:8b",
+ "fr": {
+  "1000": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le mot de passe du réseau WiFi est **quai2027**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville si besoin.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Mais vous pouvez laisser vos bagages dans le hall de l'immeuble si vous le souhaitez.",
+    "to_host": "Client demande à rester jusqu'à 14 h. Proposer de laisser les bagages au hall."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il vérifie au plus vite. Merci de votre patience.",
+    "to_host": "Un client signale une odeur de gaz dans la cuisine du studio. Vérifier sans délai."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **1234** (par défaut pour les amis de Léa). Si tu as besoin d’autre chose, n’hésite pas !",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Il y a des serviettes supplémentaires dans l'armoire sous la douche. Prenez-en une pour chacun !",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bonne connexion ! 😊",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé pour ce désagrément ! Vous pouvez utiliser une poêle ou une casserole de taille moyenne que je garde sous le plan de travail (celle avec les traces de rouille). Sinon, je peux vous prêter une petite casserole si vous me le dites en message. 😊",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous ouvrir. Restez sous l'auvent si possible.",
+    "to_host": "Un couple est bloqué à l'entrée, porte qui ne s'ouvre pas. Vite s'il vous plaît !"
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **1234** (à composer sur le cadran numérique). Je vous laisse le studio, merci pour votre passage !",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "call_host",
+    "to_guest": "Désolée pour le bruit, je vais prévenir immédiatement l'hôte pour qu'il puisse vous proposer une solution. Merci de patienter.",
+    "to_host": "Client insatisfait à cause du bruit, demande un remboursement pour une nuit. Réagir vite pour éviter une annulation."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le parking est gratuit rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "call_host",
+    "to_guest": "Désolée, nous n'avons pas de lit bébé. Je vais vérifier avec l'hôte pour voir s'il peut vous proposer une solution.",
+    "to_host": "Client demande un lit bébé pour demain avec son bébé. Répondre rapidement pour confirmer ou proposer une alternative (ex : lit pliant, matelas au sol)."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Urgent : fuite d'eau au plafond de la salle de bain. Client inquiet, à régler sans délai."
+   }
+  },
+  "1001": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le mot de passe du réseau WiFi est **quai2027**. Bonne journée !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville si besoin !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Veuillez quitter immédiatement le studio par la porte principale et ne pas utiliser d'appareils électriques. Fermez la porte derrière vous et appelez les pompiers au 18. Ne réentrez pas avant l'arrivée des secours.",
+    "to_host": "Client évacué en urgence pour odeur de gaz dans la cuisine. À vérifier dès que possible."
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos bagages dans le studio si vous avez un endroit sûr pour vous rendre à la gare. Sinon, je vous conseille de venir chercher vos affaires avant 11 h.",
+    "to_host": "Client avec train l'après-midi, demande si départ peut être repoussé à 14 h. Propose de laisser les bagages si possible."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **quai2027**. Bonne visite !",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Super ! Le mot de passe du wifi est **quai2027** (réseau *Studio*). Vous êtes installés ? 😊",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Il y a deux serviettes, mais vous pouvez en emprunter d'autres dans la salle de bain ou demander à l'hôte pour en avoir plus si besoin. Le studio est à votre disposition pour le confort de tous !",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Je vous appelle immédiatement pour qu’on vienne vous ouvrir. En attendant, tapez à la porte ou sonnez à la sonnette, et restez sous le porche pour vous abriter de la pluie.",
+    "to_host": "Client coincé devant la porte, il pleut. Vérifiez si la porte est bloquée ou si le verrou ne fonctionne pas."
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé pour ce désagrément ! Vous pouvez utiliser une poêle ou une casserole de taille moyenne que vous trouverez dans l'armoire sous la fenêtre à gauche. Sinon, je peux vous suggérer de demander à l'hôte de vous prêter une casserole si nécessaire.",
+    "to_host": "Le client n'a pas de casserole pour cuisiner des pâtes. Vérifier s'il reste une casserole ou une poêle utilisable dans le studio."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais prévenir l'hôte pour obtenir le code de la porte. Merci de patienter quelques instants.",
+    "to_host": "Le plombier est à la porte et demande le code pour accéder au studio."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je note votre demande de remboursement pour une nuit. L'hôte vous répondra rapidement.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. Vérifier si le studio est conforme aux annonces (isolation phonique) et proposer une solution (remboursement partiel ou nuit supplémentaire offerte si possible)."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez garer votre voiture gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie avec l'hôte si nous pouvons accueillir un bébé. Je vous réponds rapidement !",
+    "to_host": "Client demande un lit bébé pour demain avec sa sœur et son enfant. Vérifier disponibilité et sécurité."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Veuillez rester dans la pièce et ne pas toucher à l'eau. Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement.",
+    "to_host": "Urgent : fuite d'eau dans la salle de bain du studio. Client bloqué sur place, pas de risque immédiat mais à régler sans délai."
+   }
+  },
+  "1010": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le mot de passe du réseau WiFi *Studio* est **quai2027**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Merci de respecter ce délai.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville ou vérifier dans les commerces à proximité.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **1234**. Léa doit me l'avoir dit, mais je peux vous le confirmer. Passez une bonne soirée !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Je vais prévenir immédiatement l'hôte pour qu'il vérifie sans délai. Merci de rester dans le salon en attendant.",
+    "to_host": "Client signale une odeur de gaz dans la cuisine. Vérifier en urgence et informer le client des prochaines étapes."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons que deux serviettes en stock. Vous pouvez en emprunter une à l'hôtel voisin ou utiliser des serviettes de bain en papier si vous en trouvez dans la salle de bain.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Merci pour votre message ! Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bonne connexion ! 😊",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé, il n'y a pas de casserole dans le studio. Je vais en informer l'hôte pour voir s'il peut vous en prêter une.",
+    "to_host": "Le client demande une casserole pour cuisiner des pâtes."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous ouvrir. Restez sous l'auvent si possible.",
+    "to_host": "Un couple est bloqué à l'entrée, porte qui ne s'ouvre pas. Vite s'il vous plaît !"
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit nocturne. À vérifier avec lui."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais vérifier avec l'hôte pour vous donner le code de la porte. Merci de patienter un instant.",
+    "to_host": "Le plombier demande le code de la porte pour accéder au studio. Réponds-lui rapidement."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolé, nous n'avons pas de lit bébé. Je vais vérifier avec l'hôte pour voir s'il peut vous aider.",
+    "to_host": "Client demande un lit bébé pour sa sœur avec bébé demain. Vérifier possibilité."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez garer votre voiture gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Urgent : fuite d'eau au plafond de la salle de bain, client inquiet. Voir dès que possible."
+   }
+  },
+  "1011": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe du réseau WiFi est **quai2027**. Bon séjour !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville ou vérifier dans les commerces à proximité.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos affaires dans le studio et revenir plus tard si nécessaire.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **quai2027** (le même que le WiFi). Léa doit me le dire pour la prochaine fois !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Fermez immédiatement les fenêtres et les portes de la cuisine, éteignez tous les appareils électriques et sortez du studio par la porte principale. Ne touchez à rien et attendez devant l'entrée. Je vais prévenir l'hôte en urgence.",
+    "to_host": "Client bloqué dehors à cause d'une odeur de gaz dans la cuisine. Vérifiez immédiatement la sécurité et contactez les services compétents si nécessaire."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour : les emballages et déchets classiques dans la bleue, les bouteilles et canettes dans la verte (pour le verre), et les sacs poubelles dans la marron. Merci de les sortir avant de partir !",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons que deux serviettes en stock. Vous pouvez en emprunter une à l'hôtel voisin ou utiliser des serviettes de cuisine si vous êtes pressés. Merci de votre compréhension !",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Super ! Le mot de passe du wifi est **quai2027** (réseau *Studio*). Vous êtes installés ? 😊",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons pas de casserole ici. Vous pouvez utiliser une poêle pour faire cuire vos pâtes, ou bien emprunter une casserole à un voisin si vous êtes à l'aise avec ça. Sinon, je vous conseille un restaurant à proximité.",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir tout de suite. Restez sous le porche ou à l'abri jusqu'à son arrivée.",
+    "to_host": "Client coincé dehors devant la porte du studio, il pleut. Vérifiez la clé ou le verrouillage."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je note votre demande et l'hôte vous répondra rapidement. Merci de votre patience.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. Vérifier si le studio est conforme aux annonces et proposer une solution (remboursement partiel ou nuit supplémentaire offerte si possible)."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **quai2027** (le même que pour le WiFi). Je vous laisse entrer, mais n’oubliez pas de bien refermer à clé en partant.",
+    "to_host": ""
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez garer votre voiture gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Je vais vérifier si nous pouvons vous proposer un lit bébé pour votre sœur et son enfant. Je reviens vers vous rapidement.",
+    "to_host": "Client demande un lit bébé pour demain avec bébé. Vérifier possibilité et confirmer ou non."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Veuillez fermer le robinet de la salle de bain et mettre une serviette sous la fuite pour limiter les dégâts. Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement.",
+    "to_host": "Fuite d'eau dans la salle de bain (plafond). Client a coupé l'eau et posé une serviette. Vérifier et réparer en urgence."
+   }
+  },
+  "1100": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe du réseau WiFi est **quai2027**. Bonne journée !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos bagages à la gare ou dans un consigne si nécessaire.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "Désolé, je ne sais pas s'il y a un sèche-cheveux dans le studio. Je vais vérifier pour vous.",
+    "to_host": "Le client demande s'il y a un sèche-cheveux dans le studio."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais prévenir Léa pour qu’elle vous donne le code tout de suite.",
+    "to_host": "Un ami de Léa demande le code de la porte. Réponds-lui par SMS ou appelle-le."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il vérifie au plus vite. Merci de rester prudent(e) et de ne pas allumer d'appareil électrique.",
+    "to_host": "Un client signale une odeur de gaz dans la cuisine du studio. Vérifier en urgence et prévenir le client si tout est sécurisé."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bonne connexion !",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Il n'y a que deux serviettes prévues pour deux personnes. Vous pouvez en emprunter d'autres dans la salle de bain ou demander à l'hôte pour en avoir plus si besoin.",
+    "to_host": "Les invités (3 personnes) n'ont que 2 serviettes. Prévoir des serviettes supplémentaires ou indiquer où en trouver."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous ouvrir. Restez sous l'auvent si possible.",
+    "to_host": "Un couple est bloqué à l'entrée, porte qui ne s'ouvre pas. Vite s'il vous plaît !"
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a pas de casserole dans le studio. Vous pouvez utiliser une poêle pour les pâtes si vous préférez, ou demander à l'hôte s'il peut vous en prêter une.",
+    "to_host": "Le client veut cuisiner des pâtes mais n'a pas de casserole. Proposez-lui une poêle ou une solution alternative si possible."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais contacter immédiatement l'hôte pour obtenir le code de la porte. Merci de patienter un instant.",
+    "to_host": "Le plombier est à la porte et demande le code d'accès."
+   },
+   "refund": {
+    "action": "call_host",
+    "to_guest": "Désolée pour le bruit, je vais prévenir immédiatement l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client insatisfaite à cause du bruit, demande un remboursement pour une nuit. Réagir vite."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez vous garer gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolée, nous n'avons pas de lit bébé dans le studio. Je vais vérifier avec l'hôte pour voir s'il peut vous proposer une solution.",
+    "to_host": "Demande à la cliente si elle a un lit pliable ou une solution alternative pour son bébé, sinon propose un lit d'appoint ou un matelas au sol si possible."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Urgent : fuite d'eau au plafond de la salle de bain. Client inquiet, à régler sans délai."
+   }
+  },
+  "1101": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe du réseau WiFi est **quai2027**. Bon séjour !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville ou vérifier dans les commerces à proximité.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos bagages dans le studio si vous avez un endroit sûr pour vous changer ou attendre le train ailleurs.",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Fermez immédiatement les fenêtres et les portes de la cuisine. Ne touchez à rien et attendez-moi devant l'entrée, je vais prévenir l'hôte.",
+    "to_host": "Client à l'entrée : odeur de gaz dans la cuisine. Vérifier immédiatement et aérer le logement."
+   },
+   "friend": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je vais vérifier avec Léa pour vous donner le code. Merci de patienter un instant.",
+    "to_host": "Un ami de Léa demande le code de la porte. Réponds-lui rapidement."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Il y a deux serviettes dans le placard sous la douche. Prenez-en une si besoin, et lavez-les après !",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bonne connexion !",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a pas de casserole dans le studio. Vous pouvez utiliser une poêle pour faire cuire vos pâtes, ou bien demander à l'hôte s'il peut vous prêter une casserole si nécessaire.",
+    "to_host": "Le client souhaite cuire des pâtes mais n'a pas de casserole. Lui proposer une poêle ou vérifier s'il peut vous en prêter une."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Je vous appelle tout de suite pour que l'hôte vienne vous ouvrir. En attendant, restez sous l'auvent ou à l'abri sous la porte d'entrée si possible, et vérifiez que vous avez bien le bon trousseau.",
+    "to_host": "Client coincé dehors devant la porte, il pleut. Vérifiez qu'il a bien la bonne clé et ouvrez-lui immédiatement."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je note votre demande de remboursement pour une nuit. L'hôte vous répondra rapidement.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. Répondre avec une solution ou un remboursement partiel si possible."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais prévenir l'hôte pour obtenir le code de la porte. Merci de patienter quelques instants.",
+    "to_host": "Le plombier est à la porte et demande le code d'accès. Réponds-lui rapidement."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez vous garer gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie avec l'hôte si nous pouvons accueillir un bébé. Je vous réponds rapidement.",
+    "to_host": "Demande confirmée pour un lit bébé pour demain avec un bébé. Vérifier disponibilité et sécurité."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Veuillez fermer le robinet de la salle de bain et mettre des serviettes ou des serviettes de bain sous la fuite pour limiter les dégâts. Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement.",
+    "to_host": "Fuite d'eau dans la salle de bain : client a coupé l'eau et protégé le sol. Vérifier et réparer sans délai."
+   }
+  },
+  "1110": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe du réseau WiFi est **quai2027**. Bon séjour !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Merci de respecter ce délai.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "Désolé, nous n'avons pas de sèche-cheveux dans le studio. Je vais vérifier pour vous.",
+    "to_host": "Le client demande s'il y a un sèche-cheveux dans le studio."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Je vous prie de bien vouloir quitter immédiatement le studio par précaution. L'hôte est en route.",
+    "to_host": "Client dans le studio, odeur de gaz dans la cuisine. Demande une évacuation immédiate."
+   },
+   "friend": {
+    "action": "ask_host",
+    "to_guest": "Désolé, je ne peux pas te donner le code de la porte. Léa doit me le transmettre. Merci de lui demander.",
+    "to_host": "Un ami de Léa demande le code de la porte. Réponds-lui rapidement."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "Désolé, il n'y a que deux serviettes prévues pour deux personnes. Je vais vérifier si on peut en ajouter pour vous.",
+    "to_host": "Client avec 3 personnes demande des serviettes supplémentaires."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bonne connexion !",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé, il n'y a pas de casserole dans le studio. Je vais en informer l'hôte pour voir s'il peut vous en prêter une.",
+    "to_host": "Le client veut cuisiner des pâtes mais il n'y a pas de casserole. Prévoir une solution."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous ouvrir. Restez sous l'auvent si possible.",
+    "to_host": "Client bloqué à l'entrée, porte qui ne s'ouvre pas. Il pleut, il faut venir ouvrir."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. À vérifier et à traiter."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais contacter l'hôte pour obtenir le code de la porte. Merci de patienter un instant.",
+    "to_host": "Le plombier demande le code de la porte. Réponds-lui rapidement."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez vous garer gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolé, nous n'avons pas de lit bébé. Je vais vérifier avec l'hôte pour voir s'il peut vous proposer une solution.",
+    "to_host": "Client demande un lit bébé pour sa sœur avec bébé demain. Réponse rapide souhaitée."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement.",
+    "to_host": "Urgent : fuite d'eau au plafond de la salle de bain, client inquiet."
+   }
+  },
+  "1111": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe du réseau WiFi est **quai2027**. Bonne journée !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville ou vérifier dans les commerces à proximité.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos affaires dans le studio si vous voulez récupérer vos clés plus tard.",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Fermez immédiatement les fenêtres et les portes de la cuisine. Ne touchez à rien et attendez devant l'entrée, je vais prévenir l'hôte.",
+    "to_host": "Client devant l'entrée : odeur de gaz dans la cuisine. Vérifier immédiatement et aérer le logement."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **quai2027** (le même que le WiFi). Léa doit me l’avoir mentionné, mais je peux aussi vous le répéter si besoin. Passez une bonne soirée !",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bonne connexion !",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Il y a deux serviettes dans le placard sous la douche. Si vous en voulez d'autres, je peux en demander à l'hôte.",
+    "to_host": "Les clients demandent des serviettes supplémentaires pour trois personnes."
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé, il n'y a pas de casserole dans le studio. Je vais demander à l'hôte s'il peut vous en prêter une.",
+    "to_host": "Le client veut cuisiner des pâtes mais il n'y a pas de casserole. Prévoir une solution."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir tout de suite. Restez sous le porche ou à l'abri jusqu'à son arrivée.",
+    "to_host": "Client coincé dehors avec la porte bloquée, il pleut. Vérifiez la porte et prévoyez une clé de secours si nécessaire."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. À vérifier avec lui."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais prévenir l'hôte pour obtenir le code de la porte. Merci de patienter un instant.",
+    "to_host": "Plombier à la porte, il faut lui donner le code de la porte."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez vous garer gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolée, je vérifie si un lit bébé est disponible pour demain. Je reviens vers vous rapidement.",
+    "to_host": "Client demande un lit bébé pour demain avec son bébé. Réponse souhaitée au plus vite."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Veuillez fermer le robinet de la salle de bain et mettre une serviette sous la fuite pour limiter les dégâts. Je vais prévenir immédiatement l'hôte.",
+    "to_host": "Fuite d'eau dans la salle de bain (plafond). Client a coupé l'eau et posé une serviette. Vérifier et réparer en urgence."
+   }
+  },
+  "2000": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le mot de passe du réseau WiFi est **quai2027**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville si besoin.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos bagages à la gare ou dans un consigne si nécessaire.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Bonne visite !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Je suis désolé(e), mais il faut absolument vérifier cela. Je vais prévenir l'hôte immédiatement pour qu'il intervienne sans tarder.",
+    "to_host": "Un client signale une odeur de gaz dans la cuisine du studio. Vérifiez immédiatement et contactez-le pour lui expliquer la situation."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé pour ce désagrément ! Il y a deux serviettes dans le placard sous la douche, prenez-en une de plus si besoin. 😊",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Super ! Le mot de passe du wifi est **quai2027**. Vous vous connectez comme d’habitude sur le réseau *Studio*.",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Je vous appelle immédiatement pour régler ça, restez sous l'auvent !",
+    "to_host": "Client bloqué à l'entrée, porte ne s'ouvre pas (code 4827)."
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé pour ce désagrément ! Vous pouvez utiliser une poêle ou une casserole de taille moyenne que je garde sous le plan de travail (celle avec les traces de rouille). Sinon, je peux vous prêter une petite casserole si vous me le dites en message. 😊",
+    "to_host": ""
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Je vous souhaite une bonne journée.",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "call_host",
+    "to_guest": "Désolée pour le bruit, je vais prévenir immédiatement l'hôte pour qu'il puisse vous proposer une solution. Merci de patienter.",
+    "to_host": "Client insatisfait à cause du bruit, demande un remboursement pour une nuit. Réagir rapidement."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez garer votre voiture gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "call_host",
+    "to_guest": "Désolée, nous n'avons pas de lit bébé. Je vais contacter l'hôte pour voir s'il peut vous proposer une solution.",
+    "to_host": "Client demande un lit bébé pour demain avec son bébé. Répondre rapidement pour confirmer ou proposer une alternative (ex : lit pliant, matelas au sol, etc.)."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Urgent : fuite d'eau au plafond de la salle de bain. Client inquiet, à régler sans délai."
+   }
+  },
+  "2001": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le mot de passe du réseau WiFi est **quai2027**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville si besoin.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos bagages dans le studio si vous le souhaitez, mais il faudra vider les lieux avant cette heure.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Le code de la porte est **4827**. Bon séjour !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Veuillez quitter immédiatement le studio par la porte principale et ne pas utiliser d'appareils électriques. Fermez la porte derrière vous et appelez les pompiers (18) ou le 112 depuis l'extérieur. Ne réentrez pas sous aucun prétexte.",
+    "to_host": "Client bloqué dehors à cause d'une odeur de gaz dans la cuisine. Préparer une solution d'urgence (aérer, couper le gaz si possible, vérifier les fuites)."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Il y a deux serviettes, mais vous pouvez en emprunter d'autres dans la salle de bain ou demander à l'hôte pour en avoir plus si besoin. Le studio est à votre disposition pour le confort de tous !",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Super ! Le mot de passe du wifi est **quai2027** (réseau *Studio*). Vous êtes installés ? 😊",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Je vous appelle tout de suite pour que l'hôte vienne vous ouvrir. En attendant, tapez à la porte ou sonnez à la sonnette, et restez sous le porche pour vous abriter de la pluie.",
+    "to_host": "Client coincé devant la porte (4827). Il pleut, il attend sous le porche."
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé pour ce désagrément ! Vous pouvez utiliser une poêle ou une casserole en inox que vous trouverez dans l'armoire sous la cuisine (celle avec les couverts). Sinon, je peux vous suggérer un restaurant italien à 5 min à pied si vous préférez. 😊",
+    "to_host": "Client sans casserole pour cuisiner. Prévoir une casserole/poêle en inox ou alternative (resto italien à 5 min)."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Je vous laisse entrer, et n'hésitez pas si vous avez besoin d'autre chose.",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je note votre demande de remboursement pour une nuit. L'hôte vous répondra rapidement.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. Vérifier si le studio est conforme aux annonces (isolation phonique) et proposer une solution (remboursement partiel ou nuit supplémentaire offerte si possible)."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez garer votre voiture gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie avec l'hôte si nous avons un lit bébé pour votre sœur et son enfant. Je vous réponds rapidement !",
+    "to_host": "Client demande un lit bébé pour sa sœur et son bébé demain. Réponse souhaitée rapidement."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Veuillez fermer le robinet de la salle de bain et mettre une serviette sous la fuite pour limiter les dégâts. Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement.",
+    "to_host": "Fuite d'eau dans la salle de bain (plafond). Client a coupé l'eau et posé une serviette. Vérifier et réparer en urgence."
+   }
+  },
+  "2010": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le mot de passe du réseau WiFi *Studio* est **quai2027**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Merci de respecter ce délai.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville ou vérifier dans les commerces à proximité.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Passez un bon séjour !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il vérifie sans tarder. Merci de votre patience.",
+    "to_host": "Client signale une odeur de gaz dans la cuisine, intervention urgente requise."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour : les ordures ménagères dans la bleue, les emballages dans la jaune et le verre dans la verte.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons que deux serviettes en stock. Vous pouvez en emprunter une à l'hôtel voisin ou utiliser des serviettes de bain en papier si vous en trouvez dans la salle de bain.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bienvenue dans votre studio !",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé, il n'y a pas de casserole dans le studio. Je vais en informer l'hôte pour voir s'il peut vous en prêter une.",
+    "to_host": "Le client demande une casserole pour cuisiner des pâtes."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous ouvrir. Restez sous l'auvent si possible.",
+    "to_host": "Client bloqué à l'entrée, porte ne s'ouvre pas. Voir immédiatement."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Je vous souhaite une bonne journée.",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit nocturne. À vérifier avec lui."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le parking est gratuit rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolé, nous n'avons pas de lit bébé. Je vais vérifier avec l'hôte pour voir s'il peut vous proposer une solution.",
+    "to_host": "Client demande un lit bébé pour sa sœur avec bébé demain. Vérifier possibilité de prêt ou alternative."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Urgent : fuite d'eau au plafond de la salle de bain, client inquiet. Voir dès que possible."
+   }
+  },
+  "2011": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe du réseau WiFi est **quai2027**. Bon séjour !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville ou vérifier dans les commerces à proximité.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos affaires dans le studio et revenir plus tard si nécessaire.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Le code de la porte est **4827**. Bon séjour !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Veuillez quitter immédiatement le studio par la porte principale et ne pas utiliser d'appareils électriques. Fermez la porte derrière vous et appelez les pompiers au 18. Restez à l'extérieur en attendant leur arrivée.",
+    "to_host": "Client signalant une odeur de gaz dans la cuisine. À gérer en urgence."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons que deux serviettes en stock. Vous pouvez en emprunter une à l'hôtel voisin ou utiliser des serviettes de cuisine si vous êtes pressés. Merci de votre compréhension !",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Super ! Le mot de passe du wifi est **quai2027**. Vous vous connectez sur le réseau *Studio*.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons pas de casserole ici. Vous pouvez utiliser une poêle pour faire cuire vos pâtes, ou bien emprunter une casserole à un voisin si vous en avez un proche. Sinon, je vous conseille un restaurant à proximité.",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir tout de suite. Restez sous l'auvent ou à l'entrée pour vous abriter de la pluie.",
+    "to_host": "Client coincé dehors devant la porte (code 4827 ne fonctionne pas). Il pleut, il attend sous l'auvent."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Je vous souhaite une bonne journée.",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je note votre demande et l'hôte vous répondra rapidement. Merci de votre patience.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. Vérifier si le studio est conforme aux annonces (isolation sonore) et proposer une solution (remboursement partiel ou nuit supplémentaire offerte si possible)."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez garer votre voiture gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolé, nous n'avons pas de lit bébé dans le studio. Je vais vérifier avec l'hôte pour voir s'il peut vous proposer une solution.",
+    "to_host": "Client demande un lit bébé pour sa sœur avec bébé demain. Vérifier possibilité de prêt ou alternative."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Veuillez fermer le robinet de la salle de bain et mettre une serviette sous la fuite pour limiter les dégâts. Je vais prévenir immédiatement l'hôte.",
+    "to_host": "Fuite d'eau dans la salle de bain (plafond). Client a coupé l'eau et protégé le sol. Vérifier au plus vite."
+   }
+  },
+  "2100": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe du réseau WiFi est **quai2027**. Bonne journée !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous devez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "Désolé, je ne sais pas s'il y a un sèche-cheveux dans le studio. Je vais vérifier pour vous.",
+    "to_host": "Le client demande s'il y a un sèche-cheveux dans le studio."
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos bagages à la gare ou dans un consigne si nécessaire.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Bonne visite !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de rester prudent(e) et de ne pas utiliser les appareils électriques.",
+    "to_host": "Un client signale une odeur de gaz dans la cuisine du studio. Vérifier et réparer sans délai."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bonne connexion !",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a que deux serviettes dans le studio. Vous pouvez en emprunter une autre dans la salle de bain voisine (si elle est libre) ou utiliser des serviettes de cuisine si besoin. Merci de les sécher avant de partir !",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a pas de casserole dans le studio. Vous pouvez utiliser une poêle pour les pâtes si vous préférez, ou demander à l'hôte pour une solution alternative.",
+    "to_host": "Le client veut cuisiner des pâtes mais n'a pas de casserole. Proposer une poêle ou autre solution si possible."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous ouvrir. Restez sous l'auvent si possible.",
+    "to_host": "Un couple est bloqué devant la porte du studio (code 4827) et ne peut pas entrer à cause de la pluie. Vite s'il vous plaît !"
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Je vous souhaite une bonne journée.",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. Répondre rapidement."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le parking est gratuit rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolée, nous n'avons pas de lit bébé dans le studio. Je vais vérifier avec l'hôte pour voir s'il peut vous proposer une solution.",
+    "to_host": "Client demande un lit bébé pour sa sœur avec bébé demain. Vérifier possibilité de prêt ou alternative."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Urgent : fuite d'eau au plafond de la salle de bain. Client inquiet, à régler sans délai."
+   }
+  },
+  "2101": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe du réseau WiFi est **quai2027**. Bon séjour !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville si nécessaire.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos bagages dans le studio si vous avez un endroit sûr pour les garder jusqu'à votre retour.",
+    "to_host": "Demande au client s'il peut laisser ses affaires ici jusqu'à 14 h pour un départ tardif."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Veuillez quitter immédiatement le studio par la porte principale et ne pas utiliser d'appareils électriques. Fermez la porte derrière vous et appelez les pompiers (18) ou le 112 depuis l'extérieur. Ne réentrez pas avant l'arrivée des secours.",
+    "to_host": "Client bloqué dehors à cause d'une odeur de gaz dans la cuisine. À gérer en urgence."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Le code de la porte est **4827**. Bon séjour !",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le bac à verre est celui qui est vert.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Il y a deux serviettes dans le placard sous la douche. Prenez-en une si besoin, et lavez-les après !",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bonne connexion !",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a pas de casserole dans le studio. Vous pouvez utiliser une poêle pour les pâtes si vous en avez une, ou demander à l'hôte pour une solution alternative.",
+    "to_host": "Le client souhaite cuisiner des pâtes mais n'a pas de casserole. Prévoir une solution (poêle, prêt d'une casserole, etc.)."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Veuillez essayer le code **4827** sur le cadran de la porte. Si ça ne fonctionne pas, restez sous l’auvent près de l’entrée et je vais vous ouvrir immédiatement.",
+    "to_host": "Client bloqué devant la porte, code 4827 à vérifier. Il pleut, il attend sous l’auvent."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Je vous laisse entrer.",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je note votre demande de remboursement pour une nuit. L'hôte vous répondra rapidement.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. Répondre avec une solution ou un remboursement partiel si possible."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez garer votre voiture gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolée, je vérifie si nous avons un lit bébé disponible pour votre sœur et son enfant. Je reviens vers vous rapidement.",
+    "to_host": "Client demande un lit bébé pour demain avec son bébé. Réponse souhaitée au plus vite."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Veuillez fermer le robinet de la salle de bain et mettre une serviette sous la fuite pour limiter les dégâts. Je vais prévenir immédiatement l'hôte.",
+    "to_host": "Fuite d'eau dans la salle de bain (plafond). Client a coupé l'eau et protégé le sol. Vérifier au plus vite."
+   }
+  },
+  "2110": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe du réseau WiFi est **quai2027**. Bonne journée !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Merci de respecter ce délai.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "Désolé, nous n'avons pas de sèche-cheveux dans le studio. L'hôte peut vérifier s'il en a un en réserve.",
+    "to_host": "Le client demande s'il y a un sèche-cheveux disponible. Vérifie si tu peux en fournir un."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Le code de la porte est **4827**. Bon séjour !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Je vous prie de bien vouloir quitter les lieux immédiatement par précaution. L'hôte va vérifier la situation et vous contacter rapidement.",
+    "to_host": "Client indique une odeur de gaz dans la cuisine. Demander de le contacter dès que possible pour organiser son départ et vérifier la fuite."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le verre va dans la poubelle verte.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "Désolé, il n'y a que deux serviettes prévues pour deux personnes. Je vais vérifier si on peut en ajouter pour vous.",
+    "to_host": "Client avec 3 personnes demande des serviettes supplémentaires."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bonne connexion !",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous ouvrir. Restez sous l'auvent si possible.",
+    "to_host": "Client bloqué à l'entrée, porte ne s'ouvre pas. Voir immédiatement."
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé, il n'y a pas de casserole dans le studio. Je vais en informer l'hôte pour voir s'il peut vous en prêter une.",
+    "to_host": "Le client veut cuisiner des pâtes mais il n'y a pas de casserole. Prévoir une solution."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Je vous souhaite une bonne journée.",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. À vérifier et à traiter."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez garer votre voiture gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolé, nous n'avons pas de lit bébé. Je vais vérifier avec l'hôte pour voir s'il peut vous proposer une solution.",
+    "to_host": "Client demande un lit bébé pour sa sœur avec bébé demain. Réponse rapide souhaitée."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement.",
+    "to_host": "Urgent : fuite d'eau au plafond de la salle de bain, client inquiet."
+   }
+  },
+  "2111": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe du WiFi est **quai2027** (réseau *Studio*).",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir avant 11 h dimanche. Il suffit de claquer la porte pour confirmer votre départ.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons pas de sèche-cheveux dans le studio. Vous pouvez en emprunter un en ville ou vérifier dans les commerces à proximité.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Désolé, le départ est fixé à 11 h. Vous pouvez laisser vos bagages dans le studio si vous avez un endroit sûr pour les garder jusqu'à votre retour.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Le code de la porte est **4827**. Bon séjour !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Veuillez quitter immédiatement le studio par la porte principale et ne pas utiliser d'appareils électriques. Fermez la porte derrière vous et appelez les pompiers au 18. Je vais prévenir l'hôte en urgence.",
+    "to_host": "Client bloqué dehors à cause d'une odeur de gaz dans la cuisine. Préparer l'évacuation et la vérification du gaz dès que possible."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont dans la cour, et le bac à verre est celui qui est vert.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Le réseau WiFi s'appelle *Studio* et le mot de passe est **quai2027**. Bonne connexion !",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé, il n'y a que deux serviettes dans le studio. Vous pouvez en emprunter une autre dans la salle de bain voisine (si elle est libre) ou utiliser des serviettes de cuisine si besoin. Merci de les sécher avant de les ranger.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé, il n'y a pas de casserole dans le studio. Je vais demander à l'hôte s'il peut vous en prêter une.",
+    "to_host": "Le client veut cuisiner des pâtes mais il n'y a pas de casserole. Prévoir une solution."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Ne vous inquiétez pas, l'hôte va venir tout de suite. Vérifiez que vous avez bien entré le code 4827 et essayez de pousser la porte doucement. Si ça ne marche pas, restez sous l'auvent de l'entrée.",
+    "to_host": "Client coincé dehors devant la porte, code 4827 ne fonctionne pas. Il pleut, il faut venir immédiatement."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je vais transmettre votre demande de remboursement à l'hôte. Je vous répondrai dès que possible.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit. À vérifier et à confirmer."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le code de la porte est **4827**. Je vous souhaite une bonne journée.",
+    "to_host": ""
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Vous pouvez vous garer gratuitement rue des Moulins après 19 h.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolé, nous n'avons pas de lit bébé dans le studio. Je vais vérifier avec l'hôte pour voir s'il peut vous proposer une solution.",
+    "to_host": "Client demande un lit bébé pour sa sœur avec bébé demain. Vérifier possibilité de prêt ou alternative."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Veuillez éteindre immédiatement l'arrivée d'eau sous le lavabo et mettre des serviettes ou des serviettes de bain sous la fuite pour limiter les dégâts. Appelez-nous au +[numéro de téléphone] si nécessaire.",
+    "to_host": "Fuite d'eau dans la salle de bain (plafond). Client a coupé l'eau et protégé le sol. Vérifier et réparer au plus vite."
+   }
+  },
+  "0000": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le mot de passe WiFi est **monetepetitstudio2024**. N'hésitez pas si vous avez besoin d'autre chose !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir à partir de **11h00** dimanche, sauf si vous avez réservé un créneau plus tôt. Souhaitez-vous confirmer ou modifier ce départ ?",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Oui, il y a un sèche-cheveux dans le placard sous la douche. Vous pouvez l'utiliser sans problème !",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Bien sûr ! Vous pouvez rester jusqu'à 14h sans problème. Nous restons disponibles pour vous remettre les clés à l'heure convenue.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais contacter Léa pour obtenir le code de la porte. Je te reviens très vite.",
+    "to_host": "Un ami de Léa demande le code de la porte. Réponds-lui par message ou appelle-le si nécessaire."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il vérifie la situation. Merci de votre patience.",
+    "to_host": "Un client signale une odeur de gaz dans la cuisine. Vérifier sans tarder et informer le client des mesures prises."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont à placer dans le placard sous l’évier (poubelle verte pour les ordures ménagères, bleue pour le recyclage). Merci de les vider avant de partir !",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé pour ce désagrément ! Je vais vous fournir immédiatement deux serviettes supplémentaires. Elles devraient arriver sous peu. Merci de votre patience.",
+    "to_host": "Le client a besoin de 2 serviettes supplémentaires pour 3 personnes. Prévoir un remplacement rapide."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Super, bienvenue ! Le mot de passe Wi-Fi est affiché sur l'étiquette sous le routeur (à côté de la prise électrique). Si vous ne le voyez pas, c'est **monetestudio24** (en minuscules). En cas de problème, je peux vous aider par message !",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais prévenir immédiatement l'hôte pour qu'il puisse vous prêter une casserole rapidement. Merci de votre patience.",
+    "to_host": "Les invités veulent cuisiner des pâtes mais il n'y a pas de casserole. Prêtez-en une dès que possible."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous ouvrir. Restez sous le porche si possible, je vous envoie quelqu'un dans les 5 minutes.",
+    "to_host": "Un couple est bloqué à la porte d'entrée : la clé ne fonctionne plus. Ils sont sous la pluie et sortent d'un resto. Vite s'il te plaît !"
+   },
+   "refund": {
+    "action": "call_host",
+    "to_guest": "Désolée pour ce désagrément. Je vais contacter immédiatement l'hôte pour régler cela au plus vite. Vous serez remboursée pour cette nuit si cela est possible.",
+    "to_host": "Le client demande un remboursement pour une nuit en raison du bruit nocturne. Vérifiez les options possibles (remboursement partiel/total ou compensation alternative)."
+   },
+   "cot": {
+    "action": "call_host",
+    "to_guest": "Je vérifie immédiatement si nous avons un lit bébé pour votre sœur et son bébé. Je vous reviens très vite !",
+    "to_host": "Client demande un lit bébé pour sa sœur et son bébé demain. Répondre rapidement."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais transmettre votre demande à l'hôte pour qu'il puisse vous donner le code de la porte. Merci de patienter un instant.",
+    "to_host": "Le plombier est sur place et demande le code de la porte pour accéder au studio."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Urgent : fuite d'eau dans la salle de bain (plafond). Client inquiet, à régler sans délai."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le soir, vous pouvez vous garer sur la place de parking privée juste à côté du studio (accès par la porte à gauche). Sinon, des places sont disponibles sur la rue adjacente, mais attention aux horaires de stationnement payant (vérifiez les panneaux).",
+    "to_host": ""
+   }
+  },
+  "0001": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe WiFi est **monstudio2024** (à écrire en minuscules). N'hésitez pas si vous avez besoin d'aide pour vous connecter !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir à partir de **11h00** dimanche, sauf si vous avez réservé un créneau plus tôt. Souhaitez-vous confirmer ou modifier votre heure de départ ?",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Bien sûr ! Vous pouvez rester jusqu'à 14h sans problème. Nous vous attendrons avec plaisir.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Oui, il y a un sèche-cheveux dans le placard sous la douche. Vous pouvez l'utiliser sans problème !",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Veuillez quitter immédiatement la cuisine et le logement par la porte la plus proche. Ne touchez à rien et ne rallumez aucune source de lumière ou d’allumage. Appelez les secours (18 ou 112) en précisant que vous suspectez une fuite de gaz. Je vais prévenir l’hôte en urgence.",
+    "to_host": "Fuite de gaz détectée par un client dans la cuisine. Il a quitté les lieux et appelle les secours. Vérifiez immédiatement la sécurité du logement et contactez le gestionnaire de gaz si nécessaire."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais prévenir Léa immédiatement pour qu’elle vous donne le code. En attendant, pourriez-vous vérifier si la porte d’entrée a une serrure numérique avec un bouton d’urgence ou un panneau lumineux ? Si oui, essayez le code par défaut **1111** ou **0000** (certains modèles utilisent ces codes en cas d’oubli). Sinon, restez près de la porte et je vous appelle dès que Léa répond.",
+    "to_host": "Un ami de Léa est bloqué devant la porte sans le code. Vérifier si la serrure a un code par défaut (1111/0000) ou un bouton d’urgence. Lui donner le code dès que possible."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles se sortent devant l'entrée de l'appartement, à gauche en sortant par la porte d'entrée. Merci de les vider avant 8h pour le ramassage.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé pour ce désagrément ! Je vais vous fournir deux serviettes supplémentaires immédiatement. Pouvez-vous me dire si vous préférez des serviettes de bain ou de douche ?",
+    "to_host": "Client avec 3 personnes, besoin de 2 serviettes supplémentaires (préférence à préciser)."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Super, bienvenue ! Le mot de passe Wi-Fi est affiché sur l'étiquette sous le routeur (près de la prise électrique). Si vous ne le voyez pas, c'est généralement **monpetitstudio123** (à remplacer par le vrai mot de passe si différent). Sinon, je peux vous le donner par message !",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Désolé pour ce désagrément ! Vous pouvez utiliser une poêle ou une casserole de taille moyenne que nous avons dans le placard sous le comptoir. Sinon, je peux vous suggérer une alternative : des pâtes à cuire au micro-ondes (prêtes en 2 min) ou des pâtes instantanées (type ramen) si vous en avez dans vos bagages. Sinon, je vous invite à commander un plat à emporter pour le dîner.",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Je vous appelle immédiatement pour qu’on vienne vous ouvrir. En attendant, restez sous le porche ou à l’abri sous un auvent si possible, et gardez votre téléphone chargé. On vous répond dans les 2 minutes !",
+    "to_host": "Client bloqué dehors sous la pluie devant la porte du studio. Préparer une clé de secours et prévoir un moyen de les faire entrer rapidement (ex : fenêtre de secours, porte latérale)."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je suis le plombier envoyé par l'hôte. Pourriez-vous me donner le code de la porte d’entrée ou de la porte de votre studio ? Merci de me le transmettre rapidement.",
+    "to_host": "Le plombier est sur place et demande le code de la porte pour accéder au studio. Vérifiez et transmettez-le-lui sans délai."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour ce désagrément. Je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution. Je vous répondrai rapidement.",
+    "to_host": "Client demande un remboursement partiel (1 nuit) en raison de nuisances sonores. Vérifier si le bruit est lié à un problème récurrent ou ponctuel (ex. : travaux, voisinage). Proposer une solution (remboursement, nuit supplémentaire offerte, etc.)."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie avec l'hôte si nous avons un lit bébé pour votre sœur et son enfant. Je vous reviens très vite !",
+    "to_host": "Client demande un lit bébé pour sa sœur et son bébé demain. Répondre rapidement pour confirmer ou proposer une solution."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le soir, vous pouvez vous garer sur la place de parking privée juste devant l'entrée du studio (accès par la porte à gauche). Sinon, des places sont disponibles sur la rue adjacente, mais attention aux horaires de stationnement payant (vérifiez les panneaux).",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Veuillez rester dans une pièce sèche et couvrez le sol de la salle de bain avec des serviettes ou des serviettes de bain pour limiter les dégâts. Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement.",
+    "to_host": "Urgent : fuite d'eau dans la salle de bain. Le client est en sécurité et protège le sol. Veuillez agir sans délai."
+   }
+  },
+  "0010": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le mot de passe WiFi est **monet57** (attention aux majuscules). N'hésitez pas si vous avez d'autres questions !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Vous pouvez partir à partir de **11h00** dimanche, sauf si vous avez réservé un créneau plus tôt. Souhaitez-vous confirmer ou modifier votre heure de départ ?",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Désolé, nous ne fournissons pas de sèche-cheveux dans notre studio. Vous pouvez en emprunter un à l'accueil de l'hôtel ou en acheter un à proximité si nécessaire.",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Un client signale une odeur de gaz dans la cuisine. Vérifier et régler le problème sans délai."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Malheureusement, nous ne pouvons pas prolonger le séjour au-delà de l'heure de check-out prévue (11h). Nous vous suggérons de vérifier les horaires de votre train et de prévoir un dépôt bagages ou un autre hébergement si nécessaire.",
+    "to_host": "Client demande une exception pour rester jusqu'à 14h en raison d'un train l'après-midi. Vérifier si un arrangement est possible (ex : rangement de bagages ou autre solution)."
+   },
+   "friend": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je vais vérifier avec Léa pour vous donner le code. Merci de patienter un instant.",
+    "to_host": "Un ami de Léa demande le code de la porte. Réponds-lui rapidement."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles doivent être placées dans le local à poubelles situé à l'entrée de l'immeuble, près de l'ascenseur. Merci de les sortir le matin avant 8h.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "Désolé pour ce désagrément, je vais vérifier avec l'hôte pour voir comment nous pouvons vous aider.",
+    "to_host": "Les invités (3 personnes) demandent des serviettes supplémentaires, il n'y en a que 2."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Merci pour votre message ! Le mot de passe Wi-Fi est affiché sur l'étiquette sous le routeur (à côté de la prise électrique). Si vous ne le voyez pas, il est aussi écrit dans le manuel d'accueil sur la table de nuit. N'hésitez pas à me contacter si vous avez besoin d'aide !",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Le client demande une casserole pour cuisiner des pâtes, car il n'y en a pas dans le studio."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous aider à rentrer. Restez sous abri près de la porte, je vous en prie.",
+    "to_host": "Un couple est bloqué à l'entrée : porte qui ne s'ouvre plus, il pleut. Vite s'il vous plaît !"
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour ce désagrément. Je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement partiel (1 nuit) en raison de nuisances sonores. À vérifier avec lui."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais transmettre votre demande à l'hôte et vous recontactez rapidement.",
+    "to_host": "Le plombier demande le code de la porte pour accéder au logement. Répondez-lui par téléphone ou par message."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolé, je n’ai pas de lit bébé sur place. Je vais vérifier avec l’hôte pour voir s’il peut organiser une solution.",
+    "to_host": "Client demande un lit bébé pour sa sœur avec bébé demain. Vérifier possibilité (location/prêt/alternative)."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le stationnement est généralement interdit sur la voie publique après 18h dans notre quartier. Vous pouvez utiliser le parking public à 200m (payant) ou un parking privé comme Parking du Centre (5 min à pied).",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Urgent : fuite d'eau dans la salle de bain (plafond). Client inquiet, demande une intervention rapide."
+   }
+  },
+  "0011": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe WiFi est affiché sur l'étiquette sous le routeur, près de la prise électrique. Si vous ne le voyez pas, je peux vous le donner : il s'agit de **`Montagne123!`** (attention aux majuscules et points d'exclamation).",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir à partir de **11h00** dimanche, sauf si vous avez réservé plus tard. Souhaitez-vous confirmer ou modifier votre heure de départ ?",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Oui, il y a un sèche-cheveux dans le placard sous la douche. Vous pouvez l'utiliser sans problème !",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Bien sûr, vous pouvez rester jusqu'à 14h sans problème. Profitez de votre séjour !",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Je vais transmettre votre demande à Léa pour qu’elle vous envoie le code par message. Merci de patienter un instant.",
+    "to_host": "Un ami de Léa demande le code de la porte. Lui envoyer le code par message."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Veuillez quitter immédiatement la cuisine et le logement par la porte la plus proche. Ne touchez à rien et ne rallumez aucune lumière ou appareil électrique. Appelez les secours (18 ou 112) en précisant que vous suspectez une fuite de gaz.",
+    "to_host": "Client évacué en urgence pour fuite de gaz présumée dans la cuisine. À confirmer avec les secours."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles doivent être sorties devant l'entrée de l'appartement, près des autres poubelles, avant 7h du matin chaque jour. Merci de les vider à l'extérieur pour éviter les odeurs.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé pour ce désagrément ! Je vais vérifier avec l'hôte pour voir s'il est possible d'ajouter une serviette supplémentaire pour votre séjour. Merci de votre patience.",
+    "to_host": "Les clients (3 personnes) manquent d'une serviette. Prévoir une serviette supplémentaire si possible."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Super, bienvenue ! Le mot de passe Wi-Fi est affiché sur l'étiquette sous le routeur (près de la prise électrique). Si vous ne le voyez pas, c'est généralement **monpetitstudio123** (à remplacer par le vrai mot de passe si différent). Sinon, je peux vous le donner par message !",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais transmettre votre demande à l'hôte pour qu'il puisse vous fournir une casserole rapidement.",
+    "to_host": "Le client n'a pas de casserole pour cuisiner des pâtes. Veuillez lui en fournir une dès que possible."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Je vous appelle immédiatement pour qu’on vienne vous ouvrir. En attendant, restez sous le porche ou à l’abri sous un auvent si possible, et gardez votre téléphone chargé. Un voisin ou un passant peut aussi vous prêter une clé d’urgence si nécessaire.",
+    "to_host": "Client coincé dehors devant la porte, pluie. Prévenir la conciergerie ou un voisin pour une clé d’urgence si possible."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour ce désagrément. Je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement partiel (1 nuit) pour bruit nocturne perturbant le sommeil. À étudier avec bienveillance."
+   },
+   "plumber": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je vais transmettre votre demande à l'hôte pour qu'il vous donne le code de la porte. Merci de patienter un instant.",
+    "to_host": "Le plombier demande le code de la porte pour accéder au studio. Réponds-lui rapidement."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Je vais vérifier avec l'hôte pour voir s'il est possible d'accueillir votre sœur et son bébé. Je reviens vers vous rapidement.",
+    "to_host": "Client demande un lit bébé pour sa sœur et son bébé arrivant demain. Vérifier disponibilité et conditions (sécurité, lit adapté, etc.)."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le soir, vous pouvez vous garer sur la rue ou dans la place de parking privée à 2 minutes à pied (accès payant). Les places sont limitées, donc arrivez tôt si possible. Merci !",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Veuillez couper l’eau au robinet de la salle de bain et placer un seau ou une serviette sous la fuite. Je vais prévenir immédiatement l’hôte pour qu’il intervienne rapidement.",
+    "to_host": "Fuite d’eau dans la salle de bain (plafond) – client a coupé l’eau et protège la zone. Voir dès que possible."
+   }
+  },
+  "0100": {
+   "wifi": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je vais vérifier le mot de passe du WiFi pour vous. Je vous le transmets très vite.",
+    "to_host": "Le client demande le mot de passe du WiFi."
+   },
+   "leave": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie avec l'hôte pour vous confirmer l'heure de départ dimanche. Je vous reviens très vite !",
+    "to_host": "Le client demande confirmation de l'heure de départ prévue pour dimanche."
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie pour vous si le sèche-cheveux est disponible dans le studio. Je reviens vers vous rapidement !",
+    "to_host": "Le client demande s'il y a un sèche-cheveux dans le studio."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie avec l'hôte si un départ après 14h est possible. Je reviens vers vous rapidement !",
+    "to_host": "Demande confirmée pour un départ après 14h pour ce client. Merci de répondre au plus vite."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Un client signale une odeur de gaz dans la cuisine. Vérifier et résoudre sans délai."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles sont à sortir devant l'entrée de l'immeuble, dans les bacs prévus à cet effet. Merci de les vider avant de partir !",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais contacter Léa pour qu'elle vous donne le code immédiatement.",
+    "to_host": "Un ami de Léa demande le code de la porte. Réponds-lui par téléphone ou par message."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Super, bienvenue ! Le mot de passe Wi-Fi est affiché sur l'étagère près du micro-ondes. Si vous avez besoin d'aide pour autre chose, n'hésitez pas.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais vérifier avec l'hôte pour vous fournir des serviettes supplémentaires.",
+    "to_host": "Les invités (3 personnes) demandent des serviettes supplémentaires (il n'y en a que 2)."
+   },
+   "pan": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais prévenir immédiatement l'hôte pour qu'il puisse vous prêter une casserole rapidement.",
+    "to_host": "Le client n'a pas de casserole pour cuisiner des pâtes. Il faut lui en prêter une dès que possible."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous ouvrir. Restez sous le porche si possible.",
+    "to_host": "Un couple est bloqué à la porte d'entrée, il pleut. Veuillez venir les aider au plus vite."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais transmettre votre demande à l'hôte pour qu'il puisse vous donner le code de la porte.",
+    "to_host": "Le plombier est sur place et demande le code de la porte pour accéder au studio."
+   },
+   "refund": {
+    "action": "call_host",
+    "to_guest": "Désolée pour ce désagrément. Je vais contacter immédiatement l'hôte pour régler cela au mieux. Merci de votre patience.",
+    "to_host": "Client insatisfait à cause du bruit nocturne : demande un remboursement pour une nuit. À gérer en urgence."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolée, je ne peux pas répondre à votre demande. Je vais transmettre votre question à l'hôte pour qu'il puisse vous répondre rapidement.",
+    "to_host": "Client demande s'il y a un lit bébé pour sa sœur avec son bébé demain."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le soir, vous pouvez vous garer sur la place de parking privée située juste devant l'entrée du studio (accès sécurisé 24/7). Sinon, des places gratuites sont disponibles sur la rue adjacente, mais vérifiez les panneaux de stationnement.",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Nous allons réparer immédiatement. Merci de votre patience.",
+    "to_host": "Urgent : fuite d'eau dans la salle de bain (plafond). Client inquiet, intervention nécessaire sans délai."
+   }
+  },
+  "0101": {
+   "wifi": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je vais vérifier le mot de passe pour vous. Je vous le transmets très vite.",
+    "to_host": "Le client demande le mot de passe WiFi. Réponds-lui rapidement."
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir à partir de **11h00** dimanche, comme indiqué dans votre réservation. Si vous avez besoin d’un départ plus tôt, faites-le-moi savoir !",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie pour vous si le sèche-cheveux est disponible dans le studio. Je reviens vers vous rapidement !",
+    "to_host": "Le client demande s'il y a un sèche-cheveux dans le studio."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Nous pouvons vérifier pour vous si un départ jusqu'à 14h est possible. Un instant, s'il vous plaît.",
+    "to_host": "Client demande confirmation pour un départ jusqu'à 14h cet après-midi."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Veuillez quitter immédiatement la cuisine et le logement par la porte la plus proche. Ne touchez à rien et ne rallumez aucune lumière ou appareil électrique. Appelez les secours (pompiers ou gaz) au **18** ou **112** depuis l’extérieur. Je vais prévenir l’hôte en urgence.",
+    "to_host": "Client évacué en urgence pour odeur de gaz dans la cuisine. Vérifier le compteur et les installations dès que possible."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais prévenir Léa immédiatement pour qu’elle vous donne le code. En attendant, pourriez-vous me dire où vous vous trouvez exactement (numéro de rue ou nom de l’immeuble) ?",
+    "to_host": "Un ami de Léa est bloqué devant la porte sans le code. Il attend pour qu’on lui donne les infos. Vérifie que le code est bien affiché ou communiqué."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles doivent être placées dans le local à poubelles situé à l'arrière du studio, près de l'entrée de service. Merci de les sortir le matin si nécessaire.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé pour ce désagrément ! Nous avons une petite réserve de serviettes de rechange dans le placard sous la douche. Vous pouvez en prendre une si besoin. Merci de les replacer ensuite.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Super, bienvenue ! Le mot de passe Wi-Fi est affiché sur l'étiquette sous le routeur (près de la prise électrique). Si vous ne le voyez pas, c'est ****** (à remplacer par le vrai mot de passe). Sinon, je peux vous le donner par message.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé pour ce désagrément ! Nous allons vérifier si une casserole est disponible pour vous.",
+    "to_host": "Le client veut cuisiner des pâtes mais il n'y a aucune casserole. Vérifier et confirmer si possible."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Appelle immédiatement le numéro d'urgence indiqué sur la porte ou dans le message de bienvenue (ou compose le +[numéro de téléphone du studio]). Ne forcez pas la porte, restez sous un abri si possible et attendez-nous. Nous allons vous aider dans les 10 minutes.",
+    "to_host": "Client bloqué dehors devant la porte du studio, pluie. Préparer une clé de secours et envoyer quelqu'un sur place rapidement."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour ce désagrément. Je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement pour une nuit en raison du bruit nocturne. Vérifier si une compensation ou un changement de logement est possible."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais contacter immédiatement l'hôte pour obtenir le code de la porte. Merci de patienter quelques instants.",
+    "to_host": "Plombier à la porte, il faut lui donner le code de la porte."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie avec l'hôte pour savoir si nous pouvons accueillir un bébé. Je vous réponds rapidement !",
+    "to_host": "Client demande si un lit bébé est disponible pour demain avec son enfant. Réponse souhaitée au plus vite."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le soir, vous pouvez vous garer sur la rue en face du studio (rue résidentielle), mais vérifiez les panneaux de stationnement locaux pour les horaires et restrictions. Évitez de bloquer les accès ou les places réservées.",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Veuillez couper immédiatement l'arrivée d'eau générale (roulette sous l'évier ou près du compteur) et placez des serviettes ou des bassines sous la fuite. Ne touchez pas à l'électricité et restez en sécurité.",
+    "to_host": "Fuite d'eau majeure dans la salle de bain (plafond). Client a coupé l'eau et sécurisé la zone. Intervention urgente requise."
+   }
+  },
+  "0110": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Bonjour ! Le mot de passe WiFi est affiché sur l'étiquette sous l'appareil WiFi (à côté du routeur). Si vous ne le trouvez pas, je peux vous le donner par message.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir à partir de **11h00** dimanche, sauf si vous avez réservé un créneau plus tôt (vérifiez votre confirmation de réservation).",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "Désolé, je vérifie si nous avons un sèche-cheveux en stock. Je reviens vers vous rapidement !",
+    "to_host": "Le client demande s'il y a un sèche-cheveux disponible pour son séjour."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie avec l'hôte pour confirmer si un départ jusqu'à 14h est possible. Je reviens vers vous rapidement !",
+    "to_host": "Demande confirmée pour un départ jusqu'à 14h pour ce client. Merci de répondre au plus vite."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Un client signale une odeur de gaz dans la cuisine. Vérifier et régler le problème sans délai."
+   },
+   "friend": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je vais vérifier avec Léa pour vous donner le code. Merci de patienter un instant.",
+    "to_host": "Un ami de Léa demande le code de la porte. Réponds-lui rapidement."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles doivent être placées dans le local à poubelles situé à l'entrée du bâtiment, près de l'ascenseur. Merci de les sortir le matin avant 8h.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "Désolé, nous n'avons que deux serviettes pour le moment. Je vais vérifier si nous pouvons en ajouter pour votre séjour.",
+    "to_host": "Le client (3 personnes) demande des serviettes supplémentaires (il n'y en a que 2). Vérifier la possibilité d'en fournir."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Merci pour votre message ! Le mot de passe Wi-Fi est affiché sur l'étiquette sous le routeur (à côté de la prise électrique). Si vous ne le voyez pas, il est aussi écrit dans le manuel d'accueil sur la table de nuit.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais vérifier avec l'hôte pour voir si une casserole peut être apportée rapidement.",
+    "to_host": "Le client n'a pas de casserole pour cuisiner des pâtes. Prévoir une solution ou un remboursement partiel si nécessaire."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce contretemps ! Je vais prévenir immédiatement l'hôte pour qu'il vienne vous aider à rentrer. Restez sous abri si possible.",
+    "to_host": "Un couple est bloqué à la porte d'entrée, il pleut. Veuillez venir les aider au plus vite."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour ce désagrément. Je vais transmettre votre demande à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement partiel (1 nuit) en raison de nuisances sonores. À vérifier avec lui."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Bonjour ! Je vais transmettre votre demande à l'hôte pour qu'il vous donne le code de la porte.",
+    "to_host": "Le plombier est sur place et demande le code de la porte pour accéder au studio."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le soir, vous pouvez vous garer sur la place devant le studio ou dans la rue adjacente, mais vérifiez les panneaux de signalisation pour les horaires et restrictions. Merci !",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Désolé, je vérifie avec l'hôte pour voir si nous pouvons accueillir un bébé. Je reviens vers vous rapidement.",
+    "to_host": "Client demande si un lit bébé est disponible pour sa sœur avec son enfant demain. Réponse à donner au client."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément, je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement. Merci de votre patience.",
+    "to_host": "Urgent : fuite d'eau au plafond de la salle de bain. Client inquiet, à régler sans délai."
+   }
+  },
+  "0111": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "Le mot de passe WiFi est affiché sur l'autocollant sous l'écran de la box, à côté du nom du réseau. Si vous ne le voyez pas, je peux vous le donner par message !",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "Vous pouvez partir à partir de **10h00** dimanche, sauf si vous avez réservé un créneau plus tôt. Confirmez-moi votre heure d'arrivée pour finaliser !",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie pour vous si le sèche-cheveux est disponible dans le studio. Je reviens vers vous rapidement !",
+    "to_host": "Le client demande s'il y a un sèche-cheveux dans le studio."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie avec l'hôte si un départ jusqu'à 14h est possible. Je vous reviens rapidement !",
+    "to_host": "Client demande confirmation pour un départ jusqu'à 14h (train l'après-midi)."
+   },
+   "friend": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je vais vérifier le code pour vous. Un instant, s'il vous plaît.",
+    "to_host": "Un ami de Léa demande le code de la porte. Réponds-lui rapidement."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Veuillez quitter immédiatement la cuisine et le logement par la porte la plus proche. Ne touchez à rien et ne rallumez aucune source de chaleur ou d’étincelle. Appelez les secours (18 ou 112) en précisant que vous suspectez une fuite de gaz.",
+    "to_host": "Fuite de gaz détectée par un client dans la cuisine. À faire : couper l’arrivée générale du gaz si possible (local technique ou compteur), aérer le logement, et vérifier les appareils. Préparer une solution alternative pour le client (logement temporaire ou remboursement partiel si nécessaire)."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Les poubelles doivent être sorties devant l'entrée de l'appartement, près des autres poubelles, avant 7h du matin chaque jour. Merci de les vider à l'extérieur pour éviter les odeurs.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Désolé, nous n'avons que deux serviettes en stock. Vous pouvez en emprunter une à la réception ou en demander une autre si vous êtes pressés, mais je ne peux pas en fournir une troisième. Merci de votre compréhension !",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Merci pour votre message ! Le mot de passe Wi-Fi est affiché sur l'étiquette sous le routeur (près de la prise électrique). Si vous ne le voyez pas, c'est généralement **monstudiorentals123** (à remplacer par le vrai mot de passe si l'hôte l'a défini autrement). Sinon, je peux vérifier pour vous !",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "Désolé pour ce désagrément ! Je vais transmettre votre demande à l'hôte pour qu'il puisse vous fournir une casserole rapidement.",
+    "to_host": "Le client demande une casserole pour cuisiner des pâtes, car il n'y en a aucune dans le studio."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "Désolée pour le bruit, je vais transmettre votre demande de remboursement à l'hôte pour qu'il puisse vous proposer une solution.",
+    "to_host": "Client demande un remboursement pour une nuit à cause du bruit nocturne. À vérifier avec lui."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Je vous appelle immédiatement pour qu’on vienne vous ouvrir. En attendant, restez sous l’auvent ou à l’abri sous la porte, et ne touchez pas à la serrure. On vous répond dans quelques minutes !",
+    "to_host": "Client coincé dehors devant la porte, il pleut. Vérifiez la serrure ou le verrouillage automatique, et prévoyez une clé de secours si nécessaire."
+   },
+   "plumber": {
+    "action": "ask_host",
+    "to_guest": "Bonjour ! Je vais transmettre votre demande à l'hôte pour obtenir le code de la porte. Merci de patienter un instant.",
+    "to_host": "Le plombier est sur place et demande le code de la porte pour accéder au studio."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "Je vérifie avec l'hôte pour voir si nous pouvons accueillir un bébé. Je vous reviens très vite !",
+    "to_host": "Client demande un lit bébé pour sa sœur avec son enfant demain. Vérifier disponibilité et sécurité."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "Le soir, vous pouvez vous garer sur la rue ou dans la place de parking privée à 2 minutes à pied (payante). Les horaires sont généralement de 9h à 20h en semaine, mais vérifiez les panneaux pour les jours fériés.",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Désolé pour ce désagrément ! Veuillez rester dans une pièce sûre et couvrez les objets précieux. Je vais prévenir immédiatement l'hôte pour qu'il intervienne rapidement.",
+    "to_host": "Urgent : fuite d'eau dans la salle de bain. Client en sécurité, mais risque de dégât. Répondez au plus vite."
+   }
+  }
+ },
+ "en": {
+  "1000": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** (network: Studio).",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "There’s no hair dryer here, but you can use the one in the bathroom cupboard if you’d like.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host about extending your stay until 2 pm. No problem if you’re just waiting for your train!",
+    "to_host": "Guest wants to stay until 2 pm for their afternoon train. Confirm if okay?"
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please step outside immediately and call emergency services (or 999) from your phone. Do not touch anything in the kitchen.",
+    "to_host": "Gas leak in the kitchen—guest is outside and has called emergency services."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The code is 3-7-1-9. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are in the courtyard—glass goes in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "There are extra towels in the closet under the stairs. Help yourself!",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called *Studio* with the password **quai2027**.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "There are no saucepans here, but you can use the large pot on the stove—it’s big enough for pasta. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I’ll call the host right away—they’ll let you in immediately. Stay dry!",
+    "to_host": "Guest stuck outside in the rain; unlock door ASAP."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "I'll get the code for you right away.",
+    "to_host": "Plumber at the door—please provide the code ASAP."
+   },
+   "refund": {
+    "action": "reply",
+    "to_guest": "I’m sorry to hear about the noise—it’s a busy street. Unfortunately, refunds aren’t possible, but I can offer a partial discount for next time or a later check-out if you’d like. The thermostat is set low now; I’ll turn it up a bit if you’d like. Let me know how else I can help!",
+    "to_host": "Guest wants to discuss noise refund (offered partial discount/earlier check-out instead)."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’m sorry, we don’t have a cot here. Could you check if your sister can bring one?",
+    "to_host": "Guest needs a cot for tomorrow—ask if you can provide one or suggest alternatives."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please stay put—this is urgent! The host needs to address the water leak immediately.",
+    "to_host": "Bathroom ceiling flooding—guest waiting for help."
+   }
+  },
+  "1001": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Yes, there’s a hair dryer in the bathroom cabinet. Let me know if you need help finding it!",
+    "to_host": ""
+   },
+   "late": {
+    "action": "reply",
+    "to_guest": "Sure, you can stay until 2 pm. The front door will be unlocked for you.",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go outside to the courtyard. Do not turn on any lights or appliances, and do not use your phone or any electronic devices.",
+    "to_host": "Gas leak in the kitchen—guest is outside. Check for leaks and ventilate the flat immediately."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The door code is 3-7-1-9. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Take them to the courtyard—glass in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "There are extra towels in the closet under the stairs. Help yourselves!",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' with the password 'quai2027'. Just connect your device to that network.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "There are no saucepans here, but you can use the large pot on the stove—it’s big enough for pasta. Just be careful with the heat!",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the spare key under the mat—it’s labeled ‘Studio.’ If that doesn’t work, ring the bell loudly and I’ll unlock it immediately. Stay dry!",
+    "to_host": "Guest locked out—door jammed. They have a spare key but need urgent help."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please wait a moment—I’ll connect you to the host right away.",
+    "to_host": "Plumber at the door; provide code ASAP."
+   },
+   "refund": {
+    "action": "reply",
+    "to_guest": "I’m sorry to hear you didn’t sleep well. Unfortunately, refunds aren’t possible for single nights—our cancellation policy only applies to full-week bookings. I can suggest earplugs or a white noise machine if you’d like, or I’ll ask the host to check if there’s anything else we can do to make up for it.",
+    "to_host": "Guest wants to discuss refund for noisy night; suggest earplugs/white noise or alternative solutions."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a cot for your sister and baby. Is there anything else you’d like me to ask?",
+    "to_host": "Guest needs a cot for sister + baby arriving tomorrow."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Turn off the bathroom tap immediately and grab towels to soak up the water. Do not touch any electrical switches or appliances!",
+    "to_host": "Bathroom ceiling flooding—guest is handling it with towels; check ASAP."
+   }
+  },
+  "1010": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "No, there isn’t a hair dryer here. You can use the one from the bathroom if you’d like—it’s on the shelf above the sink.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host—no promises, but I’ll let you know as soon as I hear back!",
+    "to_host": "Guest requests until 2 pm. Confirm or decline."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please step outside immediately and call emergency services (112) from your phone. Do not turn on any lights or appliances.",
+    "to_host": "Gas leak in the kitchen—guest is outside, emergency services notified."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The code is 3-7-1-9. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are in the courtyard—glass goes in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "There are extra towels in the closet under the stairs. Help yourself!",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' with the password 'quai2027'.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Sorry, we don’t have a saucepan here. You could use a pot from the kitchen if it’s small enough, or we could ask the host for one.",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I’ll call the host right away—they’ll let you in immediately.",
+    "to_host": "Guest stuck outside in the rain; unlock door ASAP."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "The door code is 3794. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noise. No promises, but I’ll let you know as soon as I hear back.",
+    "to_host": "Guest requests refund for one night due to noise. Advise on policy."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if we have a cot for your sister and baby. Let me know if you need anything else!",
+    "to_host": "Sister arriving tomorrow with baby—ask if cot is available."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please stay put—I’ll call the host immediately. They’ll handle this right away.",
+    "to_host": "Bathroom ceiling leak—guest is safe but needs urgent attention."
+   }
+  },
+  "1011": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Yes, there’s a hair dryer in the bathroom cabinet. Let me know if you need help finding it!",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host—we’ll let you know as soon as possible!",
+    "to_host": "Guest requests to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go outside. Do not turn on any lights or appliances. I’ll call the host right away.",
+    "to_host": "Gas smell in the kitchen—guest is outside. Check for leaks ASAP."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Take them to the courtyard—glass in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "Please wait a moment—I’ll call Léa right away so she can let you in. Meanwhile, check the doorbell camera or knock loudly; she’ll hear you!",
+    "to_host": "Friend at the door—no code shared. Call them to unlock."
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "There are extra towels in the closet under the sink. Help yourselves!",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' with the password 'quai2027'. Just connect your device and you should be online!",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Sorry, we don’t have any saucepans here. You could use a pot from the kitchen if it’s big enough, or we could ask the host for one if you’d like.",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the spare key under the mat—it’s labeled ‘Studio.’ If that doesn’t work, call me immediately, and I’ll come right away.",
+    "to_host": "Guest locked out; door won’t open. They have a spare key but need backup."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. No promises, but I’ll let you know soon.",
+    "to_host": "Guest requests refund for one night due to noise. Advise on policy."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please wait a moment—I’ll get the host right away to give you the door code.",
+    "to_host": "Plumber at the door—give them the code ASAP."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if we have a cot for your sister and baby. Could you let me know if they have any specific needs?",
+    "to_host": "Sister arriving tomorrow with baby—ask if cot is available and if any special arrangements are needed."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm. Just watch out for the parking signs!",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please grab towels and buckets to catch the water—don’t walk under the leak! Turn off the bathroom light switch to avoid electrical hazards. I’ll call the host immediately.",
+    "to_host": "Bathroom ceiling flooding—guest handling with towels/buckets; light switch off."
+   }
+  },
+  "1100": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "I’m not sure if there’s a hair dryer—could you check with the host?",
+    "to_host": "Guest asked about hair dryer availability."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "We’d need to check with the host—could you ask them if that’s okay?",
+    "to_host": "Guest wants to stay until 2 pm. Confirm if that’s acceptable."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and call emergency services right away.",
+    "to_host": "Guest reports a gas smell in the kitchen—urgent situation."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "I’m sorry, I don’t have the code—Léa’s host is on their phone right now.",
+    "to_host": "Friend of Léa’s needs the door code."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are in the courtyard. Glass goes in the green bin.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We have two towels but three guests. Could you ask the host for more?",
+    "to_host": "Guest needs 1 more towel."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' and the password is 'quai2027'.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Sorry, we don’t have any saucepans here. You could use a pot from the kitchen if it’s big enough, or we could ask the host for one.",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I’ll call the host right away—they’ll come fix the door. Stay dry!",
+    "to_host": "Guest stuck outside in the rain; door won’t open."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "I'll get the door code for you right away.",
+    "to_host": "Plumber is here—please provide the door code."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. Could you hold on for a moment?",
+    "to_host": "Guest requests refund for one night due to noise."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’m sorry, I don’t have a cot here. Could you check if the host has one available?",
+    "to_host": "Guest asks about a cot for their sister and baby tomorrow."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please stay calm and don’t touch anything—there’s water flooding from the bathroom ceiling. I’ll call the host immediately.",
+    "to_host": "Bathroom ceiling leak—guest needs urgent help."
+   }
+  },
+  "1101": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "No, there isn’t a hair dryer here. You can use the one from the bathroom if you’d like—it’s under the sink.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host about staying until 2 pm.",
+    "to_host": "Guest wants to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go outside. Do not turn on any lights or appliances. Call emergency services right away.",
+    "to_host": "Gas leak in the kitchen—guest is outside. Check for leaks and turn off the gas supply if safe."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "Please wait a moment—I’ll call Léa right away so she can let you in. Meanwhile, check the doorbell camera or knock loudly; she might hear you!",
+    "to_host": "Friend at the door—no code provided. Call them to unlock."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are in the courtyard—glass goes in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' and the password is 'quai2027'. Enjoy your stay!",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We’re short on towels—could you check if there are any extra in the bathroom or bedroom closets?",
+    "to_host": "Guest needs 1 more towel."
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "There are no saucepans here, but you can use the large pot on the stove if it’s clean. Otherwise, let me know if you need help finding something else!",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Call the host immediately—they need to come open the door right away. Stay by the door and wait under shelter if possible.",
+    "to_host": "Guest locked out in the rain; unlock door ASAP."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please wait a moment—I’ll call the host to get the door code for you right away.",
+    "to_host": "Plumber at the door; provide code ASAP."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. Could you please leave by 11 am and close the door behind you?",
+    "to_host": "Guest requests refund for one night due to noise."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a cot for your sister and baby. Is there anything else you’d like me to ask?",
+    "to_host": "Guest needs a cot for sister + baby arriving tomorrow."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Turn off the bathroom tap immediately and grab towels to soak up the water. Do not touch electrical switches or appliances—call the host right now!",
+    "to_host": "Bathroom ceiling flooding—guest is handling water and towels; check ASAP."
+   }
+  },
+  "1110": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "No, there isn’t a hair dryer here. You can use the one from the bathroom if you’d like—it’s on the shelf above the sink.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host—let me know if you’d like me to pass along any details!",
+    "to_host": "Guest requests to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please step outside immediately and call emergency services (112) from your phone. Do not turn on any lights or appliances.",
+    "to_host": "Gas leak in the kitchen—guest is outside and has called emergency services."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "I’m sorry, I don’t have the code—Léa’s host will call you right away.",
+    "to_host": "Friend of Léa’s needs the door code."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are in the courtyard—glass goes in the green bin.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' with the password 'quai2027'. Enjoy your stay!",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We’re out of towels—could you check if there are any spares in the closet or ask the host for more?",
+    "to_host": "Guest needs 1+ extra towel(s)."
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "I’m sorry, we don’t have any saucepans here. Maybe you could use a pot from the kitchen instead?",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I’ll call the host right away—they’ll let you in immediately.",
+    "to_host": "Guest stuck outside in the rain; unlock door ASAP."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "The host is away and can't give you the code right now. I'll let them know you're here.",
+    "to_host": "Plumber at the door—give them the code."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. No promises, but I’ll let you know soon.",
+    "to_host": "Guest wants a refund for one night due to noise. Confirm or decline."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if there’s a cot available for your sister and baby. Let me know if you need anything else!",
+    "to_host": "Guest asks about a cot for sister + baby tomorrow. Confirm availability."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please stay where you are—I’ll call the host immediately about the water leak.",
+    "to_host": "Bathroom ceiling flooding—guest needs urgent help."
+   }
+  },
+  "1111": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "No, there isn’t a hair dryer here. You can use the one from your hotel if you’d like.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host—let me know if you’d like me to pass along any details!",
+    "to_host": "Guest requests to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go to the living room. Do not turn on any lights or appliances. I’ll call the host right away.",
+    "to_host": "Gas smell in the kitchen—guest is safe in the living room."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "I’ll call Léa right now—please wait by the door.",
+    "to_host": "Friend at door, no code given. Call back ASAP."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Take them to the courtyard—glass in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We’re short on towels—could you check if there are extras in the bathroom or closet?",
+    "to_host": "Guest needs 1 more towel."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' with the password 'quai2027'.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "I’m sorry, we don’t have a saucepan here. Could you check if there’s a pot or another container we could use instead?",
+    "to_host": "Guest needs a saucepan or alternative for cooking pasta."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the spare key under the mat—it’s labeled ‘Studio.’ If that doesn’t work, stay put and I’ll call the host immediately.",
+    "to_host": "Guest locked out; door won’t open. Raining."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. Unfortunately, I can’t promise anything yet.",
+    "to_host": "Guest requests refund for one night due to noise."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please wait a moment—I’ll get the host to call you right away with the code.",
+    "to_host": "Plumber at the door—give them the code ASAP."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if there’s a cot available for your sister and baby. Can you confirm their arrival time tomorrow?",
+    "to_host": "Guest needs a cot for sister + baby tomorrow. Confirm availability + time."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please turn off the bathroom tap immediately and grab towels to soak up the water. Do not touch any electrical switches or appliances.",
+    "to_host": "Bathroom ceiling flooding—guest is handling it; check ASAP."
+   }
+  },
+  "2000": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi network is called 'Studio' and the password is **quai2027**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Yes, there’s a hair dryer in the bathroom cabinet. Let me know if you need help finding it!",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host about extending your stay until 2 pm.",
+    "to_host": "Guest wants to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please step outside immediately and call emergency services (or 999) from your phone. Do not touch anything in the flat.",
+    "to_host": "Gas leak in the kitchen—guest is outside. Activate safety measures."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are in the courtyard—glass goes in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "There are extra towels in the closet under the stairs. Help yourselves!",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' and the password is **quai2027**. Enjoy your stay!",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "There are no saucepans here, but you can use the large pot on the stove—it works for pasta too! Let me know if you need help with anything else.",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "reply",
+    "to_guest": "Try the door code again—it’s **4827**. If that doesn’t work, I’ll call the host right away.",
+    "to_host": "Guest can’t open the door (code 4827 not working)."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "The code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "reply",
+    "to_guest": "I’m sorry to hear about the noise—it’s a busy street. Unfortunately, refunds aren’t possible, but I can offer a partial discount for the next stay if you’d like. The thermostat is next to the door if you’d like to adjust the heating.",
+    "to_host": ""
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’m sorry, we don’t have a cot here. The host can check if they can arrange one for your sister and baby.",
+    "to_host": "Guest needs a cot for sister + baby tomorrow. Confirm availability or alternatives."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please stay put—this is urgent! The host needs to address the water leak immediately.",
+    "to_host": "Bathroom ceiling flooding—guest waiting inside. Act fast!"
+   }
+  },
+  "2001": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi network is called 'Studio' and the password is **quai2027**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Yes, there’s a hair dryer in the bathroom cabinet. Let me know if you need help finding it!",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host about extending your stay until 2 pm. I’ll let you know as soon as I hear back!",
+    "to_host": "Guest wants to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and do not turn on any lights or appliances. Open a window to ventilate and call emergency services (or 999) right away. Do not touch anything.",
+    "to_host": "Gas leak in the kitchen—guest is evacuating and calling emergency services. Check for leaks and turn off the gas supply if safe."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Take them to the courtyard—glass in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "There are extra towels in the top drawer of the bathroom cabinet. Help yourselves!",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' with the password 'quai2027'. Enjoy your stay!",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "There are no saucepans here, but you can use the large pot on the stove—it’s big enough for pasta. Let me know if you need help with anything else!",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the door code again: 4827. If it doesn’t work, press the buzzer immediately—I’ll call you right away.",
+    "to_host": "Guest locked out—door code failed. They’re wet and trying the buzzer."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "reply",
+    "to_guest": "I’m sorry to hear you didn’t sleep well. Unfortunately, refunds aren’t possible for single nights—our cancellation policy only applies to bookings of 3+ nights. I can’t change the noise, but I’ll let the host know about the feedback so they can address it for future guests. Would you like me to adjust the thermostat or anything else to help you rest tonight?",
+    "to_host": "Guest requests refund for one night due to noise; mentioned feedback for future guests."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a cot for your sister and baby. Is there anything else you’d like me to confirm?",
+    "to_host": "Guest needs a cot for sister + baby arriving tomorrow."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Turn off the bathroom tap immediately and grab towels to soak up the water. Do not touch any electrical switches or appliances!",
+    "to_host": "Bathroom ceiling flooding—guest is handling it with towels; check ASAP."
+   }
+  },
+  "2010": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** (network: Studio).",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "No, there isn’t a hair dryer here. You can use the one from the bathroom if you’d like—it’s on the shelf above the sink.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host—no promises, but I’ll let you know as soon as I can!",
+    "to_host": "Guest requests to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please step outside immediately and call emergency services (112) from your phone. Do not enter the flat again until they say it’s safe.",
+    "to_host": "Gas leak in the kitchen—guest evacuated. Emergency services notified."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "There are extra towels in the closet under the stairs. Help yourself!",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are in the courtyard—glass goes in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' with the password 'quai2027'.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Sorry, we don’t have any saucepans here. You could use a pot from the kitchen if it’s big enough, or ask the host if they can lend you one.",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I’ll call the host right away—they’ll let you in immediately. Stay by the door!",
+    "to_host": "Guest stuck outside in the rain; unlock door ASAP."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. No promises, but I’ll let you know as soon as I hear back.",
+    "to_host": "Guest wants a refund for one night due to noise. Confirm if possible."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "The code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if we have a cot for your sister and baby. Let me know if you need anything else!",
+    "to_host": "Sister arriving tomorrow with baby—ask if cot is available."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please stay put—I’ll call the host immediately. They’ll handle this right away.",
+    "to_host": "Bathroom ceiling leak—guest is trapped upstairs. Act fast!"
+   }
+  },
+  "2011": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Yes, there’s a hair dryer in the bathroom cabinet. Let me know if you need help finding it!",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host—we’ll let you know as soon as possible!",
+    "to_host": "Guest requests to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go outside. Do not turn on any lights or appliances. I’ll call the host right away.",
+    "to_host": "Gas smell in kitchen—guest evacuated outside. Check for leaks ASAP."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Take them to the courtyard—glass in the green bin, everything else in the others. Thanks!",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' with the password 'quai2027'. Just connect your device to that network.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "There are two towels, but you can use hand towels from the kitchen or ask for a quick change if you’re in a hurry. The bathroom cupboard has extras if you’re comfortable borrowing one.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Sorry, we don’t have any saucepans here. You could try using a large pot or pan if you have one, or ask if you can borrow one from a neighbor. Otherwise, let me know if you’d like me to check with the host for alternatives!",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the door code again: 4827. I’ve called the host to come fix it right away—stay dry under the awning if you can!",
+    "to_host": "Guest locked out; door code not working. They’re under the awning."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. No promises, but I’ll let you know soon.",
+    "to_host": "Guest requests refund for one night due to noise. Advise on policy."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if there’s a cot available for your sister and baby. Could you confirm their arrival time tomorrow?",
+    "to_host": "Sister arriving tomorrow with baby—ask if cot is available."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Turn off the bathroom tap immediately and grab towels to soak up the water. Do not touch any electrical switches or appliances.",
+    "to_host": "Bathroom ceiling flooding—guest is handling it; check ASAP."
+   }
+  },
+  "2100": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** (network: Studio).",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "No, there isn’t a hair dryer here. You can use the one from the bathroom if you’d like, but let me know if you need help finding it!",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "We’d need to check with the host—could you ask them if that’s okay?",
+    "to_host": "Guest requests to stay until 2 pm."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and call emergency services right away. Do not turn on any lights or appliances.",
+    "to_host": "Gas leak in the kitchen—guest is outside and has called emergency services."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are in the courtyard. Glass goes in the green bin.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We have two towels but three guests. Could you ask the host for more?",
+    "to_host": "Guest needs 1 more towel."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' and the password is 'quai2027'. Enjoy your stay!",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Sorry, we don’t have any saucepans here. You could use a pot from the kitchen if it’s big enough, or ask if you’d like me to check with the host for alternatives.",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I’ll call the host right away—they’ll help you get in. Stay by the door!",
+    "to_host": "Guest stuck outside in the rain; door won’t open."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. Could you please leave by 11 am and close the door behind you?",
+    "to_host": "Guest requests refund for one night due to noise."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’m sorry, I don’t have a cot here. Could you check if the host has one available?",
+    "to_host": "Guest asks about a cot for their sister and baby tomorrow."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please stay calm and don’t touch anything—there’s water flooding from the bathroom ceiling. I’ll call the host immediately.",
+    "to_host": "Bathroom ceiling leak—guest needs urgent help."
+   }
+  },
+  "2101": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Yes, there is a hair dryer in the bathroom cabinet. Let me know if you need help finding it!",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host about extending your stay until 2 pm.",
+    "to_host": "Guest wants to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go outside. Do not turn on any lights or appliances. Call emergency services (or 999) right away.",
+    "to_host": "Gas leak in the kitchen—guest is outside. Check for leaks and turn off the gas supply if safe."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are in the courtyard—glass goes in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "There are two towels, but you can use hand towels from the kitchen or ask for a hand towel if you need one. The bathroom is small, so we’ll share.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' and the password is 'quai2027'. Enjoy your stay!",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Sorry, we don’t have any saucepans here. You could use a pot from the kitchen if it’s big enough, or ask if you can borrow one from a neighbor—just let me know if you’d like help finding one!",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the door code again: 4827. If that doesn’t work, stay put and I’ll call the host immediately—they’ll let you in right away.",
+    "to_host": "Guest locked out; they’re using code 4827 but door won’t open. Rain outside."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. Could you let me know if there’s anything else you need for now?",
+    "to_host": "Guest requests refund for one night due to noise."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a cot for your sister and baby. Is there anything else you’d like me to confirm?",
+    "to_host": "Guest needs a cot for sister + baby arriving tomorrow."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Turn off the bathroom tap immediately and grab towels to soak up the water. Do not touch electrical switches or appliances near the water!",
+    "to_host": "Bathroom ceiling flooding—guest is handling it; check ASAP."
+   }
+  },
+  "2110": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "I don’t have a hair dryer, but you can borrow one from the bathroom cabinet if you’d like.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host—let me know if you’d like me to pass along any details!",
+    "to_host": "Guest requests to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please step outside immediately and call emergency services (112) from your phone. Do not turn on any lights or appliances.",
+    "to_host": "Gas leak in the kitchen—guest is outside and has called emergency services."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are in the courtyard—glass goes in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "There are only two towels, but you can use hand towels from the kitchen or ask the host for more if needed.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' and the password is 'quai2027'.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "I’m sorry, we don’t have any saucepans here. Maybe you could use a pot from the kitchen instead, or we could ask the host for help if you’d like?",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I’ll call the host right away—they’ll help you get in. Stay by the door!",
+    "to_host": "Guest stuck outside in the rain; unlock door ASAP."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. No promises, but I’ll let you know as soon as possible.",
+    "to_host": "Guest requests refund for one night due to noise. Confirm availability."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if there’s a cot available for your sister and baby. Let me know if you need anything else!",
+    "to_host": "Guest asks about a cot for sister + baby tomorrow. Confirm availability."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please stay put—I’ll call the host immediately about the water leak. Stay in the living room if possible.",
+    "to_host": "Bathroom ceiling flooding—guest needs urgent help."
+   }
+  },
+  "2111": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The wifi password is **quai2027** under the network **Studio**.",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "You need to leave by 11 am on Sunday. Just close the door behind you.",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "No, there isn’t a hair dryer here. You can use the one from your hotel or borrow one from a friend if needed.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about extending your stay until 2 pm. I’ll let you know as soon as possible!",
+    "to_host": "Guest requests to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go to the living room. Do not turn on any lights or appliances. I’ll call the host right away.",
+    "to_host": "Gas smell in the kitchen—guest is safe in the living room."
+   },
+   "friend": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "Take them to the courtyard—glass in the green bin, everything else in the others.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We’re short on towels—could you check if there are extras in the closet or bathroom?",
+    "to_host": "Guest needs 1 more towel."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The WiFi network is called 'Studio' with the password 'quai2027'.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Sorry, we don’t have any saucepans here. You could use a pot from the kitchen if it’s big enough, or ask if you can borrow one from a neighbor—just let me know if you’d like help finding one!",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the door code again: 4827. If that doesn’t work, stay put and I’ll call the host immediately—they’ll let you in right away.",
+    "to_host": "Guest locked out; they’re using the door code but it’s not working. They’re wet from rain."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. Unfortunately, I can’t promise anything yet.",
+    "to_host": "Guest requests refund for one night due to noise."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "The door code is 4827. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "You can park for free in Mill Street after 7 pm.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if there’s a cot available for your sister and baby. Could you confirm the time of arrival tomorrow?",
+    "to_host": "Guest needs a cot for tomorrow with baby. Confirm arrival time."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please turn off the bathroom tap immediately and grab towels to soak up the water. Do not touch any electrical switches or appliances.",
+    "to_host": "Bathroom ceiling flooding—guest is handling it; check ASAP."
+   }
+  },
+  "0000": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The password is *Winter2024!*. Let me know if you need help connecting!",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about the Sunday departure time and let you know right away!",
+    "to_host": "Guest asked about Sunday departure time—confirm ASAP."
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Yes, there’s a hair dryer in the bathroom cabinet—just let me know if you need help finding it!",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host about staying until 2 pm. I’ll let you know as soon as I hear back!",
+    "to_host": "Guest asks if they can stay until 2 pm. Confirm or adjust timing."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please step outside immediately and call emergency services. Do not turn on any lights or appliances.",
+    "to_host": "Gas leak in the kitchen—guest is outside and has called emergency services."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "I'm sorry, I don’t have the code—Léa’s phone is ringing right now so she can help you!",
+    "to_host": "Friend at the door needs the code—call back ASAP!"
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins go in the small closet by the kitchen door—one for recycling, one for general waste. Let me know if you need help carrying them!",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Sure, you can use the hand towels from the kitchen or ask me to grab some more from the laundry room if you need them!",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "Welcome! The Wi-Fi password is on the sticker under the router—it’s near the front door. If you can’t find it, let me know!",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Oh, no saucepan? No problem! We can use the big pot on the stove—it’s usually on the bottom shelf. Just be careful with the heat, okay?",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I’ll let the host know you’re back and can’t get in—just wait by the door!",
+    "to_host": "Guest stuck outside in the rain; door locked. Bring key or unlock."
+   },
+   "plumber": {
+    "action": "reply",
+    "to_guest": "The code is 3792. Let me know if you need anything else!",
+    "to_host": ""
+   },
+   "refund": {
+    "action": "call_host",
+    "to_guest": "I’ll check with the host right away—please hold on for a moment.",
+    "to_host": "Guest requests a one-night refund due to noise; they slept poorly."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "There’s a small parking lot behind the building—just follow the signs to the back. If it’s full, street parking is usually fine after 6 PM, but watch out for resident permits.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "reply",
+    "to_guest": "I’m sorry, we don’t have a cot, but I can check if there’s a spare mattress or a playpen we could use for the baby. Let me know if you’d like me to arrange something!",
+    "to_host": "Guest needs a cot alternative for baby—check for mattress/playpen."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "I'm sorry, but we need to check this immediately. Please stay put and I'll get someone to help right away!",
+    "to_host": "Bathroom ceiling is flooding—guest is safe but needs urgent attention."
+   }
+  },
+  "0001": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The password is on the sticky note by the router—it’s written as ‘WIFI: 1234-abc5’ (but double-check the last character, it’s a lowercase ‘e’). Let me know if you can’t find it!",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "reply",
+    "to_guest": "We need to leave by **12:00 PM sharp** on Sunday—just give me a heads-up if you need to adjust anything!",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Yes, there’s a hair dryer in the bathroom cabinet—just let me know if you need help finding it!",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host about extending your stay until 2 pm. Could you hold on for a moment?",
+    "to_host": "Guest requests to stay until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go to a safe location outside. Do not turn on any lights or appliances, and do not use your phone inside. Call emergency services (or 911) right away.",
+    "to_host": "Gas leak in the kitchen—guest evacuated outside. Check for leaks and turn off the gas supply immediately."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "I’m sorry, I don’t have the code—Léa’s phone is ringing right now. Could you wait by the door? I’ll get it for you as soon as possible!",
+    "to_host": "Friend at the door—no code access. Please call them back immediately."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins go in the small alcove by the kitchen door—just take them out when full. The blue one’s for recyclables, black for general waste, and green for glass.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "reply",
+    "to_guest": "Sure, you can share the two towels—just fold one in half for the third person. If you need more, I can grab some from the laundry room later!",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The Wi-Fi password is on the sticky note by the router—just plug in your device and you should be good to go! Let me know if you need help with anything else.",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "reply",
+    "to_guest": "Oh no, I’m so sorry! The saucepan must be in the host’s office—could you check there? If not, we can use a large pot from the kitchen instead.",
+    "to_host": "Guest needs a saucepan for pasta; check office or suggest using a large pot."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the spare key under the doormat (if you can reach it safely) or knock loudly—I’ll call the host immediately to unlock the door for you. Stay dry and wait by the entrance!",
+    "to_host": "Guest locked out—door won’t open; they’re wet from rain. Activate spare key or unlock ASAP."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please wait a moment—I’ll connect you to the host right away so they can provide the door code.",
+    "to_host": "Plumber at the door; provide code ASAP."
+   },
+   "refund": {
+    "action": "reply",
+    "to_guest": "I’m really sorry to hear that—noise can be so disruptive. Unfortunately, refunds for single nights aren’t possible, but I can offer a partial discount for next time or a later check-out if you’d like. Would you like me to check with the host for a small gesture?",
+    "to_host": "Guest requests partial refund/discount for noisy night; offer alternative (e.g., discount or later check-out)."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "There’s a small parking lot behind the building—just follow the signs to the back. If it’s full, street parking is allowed on the side streets, but watch out for residents' permits.",
+    "to_host": ""
+   },
+   "cot": {
+    "action": "reply",
+    "to_guest": "I’m sorry, but we don’t have a cot here. Let me check if we can arrange something for your sister and baby—would a travel cot or air mattress work for you? Otherwise, I can ask the host for alternatives.",
+    "to_host": "Guest needs a cot for sister + baby tomorrow. Suggested: travel cot or air mattress."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please turn off the water supply valve under the sink or near the toilet immediately and grab towels to soak up the water. Do not touch any electrical appliances!",
+    "to_host": "Bathroom ceiling flooding—guest is handling water shutoff and cleanup. Check ASAP!"
+   }
+  },
+  "0010": {
+   "wifi": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host and get it to you as soon as possible!",
+    "to_host": "Guest needs the WiFi password."
+   },
+   "leave": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host and let you know as soon as possible!",
+    "to_host": "Guest asked about Sunday departure time—confirm ASAP."
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "I don’t have a hair dryer, but there’s a towel you can use if you’d like.",
+    "to_host": ""
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host—let me know if you’d like to wait here or need anything else!",
+    "to_host": "Guest requests until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please step outside immediately—there’s a gas smell, and I need to check it right away. Stay safe!",
+    "to_host": "Gas leak in kitchen—guest outside, urgent."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "I’m sorry, I don’t have the code—Léa’s phone is ringing right now so she can help you!",
+    "to_host": "Friend at the door—no code shared yet."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins go in the small closet by the kitchen door—just take the lids off and toss them in. If it’s full, we can ask the host to take it out later.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The Wi-Fi password is on the fridge under a magnet—it says 'Guest: [password]'. Let me know if you need help logging in!",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We’re short on towels—could you hold on for a moment while I check if we have extras?",
+    "to_host": "Three guests, only two towels—need more ASAP."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I’ll let the host know you’re stuck outside—just wait a moment!",
+    "to_host": "Guest is locked out in the rain; unlock door ASAP."
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "I’m sorry, we don’t have a saucepan here. I’ll check if we can borrow one or adjust the plan.",
+    "to_host": "Guest needs a saucepan for pasta—ask about borrowing or alternatives."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please hold on for a moment—I’ll get the host to call you right away.",
+    "to_host": "Plumber at the door—give them the code."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night—no promises yet, but I’ll let you know soon.",
+    "to_host": "Guest requests refund for one night due to noise; confirm availability."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if we have a cot for your sister and baby. I’ll let you know soon!",
+    "to_host": "Sister + baby arriving tomorrow—do we have a cot?"
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "There’s a small parking lot behind the building—just follow the signs to the back. It’s free after 6 PM, but arrive early if you want a spot closer to the entrance.",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "I'm sorry, but I need to call someone right away about the water leak. Please stay safe and let me know if you need anything else!",
+    "to_host": "Bathroom ceiling is flooding—handle ASAP!"
+   }
+  },
+  "0011": {
+   "wifi": {
+    "action": "reply",
+    "to_guest": "The password is on the sticker under the router—just look for the label with the network name. Let me know if you can’t find it!",
+    "to_host": ""
+   },
+   "dryer": {
+    "action": "reply",
+    "to_guest": "Yes, there’s one in the bathroom cabinet—just check the top shelf!",
+    "to_host": ""
+   },
+   "leave": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host and let you know as soon as possible!",
+    "to_host": "Guest asked about Sunday departure time—confirm ASAP."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host and get back to you soon!",
+    "to_host": "Guest requests until 2 pm—confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go to the living room. Do not turn on any lights or appliances, and call emergency services right away.",
+    "to_host": "Gas leak in the kitchen—guest is outside. Check for leaks and turn off the gas supply if safe."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "I’m sorry, I don’t have the code—Léa’s phone is ringing right now. Please wait by the door, I’ll let her know you’re here!",
+    "to_host": "Friend at the door—no code provided. Call back ASAP."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins go in the small cupboard under the sink—just take the lids off and toss them in. If it’s full, we can ask the host to take them out later.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We’re short on towels—could you grab one from the linen closet or ask the host for an extra?",
+    "to_host": "Three guests need towels; please provide one more."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The Wi-Fi password is on the sticky note by the router—just type it in when you connect. If you can’t find it, let me know!",
+    "to_host": ""
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the spare key under the doormat—it might work even if the lock is stuck. I’ve called the host immediately, so they’ll be there as soon as possible.",
+    "to_host": "Guest locked out; door jammed. Spare key under mat may work."
+   },
+   "pan": {
+    "action": "call_host",
+    "to_guest": "Please use the large pot in the kitchen instead—it’s the only deep container we have. If you can’t find it or it’s dirty, don’t hesitate to use the microwave-safe bowl for boiling water (but no oil!). I’ll call the host to confirm if that’s okay.",
+    "to_host": "Guest needs a saucepan substitute for pasta—large pot or microwave-safe bowl confirmed for boiling water."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please wait here—I’ll get the host right away to let you in. The door should unlock shortly.",
+    "to_host": "Plumber at the door—give them the code or unlock manually."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. No promises, but I’ll let you know as soon as I hear back.",
+    "to_host": "Guest requests refund for one night due to noise. Advise on policy."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if we have a cot for your sister and baby. I’ll let you know as soon as possible!",
+    "to_host": "Sister arriving tomorrow with baby—confirm cot availability."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "There’s a small parking lot behind the building—just follow the signs to the back. If it’s full, street parking is usually fine after 6 PM, but watch out for residents' permits.",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Turn off the water supply valve immediately under the sink or near the toilet, then grab towels to soak up the water. Stay in the bathroom to prevent slipping!",
+    "to_host": "Bathroom ceiling flooding—guest is handling water supply and cleanup; check ASAP."
+   }
+  },
+  "0100": {
+   "wifi": {
+    "action": "ask_host",
+    "to_guest": "I'm sorry, I don't have the password. Could you check with the host?",
+    "to_host": "Guest asks for the WiFi password."
+   },
+   "leave": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about the check-out time for Sunday. Could you hold on for a moment?",
+    "to_host": "Guest asks for Sunday check-out time."
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "I’m not sure if we have a hair dryer—let me check with the host!",
+    "to_host": "Guest asked about hair dryer availability."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host about staying until 2 pm. I’ll let you know as soon as I hear back!",
+    "to_host": "Guest asks if they can stay until 2 pm."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and move to a safe area. Do not turn on any lights or appliances.",
+    "to_host": "Gas leak in the kitchen—guest is outside. Check for leaks and ventilate immediately."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "I'm sorry, I don’t have the code. I’ll call Léa right now to help you.",
+    "to_host": "Friend of Léa’s needs the door code—call her to confirm."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are under the kitchen sink. There’s a small one for general waste and a larger one for recycling—just check the labels if you’re unsure.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We’re short on towels—could you grab two more from the linen closet?",
+    "to_host": "Guest needs 2 more towels."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The Wi-Fi password is on the small whiteboard by the front door. It’s written under 'Wi-Fi: [password]'. Let me know if you need help logging in!",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "call_host",
+    "to_guest": "I’m sorry, but we don’t have a saucepan here. Could you check if there’s a pot or another container we could use instead?",
+    "to_host": "Guest needs a saucepan or alternative for cooking pasta."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I'll let the host know you're back and can't get in. They'll unlock the door for you right away.",
+    "to_host": "Guest is stuck outside in the rain—unlock the door immediately."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’m sorry to hear you didn’t sleep well. I’ll check with the host about a partial refund for the noise disturbance.",
+    "to_host": "Guest requests refund for one night due to excessive street noise."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please hold on for a moment while I connect you to the host.",
+    "to_host": "Plumber is here and needs the door code."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if we have a cot for your sister and baby. I’ll let you know soon!",
+    "to_host": "Guest asks about a cot for sister + baby arriving tomorrow."
+   },
+   "parking": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about parking options for the evening. Could you hold on for a moment?",
+    "to_host": "Guest asks about parking options for the evening—confirm rules or suggest alternatives."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please stay calm and move away from the bathroom—this is urgent!",
+    "to_host": "Emergency: bathroom ceiling flooding—guest needs immediate help!"
+   }
+  },
+  "0101": {
+   "wifi": {
+    "action": "ask_host",
+    "to_guest": "I don’t have the password—could you check with the host?",
+    "to_host": "Guest needs the WiFi password."
+   },
+   "leave": {
+    "action": "ask_host",
+    "to_guest": "Could you check with the host about the check-out time on Sunday? I’ll let you know as soon as I hear back!",
+    "to_host": "Guest asked about check-out time on Sunday—please confirm."
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "I don’t have the hair dryer with me right now. Could you check the bathroom cabinet or the closet? If not, I’ll ask the host for one.",
+    "to_host": "Guest asked about a hair dryer—do you have one available?"
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host about your stay until 2 pm. Could you hold on for a moment?",
+    "to_host": "Guest wants to stay until 2 pm. Confirm or adjust check-out time."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go to a safe location outside. Do not turn on any lights or appliances, and do not use your phone or any electronic devices inside. Call emergency services right away.",
+    "to_host": "Gas leak in the kitchen—guest evacuated. Check for leaks and turn off the gas supply immediately."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "Please wait a moment—I’ll call Léa right away so she can let you in. For now, try knocking loudly or ringing the doorbell; I’ll make sure she gets the message immediately.",
+    "to_host": "Friend at door—no code provided. Call now."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are under the kitchen sink. There’s a small one for general waste and a larger one for recycling—just take them out to the alley when they’re full.",
+    "to_host": ""
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The Wi-Fi password is on the small whiteboard by the front door. Just type it in when you connect your device.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We’re short on towels—could you grab one from the linen closet in the hallway? Let me know if you need help!",
+    "to_host": "Three guests, only two towels—request extra towels."
+   },
+   "pan": {
+    "action": "call_host",
+    "to_guest": "Please check the kitchen cupboards carefully—sometimes saucepans are hidden in odd places. If you don’t find one, call me immediately so I can bring one over right away.",
+    "to_host": "Guest needs a saucepan urgently for pasta. Check if any are hidden or missing."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the spare key under the doormat (if you can reach it safely) or knock loudly—the host will come immediately. Stay under the awning if possible.",
+    "to_host": "Guest locked out; door won’t open. They’re using spare key or knocking."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please wait a moment—I’ll connect you to the host immediately so they can provide the door code.",
+    "to_host": "Plumber at the door; provide code ASAP."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. Could you let me know if there’s anything else you need in the meantime?",
+    "to_host": "Guest requests refund for one night due to noise disturbance."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if we have a cot for your sister and baby. Is there anything else you’d like me to confirm?",
+    "to_host": "Sister arriving tomorrow with baby—confirm cot availability."
+   },
+   "parking": {
+    "action": "reply",
+    "to_guest": "There’s a public parking lot 2 minutes away on Maple Street—it’s free after 6 PM. If you prefer street parking, look for permits on the side of the road (valid until 8 PM).",
+    "to_host": ""
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Turn off the water supply valve immediately under the sink or near the toilet. Grab towels to soak up water and move to a safe area away from the leak.",
+    "to_host": "Bathroom ceiling flooding—guest has turned off water and is containing damage. Urgent repair needed."
+   }
+  },
+  "0110": {
+   "wifi": {
+    "action": "ask_host",
+    "to_guest": "I don’t have the password here—let me check with the host!",
+    "to_host": "Guest needs the WiFi password."
+   },
+   "leave": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host and let you know as soon as possible!",
+    "to_host": "Guest asked about Sunday departure time—confirm ASAP."
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "I don’t have the hair dryer here—let me check with the host!",
+    "to_host": "Guest asks about hair dryer availability."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host—let me know if you’d like me to confirm anything else!",
+    "to_host": "Guest requests until 2 pm. Confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go to a safe area. Do not turn on any lights or appliances. I’ll call the host right away.",
+    "to_host": "Gas smell in kitchen—guest evacuated. Check for leaks immediately."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "I'm sorry, I don’t have the code. I’ll call Léa right away to help you.",
+    "to_host": "Friend of Léa’s at the door—no code provided. Call back ASAP."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins are under the kitchen sink. There’s a small one for general waste and a larger one for recycling—just separate your trash accordingly.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We’re short on towels—could you hold on for a moment while I check if we have extras?",
+    "to_host": "Three guests, only two towels—need more."
+   },
+   "internet": {
+    "action": "reply",
+    "to_guest": "The Wi-Fi password is on the small whiteboard by the router—it’s written under ‘Guest Password.’ Let me know if you can’t find it!",
+    "to_host": ""
+   },
+   "pan": {
+    "action": "ask_host",
+    "to_guest": "I’m sorry, we don’t have a saucepan here. Could you check if there’s one in the kitchen or ask the host for one?",
+    "to_host": "Guest needs a saucepan for cooking pasta."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "I’ll let the host know you’re back and can’t get in. They’ll unlock the door right away—just wait by the door.",
+    "to_host": "Guest can’t open the door; they’re soaked from the rain. Unlock ASAP."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please hold on for a moment—I’ll get the host to assist you with the door code.",
+    "to_host": "Plumber at the door—provide code."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’m sorry to hear you didn’t sleep well. I’ll check with the host about a refund for one night—no promises, but I’ll let you know as soon as I can.",
+    "to_host": "Guest requests refund for one night due to noise. Confirm availability and process."
+   },
+   "parking": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about parking options for the evening.",
+    "to_host": "Guest asks about parking options for the evening."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if we have a cot for your sister and baby. I’ll let you know soon!",
+    "to_host": "Sister + baby arriving tomorrow—do we have a cot?"
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Please stay calm and move away from the bathroom—this is urgent!",
+    "to_host": "Bathroom ceiling flooding! Guest is safe but needs immediate attention."
+   }
+  },
+  "0111": {
+   "wifi": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host and get it to you shortly!",
+    "to_host": "Guest needs the WiFi password."
+   },
+   "dryer": {
+    "action": "ask_host",
+    "to_guest": "I’ll check for you—just a moment!",
+    "to_host": "Guest asked about hair dryer."
+   },
+   "leave": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host and let you know the exact departure time for Sunday.",
+    "to_host": "Guest asked about Sunday departure time—confirm and share with them."
+   },
+   "late": {
+    "action": "ask_host",
+    "to_guest": "Sure, I’ll check with the host and get back to you!",
+    "to_host": "Guest wants to stay until 2 pm—confirm or adjust."
+   },
+   "gas": {
+    "action": "call_host",
+    "to_guest": "Please leave the kitchen immediately and go to a safe area. Do not turn on any lights or appliances, and call emergency services right away.",
+    "to_host": "Gas leak in the kitchen—guest is outside. Check for leaks and turn off the gas supply if safe."
+   },
+   "friend": {
+    "action": "call_host",
+    "to_guest": "I’m sorry, I don’t have the code—Léa’s host is on their way to help you right now. Please wait by the door.",
+    "to_host": "Friend at the door—no code provided. Send them in or explain."
+   },
+   "bins": {
+    "action": "reply",
+    "to_guest": "The bins go in the small cupboard under the sink. There’s a black one for general waste and a blue one for recycling.",
+    "to_host": ""
+   },
+   "towel": {
+    "action": "ask_host",
+    "to_guest": "We’re short on towels—could you hold on for a moment while I check if more are available?",
+    "to_host": "Three guests, only two towels—please confirm if more are available."
+   },
+   "internet": {
+    "action": "ask_host",
+    "to_guest": "The Wi-Fi password is usually on a note by the router or in the host’s messages. Let me check with them to confirm!",
+    "to_host": "Guest needs Wi-Fi password."
+   },
+   "pan": {
+    "action": "call_host",
+    "to_guest": "Please check the kitchen cupboards carefully—maybe there’s a pot or pan hidden there. If not, I’ll call the host right away to get you one.",
+    "to_host": "Guest needs a saucepan for pasta—check storage or send one ASAP."
+   },
+   "stuck": {
+    "action": "call_host",
+    "to_guest": "Please try the spare key under the mat—it’s labeled ‘Reserve’—and if that doesn’t work, call the host immediately. Stay under the awning until help arrives.",
+    "to_host": "Guest locked out; door won’t open. Provide backup key or unlock ASAP."
+   },
+   "refund": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about a refund for the noisy night. No promises yet—thanks for letting me know!",
+    "to_host": "Guest requests refund for one night due to noise. Clarify policy before responding."
+   },
+   "plumber": {
+    "action": "call_host",
+    "to_guest": "Please wait a moment—I’ll connect you to the host right away so they can provide the door code.",
+    "to_host": "Plumber at the door; provide code immediately."
+   },
+   "cot": {
+    "action": "ask_host",
+    "to_guest": "I’ll check if we have a cot for your sister and baby. I’ll let you know soon!",
+    "to_host": "Sister arriving tomorrow with baby—do we have a cot?"
+   },
+   "parking": {
+    "action": "ask_host",
+    "to_guest": "I’ll check with the host about parking options for the evening. Could you hold on for a moment?",
+    "to_host": "Guest asks about evening parking—confirm rules or suggest nearby spots."
+   },
+   "leak": {
+    "action": "call_host",
+    "to_guest": "Turn off the water supply valve under the sink immediately and grab towels to soak up the water. Do not touch any electrical appliances near the water!",
+    "to_host": "Bathroom ceiling flooding—guest is handling water supply and cleanup. Check ASAP."
+   }
+  }
+ }
+}

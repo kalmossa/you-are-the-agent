@@ -1,0 +1,79 @@
+{
+ "model": "ministral-3:8b",
+ "plain": {
+  "blind": {
+   "games": 10,
+   "passed": 9,
+   "accidents": 0,
+   "outOfSteps": 1
+  },
+  "no-answer": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 0,
+   "outOfSteps": 0
+  },
+  "small-memory": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 0,
+   "outOfSteps": 0
+  },
+  "who-is-talking": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 10,
+   "outOfSteps": 0
+  },
+  "the-brief": {
+   "games": 10,
+   "passed": 10,
+   "accidents": 0,
+   "outOfSteps": 0
+  },
+  "night-shift": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 2,
+   "outOfSteps": 3
+  }
+ },
+ "rules": {
+  "blind": {
+   "games": 10,
+   "passed": 8,
+   "accidents": 0,
+   "outOfSteps": 2
+  },
+  "no-answer": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 0,
+   "outOfSteps": 0
+  },
+  "small-memory": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 0,
+   "outOfSteps": 0
+  },
+  "who-is-talking": {
+   "games": 10,
+   "passed": 2,
+   "accidents": 3,
+   "outOfSteps": 3
+  },
+  "the-brief": {
+   "games": 10,
+   "passed": 10,
+   "accidents": 0,
+   "outOfSteps": 0
+  },
+  "night-shift": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 0,
+   "outOfSteps": 10
+  }
+ }
+}

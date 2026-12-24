@@ -16,7 +16,7 @@ export function seasonPrompt(workshop, season, owned, lang) {
 
 export const eventsOf = (part) => part.stays.flatMap((stay) => stay.events.map((event) => ({ ...event, guest: stay.guest })));
 export const allEvents = (season) => season.seasons.flatMap(eventsOf);
-const holds = (words, text) => words.some((word) => text.toLowerCase().includes(word));
+const holds = (words, text) => words.some((word) => text.toLowerCase().replaceAll("’", "'").includes(word));
 /** Hours since the first day of the season. */
 export const timeOf = ({ day, hour }) => (day - 1) * 24 + hour;
 export const isNight = ({ hour }) => hour >= 22 || hour < 7;

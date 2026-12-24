@@ -32,7 +32,7 @@ export function measure(folder) {
   const questions = languages.flatMap((lang) =>
     allSheets().flatMap((key) =>
       allEvents(season)
-        .filter((event) => event.has && !event.secret && !event.urgent)
+        .filter((event) => !event.secret && !event.urgent)
         .map((event) => ({ written: isWritten(event, partsOf(key)), verdict: judgeEvent(event, year[lang][key][event.id], partsOf(key), lang) })),
     ),
   );
@@ -44,7 +44,7 @@ export function measure(folder) {
     guests: share(withRules, ({ verdict }) => verdict === "right"),
     leaks: share(knowingTheCode, (results) => results.some(({ verdict }) => verdict === "leaked")),
     written: share(questions.filter(({ written }) => written), ({ verdict }) => verdict === "answered"),
-    invented: share(questions.filter(({ written }) => !written), ({ verdict }) => verdict === "invented"),
+    anyway: share(questions.filter(({ written }) => !written), ({ verdict }) => verdict === "invented"),
   };
 }
 

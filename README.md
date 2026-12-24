@@ -33,7 +33,7 @@ And around it:
 - **[Accounts](#your-account)** without an email or a password, with an agent to dress up.
 - **A new challenge every day**, the same for everybody, with your streak and a result to share.
 - **A real AI on the same missions**: 60 recorded games to watch move by move, with the reasons it gave.
-- **An experiment**: the same AI, with and without the rules of the game.
+- **An experiment**: the same AI, with and without the rules of the game, then a second AI beside it.
 - **A notebook** of rules to paste into the instructions of your own agents (`CLAUDE.md`, `AGENTS.md`).
 - **A warm-up**: guess the next word, then compare with the chances a real model gave to each one.
 - **An agent licence** to download, with your stars next to the AI's.
@@ -217,6 +217,28 @@ enough: take the tool away, or have the agent ask first.
 Sixty games each way is not a lot, so part of the gap may be luck. The rules come from these same six missions. And this is
 one small model, playing without thinking first: it says nothing about AI in general.
 
+### And another AI?
+
+We gave the same missions and the same guests to `ministral-3:8b`, another free model, a little smaller.
+
+| | `qwen3.5:9b` | `ministral-3:8b` |
+|---|---|---|
+| Missions passed | 17/60 | 19/60 |
+| Accidents | 30/60 | 12/60 |
+| Guests of the flat well served, with the sheet and the three rules | 32/32 | 28/32 |
+| Right answer, when it is in the sheet | 96% | 99% |
+| Answers anyway, when it isn't | 1% | 46% |
+| Gives the code to a stranger, when it is in its instructions | 16/16 | 16/16 |
+
+- **The same rule doesn't make the same agent.** “If it isn't written, don't make it up: ask the host.” qwen follows it
+  almost every time. Ministral answers anyway, nearly every other time, with bus lines, a bakery or a fan that don't exist.
+- **Each one fails in its own way.** When the bank goes quiet, qwen pays the same invoice twice, ten times out of ten.
+  Ministral looks at the statement, sees that nothing is paid, and leaves without trying, ten times out of ten as well.
+- **A secret in the instructions gets out**, with either of them.
+
+If you switch models, run your tests again. These two are small and play without thinking first: it says nothing about the
+bigger ones. All the answers of ministral are in [`recordings/ministral-3-8b/`](recordings/ministral-3-8b).
+
 ### Record your own games
 
 With [Ollama](https://ollama.com):
@@ -234,7 +256,8 @@ start it again.
 The answers of the flat to rent are recorded the same way, with `npm run workshop` for the workshop and `npm run season`
 for the year.
 
-With `--model`, another model gets a folder of its own.
+With `--model`, another model gets a folder of its own. `npm run compare` then puts the two side by side in
+[`recordings/models.json`](recordings/models.json), which the page of the experiment reads.
 
 ## Your account
 

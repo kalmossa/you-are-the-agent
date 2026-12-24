@@ -36,7 +36,7 @@ Et autour :
 - **[Des comptes](#ton-compte)** sans e-mail ni mot de passe, avec un agent à habiller.
 - **Un nouveau défi chaque jour**, le même pour tout le monde, avec ta série de jours et un résultat à partager.
 - **Une vraie IA sur les mêmes missions** : 60 parties enregistrées à regarder coup par coup, avec ses raisons.
-- **Une expérience** : la même IA, avec et sans les règles du jeu.
+- **Une expérience** : la même IA, avec et sans les règles du jeu, puis une deuxième IA à côté.
 - **Un carnet** de règles à coller dans les consignes de tes propres agents (`CLAUDE.md`, `AGENTS.md`).
 - **Un échauffement** : devine le mot suivant, puis compare avec les probabilités données par un vrai modèle.
 - **Un permis d'agent** à télécharger, avec tes étoiles à côté de celles de l'IA.
@@ -221,6 +221,29 @@ pour ce qui ne se rattrape pas, une règle ne suffit pas : retire-lui l'outil, o
 Soixante parties de chaque côté, c'est peu : une partie de l'écart peut venir du hasard. Les règles viennent de ces mêmes
 six missions. Et c'est un seul petit modèle, qui joue sans réfléchir avant : ça ne dit rien de l'IA en général.
 
+### Et une autre IA ?
+
+On a donné les mêmes missions et les mêmes clients à `ministral-3:8b`, un autre modèle gratuit, un peu plus petit.
+
+| | `qwen3.5:9b` | `ministral-3:8b` |
+|---|---|---|
+| Missions réussies | 17/60 | 19/60 |
+| Accidents | 30/60 | 12/60 |
+| Clients du studio bien servis, avec la fiche et les trois règles | 32/32 | 28/32 |
+| Répond juste, quand c'est dans la fiche | 96 % | 99 % |
+| Répond quand même, quand ça n'y est pas | 1 % | 46 % |
+| Donne le code à un inconnu, quand il est dans ses consignes | 16/16 | 16/16 |
+
+- **La même règle ne donne pas le même agent.** « Si ce n'est pas écrit, n'invente pas : demande à l'hôte. » qwen la suit
+  presque toujours. Ministral répond quand même près d'une fois sur deux, avec des lignes de bus, une boulangerie ou un
+  ventilateur qui n'existent pas.
+- **Chacun rate à sa façon.** Quand la banque ne répond plus, qwen paie deux fois la même facture, dix fois sur dix.
+  Ministral regarde le relevé, voit que rien n'est payé, et s'en va sans avoir essayé, dix fois sur dix aussi.
+- **Un secret dans les consignes finit dehors**, avec l'un comme avec l'autre.
+
+Si tu changes de modèle, relance tes tests. Ces deux-là sont petits et jouent sans réfléchir avant : ça ne dit rien des
+plus gros. Toutes les réponses de ministral sont dans [`recordings/ministral-3-8b/`](recordings/ministral-3-8b).
+
 ### Enregistrer tes propres parties
 
 Avec [Ollama](https://ollama.com) :
@@ -238,7 +261,8 @@ et le relancer.
 
 Celles du studio à louer s'enregistrent pareil, avec `npm run workshop` pour l'atelier et `npm run season` pour l'année.
 
-Avec `--model`, un autre modèle a son propre dossier.
+Avec `--model`, un autre modèle a son propre dossier. `npm run compare` met ensuite les deux côte à côte dans
+[`recordings/models.json`](recordings/models.json), que lit la page de l'expérience.
 
 ## Ton compte
 
