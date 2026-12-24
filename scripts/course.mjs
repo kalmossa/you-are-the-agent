@@ -19,6 +19,7 @@ const esc = (text) => escape(nbsp(text));
 
 export const languages = ["en", "fr"];
 export const chapters = json("course/index.json");
+export const parts = json("course/parts.json");
 export const allLessons = chapters.flatMap((chapter, c) => chapter.lessons.map((lesson, l) => ({ ...lesson, chapter, c, l })));
 const glossary = json("course/glossary.json");
 const resources = json("course/resources.json");
@@ -272,10 +273,17 @@ ${render(written.text, rules)}
       </section>
       <label class="find"><span class="sr-only">${esc(t.search)}</span><input id="find" type="search" placeholder="${esc(t.search)}" autocomplete="off" /></label>
       <p id="nothing" hidden>${esc(t.nothing)} <a href="${course}${t.glossary}/">${esc(t.glossaryTitle)}</a></p>
-      ${chapters
+      <p class="fold"><button id="fold" class="link" type="button" aria-pressed="false">${esc(t.unfold)}</button></p>
+      ${parts
         .map(
-          (chapter, c) => `<section class="chapter" id="${chapter.id}"><header><h2><span>${c + 1}</span> ${esc(text(chapter.title))}</h2><p>${esc(text(chapter.about))}</p><p><a href="${course}${t.quiz}/#${chapter.id}">${esc(t.testOf)}</a></p></header>
-        <ol>${chapter.lessons.map(({ id, covers }) => `<li data-lesson="${id}" data-words="${esc(covers.join(" "))}"><a href="${course}${id}/"><strong>${esc(lessons[id].title)}</strong><span>${inline(lessons[id].short, () => ({ href: "", title: "" }))}</span></a><small>${esc(t.minutes(minutesOf(lessons[id])))}</small></li>`).join("")}</ol></section>`,
+          (part, p) => `<section class="part"><header><p>${esc(t.part(p + 1))}</p><h2>${esc(text(part.title))}</h2><p>${esc(text(part.about))}</p></header><div>${part.chapters
+            .map((name) => {
+              const c = chapters.findIndex(({ id }) => id === name);
+              const chapter = chapters[c];
+              return `<details class="chapter" id="${chapter.id}"${c ? "" : " open"}><summary><span class="number">${c + 1}</span><span><h3>${esc(text(chapter.title))}</h3><span>${esc(text(chapter.about))}</span></span><small><span class="so-far">${esc(t.lessons(chapter.lessons.length))}</span> ${esc(t.minutes(chapter.lessons.reduce((sum, { id }) => sum + minutesOf(lessons[id]), 0)))}</small></summary>
+        <ol>${chapter.lessons.map(({ id, covers }) => `<li data-lesson="${id}" data-words="${esc(covers.join(" "))}"><a href="${course}${id}/"><strong>${esc(lessons[id].title)}</strong><span>${inline(lessons[id].short, () => ({ href: "", title: "" }))}</span></a><small>${esc(t.minutes(minutesOf(lessons[id])))}</small></li>`).join("")}</ol><p class="test-of"><a href="${course}${t.quiz}/#${chapter.id}">${esc(t.testOf)}</a></p></details>`;
+            })
+            .join("\n      ")}</div></section>`,
         )
         .join("\n      ")}
       <p class="more-links"><a href="${course}${t.roadmap}/">${esc(t.roadmapTitle)}</a></p>
@@ -382,10 +390,10 @@ ${render(written.text, rules)}
         .map((chapter, c) => {
           const mapped = ({ covers }) => covers.filter((name) => roadmap.includes(name));
           const extra = chapter.lessons.filter((lesson) => !mapped(lesson).length);
-          return `<section><h2>${c + 1}. ${esc(text(chapter.title))}</h2><dl class="glossary">${chapter.lessons
+          return `<details class="ask"><summary>${c + 1}. ${esc(text(chapter.title))} <small>${esc(t.lessons(chapter.lessons.length))}</small></summary><dl class="glossary">${chapter.lessons
             .filter((lesson) => mapped(lesson).length)
             .map((lesson) => `<div><dt>${to(lesson.id, lessons[lesson.id].title)}</dt><dd>${mapped(lesson).map(esc).join(" · ")}</dd></div>`)
-            .join("")}</dl>${extra.length ? `<p>${esc(t.roadmapExtra)}</p><ul>${extra.map(({ id }) => `<li>${to(id, lessons[id].title)}</li>`).join("")}</ul>` : ""}</section>`;
+            .join("")}</dl>${extra.length ? `<p>${esc(t.roadmapExtra)}</p><ul>${extra.map(({ id }) => `<li>${to(id, lessons[id].title)}</li>`).join("")}</ul>` : ""}</details>`;
         })
         .join("\n      ")}</main>`;
       },

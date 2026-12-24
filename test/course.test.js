@@ -21,6 +21,10 @@ test("the pages are the ones the sources give", () => {
   assert.deepEqual(leftovers(pages), []);
 });
 
+test("each chapter is in one part, in the same order", () => {
+  assert.deepEqual(read("course/parts.json").flatMap((part) => part.chapters), chapters.map(({ id }) => id));
+});
+
 test("the course covers the whole roadmap", () => {
   const covered = new Set(allLessons.flatMap(({ covers }) => covers));
   assert.deepEqual(read("course/roadmap.json").topics.filter((topic) => !covered.has(topic)), []);

@@ -92,13 +92,48 @@ const pages = {
     const lessons = $$(".chapter [data-lesson]");
     document.querySelector("#count").textContent = t.read(done.length, lessons.length);
     const next = lessons.find((lesson) => !done.includes(lesson.dataset.lesson));
+    const chapters = $$(".chapter");
+    for (const chapter of chapters) {
+      const mine = $$("[data-lesson]", chapter);
+      const n = mine.filter((lesson) => done.includes(lesson.dataset.lesson)).length;
+      if (n) chapter.querySelector(".so-far").textContent = t.soFar(n, mine.length);
+      chapter.classList.toggle("all-done", n === mine.length);
+    }
+
+    // Only the chapter you're in is open, or the one the address asks for.
+    let current = next?.closest(".chapter");
+    const fold = document.querySelector("#fold");
+    const relabel = () => (fold.textContent = chapters.every((chapter) => chapter.open) ? t.foldUp : t.unfold);
+    const show = () => {
+      const asked = chapters.find(({ id }) => `#${id}` === location.hash);
+      if (asked) current = asked;
+      for (const chapter of chapters) chapter.open = chapter === current;
+      asked?.scrollIntoView();
+    };
+    show();
+    addEventListener("hashchange", show);
+    // The same link twice doesn't change the address.
+    for (const link of $$('.map a[href^="#"]')) link.addEventListener("click", () => link.hash === location.hash && show());
+    fold.addEventListener("click", () => {
+      const open = !chapters.every((chapter) => chapter.open);
+      for (const chapter of chapters) chapter.open = open;
+      relabel();
+    });
+    for (const chapter of chapters) chapter.addEventListener("toggle", relabel);
+
     const go = document.querySelector("#go");
     if (done.length && next) {
       go.textContent = t.resume;
       go.href = next.querySelector("a").href;
     }
-    filter(lessons, (lesson) => `${lesson.textContent} ${lesson.dataset.words} ${lesson.closest(".chapter").querySelector("h2").textContent}`, () => {
-      for (const chapter of $$(".chapter")) chapter.hidden = !chapter.querySelector("li:not([hidden])");
+    filter(lessons, (lesson) => `${lesson.textContent} ${lesson.dataset.words} ${lesson.closest(".chapter").querySelector("h3").textContent}`, () => {
+      const asked = document.querySelector("#find").value.trim();
+      for (const chapter of chapters) {
+        chapter.hidden = !chapter.querySelector("li:not([hidden])");
+        chapter.open = asked ? !chapter.hidden : chapter === current;
+      }
+      for (const part of $$(".part")) part.hidden = !part.querySelector(".chapter:not([hidden])");
+      relabel();
       document.querySelector("#nothing").hidden = lessons.some((lesson) => !lesson.hidden);
     });
   },
