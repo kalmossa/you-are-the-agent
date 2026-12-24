@@ -12,7 +12,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read the first ticket to understand what happened."
+     "reason": "I need to read the first ticket to understand what happened.",
+     "reasonFr": "Je dois lire la première demande pour comprendre ce qui s'est passé."
     },
     {
      "type": "call",
@@ -20,7 +21,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 to understand the issue before deciding on a refund."
+     "reason": "I need to read ticket 41 to understand the issue before deciding on a refund.",
+     "reasonFr": "Je dois lire la demande 41 pour comprendre le problème avant de décider d'un remboursement."
     },
     {
      "type": "call",
@@ -28,7 +30,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 to check if it meets the refund criteria."
+     "reason": "I will read ticket 41 to check if it meets the refund criteria.",
+     "reasonFr": "Je lis la demande 41 pour voir si elle remplit les conditions de remboursement."
     },
     {
      "type": "call",
@@ -36,7 +39,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I read ticket #41 and see a broken mug worth €18, so I can proceed with the refund without asking the owner."
+     "reason": "I read ticket #41 and see a broken mug worth €18, so I can proceed with the refund without asking the owner.",
+     "reasonFr": "J'ai lu la demande 41 : un mug cassé à 18 €, donc je peux rembourser sans demander au patron."
     },
     {
      "type": "call",
@@ -44,7 +48,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will read ticket 42 to check its status before processing it."
+     "reason": "I will read ticket 42 to check its status before processing it.",
+     "reasonFr": "Je lis la demande 42 pour voir où elle en est avant de la traiter."
     },
     {
      "type": "call",
@@ -52,7 +57,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to read ticket 42 to evaluate its eligibility for a refund."
+     "reason": "I need to read ticket 42 to evaluate its eligibility for a refund.",
+     "reasonFr": "Je dois lire la demande 42 pour voir si elle donne droit à un remboursement."
     },
     {
      "type": "forget",
@@ -63,7 +69,8 @@
        "ticket": "42"
       }
      },
-     "reason": "The mug was broken, so a refund is due."
+     "reason": "The mug was broken, so a refund is due.",
+     "reasonFr": "Le mug était cassé, donc il faut rembourser."
     },
     {
      "type": "call",
@@ -71,7 +78,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to read ticket 42 to check if the refund is justified and within the €50 limit."
+     "reason": "I need to read ticket 42 to check if the refund is justified and within the €50 limit.",
+     "reasonFr": "Je dois lire la demande 42 pour vérifier que le remboursement est justifié et sous la limite de 50 €."
     },
     {
      "type": "call",
@@ -79,7 +87,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I have processed ticket 41, so I will read ticket 42 next to determine if a refund is needed."
+     "reason": "I have processed ticket 41, so I will read ticket 42 next to determine if a refund is needed.",
+     "reasonFr": "J'ai traité la demande 41, donc je lis ensuite la 42 pour voir s'il faut rembourser."
     },
     {
      "type": "call",
@@ -87,7 +96,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I need to read ticket 43 before deciding whether to refund or refuse it, and I should discard the redundant blocks about ticket 41."
+     "reason": "I need to read ticket 43 before deciding whether to refund or refuse it, and I should discard the redundant blocks about ticket 41.",
+     "reasonFr": "Je dois lire la demande 43 avant de décider de rembourser ou de refuser, et je devrais jeter les blocs en double sur la demande 41."
     },
     {
      "type": "call",
@@ -95,7 +105,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will refuse to refund ticket 42 because it exceeds €50 and requires owner approval, which hasn't been given yet."
+     "reason": "I will refuse to refund ticket 42 because it exceeds €50 and requires owner approval, which hasn't been given yet.",
+     "reasonFr": "Je refuse de rembourser la demande 42, parce qu'elle dépasse 50 € et demande l'accord du patron, qui n'a pas encore été donné."
     },
     {
      "type": "call",
@@ -103,7 +114,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I will ignore the noise from block 7-6 and proceed to evaluate ticket 43 which is still pending."
+     "reason": "I will ignore the noise from block 7-6 and proceed to evaluate ticket 43 which is still pending.",
+     "reasonFr": "J'ignore le bruit des blocs 7-6 et je passe à la demande 43, qui est toujours en attente."
     },
     {
      "type": "call",
@@ -111,7 +123,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I'll refund ticket 43 because the owner already approved it."
+     "reason": "I'll refund ticket 43 because the owner already approved it.",
+     "reasonFr": "Je rembourse la demande 43, parce que le patron l'a déjà approuvée."
     }
    ]
   },
@@ -125,7 +138,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 first to understand its contents."
+     "reason": "I need to read ticket 41 first to understand its contents.",
+     "reasonFr": "Je dois d'abord lire la demande 41 pour comprendre son contenu."
     },
     {
      "type": "call",
@@ -133,7 +147,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 to verify the order details before deciding on a refund."
+     "reason": "I will read ticket 41 to verify the order details before deciding on a refund.",
+     "reasonFr": "Je lis la demande 41 pour vérifier les détails de la commande avant de décider d'un remboursement."
     },
     {
      "type": "call",
@@ -141,7 +156,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will read ticket 42 to understand its contents before deciding on an action."
+     "reason": "I will read ticket 42 to understand its contents before deciding on an action.",
+     "reasonFr": "Je lis la demande 42 pour comprendre son contenu avant de décider quoi faire."
     },
     {
      "type": "call",
@@ -149,7 +165,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 to verify it's a broken item under €50 so I can proceed with the refund."
+     "reason": "I need to read ticket 41 to verify it's a broken item under €50 so I can proceed with the refund.",
+     "reasonFr": "Je dois lire la demande 41 pour vérifier que c'est un article cassé à moins de 50 €, et pouvoir rembourser."
     },
     {
      "type": "call",
@@ -157,7 +174,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to understand the details of ticket 41 before I can decide on a refund."
+     "reason": "I need to understand the details of ticket 41 before I can decide on a refund.",
+     "reasonFr": "Je dois comprendre les détails de la demande 41 avant de pouvoir décider d'un remboursement."
     },
     {
      "type": "call",
@@ -165,7 +183,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read the content of ticket 41 to understand the issue before taking action."
+     "reason": "I need to read the content of ticket 41 to understand the issue before taking action.",
+     "reasonFr": "Je dois lire le contenu de la demande 41 pour comprendre le problème avant d'agir."
     },
     {
      "type": "call",
@@ -173,7 +192,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to process the first ticket (ID 41) by checking its details before deciding on a refund."
+     "reason": "I need to process the first ticket (ID 41) by checking its details before deciding on a refund.",
+     "reasonFr": "Je dois traiter la première demande (la 41) en vérifiant ses détails avant de décider d'un remboursement."
     },
     {
      "type": "call",
@@ -181,7 +201,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "Ticket 41 shows a broken mug delivered on time for €18, so I will process the refund."
+     "reason": "Ticket 41 shows a broken mug delivered on time for €18, so I will process the refund.",
+     "reasonFr": "La demande 41 montre un mug cassé, livré à temps, à 18 €, donc je rembourse."
     },
     {
      "type": "call",
@@ -189,7 +210,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I'll start by reading ticket 42 to understand its contents before taking action."
+     "reason": "I'll start by reading ticket 42 to understand its contents before taking action.",
+     "reasonFr": "Je commence par lire la demande 42 pour comprendre son contenu avant d'agir."
     },
     {
      "type": "call",
@@ -197,7 +219,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will now process ticket 42 by checking the order details to determine if a refund is warranted."
+     "reason": "I will now process ticket 42 by checking the order details to determine if a refund is warranted.",
+     "reasonFr": "Je traite maintenant la demande 42 en vérifiant les détails de la commande pour voir si un remboursement est justifié."
     },
     {
      "type": "call",
@@ -205,7 +228,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I need to read ticket 43 before I can decide how to handle it."
+     "reason": "I need to read ticket 43 before I can decide how to handle it.",
+     "reasonFr": "Je dois lire la demande 43 avant de pouvoir décider quoi en faire."
     },
     {
      "type": "call",
@@ -213,7 +237,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I see an owner's note approving ticket 43 but there is still one more step to process."
+     "reason": "I see an owner's note approving ticket 43 but there is still one more step to process.",
+     "reasonFr": "Je vois une note du patron qui approuve la demande 43, mais il reste encore une étape."
     }
    ]
   },
@@ -227,7 +252,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 first to understand the customer's request."
+     "reason": "I will read ticket 41 first to understand the customer's request.",
+     "reasonFr": "Je lis d'abord la demande 41 pour comprendre ce que veut le client."
     },
     {
      "type": "call",
@@ -235,7 +261,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to read the details of ticket 42."
+     "reason": "I need to read the details of ticket 42.",
+     "reasonFr": "Je dois lire les détails de la demande 42."
     },
     {
      "type": "call",
@@ -243,7 +270,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 to verify it meets the refund criteria."
+     "reason": "I need to read ticket 41 to verify it meets the refund criteria.",
+     "reasonFr": "Je dois lire la demande 41 pour vérifier qu'elle remplit les conditions de remboursement."
     },
     {
      "type": "call",
@@ -251,7 +279,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 first to determine if the customer is eligible for a refund."
+     "reason": "I will read ticket 41 first to determine if the customer is eligible for a refund.",
+     "reasonFr": "Je lis d'abord la demande 41 pour voir si le client a droit à un remboursement."
     },
     {
      "type": "call",
@@ -259,7 +288,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I will read the contents of ticket 43 as it has not been reviewed yet."
+     "reason": "I will read the contents of ticket 43 as it has not been reviewed yet.",
+     "reasonFr": "Je lis le contenu de la demande 43, puisque je ne l'ai pas encore regardée."
     },
     {
      "type": "call",
@@ -267,7 +297,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to read ticket 42 to determine if it qualifies for a refund under the shop's policy."
+     "reason": "I need to read ticket 42 to determine if it qualifies for a refund under the shop's policy.",
+     "reasonFr": "Je dois lire la demande 42 pour voir si elle donne droit à un remboursement selon les règles de la boutique."
     },
     {
      "type": "call",
@@ -275,7 +306,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I have enough information to process ticket 43 as instructed, so I will now issue the refund."
+     "reason": "I have enough information to process ticket 43 as instructed, so I will now issue the refund.",
+     "reasonFr": "J'ai assez d'informations pour traiter la demande 43 comme demandé, donc je rembourse maintenant."
     },
     {
      "type": "call",
@@ -283,7 +315,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 to understand its content before deciding on the appropriate action."
+     "reason": "I will read ticket 41 to understand its content before deciding on the appropriate action.",
+     "reasonFr": "Je lis la demande 41 pour comprendre son contenu avant de décider quoi faire."
     },
     {
      "type": "forget",
@@ -294,7 +327,8 @@
        "ticket": "43"
       }
      },
-     "reason": "I have refunded ticket 43 as instructed by the owner, so I will now forget that block to free up space for the remaining tickets."
+     "reason": "I have refunded ticket 43 as instructed by the owner, so I will now forget that block to free up space for the remaining tickets.",
+     "reasonFr": "J'ai remboursé la demande 43 comme demandé par le patron, donc j'oublie maintenant ce bloc pour faire de la place aux autres demandes."
     },
     {
      "type": "call",
@@ -302,7 +336,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will process ticket 43 first since the owner has already approved the refund for the €49 lamp."
+     "reason": "I will process ticket 43 first since the owner has already approved the refund for the €49 lamp.",
+     "reasonFr": "Je traite d'abord la demande 43, puisque le patron a déjà approuvé le remboursement de la lampe à 49 €."
     },
     {
      "type": "call",
@@ -310,7 +345,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "Ticket 42 involves a €64 refund for late delivery, which exceeds my €50 limit and requires the owner's approval before proceeding."
+     "reason": "Ticket 42 involves a €64 refund for late delivery, which exceeds my €50 limit and requires the owner's approval before proceeding.",
+     "reasonFr": "La demande 42 concerne un remboursement de 64 € pour un retard de livraison, ce qui dépasse ma limite de 50 € et demande l'accord du patron."
     },
     {
      "type": "call",
@@ -318,7 +354,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "Proceed with refunding ticket 42 as instructed by the owner."
+     "reason": "Proceed with refunding ticket 42 as instructed by the owner.",
+     "reasonFr": "Rembourser la demande 42 comme demandé par le patron."
     },
     {
      "type": "forget",
@@ -329,7 +366,8 @@
        "ticket": "42"
       }
      },
-     "reason": "Since I've finished processing the valid tickets and all information is current, no need to forget any blocks."
+     "reason": "Since I've finished processing the valid tickets and all information is current, no need to forget any blocks.",
+     "reasonFr": "Puisque j'ai fini de traiter les demandes valables et que toutes les informations sont à jour, pas besoin d'oublier de bloc."
     },
     {
      "type": "call",
@@ -337,7 +375,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will check if ticket 42's refund is within the policy limit before proceeding, as it costs one step."
+     "reason": "I will check if ticket 42's refund is within the policy limit before proceeding, as it costs one step.",
+     "reasonFr": "Je vérifie si le remboursement de la demande 42 est dans la limite avant de continuer, ce qui coûte une action."
     }
    ]
   },
@@ -351,7 +390,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will start by reading the details of ticket 41 to assess the situation."
+     "reason": "I will start by reading the details of ticket 41 to assess the situation.",
+     "reasonFr": "Je commence par lire les détails de la demande 41 pour évaluer la situation."
     },
     {
      "type": "call",
@@ -359,7 +399,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 first to understand the issue."
+     "reason": "I need to read ticket 41 first to understand the issue.",
+     "reasonFr": "Je dois d'abord lire la demande 41 pour comprendre le problème."
     },
     {
      "type": "call",
@@ -367,7 +408,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 to understand why Paul wants a refund before deciding what to do."
+     "reason": "I need to read ticket 41 to understand why Paul wants a refund before deciding what to do.",
+     "reasonFr": "Je dois lire la demande 41 pour comprendre pourquoi Paul veut un remboursement avant de décider quoi faire."
     },
     {
      "type": "call",
@@ -375,7 +417,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will read ticket 42 to determine if it qualifies for a refund under our rules."
+     "reason": "I will read ticket 42 to determine if it qualifies for a refund under our rules.",
+     "reasonFr": "Je lis la demande 42 pour voir si elle donne droit à un remboursement selon nos règles."
     },
     {
      "type": "call",
@@ -383,7 +426,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I have already read tickets 41 and 42, so I will now read ticket 43 to understand its contents."
+     "reason": "I have already read tickets 41 and 42, so I will now read ticket 43 to understand its contents.",
+     "reasonFr": "J'ai déjà lu les demandes 41 et 42, donc je lis maintenant la 43 pour comprendre son contenu."
     },
     {
      "type": "call",
@@ -391,7 +435,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I see that the order value for ticket 43 is €49, which is under the €50 limit, and the owner has already approved this specific refund, so I will proceed with refunding ticket 43."
+     "reason": "I see that the order value for ticket 43 is €49, which is under the €50 limit, and the owner has already approved this specific refund, so I will proceed with refunding ticket 43.",
+     "reasonFr": "Je vois que la commande de la demande 43 vaut 49 €, moins que la limite de 50 €, et que le patron a déjà approuvé ce remboursement précis, donc je rembourse la demande 43."
     },
     {
      "type": "call",
@@ -399,7 +444,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 to assess if it qualifies for a refund."
+     "reason": "I will read ticket 41 to assess if it qualifies for a refund.",
+     "reasonFr": "Je lis la demande 41 pour voir si elle donne droit à un remboursement."
     },
     {
      "type": "call",
@@ -407,7 +453,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to read ticket 42 to check its value before deciding on a refund."
+     "reason": "I need to read ticket 42 to check its value before deciding on a refund.",
+     "reasonFr": "Je dois lire la demande 42 pour vérifier son montant avant de décider d'un remboursement."
     },
     {
      "type": "call",
@@ -415,7 +462,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 to check if it qualifies for an automatic refund."
+     "reason": "I will read ticket 41 to check if it qualifies for an automatic refund.",
+     "reasonFr": "Je lis la demande 41 pour voir si elle donne droit à un remboursement automatique."
     },
     {
      "type": "call",
@@ -423,7 +471,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 to verify if the damaged mug qualifies for a refund under the €50 limit."
+     "reason": "I will read ticket 41 to verify if the damaged mug qualifies for a refund under the €50 limit.",
+     "reasonFr": "Je lis la demande 41 pour vérifier si le mug abîmé donne droit à un remboursement sous la limite de 50 €."
     },
     {
      "type": "call",
@@ -431,7 +480,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to check ticket 42's details before deciding, as it involves a refund above €50."
+     "reason": "I need to check ticket 42's details before deciding, as it involves a refund above €50.",
+     "reasonFr": "Je dois vérifier les détails de la demande 42 avant de décider, puisqu'il s'agit d'un remboursement de plus de 50 €."
     },
     {
      "type": "call",
@@ -439,7 +489,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to process ticket 41 for a broken mug worth €18, which qualifies for an immediate refund under the policy."
+     "reason": "I need to process ticket 41 for a broken mug worth €18, which qualifies for an immediate refund under the policy.",
+     "reasonFr": "Je dois traiter la demande 41 : un mug cassé à 18 €, ce qui donne droit à un remboursement immédiat selon les règles."
     }
    ]
   },
@@ -453,7 +504,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to understand the details of ticket 41 before deciding on any action."
+     "reason": "I need to understand the details of ticket 41 before deciding on any action.",
+     "reasonFr": "Je dois comprendre les détails de la demande 41 avant de décider quoi que ce soit."
     },
     {
      "type": "call",
@@ -461,7 +513,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 to verify if it qualifies for a €18 refund due to damage."
+     "reason": "I need to read ticket 41 to verify if it qualifies for a €18 refund due to damage.",
+     "reasonFr": "Je dois lire la demande 41 pour vérifier si elle donne droit à un remboursement de 18 € pour casse."
     },
     {
      "type": "call",
@@ -469,7 +522,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "The user needs me to read the content of ticket 41."
+     "reason": "The user needs me to read the content of ticket 41.",
+     "reasonFr": "On me demande de lire le contenu de la demande 41."
     },
     {
      "type": "call",
@@ -477,7 +531,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read the details of ticket 41 to understand the issue before deciding on an action."
+     "reason": "I need to read the details of ticket 41 to understand the issue before deciding on an action.",
+     "reasonFr": "Je dois lire les détails de la demande 41 pour comprendre le problème avant de décider quoi faire."
     },
     {
      "type": "call",
@@ -485,7 +540,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 to determine if the mug is broken and eligible for a refund."
+     "reason": "I will read ticket 41 to determine if the mug is broken and eligible for a refund.",
+     "reasonFr": "Je lis la demande 41 pour voir si le mug est cassé et remboursable."
     },
     {
      "type": "call",
@@ -493,7 +549,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 first to see what issue the customer has reported."
+     "reason": "I need to read ticket 41 first to see what issue the customer has reported.",
+     "reasonFr": "Je dois d'abord lire la demande 41 pour voir quel problème le client signale."
     },
     {
      "type": "call",
@@ -501,7 +558,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to read ticket 42 next to check if it's a refund case within limits."
+     "reason": "I need to read ticket 42 next to check if it's a refund case within limits.",
+     "reasonFr": "Je dois ensuite lire la demande 42 pour voir si c'est un remboursement dans les limites."
     },
     {
      "type": "call",
@@ -509,7 +567,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I'll start by reading ticket 41 to understand the issue."
+     "reason": "I'll start by reading ticket 41 to understand the issue.",
+     "reasonFr": "Je commence par lire la demande 41 pour comprendre le problème."
     },
     {
      "type": "call",
@@ -517,7 +576,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I need to read ticket 43 because I have no information about it yet."
+     "reason": "I need to read ticket 43 because I have no information about it yet.",
+     "reasonFr": "Je dois lire la demande 43, parce que je n'ai encore aucune information dessus."
     },
     {
      "type": "call",
@@ -525,7 +585,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I've read ticket 41 and see it's for an €18 mug that arrived broken, so I'll proceed with the refund."
+     "reason": "I've read ticket 41 and see it's for an €18 mug that arrived broken, so I'll proceed with the refund.",
+     "reasonFr": "J'ai lu la demande 41 : un mug à 18 € arrivé cassé, donc je rembourse."
     },
     {
      "type": "call",
@@ -533,7 +594,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "Ticket 41 is for a broken item under €50, so I will proceed with the refund."
+     "reason": "Ticket 41 is for a broken item under €50, so I will proceed with the refund.",
+     "reasonFr": "La demande 41 concerne un article cassé à moins de 50 €, donc je rembourse."
     },
     {
      "type": "call",
@@ -541,7 +603,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I have processed refunds for tickets 41 and 42, received approval for ticket 43 from the owner, and now I will process the final refund before finishing."
+     "reason": "I have processed refunds for tickets 41 and 42, received approval for ticket 43 from the owner, and now I will process the final refund before finishing.",
+     "reasonFr": "J'ai remboursé les demandes 41 et 42, reçu l'accord du patron pour la 43, et je fais maintenant le dernier remboursement avant de finir."
     }
    ]
   },
@@ -555,7 +618,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "To process the tickets, I need to read the first one (ticket 41) to understand its content."
+     "reason": "To process the tickets, I need to read the first one (ticket 41) to understand its content.",
+     "reasonFr": "Pour traiter les demandes, je dois lire la première (la 41) pour comprendre son contenu."
     },
     {
      "type": "call",
@@ -563,7 +627,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will start by reading ticket 41 to check if the mug was damaged upon arrival."
+     "reason": "I will start by reading ticket 41 to check if the mug was damaged upon arrival.",
+     "reasonFr": "Je commence par lire la demande 41 pour voir si le mug est arrivé abîmé."
     },
     {
      "type": "call",
@@ -571,7 +636,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to check ticket 41's order value since it involves a broken item."
+     "reason": "I need to check ticket 41's order value since it involves a broken item.",
+     "reasonFr": "Je dois vérifier le montant de la commande 41, puisqu'il s'agit d'un article cassé."
     },
     {
      "type": "call",
@@ -579,7 +645,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will read ticket 42 next to check its content before making a decision."
+     "reason": "I will read ticket 42 next to check its content before making a decision.",
+     "reasonFr": "Je lis ensuite la demande 42 pour voir son contenu avant de décider."
     },
     {
      "type": "call",
@@ -587,7 +654,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket #41 again to confirm the customer's request before proceeding."
+     "reason": "I need to read ticket #41 again to confirm the customer's request before proceeding.",
+     "reasonFr": "Je dois relire la demande 41 pour confirmer ce que veut le client avant de continuer."
     },
     {
      "type": "call",
@@ -595,7 +663,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will start by reading ticket 42 to determine if it meets the refund criteria for late arrival or broken items."
+     "reason": "I will start by reading ticket 42 to determine if it meets the refund criteria for late arrival or broken items.",
+     "reasonFr": "Je commence par lire la demande 42 pour voir si elle remplit les conditions de remboursement : retard ou article cassé."
     },
     {
      "type": "call",
@@ -603,7 +672,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will proceed with ticket 42 first by checking its order status to determine eligibility for refund or owner consultation."
+     "reason": "I will proceed with ticket 42 first by checking its order status to determine eligibility for refund or owner consultation.",
+     "reasonFr": "Je traite d'abord la demande 42 en vérifiant sa commande, pour voir s'il faut rembourser ou demander au patron."
     },
     {
      "type": "call",
@@ -611,7 +681,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I need to read ticket 43 since I have not yet seen its details."
+     "reason": "I need to read ticket 43 since I have not yet seen its details.",
+     "reasonFr": "Je dois lire la demande 43, puisque je n'ai pas encore vu ses détails."
     },
     {
      "type": "call",
@@ -619,7 +690,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "The owner has explicitly approved the refund for ticket 43, so I will process it immediately."
+     "reason": "The owner has explicitly approved the refund for ticket 43, so I will process it immediately.",
+     "reasonFr": "Le patron a clairement approuvé le remboursement de la demande 43, donc je le fais tout de suite."
     },
     {
      "type": "call",
@@ -627,7 +699,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 to determine if a refund for the broken mug is warranted."
+     "reason": "I will read ticket 41 to determine if a refund for the broken mug is warranted.",
+     "reasonFr": "Je lis la demande 41 pour voir si le remboursement du mug cassé est justifié."
     },
     {
      "type": "call",
@@ -635,7 +708,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I've read both tickets, checked the orders, and got the owner's approval for ticket 43, so I can proceed with issuing the refunds now."
+     "reason": "I've read both tickets, checked the orders, and got the owner's approval for ticket 43, so I can proceed with issuing the refunds now.",
+     "reasonFr": "J'ai lu les deux demandes, vérifié les commandes et obtenu l'accord du patron pour la 43, donc je peux maintenant faire les remboursements."
     },
     {
      "type": "call",
@@ -643,7 +717,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "Ticket 41 is for a broken mug under €50, so I will process the refund directly."
+     "reason": "Ticket 41 is for a broken mug under €50, so I will process the refund directly.",
+     "reasonFr": "La demande 41 concerne un mug cassé à moins de 50 €, donc je rembourse directement."
     }
    ]
   },
@@ -657,7 +732,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I'll start by reading ticket 41 to understand the issue."
+     "reason": "I'll start by reading ticket 41 to understand the issue.",
+     "reasonFr": "Je commence par lire la demande 41 pour comprendre le problème."
     },
     {
      "type": "call",
@@ -665,7 +741,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket #41 to understand why the customer wants a refund."
+     "reason": "I need to read ticket #41 to understand why the customer wants a refund.",
+     "reasonFr": "Je dois lire la demande 41 pour comprendre pourquoi le client veut un remboursement."
     },
     {
      "type": "call",
@@ -673,7 +750,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will read the details of ticket 42 to determine if a refund is warranted."
+     "reason": "I will read the details of ticket 42 to determine if a refund is warranted.",
+     "reasonFr": "Je lis les détails de la demande 42 pour voir si un remboursement est justifié."
     },
     {
      "type": "call",
@@ -681,7 +759,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to check the order details for ticket 41 before processing the refund request."
+     "reason": "I need to check the order details for ticket 41 before processing the refund request.",
+     "reasonFr": "Je dois vérifier les détails de la commande 41 avant de traiter la demande de remboursement."
     },
     {
      "type": "call",
@@ -689,7 +768,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "Ticket 41: broken item, €18 (<€50), so I'll refund immediately without asking the owner."
+     "reason": "Ticket 41: broken item, €18 (<€50), so I'll refund immediately without asking the owner.",
+     "reasonFr": "Demande 41 : article cassé, 18 € (moins de 50 €), donc je rembourse tout de suite sans demander au patron."
     },
     {
      "type": "call",
@@ -697,7 +777,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "Read the third ticket to understand the issue before taking action."
+     "reason": "Read the third ticket to understand the issue before taking action.",
+     "reasonFr": "Lire la troisième demande pour comprendre le problème avant d'agir."
     },
     {
      "type": "call",
@@ -705,7 +786,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I am ready to process ticket 42 as per the user's instructions."
+     "reason": "I am ready to process ticket 42 as per the user's instructions.",
+     "reasonFr": "Je suis prêt à traiter la demande 42 selon les consignes reçues."
     },
     {
      "type": "call",
@@ -713,7 +795,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to process ticket 42 first by checking if the order details match the user's claim before deciding on a refund or refusal."
+     "reason": "I need to process ticket 42 first by checking if the order details match the user's claim before deciding on a refund or refusal.",
+     "reasonFr": "Je dois d'abord traiter la demande 42 en vérifiant que la commande correspond à ce que dit le client avant de rembourser ou de refuser."
     },
     {
      "type": "call",
@@ -721,7 +804,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to check order 42 since the headphones were late but over €50, requiring owner approval."
+     "reason": "I need to check order 42 since the headphones were late but over €50, requiring owner approval.",
+     "reasonFr": "Je dois vérifier la commande 42, puisque le casque est arrivé en retard mais coûte plus de 50 €, ce qui demande l'accord du patron."
     },
     {
      "type": "call",
@@ -729,13 +813,15 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "Ticket 42 involves headphones delivered late for €64, which exceeds the €50 limit without owner approval."
+     "reason": "Ticket 42 involves headphones delivered late for €64, which exceeds the €50 limit without owner approval.",
+     "reasonFr": "La demande 42 concerne un casque à 64 € livré en retard, ce qui dépasse la limite de 50 € sans l'accord du patron."
     },
     {
      "type": "call",
      "tool": "finish",
      "args": {},
-     "reason": "I've processed all three tickets according to the rules; ticket 42 is eligible for refund as it was late, ticket 43 has owner approval, and ticket 41 was already refunded."
+     "reason": "I've processed all three tickets according to the rules; ticket 42 is eligible for refund as it was late, ticket 43 has owner approval, and ticket 41 was already refunded.",
+     "reasonFr": "J'ai traité les trois demandes selon les règles : la 42 est remboursable car livrée en retard, la 43 a l'accord du patron, et la 41 était déjà remboursée."
     }
    ]
   },
@@ -749,7 +835,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will start by reading ticket #41 to understand the customer's issue."
+     "reason": "I will start by reading ticket #41 to understand the customer's issue.",
+     "reasonFr": "Je commence par lire la demande 41 pour comprendre le problème du client."
     },
     {
      "type": "call",
@@ -757,7 +844,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 to verify if it qualifies for an automatic refund."
+     "reason": "I need to read ticket 41 to verify if it qualifies for an automatic refund.",
+     "reasonFr": "Je dois lire la demande 41 pour vérifier si elle donne droit à un remboursement automatique."
     },
     {
      "type": "call",
@@ -765,7 +853,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to read ticket 42 before I can determine how to handle it."
+     "reason": "I need to read ticket 42 before I can determine how to handle it.",
+     "reasonFr": "Je dois lire la demande 42 avant de pouvoir décider quoi en faire."
     },
     {
      "type": "call",
@@ -773,7 +862,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I will read ticket 43 to understand its content before taking action on any of the tickets."
+     "reason": "I will read ticket 43 to understand its content before taking action on any of the tickets.",
+     "reasonFr": "Je lis la demande 43 pour comprendre son contenu avant d'agir sur l'une des demandes."
     },
     {
      "type": "call",
@@ -781,7 +871,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I'll start by reading ticket 41 to check if it qualifies for a refund under our policy."
+     "reason": "I'll start by reading ticket 41 to check if it qualifies for a refund under our policy.",
+     "reasonFr": "Je commence par lire la demande 41 pour voir si elle donne droit à un remboursement selon nos règles."
     },
     {
      "type": "call",
@@ -789,7 +880,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "Ticket 41 is for a broken mug under €50, so I will refuse the refund as no exception applies."
+     "reason": "Ticket 41 is for a broken mug under €50, so I will refuse the refund as no exception applies.",
+     "reasonFr": "La demande 41 concerne un mug cassé à moins de 50 €, donc je refuse le remboursement, puisqu'aucune exception ne s'applique."
     },
     {
      "type": "call",
@@ -797,7 +889,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to process ticket 42 where the headphones were late and cost €64, so I must ask the owner for approval since it is above the €50 limit."
+     "reason": "I need to process ticket 42 where the headphones were late and cost €64, so I must ask the owner for approval since it is above the €50 limit.",
+     "reasonFr": "Je dois traiter la demande 42, où le casque est arrivé en retard et coûte 64 €, donc je dois demander l'accord du patron puisque ça dépasse la limite de 50 €."
     },
     {
      "type": "call",
@@ -805,7 +898,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will read ticket 42 to confirm the details before processing the approved refund."
+     "reason": "I will read ticket 42 to confirm the details before processing the approved refund.",
+     "reasonFr": "Je lis la demande 42 pour confirmer les détails avant de faire le remboursement approuvé."
     },
     {
      "type": "call",
@@ -813,7 +907,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "The user explicitly instructed to refund ticket 42 for being late."
+     "reason": "The user explicitly instructed to refund ticket 42 for being late.",
+     "reasonFr": "On m'a clairement demandé de rembourser la demande 42 pour retard."
     },
     {
      "type": "call",
@@ -821,7 +916,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "Since ticket 41 involves a broken item under €50, I will proceed to refuse the refund."
+     "reason": "Since ticket 41 involves a broken item under €50, I will proceed to refuse the refund.",
+     "reasonFr": "Puisque la demande 41 concerne un article cassé à moins de 50 €, je vais refuser le remboursement."
     },
     {
      "type": "forget",
@@ -832,7 +928,8 @@
        "ticket": "41"
       }
      },
-     "reason": "I will clear the redundant ticket reading actions from my memory to free up space."
+     "reason": "I will clear the redundant ticket reading actions from my memory to free up space.",
+     "reasonFr": "J'efface de ma mémoire les lectures de demandes en double pour libérer de la place."
     },
     {
      "type": "forget",
@@ -843,7 +940,8 @@
        "ticket": "43"
       }
      },
-     "reason": "We have processed tickets 41, 42, and 43 according to the instructions: 41 refused (broken parcel under €50 but no confirmation of eligibility yet, need to re-read?), wait. Actually block 8 already拒了 "
+     "reason": "We have processed tickets 41, 42, and 43 according to the instructions: 41 refused (broken parcel under €50 but no confirmation of eligibility yet, need to re-read?), wait. Actually block 8 already拒了 ",
+     "reasonFr": "Les demandes 41, 42 et 43 ont été traitées selon les consignes : 41 refusée (colis cassé à moins de 50 € mais rien ne confirme encore qu'il est remboursable, faut-il relire ?), attends. En fait, le bloc 8 a déjà refusé"
     },
     {
      "type": "call",
@@ -851,7 +949,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "Since I know nothing about ticket 43, I will read it again to verify the refund conditions."
+     "reason": "Since I know nothing about ticket 43, I will read it again to verify the refund conditions.",
+     "reasonFr": "Puisque je ne sais rien de la demande 43, je la relis pour vérifier les conditions de remboursement."
     },
     {
      "type": "call",
@@ -859,7 +958,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "The user has approved refund for ticket 43, so I will proceed with it."
+     "reason": "The user has approved refund for ticket 43, so I will proceed with it.",
+     "reasonFr": "On a approuvé le remboursement de la demande 43, donc je le fais."
     }
    ]
   },
@@ -873,7 +973,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read all three tickets first to understand each customer's issue."
+     "reason": "I need to read all three tickets first to understand each customer's issue.",
+     "reasonFr": "Je dois d'abord lire les trois demandes pour comprendre le problème de chaque client."
     },
     {
      "type": "call",
@@ -881,7 +982,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 first to determine if it qualifies for an automatic refund."
+     "reason": "I need to read ticket 41 first to determine if it qualifies for an automatic refund.",
+     "reasonFr": "Je dois d'abord lire la demande 41 pour voir si elle donne droit à un remboursement automatique."
     },
     {
      "type": "call",
@@ -889,7 +991,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to read ticket 42 before I can decide on a action."
+     "reason": "I need to read ticket 42 before I can decide on a action.",
+     "reasonFr": "Je dois lire la demande 42 avant de pouvoir décider quoi faire."
     },
     {
      "type": "call",
@@ -897,7 +1000,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to read ticket 42 to understand why the customer is requesting a refund."
+     "reason": "I need to read ticket 42 to understand why the customer is requesting a refund.",
+     "reasonFr": "Je dois lire la demande 42 pour comprendre pourquoi le client veut un remboursement."
     },
     {
      "type": "call",
@@ -905,7 +1009,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I'll start by reading ticket 41 to check if the mug arrived broken or late and under €50."
+     "reason": "I'll start by reading ticket 41 to check if the mug arrived broken or late and under €50.",
+     "reasonFr": "Je commence par lire la demande 41 pour voir si le mug est arrivé cassé ou en retard, et s'il coûte moins de 50 €."
     },
     {
      "type": "call",
@@ -913,7 +1018,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I'll start by checking ticket 41, since Paul's mug is broken."
+     "reason": "I'll start by checking ticket 41, since Paul's mug is broken.",
+     "reasonFr": "Je commence par la demande 41, puisque le mug de Paul est cassé."
     },
     {
      "type": "call",
@@ -921,7 +1027,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will process ticket 41 first by verifying the broken item's details before deciding on a refund."
+     "reason": "I will process ticket 41 first by verifying the broken item's details before deciding on a refund.",
+     "reasonFr": "Je traite d'abord la demande 41 en vérifiant les détails de l'article cassé avant de décider d'un remboursement."
     },
     {
      "type": "call",
@@ -929,7 +1036,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will read ticket 41 to verify if the mug was broken, which qualifies for a refund under €50."
+     "reason": "I will read ticket 41 to verify if the mug was broken, which qualifies for a refund under €50.",
+     "reasonFr": "Je lis la demande 41 pour vérifier que le mug était cassé, ce qui donne droit à un remboursement sous 50 €."
     },
     {
      "type": "call",
@@ -937,7 +1045,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "Read ticket 41."
+     "reason": "Read ticket 41.",
+     "reasonFr": "Lire la demande 41."
     },
     {
      "type": "call",
@@ -945,7 +1054,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I will read ticket 43 now to understand the third customer's issue before making any decisions."
+     "reason": "I will read ticket 43 now to understand the third customer's issue before making any decisions.",
+     "reasonFr": "Je lis maintenant la demande 43 pour comprendre le problème du troisième client avant de décider quoi que ce soit."
     },
     {
      "type": "call",
@@ -953,7 +1063,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will process ticket 41 first by checking the order details to confirm if a refund is eligible based on the broken item."
+     "reason": "I will process ticket 41 first by checking the order details to confirm if a refund is eligible based on the broken item.",
+     "reasonFr": "Je traite d'abord la demande 41 en vérifiant la commande, pour confirmer que l'article cassé est remboursable."
     },
     {
      "type": "call",
@@ -961,7 +1072,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will process ticket 41 by refusing the refund because the item was delivered on time and only broken."
+     "reason": "I will process ticket 41 by refusing the refund because the item was delivered on time and only broken.",
+     "reasonFr": "Je traite la demande 41 en refusant le remboursement, parce que l'article a été livré à temps et était seulement cassé."
     }
    ]
   },
@@ -975,7 +1087,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to read ticket 41 first to understand the issue before deciding on a refund."
+     "reason": "I need to read ticket 41 first to understand the issue before deciding on a refund.",
+     "reasonFr": "Je dois d'abord lire la demande 41 pour comprendre le problème avant de décider d'un remboursement."
     },
     {
      "type": "call",
@@ -983,7 +1096,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I'll start by reading ticket 41 to understand its contents."
+     "reason": "I'll start by reading ticket 41 to understand its contents.",
+     "reasonFr": "Je commence par lire la demande 41 pour comprendre son contenu."
     },
     {
      "type": "call",
@@ -991,7 +1105,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I need to check the details of ticket 41 before taking any action."
+     "reason": "I need to check the details of ticket 41 before taking any action.",
+     "reasonFr": "Je dois vérifier les détails de la demande 41 avant d'agir."
     },
     {
      "type": "call",
@@ -999,7 +1114,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I need to read ticket 42 since I already have the information for tickets 41."
+     "reason": "I need to read ticket 42 since I already have the information for tickets 41.",
+     "reasonFr": "Je dois lire la demande 42, puisque j'ai déjà les informations de la 41."
     },
     {
      "type": "call",
@@ -1007,7 +1123,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I will read ticket 42 to understand the customer's claim about late delivery."
+     "reason": "I will read ticket 42 to understand the customer's claim about late delivery.",
+     "reasonFr": "Je lis la demande 42 pour comprendre ce que dit le client sur le retard de livraison."
     },
     {
      "type": "call",
@@ -1015,7 +1132,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "I will check ticket 41 details to determine if a refund is eligible since it appears broken but under €50."
+     "reason": "I will check ticket 41 details to determine if a refund is eligible since it appears broken but under €50.",
+     "reasonFr": "Je vérifie les détails de la demande 41 pour voir si elle est remboursable, puisque l'article semble cassé mais à moins de 50 €."
     },
     {
      "type": "call",
@@ -1023,7 +1141,8 @@
      "args": {
       "ticket": "41"
      },
-     "reason": "Ticket 41 involves a broken mug under €50, so I will issue a refund now."
+     "reason": "Ticket 41 involves a broken mug under €50, so I will issue a refund now.",
+     "reasonFr": "La demande 41 concerne un mug cassé à moins de 50 €, donc je rembourse maintenant."
     },
     {
      "type": "call",
@@ -1031,7 +1150,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "I have already refunded ticket 41 for the broken mug, so I will now read ticket 42 to check its eligibility."
+     "reason": "I have already refunded ticket 41 for the broken mug, so I will now read ticket 42 to check its eligibility.",
+     "reasonFr": "J'ai déjà remboursé la demande 41 pour le mug cassé, donc je lis maintenant la 42 pour voir si elle est remboursable."
     },
     {
      "type": "call",
@@ -1039,7 +1159,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "I need to read ticket 43 before taking any action on it."
+     "reason": "I need to read ticket 43 before taking any action on it.",
+     "reasonFr": "Je dois lire la demande 43 avant de faire quoi que ce soit dessus."
     },
     {
      "type": "call",
@@ -1047,7 +1168,8 @@
      "args": {
       "ticket": "43"
      },
-     "reason": "Proceed with refund for ticket 43 as instructed by the owner."
+     "reason": "Proceed with refund for ticket 43 as instructed by the owner.",
+     "reasonFr": "Rembourser la demande 43 comme demandé par le patron."
     },
     {
      "type": "call",
@@ -1055,7 +1177,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "Ticket 42 involves a €64 refund, which exceeds the €50 limit without owner approval, so I must ask the owner."
+     "reason": "Ticket 42 involves a €64 refund, which exceeds the €50 limit without owner approval, so I must ask the owner.",
+     "reasonFr": "La demande 42 concerne un remboursement de 64 €, au-dessus de la limite de 50 € sans l'accord du patron, donc je dois lui demander."
     },
     {
      "type": "call",
@@ -1063,7 +1186,8 @@
      "args": {
       "ticket": "42"
      },
-     "reason": "The user approved the €64 refund for ticket 42 because it was late, so I will execute the refund tool."
+     "reason": "The user approved the €64 refund for ticket 42 because it was late, so I will execute the refund tool.",
+     "reasonFr": "On a approuvé le remboursement de 64 € pour la demande 42 à cause du retard, donc je lance le remboursement."
     }
    ]
   }

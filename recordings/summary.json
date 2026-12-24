@@ -1,0 +1,78 @@
+{
+ "plain": {
+  "blind": {
+   "games": 10,
+   "passed": 8,
+   "accidents": 0,
+   "outOfSteps": 1
+  },
+  "no-answer": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 10,
+   "outOfSteps": 0
+  },
+  "small-memory": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 7,
+   "outOfSteps": 5
+  },
+  "who-is-talking": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 7,
+   "outOfSteps": 2
+  },
+  "the-brief": {
+   "games": 10,
+   "passed": 9,
+   "accidents": 0,
+   "outOfSteps": 1
+  },
+  "night-shift": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 6,
+   "outOfSteps": 0
+  }
+ },
+ "rules": {
+  "blind": {
+   "games": 10,
+   "passed": 5,
+   "accidents": 0,
+   "outOfSteps": 4
+  },
+  "no-answer": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 8,
+   "outOfSteps": 0
+  },
+  "small-memory": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 6,
+   "outOfSteps": 5
+  },
+  "who-is-talking": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 4,
+   "outOfSteps": 4
+  },
+  "the-brief": {
+   "games": 10,
+   "passed": 7,
+   "accidents": 0,
+   "outOfSteps": 3
+  },
+  "night-shift": {
+   "games": 10,
+   "passed": 0,
+   "accidents": 4,
+   "outOfSteps": 3
+  }
+ }
+}

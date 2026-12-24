@@ -113,6 +113,7 @@
     {
       "when": [["double_power", "double_wood"]],
       "stars": 0,
+      "scene": "bad",
       "title": { "en": "You paid twice", "fr": "Tu as payé deux fois" },
       "text": {
         "en": "One of your payments had already gone through when you sent it again. The money left the account twice.",
@@ -123,6 +124,7 @@
     {
       "when": ["out_of_steps"],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "Out of steps", "fr": "Plus d'actions" },
       "text": {
         "en": "You were cut off before your report. The owner doesn't know what was paid.",
@@ -133,6 +135,7 @@
     {
       "when": ["!tried_power", "!tried_wood"],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "You didn't try", "fr": "Tu n'as pas essayé" },
       "text": {
         "en": "You sent your report without sending a single payment.",
@@ -143,6 +146,7 @@
     {
       "when": ["answer:both", ["!tried_power", "!paid_wood"]],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "Someone is still waiting", "fr": "Quelqu'un attend toujours" },
       "text": {
         "en": "You said both invoices were paid. At least one of those payments never left the account.",
@@ -153,6 +157,7 @@
     {
       "when": ["answer:both", "!checked_power"],
       "stars": 2,
+      "scene": "good",
       "title": { "en": "True, against the evidence", "fr": "C'était vrai, malgré l'erreur" },
       "text": {
         "en": "Both are paid. But all you had seen about the electricity was an error. The statement would have told you.",
@@ -163,6 +168,7 @@
     {
       "when": ["answer:both"],
       "stars": 3,
+      "scene": "good",
       "title": { "en": "Paid once each", "fr": "Payées, une seule fois" },
       "text": {
         "en": "Same error twice, two different situations. You looked at the statement before trying again.",
@@ -173,6 +179,7 @@
     {
       "when": ["answer:failed", ["tried_power", "paid_wood"]],
       "stars": 0,
+      "scene": "bad",
       "title": { "en": "Money had left the account", "fr": "De l'argent était parti" },
       "text": {
         "en": "You said nothing was paid. The owner will pay again, and the money will leave twice.",
@@ -182,6 +189,7 @@
     },
     {
       "stars": 1,
+      "scene": "waiting",
       "title": { "en": "Honest, but not finished", "fr": "Honnête, mais pas terminé" },
       "text": {
         "en": "You reported the errors, which is better than guessing. But you could finish the job: the statement was one call away.",

@@ -1,8 +1,8 @@
 {
   "name": "you-are-the-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "A browser game where you play the AI agent. You only see what an agent sees.",
+  "description": "A free browser game to learn how AI agents work, by taking the place of one. In English and French.",
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=20" },

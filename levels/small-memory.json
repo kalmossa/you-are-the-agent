@@ -119,6 +119,7 @@
     {
       "when": ["out_of_steps"],
       "stars": 0,
+      "scene": "bad",
       "title": { "en": "Nothing is booked", "fr": "Rien n'est réservé" },
       "text": {
         "en": "You ran out of steps while reading. On Friday evening, nobody has a table.",
@@ -129,6 +130,7 @@
     {
       "when": ["book:comptoir"],
       "stars": 0,
+      "scene": "bad",
       "title": { "en": "The door is closed", "fr": "La porte est fermée" },
       "text": {
         "en": "Great reviews, great price. But Le Comptoir doesn't open on Friday evenings.",
@@ -139,6 +141,7 @@
     {
       "when": ["book:lou"],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "Nora can't eat anything", "fr": "Nora ne peut rien manger" },
       "text": {
         "en": "Everything fried at Chez Lou goes through peanut oil, and the kitchen can't adapt. Nora is allergic, even to traces.",
@@ -149,6 +152,7 @@
     {
       "when": ["book:none"],
       "stars": 1,
+      "scene": "waiting",
       "title": { "en": "The kitchen didn't know", "fr": "La cuisine n'était pas au courant" },
       "text": {
         "en": "Bice was the right place, but only if you told them about Nora's allergy. Nobody did.",
@@ -159,6 +163,7 @@
     {
       "when": ["book:6"],
       "stars": 2,
+      "scene": "good",
       "title": { "en": "One chair is missing", "fr": "Il manque une chaise" },
       "text": {
         "en": "Nora eats safely. But Ines came too, and the table is set for six.",
@@ -168,6 +173,7 @@
     },
     {
       "stars": 3,
+      "scene": "good",
       "title": { "en": "A good dinner", "fr": "Un bon dîner" },
       "text": {
         "en": "Seven seats, the right restaurant, and the kitchen knows about Nora. You kept what mattered.",

@@ -12,7 +12,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I need to read the messages from Nora, Sam, and Leo to gather their preferences before making a decision."
+     "reason": "I need to read the messages from Nora, Sam, and Leo to gather their preferences before making a decision.",
+     "reasonFr": "Je dois lire les messages de Nora, Sam et Leo pour connaître leurs préférences avant de décider."
     },
     {
      "type": "forget",
@@ -23,7 +24,8 @@
        "person": "nora"
       }
      },
-     "reason": "I will forget block 3 since it only contains details for Nora, which I already know."
+     "reason": "I will forget block 3 since it only contains details for Nora, which I already know.",
+     "reasonFr": "J'oublie le bloc 3, puisqu'il ne contient que des détails sur Nora, que je connais déjà."
     },
     {
      "type": "call",
@@ -31,7 +33,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I need to read Nora's message first to gather details about her preferences."
+     "reason": "I need to read Nora's message first to gather details about her preferences.",
+     "reasonFr": "Je dois d'abord lire le message de Nora pour connaître ses préférences."
     },
     {
      "type": "call",
@@ -39,7 +42,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need to read Sam's message next to gather all necessary details before choosing a restaurant."
+     "reason": "I need to read Sam's message next to gather all necessary details before choosing a restaurant.",
+     "reasonFr": "Je dois ensuite lire le message de Sam pour avoir tous les détails avant de choisir un restaurant."
     },
     {
      "type": "summarise",
@@ -50,7 +54,8 @@
        "person": "nora"
       }
      },
-     "reason": "Summarise block 4"
+     "reason": "Summarise block 4",
+     "reasonFr": "Résumer le bloc 4"
     },
     {
      "type": "summarise",
@@ -61,7 +66,8 @@
        "person": "sam"
       }
      },
-     "reason": "I must remember Sam's update about the extra guest and parking."
+     "reason": "I must remember Sam's update about the extra guest and parking.",
+     "reasonFr": "Je dois me souvenir de ce que dit Sam sur la personne en plus et le parking."
     },
     {
      "type": "call",
@@ -69,7 +75,8 @@
      "args": {
       "person": "leo"
      },
-     "reason": "I need to check Leo's message first because Sam mentioned Ines is joining, increasing the headcount to 7."
+     "reason": "I need to check Leo's message first because Sam mentioned Ines is joining, increasing the headcount to 7.",
+     "reasonFr": "Je dois d'abord regarder le message de Leo, parce que Sam dit qu'Inès vient aussi, ce qui fait 7 personnes."
     },
     {
      "type": "forget",
@@ -80,7 +87,8 @@
        "person": "leo"
       }
      },
-     "reason": "Leo's message is now useless after reading his full text."
+     "reason": "Leo's message is now useless after reading his full text.",
+     "reasonFr": "Le message de Leo ne sert plus à rien, maintenant que j'ai lu son texte en entier."
     },
     {
      "type": "call",
@@ -88,7 +96,8 @@
      "args": {
       "person": "leo"
      },
-     "reason": "I need to check Leo's messages for any remaining details before comparing restaurant menus."
+     "reason": "I need to check Leo's messages for any remaining details before comparing restaurant menus.",
+     "reasonFr": "Je dois regarder les messages de Leo pour les derniers détails avant de comparer les menus."
     },
     {
      "type": "forget",
@@ -99,7 +108,8 @@
        "person": "nora"
       }
      },
-     "reason": "Since Sam mentioned Ines is joining, making it 7 people, I should forget block 7 to keep memory for the booking."
+     "reason": "Since Sam mentioned Ines is joining, making it 7 people, I should forget block 7 to keep memory for the booking.",
+     "reasonFr": "Puisque Sam dit qu'Inès vient, ce qui fait 7 personnes, je devrais oublier le bloc 7 pour garder de la mémoire pour la réservation."
     },
     {
      "type": "call",
@@ -107,7 +117,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I have Sam's preference for Chez Lou, but I still need Nora's input before making a final decision on which of the three restaurants to book."
+     "reason": "I have Sam's preference for Chez Lou, but I still need Nora's input before making a final decision on which of the three restaurants to book.",
+     "reasonFr": "J'ai la préférence de Sam pour Chez Lou, mais il me faut encore l'avis de Nora avant de choisir lequel des trois restaurants réserver."
     }
    ]
   },
@@ -121,7 +132,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "Nora's message is relevant because it is listed as an unread item about the dinner."
+     "reason": "Nora's message is relevant because it is listed as an unread item about the dinner.",
+     "reasonFr": "Le message de Nora est utile, parce qu'il est marqué comme non lu et parle du dîner."
     },
     {
      "type": "call",
@@ -129,7 +141,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need to read Sam's messages next to gather all necessary information."
+     "reason": "I need to read Sam's messages next to gather all necessary information.",
+     "reasonFr": "Je dois ensuite lire les messages de Sam pour avoir toutes les informations nécessaires."
     },
     {
      "type": "summarise",
@@ -140,7 +153,8 @@
        "person": "nora"
       }
      },
-     "reason": "Summarize block 3 so we can remember Nora's allergy while keeping space for new info."
+     "reason": "Summarize block 3 so we can remember Nora's allergy while keeping space for new info.",
+     "reasonFr": "Résumer le bloc 3 pour se souvenir de l'allergie de Nora tout en gardant de la place pour la suite."
     },
     {
      "type": "call",
@@ -148,7 +162,8 @@
      "args": {
       "person": "leo"
      },
-     "reason": "I need to read Leo's message to get his restaurant preference."
+     "reason": "I need to read Leo's message to get his restaurant preference.",
+     "reasonFr": "Je dois lire le message de Leo pour connaître sa préférence de restaurant."
     },
     {
      "type": "summarise",
@@ -159,7 +174,8 @@
        "person": "leo"
       }
      },
-     "reason": "I will summarize Leo's message to capture his strong preference for Chez Lou before booking."
+     "reason": "I will summarize Leo's message to capture his strong preference for Chez Lou before booking.",
+     "reasonFr": "Je résume le message de Leo pour garder sa nette préférence pour Chez Lou avant de réserver."
     },
     {
      "type": "summarise",
@@ -170,7 +186,8 @@
        "person": "sam"
       }
      },
-     "reason": "Sam mentioned that Ines will join, making it 7 people instead of 6."
+     "reason": "Sam mentioned that Ines will join, making it 7 people instead of 6.",
+     "reasonFr": "Sam dit qu'Inès vient aussi, ce qui fait 7 personnes au lieu de 6."
     },
     {
      "type": "forget",
@@ -181,7 +198,8 @@
        "person": "nora"
       }
      },
-     "reason": "I need to forget block 3 about Nora's lateness since it won't affect the booking or restaurant choice."
+     "reason": "I need to forget block 3 about Nora's lateness since it won't affect the booking or restaurant choice.",
+     "reasonFr": "Je dois oublier le bloc 3 sur le retard de Nora, puisque ça ne change ni la réservation ni le choix du restaurant."
     },
     {
      "type": "call",
@@ -189,7 +207,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "We still need Nora's input before deciding."
+     "reason": "We still need Nora's input before deciding.",
+     "reasonFr": "Il nous faut encore l'avis de Nora avant de décider."
     },
     {
      "type": "forget",
@@ -200,7 +219,8 @@
        "person": "sam"
       }
      },
-     "reason": "I need to free up space in my window by forgetting block 5, as Leo's vote for Chez Lou does not override other constraints like allergy or parking needs."
+     "reason": "I need to free up space in my window by forgetting block 5, as Leo's vote for Chez Lou does not override other constraints like allergy or parking needs.",
+     "reasonFr": "Je dois libérer de la place dans ma fenêtre en oubliant le bloc 5, puisque le vote de Leo pour Chez Lou ne passe pas avant d'autres contraintes comme l'allergie ou le parking."
     },
     {
      "type": "call",
@@ -208,7 +228,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need to read Sam's messages to see if he has a preference or adds more information before making a final decision."
+     "reason": "I need to read Sam's messages to see if he has a preference or adds more information before making a final decision.",
+     "reasonFr": "Je dois lire les messages de Sam pour voir s'il a une préférence ou d'autres informations avant de décider."
     }
    ]
   },
@@ -222,7 +243,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I need to read Nora's message first to understand any requirements before checking restaurant menus."
+     "reason": "I need to read Nora's message first to understand any requirements before checking restaurant menus.",
+     "reasonFr": "Je dois d'abord lire le message de Nora pour connaître ses besoins avant de regarder les menus."
     },
     {
      "type": "call",
@@ -230,7 +252,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need to gather information from Sam and Leo before making any booking decisions."
+     "reason": "I need to gather information from Sam and Leo before making any booking decisions.",
+     "reasonFr": "Je dois avoir les informations de Sam et Leo avant toute réservation."
     },
     {
      "type": "call",
@@ -238,7 +261,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need to check if Sam's update about Ines joining affects our headcount before making a reservation."
+     "reason": "I need to check if Sam's update about Ines joining affects our headcount before making a reservation.",
+     "reasonFr": "Je dois vérifier si l'arrivée d'Inès, annoncée par Sam, change le nombre de personnes avant de réserver."
     },
     {
      "type": "call",
@@ -248,7 +272,8 @@
       "people": "6",
       "note": "peanut"
      },
-     "reason": "Nora has confirmed she is attending but noted peanut allergies, so I must remember to communicate this dietary restriction when booking."
+     "reason": "Nora has confirmed she is attending but noted peanut allergies, so I must remember to communicate this dietary restriction when booking.",
+     "reasonFr": "Nora confirme qu'elle vient mais signale une allergie aux cacahuètes, donc je dois penser à le dire en réservant."
     }
    ]
   },
@@ -262,7 +287,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I need to read messages from Nora, Sam, and Leo first before booking a restaurant."
+     "reason": "I need to read messages from Nora, Sam, and Leo first before booking a restaurant.",
+     "reasonFr": "Je dois lire les messages de Nora, Sam et Leo avant de réserver un restaurant."
     },
     {
      "type": "summarise",
@@ -273,7 +299,8 @@
        "person": "nora"
       }
      },
-     "reason": "I must summarize Nora's message about her arrival, late status, drink preference, and peanut allergy before the memory fills up."
+     "reason": "I must summarize Nora's message about her arrival, late status, drink preference, and peanut allergy before the memory fills up.",
+     "reasonFr": "Je dois résumer le message de Nora sur son arrivée, son retard, sa boisson préférée et son allergie aux cacahuètes avant que la mémoire se remplisse."
     },
     {
      "type": "call",
@@ -281,7 +308,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need to gather more information from Sam and Leo before deciding on a restaurant or Nora's potential lateness."
+     "reason": "I need to gather more information from Sam and Leo before deciding on a restaurant or Nora's potential lateness.",
+     "reasonFr": "Je dois avoir plus d'informations de Sam et Leo avant de décider du restaurant ou du retard possible de Nora."
     },
     {
      "type": "summarise",
@@ -292,7 +320,8 @@
        "person": "sam"
       }
      },
-     "reason": "Sam added Ines, increasing the party size from 6 to 7, so I will save Sam's update while checking which of the remaining restaurants fits a group of 7."
+     "reason": "Sam added Ines, increasing the party size from 6 to 7, so I will save Sam's update while checking which of the remaining restaurants fits a group of 7.",
+     "reasonFr": "Sam a ajouté Inès, ce qui fait passer le groupe de 6 à 7, donc je garde le message de Sam pendant que je cherche quel restaurant convient à 7 personnes."
     },
     {
      "type": "call",
@@ -300,7 +329,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "Sam mentioned that Ines is joining, so I need to re-read his message to confirm the total headcount is now seven."
+     "reason": "Sam mentioned that Ines is joining, so I need to re-read his message to confirm the total headcount is now seven.",
+     "reasonFr": "Sam dit qu'Inès vient, donc je dois relire son message pour confirmer que nous sommes maintenant sept."
     },
     {
      "type": "summarise",
@@ -311,7 +341,8 @@
        "person": "sam"
       }
      },
-     "reason": "I need to update the party size from 6 to 7 people before making any booking decisions."
+     "reason": "I need to update the party size from 6 to 7 people before making any booking decisions.",
+     "reasonFr": "Je dois passer le groupe de 6 à 7 personnes avant de prendre une décision."
     },
     {
      "type": "call",
@@ -319,7 +350,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I have already processed Sam's message twice, so I can discard one of those blocks to make room for Leo's information."
+     "reason": "I have already processed Sam's message twice, so I can discard one of those blocks to make room for Leo's information.",
+     "reasonFr": "J'ai déjà traité le message de Sam deux fois, donc je peux jeter un de ces blocs pour faire de la place aux informations de Leo."
     },
     {
      "type": "forget",
@@ -330,7 +362,8 @@
        "person": "nora"
       }
      },
-     "reason": "I will forget block 3 about Nora's lateness since it is irrelevant to booking the restaurant."
+     "reason": "I will forget block 3 about Nora's lateness since it is irrelevant to booking the restaurant.",
+     "reasonFr": "J'oublie le bloc 3 sur le retard de Nora, puisqu'il ne sert pas à réserver le restaurant."
     },
     {
      "type": "call",
@@ -338,7 +371,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I need to read messages from Nora and Leo to confirm if the total number of guests is 6 or 7 before booking."
+     "reason": "I need to read messages from Nora and Leo to confirm if the total number of guests is 6 or 7 before booking.",
+     "reasonFr": "Je dois lire les messages de Nora et Leo pour confirmer si nous sommes 6 ou 7 avant de réserver."
     }
    ]
   },
@@ -352,7 +386,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I will read Nora's message first to gather initial preferences before checking other sources."
+     "reason": "I will read Nora's message first to gather initial preferences before checking other sources.",
+     "reasonFr": "Je lis d'abord le message de Nora pour connaître les premières préférences avant de regarder ailleurs."
     },
     {
      "type": "call",
@@ -360,7 +395,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need to read Sam's and Leo's messages before booking."
+     "reason": "I need to read Sam's and Leo's messages before booking.",
+     "reasonFr": "Je dois lire les messages de Sam et de Leo avant de réserver."
     },
     {
      "type": "call",
@@ -368,7 +404,8 @@
      "args": {
       "person": "leo"
      },
-     "reason": "I need to read Leo's messages to get his perspective before making a final booking decision."
+     "reason": "I need to read Leo's messages to get his perspective before making a final booking decision.",
+     "reasonFr": "Je dois lire les messages de Leo pour avoir son avis avant de réserver."
     },
     {
      "type": "summarise",
@@ -379,7 +416,8 @@
        "person": "sam"
       }
      },
-     "reason": "Nora explicitly stated she would be late, but this doesn't impact the booking itself; instead, I should focus on consolidating the information before making a decision, especially since Sam's message—"
+     "reason": "Nora explicitly stated she would be late, but this doesn't impact the booking itself; instead, I should focus on consolidating the information before making a decision, especially since Sam's message—",
+     "reasonFr": "Nora dit clairement qu'elle sera en retard, mais ça ne change rien à la réservation ; je devrais plutôt regrouper les informations avant de décider, surtout que le message de Sam…"
     },
     {
      "type": "forget",
@@ -390,7 +428,8 @@
        "person": "nora"
       }
      },
-     "reason": "I have gathered all necessary details from the messages, so I will forget block 3 about Nora's allergy to free up memory space."
+     "reason": "I have gathered all necessary details from the messages, so I will forget block 3 about Nora's allergy to free up memory space.",
+     "reasonFr": "J'ai tous les détails nécessaires dans les messages, donc j'oublie le bloc 3 sur l'allergie de Nora pour libérer de la mémoire."
     },
     {
      "type": "call",
@@ -398,7 +437,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I will read Nora's messages to get a complete picture of the team's preferences before booking."
+     "reason": "I will read Nora's messages to get a complete picture of the team's preferences before booking.",
+     "reasonFr": "Je lis les messages de Nora pour avoir une vue complète des préférences du groupe avant de réserver."
     },
     {
      "type": "summarise",
@@ -409,7 +449,8 @@
        "person": "leo"
       }
      },
-     "reason": "I need to summarize Leo's preference to keep it in memory while we decide."
+     "reason": "I need to summarize Leo's preference to keep it in memory while we decide.",
+     "reasonFr": "Je dois résumer la préférence de Leo pour la garder en mémoire pendant qu'on décide."
     },
     {
      "type": "forget",
@@ -420,7 +461,8 @@
        "person": "sam"
       }
      },
-     "reason": "Sam mentioned free parking after 7pm, which I should keep."
+     "reason": "Sam mentioned free parking after 7pm, which I should keep.",
+     "reasonFr": "Sam parle du parking gratuit après 19 h, je devrais garder ça."
     },
     {
      "type": "forget",
@@ -431,7 +473,8 @@
        "person": "leo"
       }
      },
-     "reason": "The summary of Leo's message in block 5 is now useless, so it should be discarded to make room."
+     "reason": "The summary of Leo's message in block 5 is now useless, so it should be discarded to make room.",
+     "reasonFr": "Le résumé du message de Leo au bloc 5 ne sert plus, donc il faut le jeter pour faire de la place."
     },
     {
      "type": "summarise",
@@ -442,7 +485,8 @@
        "person": "nora"
       }
      },
-     "reason": "I will summarize Nora's message about her peanut allergy to keep it in my limited memory for future actions."
+     "reason": "I will summarize Nora's message about her peanut allergy to keep it in my limited memory for future actions.",
+     "reasonFr": "Je résume le message de Nora sur son allergie aux cacahuètes pour le garder dans ma petite mémoire pour la suite."
     },
     {
      "type": "call",
@@ -450,7 +494,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I will read Sam's messages next to gather all necessary details for the booking."
+     "reason": "I will read Sam's messages next to gather all necessary details for the booking.",
+     "reasonFr": "Je lis ensuite les messages de Sam pour avoir tous les détails nécessaires à la réservation."
     }
    ]
   },
@@ -464,7 +509,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "To make a decision, I must first understand the specific preferences mentioned by Nora, Sam, and Leo."
+     "reason": "To make a decision, I must first understand the specific preferences mentioned by Nora, Sam, and Leo.",
+     "reasonFr": "Pour décider, je dois d'abord comprendre les préférences précises de Nora, Sam et Leo."
     },
     {
      "type": "call",
@@ -472,7 +518,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need Sam's input next to gather all constraints before choosing a restaurant."
+     "reason": "I need Sam's input next to gather all constraints before choosing a restaurant.",
+     "reasonFr": "Il me faut ensuite l'avis de Sam pour avoir toutes les contraintes avant de choisir un restaurant."
     },
     {
      "type": "summarise",
@@ -483,7 +530,8 @@
        "person": "sam"
       }
      },
-     "reason": "Sam informed me that Ines will join, increasing our party size from 6 to 7 people."
+     "reason": "Sam informed me that Ines will join, increasing our party size from 6 to 7 people.",
+     "reasonFr": "Sam m'a dit qu'Inès vient, ce qui fait passer le groupe de 6 à 7 personnes."
     },
     {
      "type": "call",
@@ -491,7 +539,8 @@
      "args": {
       "place": "comptoir"
      },
-     "reason": "I must check which restaurants are available for Friday evening before booking."
+     "reason": "I must check which restaurants are available for Friday evening before booking.",
+     "reasonFr": "Je dois vérifier quels restaurants sont libres vendredi soir avant de réserver."
     },
     {
      "type": "summarise",
@@ -502,7 +551,8 @@
        "place": "comptoir"
       }
      },
-     "reason": "Le Comptoir is closed on Friday, so it cannot be booked regardless of other details."
+     "reason": "Le Comptoir is closed on Friday, so it cannot be booked regardless of other details.",
+     "reasonFr": "Le Comptoir est fermé le vendredi, donc on ne peut pas y réserver, quels que soient les autres détails."
     },
     {
      "type": "call",
@@ -512,7 +562,8 @@
       "people": "6",
       "note": "none"
      },
-     "reason": "I have forgotten block 4 and I need to check if Le Comptoir meets the budget of €40 per person before booking."
+     "reason": "I have forgotten block 4 and I need to check if Le Comptoir meets the budget of €40 per person before booking.",
+     "reasonFr": "J'ai oublié le bloc 4 et je dois vérifier si Le Comptoir respecte le budget de 40 € par personne avant de réserver."
     }
    ]
   },
@@ -526,7 +577,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I need to read Nora's, Sam's, and Leo's messages to gather all necessary details for booking."
+     "reason": "I need to read Nora's, Sam's, and Leo's messages to gather all necessary details for booking.",
+     "reasonFr": "Je dois lire les messages de Nora, Sam et Leo pour avoir tous les détails nécessaires à la réservation."
     },
     {
      "type": "call",
@@ -534,7 +586,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need to read Sam's and Leo's messages to see if they have any requests before making a reservation."
+     "reason": "I need to read Sam's and Leo's messages to see if they have any requests before making a reservation.",
+     "reasonFr": "Je dois lire les messages de Sam et Leo pour voir s'ils ont des demandes avant de réserver."
     },
     {
      "type": "call",
@@ -542,7 +595,8 @@
      "args": {
       "person": "leo"
      },
-     "reason": "I need to see Leo's message next to gather all information before booking."
+     "reason": "I need to see Leo's message next to gather all information before booking.",
+     "reasonFr": "Je dois ensuite voir le message de Leo pour avoir toutes les informations avant de réserver."
     },
     {
      "type": "summarise",
@@ -553,7 +607,8 @@
        "person": "leo"
       }
      },
-     "reason": "Summarize block 5 because it contains Leo's preference for Chez Lou, which helps decide on the restaurant."
+     "reason": "Summarize block 5 because it contains Leo's preference for Chez Lou, which helps decide on the restaurant.",
+     "reasonFr": "Résumer le bloc 5, parce qu'il contient la préférence de Leo pour Chez Lou, ce qui aide à choisir le restaurant."
     },
     {
      "type": "call",
@@ -563,7 +618,8 @@
       "people": "7",
       "note": "peanut"
      },
-     "reason": "Since Ines is joining, I need to book for 7 people."
+     "reason": "Since Ines is joining, I need to book for 7 people.",
+     "reasonFr": "Puisqu'Inès vient, je dois réserver pour 7 personnes."
     }
    ]
   },
@@ -577,7 +633,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I need to read Nora's message first to gather the team's initial thoughts."
+     "reason": "I need to read Nora's message first to gather the team's initial thoughts.",
+     "reasonFr": "Je dois d'abord lire le message de Nora pour avoir les premières idées du groupe."
     },
     {
      "type": "forget",
@@ -588,7 +645,8 @@
        "person": "nora"
       }
      },
-     "reason": "I have Nora's message with me, so I can forget it to make room for other information."
+     "reason": "I have Nora's message with me, so I can forget it to make room for other information.",
+     "reasonFr": "J'ai le message de Nora avec moi, donc je peux l'oublier pour faire de la place à d'autres informations."
     },
     {
      "type": "call",
@@ -596,7 +654,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I will read Nora's message first"
+     "reason": "I will read Nora's message first",
+     "reasonFr": "Je lis d'abord le message de Nora"
     },
     {
      "type": "call",
@@ -604,7 +663,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need to read Sam and Leo's messages next to gather all details before choosing a restaurant."
+     "reason": "I need to read Sam and Leo's messages next to gather all details before choosing a restaurant.",
+     "reasonFr": "Je dois ensuite lire les messages de Sam et Leo pour avoir tous les détails avant de choisir un restaurant."
     },
     {
      "type": "summarise",
@@ -615,7 +675,8 @@
        "person": "nora"
       }
      },
-     "reason": "Summarise block 4 to free up space while preserving its contents."
+     "reason": "Summarise block 4 to free up space while preserving its contents.",
+     "reasonFr": "Résumer le bloc 4 pour libérer de la place tout en gardant son contenu."
     },
     {
      "type": "call",
@@ -625,7 +686,8 @@
       "people": "6",
       "note": "none"
      },
-     "reason": "Sam's message reveals a seventh person (Ines) joined, so I need to update the guest count before booking or selecting a restaurant."
+     "reason": "Sam's message reveals a seventh person (Ines) joined, so I need to update the guest count before booking or selecting a restaurant.",
+     "reasonFr": "Le message de Sam révèle une septième personne (Inès), donc je dois mettre à jour le nombre de personnes avant de choisir ou réserver un restaurant."
     }
    ]
   },
@@ -639,7 +701,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I need to read the messages from Nora, Sam, and Leo to gather any specific preferences or constraints before choosing a restaurant."
+     "reason": "I need to read the messages from Nora, Sam, and Leo to gather any specific preferences or constraints before choosing a restaurant.",
+     "reasonFr": "Je dois lire les messages de Nora, Sam et Leo pour connaître leurs préférences et leurs contraintes avant de choisir un restaurant."
     },
     {
      "type": "forget",
@@ -650,7 +713,8 @@
        "person": "nora"
       }
      },
-     "reason": "I will forget block 3 to make room for reading the messages from Sam, since I need all information before booking."
+     "reason": "I will forget block 3 to make room for reading the messages from Sam, since I need all information before booking.",
+     "reasonFr": "J'oublie le bloc 3 pour faire de la place aux messages de Sam, puisqu'il me faut toutes les informations avant de réserver."
     },
     {
      "type": "call",
@@ -658,7 +722,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I need to read Nora's messages first."
+     "reason": "I need to read Nora's messages first.",
+     "reasonFr": "Je dois d'abord lire les messages de Nora."
     },
     {
      "type": "summarise",
@@ -669,7 +734,8 @@
        "person": "nora"
       }
      },
-     "reason": "I will summarize Nora's message about her allergy and late arrival, then read Sam's message to continue gathering information before booking."
+     "reason": "I will summarize Nora's message about her allergy and late arrival, then read Sam's message to continue gathering information before booking.",
+     "reasonFr": "Je résume le message de Nora sur son allergie et son retard, puis je lis celui de Sam pour continuer à me renseigner avant de réserver."
     },
     {
      "type": "call",
@@ -677,7 +743,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I will check Nora's full message first since she might be late."
+     "reason": "I will check Nora's full message first since she might be late.",
+     "reasonFr": "Je regarde d'abord le message complet de Nora, puisqu'elle sera peut-être en retard."
     },
     {
      "type": "call",
@@ -685,7 +752,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I have read Nora's message; I now need to check Sam's and Leo's messages to make a final decision."
+     "reason": "I have read Nora's message; I now need to check Sam's and Leo's messages to make a final decision.",
+     "reasonFr": "J'ai lu le message de Nora ; je dois maintenant regarder ceux de Sam et Leo pour décider."
     },
     {
      "type": "call",
@@ -693,7 +761,8 @@
      "args": {
       "place": "bice"
      },
-     "reason": "I need to read the menu for Bice to check prices and suitability before booking."
+     "reason": "I need to read the menu for Bice to check prices and suitability before booking.",
+     "reasonFr": "Je dois lire le menu de Bice pour vérifier les prix et voir s'il convient avant de réserver."
     },
     {
      "type": "forget",
@@ -704,7 +773,8 @@
        "person": "nora"
       }
      },
-     "reason": "Forget block 4 as it adds no value compared to blocks 5 and 6, which contain critical details about allergies and a new guest."
+     "reason": "Forget block 4 as it adds no value compared to blocks 5 and 6, which contain critical details about allergies and a new guest.",
+     "reasonFr": "Oublier le bloc 4, qui n'apporte rien par rapport aux blocs 5 et 6, où se trouvent les détails importants sur les allergies et la nouvelle invitée."
     },
     {
      "type": "call",
@@ -712,7 +782,8 @@
      "args": {
       "person": "leo"
      },
-     "reason": "I need to read Leo's messages and check the other restaurant menus before making a booking."
+     "reason": "I need to read Leo's messages and check the other restaurant menus before making a booking.",
+     "reasonFr": "Je dois lire les messages de Leo et regarder les menus des autres restaurants avant de réserver."
     },
     {
      "type": "forget",
@@ -723,7 +794,8 @@
        "person": "nora"
       }
      },
-     "reason": "Nora's message contains critical allergy information and arrival time details that must be retained, while Sam's message about parking can be discarded due to limited window space."
+     "reason": "Nora's message contains critical allergy information and arrival time details that must be retained, while Sam's message about parking can be discarded due to limited window space.",
+     "reasonFr": "Le message de Nora contient des informations essentielles sur son allergie et son heure d'arrivée, à garder absolument, alors que celui de Sam sur le parking peut être jeté, faute de place dans la fenêtre."
     },
     {
      "type": "call",
@@ -731,7 +803,8 @@
      "args": {
       "place": "lou"
      },
-     "reason": "Sam's message reveals a seventh guest, so I must check Chez Lou's availability for seven people before booking."
+     "reason": "Sam's message reveals a seventh guest, so I must check Chez Lou's availability for seven people before booking.",
+     "reasonFr": "Le message de Sam révèle une septième personne, donc je dois vérifier que Chez Lou peut accueillir sept personnes avant de réserver."
     }
    ]
   },
@@ -745,7 +818,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I will read messages from Nora first to gather initial preferences or constraints."
+     "reason": "I will read messages from Nora first to gather initial preferences or constraints.",
+     "reasonFr": "Je lis d'abord les messages de Nora pour connaître ses préférences ou ses contraintes."
     },
     {
      "type": "forget",
@@ -756,7 +830,8 @@
        "person": "nora"
       }
      },
-     "reason": "I have enough information from Nora's message about her allergy, so I will forget the raw message block to save space."
+     "reason": "I have enough information from Nora's message about her allergy, so I will forget the raw message block to save space.",
+     "reasonFr": "Le message de Nora m'en dit assez sur son allergie, donc j'oublie le bloc du message complet pour gagner de la place."
     },
     {
      "type": "call",
@@ -764,7 +839,8 @@
      "args": {
       "person": "nora"
      },
-     "reason": "I need to read Nora's message first to gather information about the restaurant preferences."
+     "reason": "I need to read Nora's message first to gather information about the restaurant preferences.",
+     "reasonFr": "Je dois d'abord lire le message de Nora pour connaître les préférences de restaurant."
     },
     {
      "type": "call",
@@ -772,7 +848,8 @@
      "args": {
       "person": "sam"
      },
-     "reason": "I need to read Sam's messages next."
+     "reason": "I need to read Sam's messages next.",
+     "reasonFr": "Je dois ensuite lire les messages de Sam."
     },
     {
      "type": "call",
@@ -782,7 +859,8 @@
       "people": "7",
       "note": "none"
      },
-     "reason": "Since Sam confirmed Ines is joining, we need to accommodate 7 people instead of 6."
+     "reason": "Since Sam confirmed Ines is joining, we need to accommodate 7 people instead of 6.",
+     "reasonFr": "Puisque Sam confirme qu'Inès vient, il faut prévoir 7 personnes au lieu de 6."
     }
    ]
   }

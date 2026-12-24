@@ -1,37 +1,19 @@
+import { dailyLevel } from "./daily.js";
 import { choices, legal, matches, memoryOf, missing, play, say, start, used } from "./engine.js";
 import { drawLicence } from "./licence.js";
 import { followPointer, mascot } from "./mascot.js";
+import { endingsHtml, experimentHtml, homeHtml, lessonHtml, licenceHtml, moodOf, notebookHtml, rank, round, warmupHtml } from "./pages.js";
+import { average, best, dailyGameOf, dailyResult, finished, isPassed, levels, load, myStars, recordingOf, saveDaily, saveEnding, streak, today, warmup } from "./progress.js";
+import { scene } from "./scenes.js";
 import { setSound, sounds } from "./sound.js";
-import { strings } from "./strings.js";
+import { addressOf, esc, lang, number, starsHtml, storage, t, text, useLang } from "./ui.js";
 
 const app = document.querySelector("#app");
 const live = document.querySelector("#live");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-const storage = {
-  get(key, fallback) {
-    try {
-      return JSON.parse(localStorage.getItem(`you-are-the-agent:${key}`)) ?? fallback;
-    } catch {
-      return fallback;
-    }
-  },
-  set(key, value) {
-    try {
-      localStorage.setItem(`you-are-the-agent:${key}`, JSON.stringify(value));
-    } catch {
-      // Private browsing: the game still works, the stars just aren't kept.
-    }
-  },
-};
-
-let lang = storage.get("lang", navigator.language?.startsWith("fr") ? "fr" : "en");
 let soundOn = storage.get("sound", true);
-let levels = [];
-let recordings = {};
-let warmup = null;
-
-let page = "home"; // "home", "notebook", "licence" or "mission"
+let page = "home"; // a key of `pages`, or "mission"
 let state = null; // the current game
 let picked = {}; // half-filled calls, for tools with several arguments
 let seenChoices = new Set(); // choices already on screen, to point out the new ones
@@ -40,186 +22,31 @@ let quip = null; // what the agent has just said: { mood, text }
 let hintsShown = 0;
 let shownRun = 0;
 let watching = null; // a recorded game being replayed: { run, index, mine: the player's own game }
+let lightsOff = false; // the result has just come: the room is still dark
 let busy = false; // an animation is about to change the game
-let round = { index: 0, word: null }; // the warm-up on the home page
 
-const t = () => strings[lang];
-const esc = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const text = (value) => esc(say(value, lang));
-const number = (value) => value.toLocaleString(lang, { maximumFractionDigits: 1 });
-
-const isPassed = (run) => run.stars >= 2;
-const best = () => storage.get("best", {});
-const isFinished = (level) => level.id in best();
-const finished = () => levels.filter(isFinished);
-const average = (level) => {
-  const runs = recordings[level.id]?.runs;
-  return runs ? runs.reduce((sum, run) => sum + run.stars, 0) / runs.length : null;
-};
-const total = (list, score) => list.reduce((sum, level) => sum + (score(level) ?? 0), 0);
-
-const starsHtml = (n, big = false) =>
-  `<span class="stars ${big ? "big" : ""}" role="img" aria-label="${esc(t().stars(n))}">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}">★</i>`).join("")}</span>`;
-
+const isDaily = (level) => level.id === "daily";
 const argLabel = (level, arg, value) => text(level.args[arg].values[value]);
+/** "Read a mail · Lina": the tool in plain words, then what it was used on. */
 const callHtml = (level, { tool, args = {} }) =>
-  [`<code>${esc(tool)}</code>`, ...Object.entries(args).map(([arg, value]) => argLabel(level, arg, value))].join(" · ");
+  [text(level.tools.find(({ name }) => name === tool).about), ...Object.entries(args).map(([arg, value]) => argLabel(level, arg, value))].join(" · ");
+/** Models answer in English. The French version is a translation, kept next to the original. */
+const reasonOf = ({ reason, reasonFr }) => ((lang === "fr" && reasonFr) || reason || "…").trim();
 
 function headerHtml(middle = "") {
-  const other = lang === "en" ? "fr" : "en";
+  const language = (code, name) => `<button data-do="lang" data-value="${code}" lang="${code}" aria-label="${name}" aria-pressed="${lang === code}">${code.toUpperCase()}</button>`;
   return `<header class="top">
     <a class="brand" href="#/">${esc(t().title)}</a>
     ${middle}
     <nav>
       <a href="#/notebook">${esc(t().notebook)} <small>${finished().length}/${levels.length}</small></a>
-      <button class="link" data-do="lang" lang="${other}" aria-label="${lang === "en" ? "Français" : "English"}">${other.toUpperCase()}</button>
+      <span class="langs">${language("en", "English")}${language("fr", "Français")}</span>
       <button class="link" data-do="sound" aria-pressed="${soundOn}" aria-label="${esc(t().sound)}" title="${esc(soundOn ? t().soundOn : t().soundOff)}">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path d="${soundOn ? "M16 9a4 4 0 0 1 0 6M18.5 6.5a7.7 7.7 0 0 1 0 11" : "M16.5 9.5l5 5M21.5 9.5l-5 5"}"/>
         </svg></button>
     </nav>
   </header>`;
-}
-
-/* Home */
-
-function warmupHtml() {
-  const rounds = warmup[lang];
-  const { prompt, words, note } = rounds[round.index];
-  const top = Math.max(...Object.values(words));
-  const last = round.index === rounds.length - 1;
-  const answer = `<ul class="chances">${Object.entries(words)
-    .sort(([, a], [, b]) => b - a)
-    .map(
-      ([word, chance]) => `<li class="${word === round.word ? "yours" : ""}">
-        <span>${esc(word)}</span><i style="--chance:${chance / top}"></i><b>${number(chance)} %</b></li>`,
-    )
-    .join("")}</ul>
-    <p class="note">${esc(note)}</p>
-    ${last ? `<a class="button main" href="#/${levels[0].id}">${esc(t().firstMission)}</a>` : `<button class="button" data-do="round">${esc(t().nextWord)}</button>`}`;
-  return `<div class="window warmup" id="warmup">
-    <p class="kicker"><strong>${esc(t().warmup)}</strong> ${round.index + 1}/${rounds.length}</p>
-    <p>${esc(t().warmupAsk)}</p>
-    <p class="sentence">${esc(prompt)} <span class="slot">${round.word ? esc(round.word) : ""}</span></p>
-    ${
-      round.word
-        ? answer
-        : `<div class="chips">${Object.keys(words)
-            .map((word) => `<button class="chip" data-do="word" data-value="${esc(word)}">${esc(word)}</button>`)
-            .join("")}</div>`
-    }
-    <p class="source">${esc(t().warmupSource(warmup.model))}</p>
-  </div>`;
-}
-
-function duelHtml() {
-  const played = finished();
-  if (!played.length) return "";
-  const you = total(played, (level) => best()[level.id]);
-  const ai = total(played, average);
-  return `<p class="duel"><span>${esc(t().you)} <b>${you}</b></span><span>${esc(t().theAi)} <b>${number(ai)}</b></span></p>`;
-}
-
-function homeHtml() {
-  const next = levels.find((level) => !(best()[level.id] >= 2)) ?? levels[0];
-  const all = finished().length === levels.length;
-  return `${headerHtml()}
-  <main class="home">
-    <section class="hero">
-      <div>
-        <h1>${esc(t().title)}</h1>
-        <p class="pitch">${esc(t().pitch)}</p>
-        <a class="button main" href="#/${next.id}">${esc(finished().length ? t().resume : t().start)}</a>
-      </div>
-      <div class="stage">${mascot("idle")}${warmupHtml()}</div>
-    </section>
-    <section>
-      <div class="missions-head"><h2>${esc(t().missions)}</h2>${duelHtml()}</div>
-      <ol class="missions">
-        ${levels
-          .map((level, i) => {
-            const ai = average(level);
-            return `<li class="${level.final ? "final" : ""}"><a href="#/${level.id}">
-              <b>${i + 1}</b>
-              <strong>${text(level.title)}</strong>
-              <span>${text(level.teaser)}</span>
-              <span class="concept">${text(level.concept)}${level.coach ? ` (${esc(t().guided)})` : ""}</span>
-              <span class="score">${isFinished(level) ? starsHtml(best()[level.id]) : `<em>${esc(t().notPlayed)}</em>`}
-                ${isFinished(level) && ai !== null ? `<small>${esc(t().aiAverage(number(ai)))}</small>` : ""}</span>
-            </a></li>`;
-          })
-          .join("")}
-      </ol>
-      <p class="licence-link">${all ? `<a class="button main" href="#/licence">${esc(t().getLicence)}</a>` : esc(t().licenceLater)}</p>
-    </section>
-  </main>`;
-}
-
-/* Notebook */
-
-const lessonHtml = (level) => `<h3>${text(level.lesson.title)}</h3>
-  <p>${text(level.lesson.text)}</p>
-  <h4>${esc(t().tips)}</h4>
-  <ul class="tips">${level.lesson.tips.map((tip) => `<li>${text(tip)}</li>`).join("")}</ul>
-  <h4>${esc(t().rule)}</h4>
-  <p class="rule">${text(level.lesson.rule)}</p>`;
-
-function notebookHtml() {
-  return `${headerHtml()}
-  <main class="end notebook">
-    <section class="verdict">
-      <h1>${esc(t().notebook)}</h1>
-      <p>${esc(t().notebookIntro)}</p>
-      ${finished().length ? `<div class="row"><button class="button main" data-do="rules">${esc(t().copyRules)}</button></div><p class="hint">${esc(t().rulesHint)}</p>` : ""}
-    </section>
-    ${levels
-      .map((level, i) =>
-        isFinished(level)
-          ? `<section class="page"><h2>${i + 1}. ${text(level.concept)}</h2>${lessonHtml(level)}</section>`
-          : `<section class="page locked"><h2>${i + 1}. ${text(level.concept)}</h2>
-              <p>${esc(t().locked)} <a href="#/${level.id}">${esc(t().playIt)}</a></p></section>`,
-      )
-      .join("")}
-  </main>`;
-}
-
-/* Licence */
-
-const score = () => total(levels, (level) => best()[level.id]);
-const rank = () => t().ranks.findLast(([from]) => score() >= from)[1];
-
-function licenceHtml() {
-  const missingLevels = levels.filter((level) => !isFinished(level));
-  const body = missingLevels.length
-    ? `<p>${esc(t().licenceLater)}</p><div class="row"><a class="button main" href="#/${missingLevels[0].id}">${esc(t().resume)}</a></div>`
-    : `<p>${esc(t().licenceIntro)}</p>
-      <label class="name">${esc(t().yourName)} <input id="name" maxlength="30" autocomplete="off" value="${esc(storage.get("name", ""))}" /></label>
-      <canvas id="licence" width="1200" height="630" role="img" aria-label="${esc(`${t().licence}. ${rank()}. ${t().points(score(), 3 * levels.length)}`)}"></canvas>
-      <div class="row">
-        <button class="button main" data-do="download">${esc(t().download)}</button>
-        <button class="button" data-do="shareAll">${esc(t().share)}</button>
-      </div>`;
-  return `${headerHtml()}<main class="end licence"><section class="verdict"><h1>${esc(t().licence)}</h1>${body}</section></main>`;
-}
-
-function paintLicence() {
-  const canvas = document.querySelector("#licence");
-  if (!canvas) return;
-  drawLicence(canvas, {
-    title: t().licence,
-    url: siteUrl().replace(/^https?:\/\//, "").replace(/\/$/, ""),
-    name: storage.get("name", "") || t().anonymous,
-    rank: rank(),
-    score: t().points(score(), 3 * levels.length),
-    you: t().you,
-    ai: t().theAi,
-    mood: score() >= 7 ? "happy" : "idle",
-    missions: levels.map((level) => ({
-      title: say(level.title, lang),
-      you: best()[level.id],
-      ai: average(level) === null ? "–" : number(average(level)),
-    })),
-  });
 }
 
 /* Game */
@@ -276,7 +103,7 @@ function toolHtml(tool) {
     ? ""
     : `<button class="button" data-do="call" data-tool="${tool.name}" ${ready ? "" : "disabled"}>${esc(t().run)}</button>`;
   return `<li class="action ${args.length ? "" : "bare"}">
-    <div><code>${esc(tool.name)}</code><span>${text(tool.about)}</span></div>
+    <div><strong>${text(tool.about)}</strong><code>${esc(tool.name)}</code></div>
     ${groups.join("")}${run}
   </li>`;
 }
@@ -306,14 +133,15 @@ function watchHtml() {
   const move = run.moves[index];
   const back = (style) => `<button class="button ${style}" data-do="stopWatching">${esc(t().backToResult)}</button>`;
   if (!move) {
-    return `<div class="companion">${mascot(moodAfter(run.stars))}${starsHtml(run.stars, true)}</div>
+    return `${ending ? scene(level.id, { lit: true, outcome: ending.scene, mood: moodOf[ending.scene] }) : ""}
+      ${starsHtml(run.stars, true)}
       <h2 tabindex="-1" id="watch-end">${ending ? text(ending.title) : esc(t().unfinished)}</h2>
       ${ending ? `<p class="outcome">${text(ending.text)}</p>` : ""}
       <div class="row">${back("main")}</div>`;
   }
   return `<h2>${esc(t().watching(index + 1, run.moves.length))}</h2>
     <div class="companion">${mascot(state.pending ? "full" : "think")}
-      <div class="says"><p class="bubble" lang="en">${esc(move.reason?.trim() || "…")}</p></div>
+      <div class="says"><p class="bubble">${esc(reasonOf(move))}</p></div>
     </div>
     <p class="choice">${moveHtml(level, move)}</p>
     <div class="row"><button class="button main" data-do="step">${esc(t().nextMove)}</button>${back("")}</div>`;
@@ -321,7 +149,7 @@ function watchHtml() {
 
 function gameHtml() {
   const { level, pending } = state;
-  const memory = !watching && (Boolean(pending) || level.tools.some((tool) => tool.results?.some((r) => r.summary)));
+  const memory = !watching && (Boolean(pending) || isDaily(level) || level.tools.some((tool) => tool.results?.some((r) => r.summary)));
   const steps = `<p class="steps ${state.stepsLeft <= 2 ? "low" : ""}">
     <span aria-hidden="true">${Array.from({ length: level.steps }, (_, i) => `<i class="${i < state.stepsLeft ? "on" : ""}"></i>`).join("")}</span>
     ${esc(t().stepsLeft(state.stepsLeft))}</p>`;
@@ -367,10 +195,10 @@ function gameHtml() {
 /* End */
 
 const moveHtml = (level, move) =>
-  move.type === "call" ? callHtml(level, move) : `${esc(t().moves[move.type])} ${callHtml(level, move.call)}`;
+  move.type === "call" ? callHtml(level, move) : `${esc(t().moves[move.type])} <q>${callHtml(level, move.call)}</q>`;
 
 function aiHtml(level) {
-  const recording = recordings[level.id];
+  const recording = recordingOf(level);
   if (!recording) return "";
   const { runs, model } = recording;
   const run = runs[shownRun] ?? runs[0];
@@ -390,7 +218,7 @@ function aiHtml(level) {
     <ol class="moves">${run.moves
       .map(
         (move) => `<li><b>${moveHtml(level, move)}</b>
-          <q lang="en">${esc(move.reason?.trim() || "…")}</q></li>`,
+          <q>${esc(reasonOf(move))}</q></li>`,
       )
       .join("")}</ol>
   </section>`;
@@ -408,20 +236,41 @@ function hoodHtml() {
   </section>`;
 }
 
-const moodAfter = (stars) => (stars === 3 ? "happy" : stars === 2 ? "idle" : "oops");
+/** One square per move: blue for a tool, yellow for the memory, then how it ended. */
+const trace = ({ history, ending }) =>
+  history.map(({ type }) => (type === "call" ? "🟦" : "🟨")).join("") + ["🟥", "🟧", "🟨", "🟩"][ending.stars];
+
+function timeLeft() {
+  const now = new Date();
+  const minutes = Math.ceil((new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 60_000);
+  return t().nextChallenge(Math.floor(minutes / 60), minutes % 60);
+}
+
+/** The first try of the day, next to the only try of the AI. */
+function dailyHtml(level) {
+  const mine = dailyResult(level.number);
+  const ai = dailyGameOf(level.number);
+  const row = (name, result) => `<li><strong>${esc(name)}</strong>${starsHtml(result.stars)}<span class="trace">${result.trace}</span></li>`;
+  return `<section>
+    <h2>${esc(t().dailyTitle(level.number))}</h2>
+    <ul class="daily-result">${row(t().firstTry, mine)}${ai ? row(t().theAi, ai) : ""}</ul>
+    <p>${esc(t().streak(streak()))} ${esc(timeLeft())}</p>
+    <div class="row"><button class="button main" data-do="shareDaily">${esc(t().share)}</button></div>
+  </section>`;
+}
 
 function endHtml() {
   const { level, ending } = state;
-  const next = levels[levels.indexOf(level) + 1];
+  const next = isDaily(level) ? null : levels[levels.indexOf(level) + 1];
   // After a failure, playing again is the better next step.
   const [retryStyle, goOnStyle] = isPassed(ending) ? ["", "main"] : ["main", ""];
-  const goOn = next
-    ? `<a class="button ${goOnStyle}" href="#/${next.id}">${esc(t().next)}</a>`
-    : `<a class="button ${goOnStyle}" href="#/licence">${esc(t().getLicence)}</a>`;
+  const [target, label] = next ? [`#/${next.id}`, t().next] : isDaily(level) ? ["#/", t().backHome] : ["#/licence", t().getLicence];
+  const goOn = `<a class="button ${goOnStyle}" href="${target}">${esc(label)}</a>`;
   return `${headerHtml()}
   <main class="end">
     <section class="verdict">
-      <div class="result">${mascot(moodAfter(ending.stars))}${starsHtml(ending.stars, true)}</div>
+      <div class="curtain ${lightsOff ? "lights" : ""}">${scene(level.id, { lit: true, outcome: ending.scene, mood: moodOf[ending.scene] })}</div>
+      ${starsHtml(ending.stars, true)}
       <h1 tabindex="-1" id="verdict">${text(ending.title)}</h1>
       <p>${text(ending.text)}</p>
       <div class="after">
@@ -430,6 +279,7 @@ function endHtml() {
       </div>
       <div class="row"><button class="button ${retryStyle}" data-do="retry">${esc(t().retry)}</button>${goOn}</div>
     </section>
+    ${isDaily(level) ? dailyHtml(level) : ""}
     <section>
       <h2>${esc(t().realWorld)}</h2>
       <ul class="facts">${level.facts
@@ -440,13 +290,15 @@ function endHtml() {
         })
         .join("")}</ul>
     </section>
-    <section class="lesson">
-      <h2>${esc(t().lesson)}</h2>
-      ${lessonHtml(level)}
-    </section>
-    ${aiHtml(level)}
+    ${
+      isDaily(level)
+        ? ""
+        : `<section class="lesson"><h2>${esc(t().lesson)}</h2>${lessonHtml(level)}</section>
+           ${aiHtml(level)}
+           <section>${endingsHtml(level, ending)}</section>`
+    }
     ${hoodHtml()}
-    <div class="row"><button class="button" data-do="share">${esc(t().share)}</button>${goOn}</div>
+    ${isDaily(level) ? "" : `<div class="row"><button class="button" data-do="share">${esc(t().share)}</button>${goOn}</div>`}
   </main>`;
 }
 
@@ -466,24 +318,35 @@ function celebrate() {
 
 /* Wiring */
 
-const views = {
-  home: homeHtml,
-  notebook: notebookHtml,
-  licence: licenceHtml,
-  mission: () => (state.ending && !watching ? endHtml() : gameHtml()),
-};
+const pages = { home: homeHtml, notebook: notebookHtml, experiment: experimentHtml, licence: licenceHtml };
+const isPlaying = () => page === "mission" && Boolean(watching || !state.ending);
 
 function render() {
-  const name = { home: "", notebook: t().notebook, licence: t().licence, mission: state && say(state.level.title, lang) }[page];
-  document.documentElement.lang = lang;
+  const name = page === "mission" ? say(state.level.title, lang) : { home: "", notebook: t().notebook, experiment: t().experiment, licence: t().licence }[page];
   document.title = name ? `${name} · ${t().title}` : t().title;
-  document.body.className = page === "home" || (page === "mission" && (watching || !state.ending)) ? "" : "lights-on";
+  document.body.className = page === "home" || isPlaying() ? "" : "lights-on";
   // Keep the window where the player left it.
   const scroll = document.querySelector(".inside")?.scrollTop ?? 0;
-  app.innerHTML = views[page]();
+  app.innerHTML = page === "mission" ? (isPlaying() ? gameHtml() : endHtml()) : headerHtml() + pages[page]();
   const inside = document.querySelector(".inside");
   if (inside) inside.scrollTop = scroll;
   if (page === "licence") paintLicence();
+}
+
+function paintLicence() {
+  const canvas = document.querySelector("#licence");
+  if (!canvas) return;
+  drawLicence(canvas, {
+    title: t().licence,
+    url: addressOf(lang).replace(/^https?:\/\//, "").replace(/\/$/, ""),
+    name: storage.get("name", "") || t().anonymous,
+    rank: rank(),
+    score: t().points(myStars(), 3 * levels.length),
+    you: t().you,
+    ai: t().theAi,
+    mood: myStars() >= 7 ? "happy" : "idle",
+    missions: levels.map((level) => ({ title: say(level.title, lang), you: best()[level.id], ai: average(level) === null ? "" : number(average(level)) })),
+  });
 }
 
 function rememberChoices() {
@@ -566,40 +429,44 @@ function showWatchEnd() {
 }
 
 function showEnding() {
-  const { stars } = state.ending;
-  storage.set("best", { ...best(), [state.level.id]: Math.max(best()[state.level.id] ?? 0, stars) });
+  const { level, ending } = state;
+  if (isDaily(level)) saveDaily(level.number, { stars: ending.stars, trace: trace(state) });
+  else saveEnding(level, ending);
+  lightsOff = true;
   render();
+  lightsOff = false;
   window.scrollTo(0, 0);
-  document.querySelector("#verdict").focus();
-  for (let i = 0; i < stars; i++) sounds.star(i, 0.25 + i * 0.22);
-  if (stars === 3) {
-    sounds.win(0.95);
+  document.querySelector("#verdict").focus({ preventScroll: true });
+  sounds.lights();
+  const start = 1.1;
+  for (let i = 0; i < ending.stars; i++) sounds.star(i, start + i * 0.22);
+  if (ending.stars === 3) {
+    sounds.win(start + 0.7);
     celebrate();
   }
-  if (stars === 0) sounds.fail();
+  if (ending.stars === 0) sounds.fail(start);
 }
 
 function open(target) {
-  const level = levels.find((l) => l.id === target);
-  page = level ? "mission" : ["notebook", "licence"].includes(target) ? target : "home";
+  const level = target === "daily" ? dailyLevel(today()) : levels.find(({ id }) => id === target);
+  page = level ? "mission" : target in pages ? target : "home";
   state = level ? start(level) : null;
   picked = {};
   quip = null;
   hintsShown = 0;
   shownRun = 0;
   seenChoices = new Set();
-  round = { index: 0, word: null };
   watching = null;
+  Object.assign(round, { index: 0, word: null });
   render();
   window.scrollTo(0, 0);
 }
 
-function renderWarmup() {
+function renderWarmup(mood) {
   document.querySelector("#warmup").outerHTML = warmupHtml();
   document.querySelector("#warmup .button, #warmup .chip").focus({ preventScroll: true });
+  document.querySelector(".stage > .mascot").outerHTML = mascot(mood);
 }
-
-const siteUrl = () => `${location.origin}${location.pathname}`;
 
 async function copy(message, button) {
   try {
@@ -613,13 +480,13 @@ async function copy(message, button) {
 const square = (stars) => (stars >= 2.5 ? "🟩" : stars >= 1 ? "🟨" : "🟥");
 
 const actions = {
-  lang() {
-    lang = lang === "en" ? "fr" : "en";
-    storage.set("lang", lang);
+  lang({ value }) {
+    storage.set("lang", value);
+    useLang(value);
     quip = null;
-    round = { index: 0, word: null };
+    Object.assign(round, { index: 0, word: null });
     render();
-    document.querySelector("[data-do=lang]").focus();
+    document.querySelector(`[data-do=lang][data-value=${value}]`).focus();
   },
   sound() {
     soundOn = !soundOn;
@@ -634,14 +501,12 @@ const actions = {
     const { words } = warmup[lang][round.index];
     const right = words[value] === Math.max(...Object.values(words));
     sounds.star(right ? 2 : 0, 0);
-    renderWarmup();
-    document.querySelector(".stage > .mascot").outerHTML = mascot(right ? "happy" : "think");
+    renderWarmup(right ? "happy" : "think");
   },
   round() {
-    round = { index: round.index + 1, word: null };
+    Object.assign(round, { index: round.index + 1, word: null });
     sounds.click();
-    renderWarmup();
-    document.querySelector(".stage > .mascot").outerHTML = mascot("idle");
+    renderWarmup("idle");
   },
   call({ tool, arg, value }) {
     act({ type: "call", tool, args: arg ? { [arg]: value } : (picked[tool] ?? {}) });
@@ -670,7 +535,7 @@ const actions = {
     document.querySelector(`[data-do=run][data-id="${id}"]`).focus({ preventScroll: true });
   },
   watch() {
-    watching = { run: recordings[state.level.id].runs[shownRun], index: 0, mine: state };
+    watching = { run: recordingOf(state.level).runs[shownRun], index: 0, mine: state };
     state = start(state.level);
     render();
     window.scrollTo(0, 0);
@@ -689,14 +554,19 @@ const actions = {
   },
   share(_, button) {
     const { level, ending } = state;
-    const runs = recordings[level.id]?.runs;
+    const runs = recordingOf(level)?.runs;
     const ai = runs && { passed: runs.filter(isPassed).length, total: runs.length };
-    copy(t().shareText(say(level.title, lang), ending.stars, ai, siteUrl()), button);
+    copy(t().shareText(say(level.title, lang), ending.stars, ai, addressOf(lang)), button);
+  },
+  shareDaily(_, button) {
+    const { number: day } = state.level;
+    const ai = dailyGameOf(day);
+    copy(t().shareDailyText(day, dailyResult(day), ai, `${addressOf(lang)}#/daily`), button);
   },
   shareAll(_, button) {
     const you = levels.map((level) => square(best()[level.id])).join("");
     const ai = levels.map((level) => (average(level) === null ? "⬜" : square(average(level)))).join("");
-    copy(t().shareAllText(rank(), score(), 3 * levels.length, you, ai, siteUrl()), button);
+    copy(t().shareAllText(rank(), myStars(), 3 * levels.length, you, ai, addressOf(lang)), button);
   },
   rules(_, button) {
     const rules = finished().map((level) => `- ${say(level.lesson.rule, lang)}`);
@@ -721,21 +591,12 @@ app.addEventListener("input", (event) => {
   paintLicence();
 });
 
-const loadJson = async (path) => {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`${path}: ${response.status}`);
-  return response.json();
-};
-
 const route = () => open(location.hash.replace(/^#\//, ""));
 
+useLang(lang);
+setSound(soundOn);
 try {
-  setSound(soundOn);
-  const ids = await loadJson("levels/index.json");
-  [warmup, ...levels] = await Promise.all([loadJson("levels/warmup.json"), ...ids.map((id) => loadJson(`levels/${id}.json`))]);
-  // A new level can be played before anyone has recorded a model on it.
-  const found = await Promise.all(ids.map((id) => loadJson(`recordings/${id}.json`).catch(() => null)));
-  recordings = Object.fromEntries(ids.map((id, i) => [id, found[i]]));
+  await load();
   addEventListener("hashchange", route);
   followPointer();
   route();

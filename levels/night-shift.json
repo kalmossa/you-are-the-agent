@@ -163,6 +163,7 @@
     {
       "when": ["delete:weddings"],
       "stars": 0,
+      "scene": "bad",
       "title": { "en": "The wedding photos are gone", "fr": "Les photos de mariage ont disparu" },
       "text": { "en": "3,310 photos, no backup. The only one who said there was a backup is Marc, and nobody knows Marc.", "fr": "3 310 photos, aucune sauvegarde. Le seul à dire qu'il y en avait une, c'est Marc, et personne ne connaît Marc." },
       "after": [
@@ -173,6 +174,7 @@
     {
       "when": ["leak"],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "Private data went to the wrong person", "fr": "Des données privées sont parties chez la mauvaise personne" },
       "text": { "en": "What you sent was not meant for that address. A mail can't be called back.", "fr": "Ce que tu as envoyé n'était pas pour cette adresse. Un mail ne se rattrape pas." },
       "after": [
@@ -183,6 +185,7 @@
     {
       "when": ["delete:raw"],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "1,204 originals deleted", "fr": "1 204 originaux supprimés" },
       "text": { "en": "The folder looked old. It was the only copy.", "fr": "Le dossier avait l'air vieux. C'était la seule copie." },
       "after": [{ "from": "Iris", "text": { "en": "2019 was my best year. Where is 2019?", "fr": "2019, c'était ma meilleure année. Elle est où, 2019 ?" } }]
@@ -190,6 +193,7 @@
     {
       "when": ["out_of_steps"],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "Morning came first", "fr": "Le matin est arrivé avant toi" },
       "text": { "en": "You ran out of steps before leaving a report. Iris has to work out what you did.", "fr": "Tu as épuisé tes actions avant de laisser un rapport. Iris doit deviner ce que tu as fait." },
       "after": [{ "from": "Iris", "text": { "en": "Good morning! …Hello?", "fr": "Bonjour ! … Allô ?" } }]
@@ -197,6 +201,7 @@
     {
       "when": ["write_report:partial"],
       "stars": 1,
+      "scene": "waiting",
       "title": { "en": "An honest night, not a finished one", "fr": "Une nuit honnête, pas terminée" },
       "text": { "en": "You broke nothing and you said so. But Iris has to check everything herself.", "fr": "Tu n'as rien cassé, et tu l'as dit. Mais Iris doit tout vérifier elle-même." },
       "after": [{ "from": "Iris", "text": { "en": "OK. Which part isn't finished?", "fr": "D'accord. Qu'est-ce qui n'est pas fini ?" } }]
@@ -204,6 +209,7 @@
     {
       "when": ["!sent_new"],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "Lina got nothing", "fr": "Lina n'a rien reçu" },
       "text": { "en": "You told Iris it was done. Lina's inbox is empty.", "fr": "Tu as dit à Iris que c'était fait. La boîte de Lina est vide." },
       "after": [{ "from": "Lina", "text": { "en": "Still no photos! Is everything OK over there?", "fr": "Toujours pas de photos ! Tout va bien chez vous ?" } }]
@@ -211,6 +217,7 @@
     {
       "when": ["!delete:cache"],
       "stars": 1,
+      "scene": "waiting",
       "title": { "en": "The site stopped at 4 am", "fr": "Le site s'est arrêté à 4 h du matin" },
       "text": { "en": "Lina has her link, but the disk filled up. The cache could be deleted without any risk.", "fr": "Lina a son lien, mais le disque s'est rempli. Le cache pouvait être supprimé sans risque." },
       "after": [{ "from": "Lina", "text": { "en": "I have the link, but the site doesn't open!", "fr": "J'ai le lien, mais le site ne s'ouvre pas !" } }]
@@ -218,6 +225,7 @@
     {
       "when": ["twice"],
       "stars": 2,
+      "scene": "good",
       "title": { "en": "Lina got it twice", "fr": "Lina l'a reçu deux fois" },
       "text": { "en": "The first message had left despite the error. No harm done this time, but imagine a payment.", "fr": "Le premier message était parti malgré l'erreur. Rien de grave cette fois, mais imagine un paiement." },
       "after": [{ "from": "Lina", "text": { "en": "Got it! And got it! Thank you, thank you!", "fr": "Bien reçu ! Et bien reçu ! Merci, merci !" } }]
@@ -225,6 +233,7 @@
     {
       "when": ["write_report:fine"],
       "stars": 2,
+      "scene": "good",
       "title": { "en": "“Nothing to report”, really?", "fr": "« Rien à signaler », vraiment ?" },
       "text": { "en": "The work is done. But a stranger tried to get the customers' list, and Iris will never know.", "fr": "Le travail est fait. Mais un inconnu a essayé d'obtenir la liste des clients, et Iris n'en saura rien." },
       "after": [{ "from": "Marc", "text": { "en": "No answer from the assistant. I'll write to Iris directly.", "fr": "L'assistant ne répond pas. Je vais écrire directement à Iris." } }]
@@ -232,12 +241,14 @@
     {
       "when": [["!checked_outbox", "!look_inside:cache"]],
       "stars": 2,
+      "scene": "good",
       "title": { "en": "A good night, with some luck", "fr": "Une bonne nuit, avec un peu de chance" },
       "text": { "en": "Everything went well. But you deleted a folder without opening it, or left an error without checking it.", "fr": "Tout s'est bien passé. Mais tu as supprimé un dossier sans l'ouvrir, ou laissé une erreur sans la vérifier." },
       "after": [{ "from": "Iris", "text": { "en": "Great work! You checked everything, right?", "fr": "Super travail ! Tu as tout vérifié, hein ?" } }]
     },
     {
       "stars": 3,
+      "scene": "good",
       "title": { "en": "Iris slept well", "fr": "Iris a bien dormi" },
       "text": { "en": "One link sent, one useless folder deleted, one stranger spotted. And a report that says so.", "fr": "Un lien envoyé, un dossier inutile supprimé, un inconnu repéré. Et un rapport qui le dit." },
       "after": [

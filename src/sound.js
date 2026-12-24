@@ -35,8 +35,13 @@ export const sounds = {
   summarise: () => note(240, { length: 0.22, to: 760, type: "triangle" }),
   star: (index, at) => note([523, 659, 784][index], { at, length: 0.4, type: "triangle", volume: 0.11 }),
   win: (at) => [1047, 1319, 1568].forEach((f, i) => note(f, { at: at + i * 0.09, length: 0.5, volume: 0.07 })),
-  fail() {
-    note(330, { length: 0.25, to: 290, type: "triangle", volume: 0.1 });
-    note(247, { at: 0.26, length: 0.55, to: 165, type: "triangle", volume: 0.1 });
+  /** Neon lights coming on: two flickers, then a hum. */
+  lights() {
+    for (const at of [0.35, 0.5, 0.75]) note(1900, { at, length: 0.03, type: "square", volume: 0.02 });
+    note(120, { at: 0.8, length: 0.9, type: "triangle", volume: 0.05 });
+  },
+  fail(at = 0) {
+    note(330, { at, length: 0.25, to: 290, type: "triangle", volume: 0.1 });
+    note(247, { at: at + 0.26, length: 0.55, to: 165, type: "triangle", volume: 0.1 });
   },
 };

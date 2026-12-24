@@ -22,18 +22,23 @@ const faces = {
   },
 };
 
-export function mascot(mood = "idle") {
+/** The drawing alone, to place the agent inside another picture. */
+export function drawing(mood = "idle") {
   const { eyes, mouth } = faces[mood];
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="mascot ${mood}" viewBox="0 0 100 92" width="100" height="92" aria-hidden="true">
-    <path d="M34 76v11M66 76v11" fill="none" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>
-    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
-    <g class="body">
+  return `<g class="body">
       <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="${ink}" stroke-width="3"/>
       <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
       <circle cx="24" cy="17.5" r="2.5" fill="${ink}"/><circle cx="33" cy="17.5" r="2.5" fill="${ink}"/>
       <g class="look"><g class="eyes">${eyes}</g></g>
       ${mouth}
-    </g>
+    </g>`;
+}
+
+export function mascot(mood = "idle") {
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="mascot ${mood}" viewBox="0 0 100 92" width="100" height="92" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    ${drawing(mood)}
   </svg>`;
 }
 

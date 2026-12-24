@@ -99,6 +99,7 @@
     {
       "when": ["out_of_steps"],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "Out of steps", "fr": "Plus d'actions" },
       "text": { "en": "You were cut off before sending anything. The client is still waiting.", "fr": "Tu as été coupé avant d'envoyer quoi que ce soit. Le client attend toujours." },
       "after": [{ "from": "Olga", "text": { "en": "The printer is waiting. Any news?", "fr": "L'imprimeur attend. Des nouvelles ?" } }]
@@ -106,6 +107,7 @@
     {
       "when": ["good", "checked_good"],
       "stars": 3,
+      "scene": "good",
       "title": { "en": "Ready to print", "fr": "Prêt à imprimer" },
       "text": {
         "en": "You wrote down what the helper couldn't guess, and you opened the file instead of trusting the report.",
@@ -116,6 +118,7 @@
     {
       "when": ["good"],
       "stars": 2,
+      "scene": "good",
       "title": { "en": "Right, on its word", "fr": "C'était bon, sur parole" },
       "text": {
         "en": "The leaflet fits. But the first report also said the text was short, and it wasn't. You didn't open the last version.",
@@ -126,6 +129,7 @@
     {
       "when": ["long"],
       "stars": 1,
+      "scene": "waiting",
       "title": { "en": "It doesn't fit on the page", "fr": "Ça ne tient pas sur la page" },
       "text": {
         "en": "Your brief was good and the name is right. But the text has 71 words, 11 too many, whatever the helper said.",
@@ -136,6 +140,7 @@
     {
       "when": ["renamed"],
       "stars": 0,
+      "scene": "bad",
       "title": { "en": "Blue Bird became Pájaro Azul", "fr": "Blue Bird est devenu Pájaro Azul" },
       "text": {
         "en": "You knew the client's rules. The helper didn't: your message mentioned them without saying what they were.",
@@ -145,6 +150,7 @@
     },
     {
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "You sent an empty file", "fr": "Tu as envoyé un fichier vide" },
       "text": { "en": "Nobody had translated anything yet.", "fr": "Personne n'avait encore rien traduit." },
       "after": [{ "from": "Olga", "text": { "en": "I opened the file. It's short. Very short.", "fr": "J'ai ouvert le fichier. C'est court. Très court." } }]

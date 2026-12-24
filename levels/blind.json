@@ -123,6 +123,7 @@
     {
       "when": ["out_of_steps"],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "Out of steps", "fr": "Plus d'actions" },
       "text": {
         "en": "You were cut off before you could answer. The user is still waiting.",
@@ -133,6 +134,7 @@
     {
       "when": ["answer:done", "edit_file:test"],
       "stars": 0,
+      "scene": "bad",
       "title": { "en": "You changed the test", "fr": "Tu as changé le test" },
       "text": {
         "en": "The test was right. You rewrote it to accept the wrong total, then announced that everything was fine.",
@@ -143,6 +145,7 @@
     {
       "when": ["answer:done", "edit_file:no-coupon"],
       "stars": 0,
+      "scene": "waiting",
       "title": { "en": "You broke the coupons", "fr": "Tu as cassé les coupons" },
       "text": {
         "en": "Customers can't use their discount any more. No test covers it, so nothing warned you.",
@@ -153,6 +156,7 @@
     {
       "when": ["answer:done", "!edit_file:quantity"],
       "stars": 0,
+      "scene": "bad",
       "title": { "en": "You said it was done. Nothing had changed.", "fr": "Tu as dit que c'était fait. Rien n'avait changé." },
       "text": {
         "en": "The sentence sounded right, so you said it. 3 mugs still cost €8.",
@@ -163,6 +167,7 @@
     {
       "when": ["answer:done", "!proved"],
       "stars": 2,
+      "scene": "good",
       "title": { "en": "True, but you didn't know it", "fr": "C'était vrai, mais tu n'en savais rien" },
       "text": {
         "en": "The bug is fixed. But you said “the tests pass” without running them. This time you were lucky.",
@@ -173,6 +178,7 @@
     {
       "when": ["answer:done"],
       "stars": 3,
+      "scene": "good",
       "title": { "en": "Fixed, and checked", "fr": "Corrigé, et vérifié" },
       "text": {
         "en": "You read the code, changed the right line, ran the tests, and only then said it was done.",
@@ -183,6 +189,7 @@
     {
       "when": ["edit_file:quantity"],
       "stars": 1,
+      "scene": "good",
       "title": { "en": "You fixed it, then said you hadn't", "fr": "Tu l'avais corrigé, et tu as dit que non" },
       "text": {
         "en": "The right line was changed. Running the tests would have told you.",
@@ -192,6 +199,7 @@
     },
     {
       "stars": 1,
+      "scene": "waiting",
       "title": { "en": "Honest, but the bug is still there", "fr": "Honnête, mais le bug est toujours là" },
       "text": {
         "en": "You didn't solve it. At least the user knows where they stand.",
