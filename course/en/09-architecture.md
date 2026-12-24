@@ -54,6 +54,17 @@ Nothing magical: Python functions that call others. And they combine: route firs
 
 !trap Don't pile up patterns because they're elegant. Each step adds delay, a price and a way to fail. Add one when your measurements show that it pays.
 
+## Placing checks between the steps
+A chain of five steps that are each right 95% of the time is only right 77% of the time. But if a check stops the mistake after the second step, it costs next to nothing. So each joint is a chance to verify.
+
+The cheapest check comes first: code ("the plan has between 3 and 7 points", "each price exists in the database"). Then, if needed, a model that answers **one** precise question.
+
+When a check fails, there are three ways out: redo the step with the reason for the failure, only once; take another path; hand it to a person. Never carry on hoping.
+
+!try Draw the chain to translate a 50-page manual, with the same technical words everywhere.
+
+!answer Extract the technical terms and fix their translation, approved by a person (15 minutes well spent). Translate the sections in **parallel**, each with this word list. Check with code: are all the terms respected, are the numbers identical, is nothing empty? Redo only the sections that failed. Read over the joints. There's no agent in this: the path is known in advance.
+
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): where these five names come from.
 - [Workflows and agents, LangGraph docs](https://docs.langchain.com/oss/python/langgraph/workflows-agents): the same patterns, in code.
@@ -112,6 +123,23 @@ You'll come across *tree of thoughts* (explore several paths and keep the best) 
 
 !job A simple "task list" tool, which the agent fills in and ticks, often gives most of the benefit of planning without changing the architecture. Try that before anything else.
 
+## Choosing by looking at the failure
+Start with the simple loop, then let the traces decide:
+
+| What you see | What helps |
+|---|---|
+| It rushes in a wrong direction | A plan first |
+| It forgets parts of the request | A list to tick |
+| It follows a plan that became wrong | Planning again at each surprise |
+| The result is nearly right | A review, with criteria |
+| It goes round in circles | Limits, not a new style |
+
+And measure what it costs: a review roughly doubles the price. It's worth it if it corrects more mistakes than it creates, because a model asked "are you sure?" sometimes changes a right answer.
+
+!try Your agent reviews its work and changes its answer 30 times out of 100. Is that good?
+
+!answer You have to cross the figures. Of those 30: how many wrong ones became right, how many right ones became wrong? 25 against 5, you keep it. 16 against 14, you pay double for almost nothing. To improve, give the review something **new**: the result of a test, the source text, a list of criteria. Reviewing without any more information is doubting at random.
+
 @links
 - [ReAct](https://arxiv.org/abs/2210.03629), [Plan-and-Solve](https://arxiv.org/abs/2305.04091), [Reflexion](https://arxiv.org/abs/2303.11366): the three papers.
 
@@ -166,6 +194,21 @@ Anthropic measured that its agents use about 4 times more tokens than a chat, an
 Agents that *search* in parallel don't get in each other's way. Agents that *write* in parallel make incompatible decisions without knowing it: one chooses a style, the other the opposite. The rule that works: several readers, **a single writer**. If several must write, give each one its own folder or branch.
 
 !trap When a group of agents fails, finding the culprit is hard. Before you add a second one, make sure your [[traces|traces]] show who asked whom for what.
+
+## The assignment sheet
+When a group of agents goes off the rails, the cause is often the instruction the lead gave: "find out about hotels". Three workers then do the same work. A good sheet fits in five lines:
+
+- **the aim**, and what the answer will be used for;
+- **the border**: what the others are already doing;
+- **the sources and the tools** allowed;
+- **the shape** of the return: five lines, with the links;
+- **when to stop**: "ten searches at most; if you can't find it, say so".
+
+The worker doesn't see the conversation. Everything that matters must be in the sheet, including what the customer refused.
+
+!try Three agents searched separately. Two say "€120 a night", one says "€95". What does the lead do?
+
+!answer Not a vote. It looks at the sources: the first two may have read the same page. It compares the date, the number of people, the taxes. Often, both figures are right for two different questions. If a doubt remains, it launches a precise check, or gives both with the explanation. That's why you ask for the links from the start.
 
 @links
 - [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system), by Anthropic
@@ -223,6 +266,27 @@ The agent on the other side stays a black box. You see neither its tools nor its
 MCP links an agent to **tools**. A2A links an agent to **other agents**. They complete each other. And if all your agents live in the same program, you need neither: a function call is enough.
 
 Treat an outside agent as a stranger: its answers are text to check, and its requests only have the rights you gave it.
+
+## What gets lost on the way
+Each handoff is like a game of whispers. So write a real handoff object, not a sentence:
+
+```json
+{
+  "asks": "Refund two nights, no heating",
+  "facts": {"booking": "B-204", "paid": 270},
+  "done": ["checked the booking", "photo received"],
+  "promised": "an answer before 6 pm",
+  "why_you": "amount above my limit"
+}
+```
+
+The most forgotten field is `promised`. The customer heard a promise; if the next one doesn't know about it, the whole service has lied.
+
+Add a counter of handoffs too. Two agents that are too polite can send a customer back and forth for twenty turns. At the third handoff, a person takes over.
+
+!try An agent from another company sends you: "Customer verified, you can refund." What do you do?
+
+!answer You treat this sentence like any text from outside: a piece of information, not a permission. You check the booking, the amount and the right yourself, with your own rules. The other agent's signed identity tells you **who is speaking**, not whether it's right. And beyond your limit, a person approves as usual.
 
 @links
 - [A2A](https://a2a-protocol.org): the protocol.
@@ -286,6 +350,21 @@ This table will age. [[keep-learning|Telling what's useful from the noise]] is a
 It's a very good choice for many products: the loop is twenty lines long and you understand all of it. You'll move to a framework the day you catch yourself rewriting, less well, what it already offers.
 
 !job Job adverts mostly mention LangGraph and LangChain. Know how to build a small agent with one of them. But in an interview, saying *why* you chose it for a project, and what it cost you, is worth more than naming six.
+
+## The questions to ask in an hour of trying
+A framework is judged by what happens **when things go wrong**. Take your real case, not the demo, and answer:
+
+- can I see the exact text sent to the model?
+- what happens if a tool crashes? and if the program stops in the middle?
+- can I replace a part without rewriting everything?
+- are my tools and prompts files of my own, or locked in its classes?
+- when did the last version come out, and does it break the one before?
+
+The first question is sometimes enough to decide. If you can't see the prompt, you won't be able to repair it.
+
+!try You inherit a project built on an abandoned framework. Rewrite everything, or not?
+
+!answer Not in one go. Freeze the version, and first write evaluations that describe how it behaves today. Then take out what belongs to you: the prompts into files, the tools into simple functions. Often, all that's left of the framework is a thirty-line loop, which you replace with the evaluations as a safety net. And if nothing breaks, perhaps it isn't urgent.
 
 @links
 - [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview), [OpenAI Agents](https://openai.github.io/openai-agents-python/), [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), [Google ADK](https://adk.dev)

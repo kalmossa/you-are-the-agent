@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Containers and CI/CD | Become an AI agent engineer</title>
     <meta name="description" content="A box that runs the same everywhere, and a chain that checks everything before it ships. Two ads out of three ask for it, and you can learn it in a weekend." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/containers-and-ci/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/containers-and-ci/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/containers-and-ci/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/containers-and-ci/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/containers-and-ci/","@type":"LearningResource","name":"Containers and CI/CD","description":"A box that runs the same everywhere, and a chain that checks everything before it ships. Two ads out of three ask for it, and you can learn it in a weekend.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/containers-and-ci/","@type":"LearningResource","name":"Containers and CI/CD","description":"A box that runs the same everywhere, and a chain that checks everything before it ships. Two ads out of three ask for it, and you can learn it in a weekend.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/containers-and-ci/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 12</span> In production</summary><ol><li data-lesson="traces" ><a href="../../learn/traces/" >Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="agent-api" ><a href="../../learn/agent-api/" >Putting your agent behind an API</a></li><li data-lesson="deployment" ><a href="../../learn/deployment/" >Going live</a></li><li data-lesson="containers-and-ci" class="here"><a href="../../learn/containers-and-ci/" aria-current="page">Containers and CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../learn/cloud-platforms/" >AWS, Azure, Google: the agent platforms</a></li><li data-lesson="versions-and-releases" ><a href="../../learn/versions-and-releases/" >Changing without breaking</a></li><li data-lesson="incidents" ><a href="../../learn/incidents/" >When it breaks</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 13</span> In production</summary><ol><li data-lesson="traces" ><a href="../../learn/traces/" >Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="agent-api" ><a href="../../learn/agent-api/" >Putting your agent behind an API</a></li><li data-lesson="deployment" ><a href="../../learn/deployment/" >Going live</a></li><li data-lesson="containers-and-ci" class="here"><a href="../../learn/containers-and-ci/" aria-current="page">Containers and CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../learn/cloud-platforms/" >AWS, Azure, Google: the agent platforms</a></li><li data-lesson="versions-and-releases" ><a href="../../learn/versions-and-releases/" >Changing without breaking</a></li><li data-lesson="incidents" ><a href="../../learn/incidents/" >When it breaks</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#production">Chapter 12</a>, lesson 7 of 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../learn/#production">Chapter 13</a>, lesson 7 of 10 <span>6 min</span></p>
         <h1>Containers and CI/CD</h1>
         <p class="short">A box that runs the same everywhere, and a chain that checks everything before it ships. Two ads out of three ask for it, and you can learn it in a weekend.</p>
         <article class="prose">
@@ -91,6 +91,13 @@ jobs:
 <h2>Infrastructure in a file</h2>
 <p>Servers, database, permissions: if you create them with a mouse, nobody can make them again. With <strong>Terraform</strong>, they are described in files and reviewed like code. You don't have to be an expert: know how to read a file, run <code>plan</code> before <code>apply</code>, and understand what is about to be destroyed.</p>
 <aside class="note trap"><strong>The trap</strong><p>A pull request from a stranger can contain a test that prints your keys. GitHub doesn't give secrets to outside copies of a repository, unless you force it to. Don't.</p></aside>
+<h2>A small, repeatable image</h2>
+<p>Your first image will weigh 1.5 GB and take five minutes at each change. Three ideas are enough:</p>
+<ul><li><strong>the order of the lines</strong>: first copy the list of libraries, install, then copy your code. Docker keeps the steps that haven't changed, so a change of code reinstalls nothing;</li><li><strong>two stages</strong>: one to build, one to run, which only keeps the result;</li><li><strong>a <code>.dockerignore</code></strong>: without it, your <code>.env</code> files and your Git history go into the image.</li></ul>
+<p>And don't run the program as <code>root</code>: one line, <code>USER app</code>, is enough.</p>
+<p>Keep the same object from the test to production. You don't build again for production, you <strong>promote</strong> the image that was tested.</p>
+<aside class="note try"><strong>Your turn</strong><p>The evaluations take 40 minutes and cost €6. Should they run at each commit?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>No, in stages. At each commit: the tests without a model, under two minutes, free. On each pull request that touches a prompt, a tool or the model: twenty important cases. Every night and before a release: everything. A check that is too slow always ends up being bypassed, so keep the first stage very fast.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://docs.docker.com/get-started/">Docker, getting started</a>: an afternoon is enough.</li><li><a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/">Kubernetes basics</a>: with a small cluster at home.</li><li><a href="https://docs.github.com/en/actions">GitHub Actions</a>: the most common CI, free for a public repository.</li><li><a href="https://developer.hashicorp.com/terraform/intro">Terraform</a>: describing your infrastructure.</li></ul>
         </article>

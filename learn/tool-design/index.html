@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Designing good tools | Become an AI agent engineer</title>
     <meta name="description" content="A tool is an interface for someone who only has its name and its description. Look after both, and make few of them." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/tool-design/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/tool-design/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/tool-design/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/tool-design/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/tool-design/","@type":"LearningResource","name":"Designing good tools","description":"A tool is an interface for someone who only has its name and its description. Look after both, and make few of them.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/tool-design/","@type":"LearningResource","name":"Designing good tools","description":"A tool is an interface for someone who only has its name and its description. Look after both, and make few of them.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/tool-design/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 4</span> The loop and the tools</summary><ol><li data-lesson="agent-loop" ><a href="../../learn/agent-loop/" >Build the loop yourself</a></li><li data-lesson="tool-calling" ><a href="../../learn/tool-calling/" >How a model calls a tool</a></li><li data-lesson="tool-design" class="here"><a href="../../learn/tool-design/" aria-current="page">Designing good tools</a></li><li data-lesson="tool-results" ><a href="../../learn/tool-results/" >Results and errors: what the tool answers</a></li><li data-lesson="parallel-calls" ><a href="../../learn/parallel-calls/" >Several tools at once</a></li><li data-lesson="kinds-of-tools" ><a href="../../learn/kinds-of-tools/" >The toolbox of an agent</a></li><li data-lesson="computer-use" ><a href="../../learn/computer-use/" >Using a screen like a person</a></li><li data-lesson="loop-limits" ><a href="../../learn/loop-limits/" >Knowing when to stop</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 5</span> The loop and the tools</summary><ol><li data-lesson="agent-loop" ><a href="../../learn/agent-loop/" >Build the loop yourself</a></li><li data-lesson="tool-calling" ><a href="../../learn/tool-calling/" >How a model calls a tool</a></li><li data-lesson="tool-design" class="here"><a href="../../learn/tool-design/" aria-current="page">Designing good tools</a></li><li data-lesson="tool-results" ><a href="../../learn/tool-results/" >Results and errors: what the tool answers</a></li><li data-lesson="parallel-calls" ><a href="../../learn/parallel-calls/" >Several tools at once</a></li><li data-lesson="kinds-of-tools" ><a href="../../learn/kinds-of-tools/" >The toolbox of an agent</a></li><li data-lesson="computer-use" ><a href="../../learn/computer-use/" >Using a screen like a person</a></li><li data-lesson="loop-limits" ><a href="../../learn/loop-limits/" >Knowing when to stop</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#tools">Chapter 4</a>, lesson 3 of 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#tools">Chapter 5</a>, lesson 3 of 8 <span>5 min</span></p>
         <h1>Designing good tools</h1>
         <p class="short">A tool is an interface for someone who only has its name and its description. Look after both, and make few of them.</p>
         <article class="prose">
@@ -71,6 +71,12 @@ Arguments:
 <ol><li><strong>One tool per intention, not per API route.</strong> Your API may have <code>GET /users</code>, <code>GET /bookings</code> and <code>GET /payments</code>. The agent wants &quot;everything I need to know about this guest&quot;. Make a single <code>get_guest</code> that brings the three together: fewer steps, fewer mistakes.</li><li><strong>Few tools.</strong> Beyond thirty to fifty, the Claude docs warn that the choice gets worse. Two tools that look alike do more harm than ten very different ones.</li><li><strong>Names that speak.</strong> <code>verb_object</code>, the same logic everywhere. With several services, a prefix: <code>calendar_search</code>, <code>mail_search</code>.</li><li><strong>Arguments that are hard to get wrong.</strong> A closed list rather than free text. <code>check_in_date</code> rather than <code>date</code>. A full path rather than a relative one.</li><li><strong>Nothing useless in the answer.</strong> &quot;Nora Martin&quot; helps the model, <code>usr_8f3a9c21</code> doesn't, unless it has to use it again.</li><li><strong>The effect in the description.</strong> &quot;Sends a real message, which can't be taken back.&quot;</li></ol>
 <aside class="note trap"><strong>The trap</strong><p>When you can't say in one sentence which of two tools to use, the model won't know either. Merge them, or rewrite both descriptions together.</p></aside>
 <aside class="note job"><strong>At work</strong><p>To improve a tool, read ten runs where it was badly used, then ask the model itself: &quot;here are the description and the mistakes, what is confusing?&quot; It's surprisingly good at this. Then keep the version that raises your tests.</p></aside>
+<h2>Testing a tool without an agent</h2>
+<p>A tool has a reader, the model. Before you plug it in, have it read. Give the description alone to a model and ask it five questions: when do you use it? when don't you? what do you put in this field? what happens if it fails? how is it different from this other tool?</p>
+<p>Each wrong answer shows a hole in your description. It's faster than waiting for an agent to go wrong.</p>
+<p>Then, once it's in use, count three things per tool: how often it's called, how often it fails, how often it's called <strong>instead of</strong> another. A tool that is never called gets removed. Two tools that get confused are merged, or renamed.</p>
+<aside class="note try"><strong>Your turn</strong><p>Two tools exist: <code>search_docs</code> and <code>find_article</code>. The agent mixes them up one time in three. Three solutions?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>From best to worst. Merge them into one, with a <code>source</code> parameter. Rename them after what they hold: <code>search_house_guide</code> and <code>search_legal_texts</code>. Write in each one: &quot;for X, use the other one instead&quot;. Adding a rule to the system prompt comes last: it's far from the place where the model chooses.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.anthropic.com/research/writing-tools-for-agents">Writing effective tools for agents</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools">Defining tools, Claude docs</a></li><li><a href="https://modelcontextprotocol.io/specification/latest/server/tools">Tools, MCP specification</a>: what a tool has to declare to work everywhere.</li></ul>
         </article>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ways to make an agent reason | Become an AI agent engineer</title>
     <meta name="description" content="Go step by step, plan first, look over the work. Three styles, to choose according to the task." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-patterns/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-patterns/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-patterns/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/agent-patterns/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/agent-patterns/","@type":"LearningResource","name":"Ways to make an agent reason","description":"Go step by step, plan first, look over the work. Three styles, to choose according to the task.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/agent-patterns/","@type":"LearningResource","name":"Ways to make an agent reason","description":"Go step by step, plan first, look over the work. Three styles, to choose according to the task.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/agent-patterns/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 9</span> Architectures</summary><ol><li data-lesson="workflow-patterns" ><a href="../../learn/workflow-patterns/" >The five workflow patterns</a></li><li data-lesson="agent-patterns" class="here"><a href="../../learn/agent-patterns/" aria-current="page">Ways to make an agent reason</a></li><li data-lesson="multi-agent" ><a href="../../learn/multi-agent/" >Several agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../learn/handoffs-and-a2a/" >Handing over</a></li><li data-lesson="frameworks" ><a href="../../learn/frameworks/" >Which framework to choose?</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 10</span> Architectures</summary><ol><li data-lesson="workflow-patterns" ><a href="../../learn/workflow-patterns/" >The five workflow patterns</a></li><li data-lesson="agent-patterns" class="here"><a href="../../learn/agent-patterns/" aria-current="page">Ways to make an agent reason</a></li><li data-lesson="multi-agent" ><a href="../../learn/multi-agent/" >Several agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../learn/handoffs-and-a2a/" >Handing over</a></li><li data-lesson="frameworks" ><a href="../../learn/frameworks/" >Which framework to choose?</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#architecture">Chapter 9</a>, lesson 2 of 5 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#architecture">Chapter 10</a>, lesson 2 of 5 <span>4 min</span></p>
         <h1>Ways to make an agent reason</h1>
         <p class="short">Go step by step, plan first, look over the work. Three styles, to choose according to the task.</p>
         <article class="prose">
@@ -66,6 +66,12 @@
 <p>You'll come across <em>tree of thoughts</em> (explore several paths and keep the best) and <em>self-consistency</em> (several answers, then the majority). <a href="../../learn/reasoning-models/">Models that think first</a> already do part of this inside. Only add them if your tests gain from it.</p>
 <div class="table"><table><thead><tr><th scope="col">Task</th><th scope="col">A good starting point</th></tr></thead><tbody><tr><th scope="row">Answer a guest with a few tools</th><td>ReAct</td></tr><tr><th scope="row">Migrate thirty files</th><td>Plan, then execute, with a task list</td></tr><tr><th scope="row">Write tested code</th><td>ReAct with feedback from the tests</td></tr><tr><th scope="row">A text with a delicate tone</th><td>Write, criticise, rewrite</td></tr></tbody></table></div>
 <aside class="note job"><strong>At work</strong><p>A simple &quot;task list&quot; tool, which the agent fills in and ticks, often gives most of the benefit of planning without changing the architecture. Try that before anything else.</p></aside>
+<h2>Choosing by looking at the failure</h2>
+<p>Start with the simple loop, then let the traces decide:</p>
+<div class="table"><table><thead><tr><th scope="col">What you see</th><th scope="col">What helps</th></tr></thead><tbody><tr><th scope="row">It rushes in a wrong direction</th><td>A plan first</td></tr><tr><th scope="row">It forgets parts of the request</th><td>A list to tick</td></tr><tr><th scope="row">It follows a plan that became wrong</th><td>Planning again at each surprise</td></tr><tr><th scope="row">The result is nearly right</th><td>A review, with criteria</td></tr><tr><th scope="row">It goes round in circles</th><td>Limits, not a new style</td></tr></tbody></table></div>
+<p>And measure what it costs: a review roughly doubles the price. It's worth it if it corrects more mistakes than it creates, because a model asked &quot;are you sure?&quot; sometimes changes a right answer.</p>
+<aside class="note try"><strong>Your turn</strong><p>Your agent reviews its work and changes its answer 30 times out of 100. Is that good?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>You have to cross the figures. Of those 30: how many wrong ones became right, how many right ones became wrong? 25 against 5, you keep it. 16 against 14, you pay double for almost nothing. To improve, give the review something <strong>new</strong>: the result of a test, the source text, a list of criteria. Reviewing without any more information is doubting at random.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://arxiv.org/abs/2210.03629">ReAct</a>, <a href="https://arxiv.org/abs/2305.04091">Plan-and-Solve</a>, <a href="https://arxiv.org/abs/2303.11366">Reflexion</a>: the three papers.</li></ul>
         </article>

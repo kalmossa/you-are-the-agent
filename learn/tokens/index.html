@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tokens: what the model really reads | Become an AI agent engineer</title>
     <meta name="description" content="The model sees neither letters nor words, only pieces of text. You pay by the piece, and space is limited." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/tokens/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/tokens/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/tokens/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/tokens/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/tokens/","@type":"LearningResource","name":"Tokens: what the model really reads","description":"The model sees neither letters nor words, only pieces of text. You pay by the piece, and space is limited.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/tokens/","@type":"LearningResource","name":"Tokens: what the model really reads","description":"The model sees neither letters nor words, only pieces of text. You pay by the piece, and space is limited.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/tokens/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 2</span> How a model works</summary><ol><li data-lesson="tokens" class="here"><a href="../../learn/tokens/" aria-current="page">Tokens: what the model really reads</a></li><li data-lesson="next-token" ><a href="../../learn/next-token/" >It guesses what comes next, one piece at a time</a></li><li data-lesson="context-window" ><a href="../../learn/context-window/" >The context window</a></li><li data-lesson="reasoning-models" ><a href="../../learn/reasoning-models/" >Models that think first</a></li><li data-lesson="choose-a-model" ><a href="../../learn/choose-a-model/" >Choosing a model</a></li><li data-lesson="run-an-open-model" ><a href="../../learn/run-an-open-model/" >Run an open model</a></li><li data-lesson="prompt-or-train" ><a href="../../learn/prompt-or-train/" >Prompt, documents or training?</a></li><li data-lesson="fine-tuning" ><a href="../../learn/fine-tuning/" >Training a little: LoRA, DPO, distillation</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 3</span> How a model works</summary><ol><li data-lesson="tokens" class="here"><a href="../../learn/tokens/" aria-current="page">Tokens: what the model really reads</a></li><li data-lesson="next-token" ><a href="../../learn/next-token/" >It guesses what comes next, one piece at a time</a></li><li data-lesson="context-window" ><a href="../../learn/context-window/" >The context window</a></li><li data-lesson="reasoning-models" ><a href="../../learn/reasoning-models/" >Models that think first</a></li><li data-lesson="choose-a-model" ><a href="../../learn/choose-a-model/" >Choosing a model</a></li><li data-lesson="run-an-open-model" ><a href="../../learn/run-an-open-model/" >Run an open model</a></li><li data-lesson="prompt-or-train" ><a href="../../learn/prompt-or-train/" >Prompt, documents or training?</a></li><li data-lesson="fine-tuning" ><a href="../../learn/fine-tuning/" >Training a little: LoRA, DPO, distillation</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#model">Chapter 2</a>, lesson 1 of 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#model">Chapter 3</a>, lesson 1 of 8 <span>5 min</span></p>
         <h1>Tokens: what the model really reads</h1>
         <p class="short">The model sees neither letters nor words, only pieces of text. You pay by the piece, and space is limited.</p>
         <article class="prose">
@@ -67,6 +67,11 @@
 
 price(<span class="c-number">40_000</span>, <span class="c-number">500</span>, <span class="c-number">1.0</span>, <span class="c-number">5.0</span>)  <span class="c-comment"># 0.0425: reading is 94% of the bill</span></code></pre></figure>
 <aside class="note trap"><strong>The trap</strong><p>&quot;Answer in fewer words&quot; cuts the small half of the bill. If your agent is expensive, first look at what it keeps reading: endless rules, tool descriptions, old results nobody removed.</p></aside>
+<h2>How a cutting is made</h2>
+<p>You start from characters, or even bytes. You look for the most frequent pair in a mountain of texts, and glue it: <code>t</code> + <code>h</code> becomes <code>th</code>. Then you start again, tens of thousands of times. In the end you have a <strong>vocabulary</strong>: common words whole, and pieces for everything else. This method is called <strong>BPE</strong> (<em>byte pair encoding</em>).</p>
+<p>It explains several oddities. The space belongs to the next word. A capital letter changes the cutting. A typing mistake costs more tokens than the right word. And a language that was rare in the starting texts ends up chopped into small bits.</p>
+<aside class="note try"><strong>Your turn</strong><p>An agent keeps a table of 200 customers in JSON, where each row repeats <code>&quot;customer_name&quot;</code>, <code>&quot;customer_email&quot;</code> and <code>&quot;customer_city&quot;</code>. How do you shrink it without losing information?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Move to CSV: the column names are written once instead of 200 times. You often save around half. Better still, ask yourself whether the model needs all 200 rows: a <code>find_customer(name)</code> tool that returns a single one costs next to nothing. Compressing comes after removing.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://platform.openai.com/tokenizer">OpenAI's tokenizer</a>: paste a text, see the pieces.</li><li><a href="https://huggingface.co/learn/llm-course/chapter6/1">The Hugging Face course on tokenizers</a>: how they are made.</li><li><a href="https://github.com/openai/tiktoken">tiktoken</a>: the OpenAI library that counts the tokens of its models in Python.</li></ul>
         </article>
@@ -75,7 +80,7 @@ price(<span class="c-number">40_000</span>, <span class="c-number">500</span>, <
         <ul><li><button type="button" >It never learned to count</button><p class="why">It counts things it can see fairly well.</p></li><li><button type="button" >It reads too fast</button><p class="why">Speed has nothing to do with it.</p></li><li><button type="button" data-right>It gets pieces of words, not letters</button><p class="why">&quot;Strawberry&quot; is two or three numbers to the model. The letters are gone.</p></li></ul></fieldset><fieldset class="q" data-q="tokens-2"><legend>2. A twenty-step agent costs too much. Where do you look first?</legend>
         <ul><li><button type="button" >The length of its answers</button><p class="why">That's the small part, even though each token costs more there.</p></li><li><button type="button" >The language of the interface</button><p class="why">It matters a little, but nothing next to the reading.</p></li><li><button type="button" data-right>What it reads again at every step</button><p class="why">The rules, the tools and the history are read twenty times.</p></li></ul></fieldset><fieldset class="q" data-q="tokens-3"><legend>3. You counted 1,000 tokens with model A. How many for model B?</legend>
         <ul><li><button type="button" >The number of words</button><p class="why">A word is often more than one token.</p></li><li><button type="button" >1,000 as well</button><p class="why">Each family of models cuts text in its own way.</p></li><li><button type="button" data-right>You have to count again with B</button><p class="why">The same text can be clearly longer or clearly shorter.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
-        <nav class="around"><a class="before" href="../../learn/first-call/"><small>Previous lesson</small>Your first call to a model</a><a class="after" href="../../learn/next-token/"><small>Next lesson</small>It guesses what comes next, one piece at a time</a></nav>
+        <nav class="around"><a class="before" href="../../learn/working-with-people/"><small>Previous lesson</small>Working with others</a><a class="after" href="../../learn/next-token/"><small>Next lesson</small>It guesses what comes next, one piece at a time</a></nav>
       </main>
     </div>
     <footer class="course-foot"><p>Free and open source. Facts checked on 24 December 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/en/02-model.md">Correct this page on GitHub</a></p></footer>

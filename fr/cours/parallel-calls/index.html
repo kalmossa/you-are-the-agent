@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Plusieurs outils à la fois | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Quand les appels ne dépendent pas les uns des autres, lance-les ensemble. Attention à ceux qui changent quelque chose." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/parallel-calls/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/parallel-calls/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/parallel-calls/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/parallel-calls/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/parallel-calls/","@type":"LearningResource","name":"Plusieurs outils à la fois","description":"Quand les appels ne dépendent pas les uns des autres, lance-les ensemble. Attention à ceux qui changent quelque chose.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/parallel-calls/","@type":"LearningResource","name":"Plusieurs outils à la fois","description":"Quand les appels ne dépendent pas les uns des autres, lance-les ensemble. Attention à ceux qui changent quelque chose.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/parallel-calls/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" class="here"><a href="../../../fr/cours/parallel-calls/" aria-current="page">Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 5</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" class="here"><a href="../../../fr/cours/parallel-calls/" aria-current="page">Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 5 sur 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 5</a>, leçon 5 sur 8 <span>5 min</span></p>
         <h1>Plusieurs outils à la fois</h1>
         <p class="short">Quand les appels ne dépendent pas les uns des autres, lance-les ensemble. Attention à ceux qui changent quelque chose.</p>
         <article class="prose">
@@ -84,6 +84,12 @@ print(<span class="c-string">f&quot;{time.perf_counter() - start:.1f} s&quot;</s
 <aside class="note trap"><strong>Le piège</strong><p>Si l'appel B a besoin du résultat de A, ils ne sont pas parallèles. Un modèle pressé les demandera parfois ensemble, avec un argument inventé pour B. Vérifie les arguments, et rends une erreur claire : « il me faut d'abord le numéro rendu par A ».</p></aside>
 <h2>Aider le modèle à le faire</h2>
 <p>Une phrase dans le prompt suffit souvent : « quand plusieurs lectures sont indépendantes, demande-les dans la même réponse ». Et si un outil est presque toujours appelé trois fois de suite, fais-lui accepter une liste : <code>weather(cities)</code>.</p>
+<h2>Quand l'un des trois échoue</h2>
+<p>Trois recherches partent en même temps. Deux répondent, une plante. Que faire ? Ne jette pas les deux bonnes. Rends <strong>trois</strong> résultats, dont un qui dit son erreur, chacun avec le numéro de sa demande. Le modèle décide : réessayer, ou continuer sans.</p>
+<p>Donne aussi une limite de temps commune. Sinon, la plus lente décide pour toutes. Et pense à ceux que tu appelles : dix lectures en parallèle, multipliées par cent clients, font mille connexions d'un coup sur ta base.</p>
+<p>Pour savoir si ça vaut la peine, regarde une trace. Des appels courts et indépendants, l'un derrière l'autre, c'est du temps gratuit à reprendre. Si chacun a besoin du précédent, rien à gagner.</p>
+<aside class="note try"><strong>À toi</strong><p>Ces quatre appels peuvent-ils partir ensemble ? Lire la météo, lire la réservation, envoyer le code à la personne de la réservation, lire les horaires de train.</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Les trois lectures, oui : elles ne dépendent de rien et ne changent rien. L'envoi, non : il a besoin de la réservation, et il ne se rattrape pas. Il part donc après, seul. Résultat : deux temps au lieu de quatre, sans aucun risque en plus.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use">Appels en parallèle, doc Claude</a></li><li><a href="https://docs.python.org/fr/3/library/concurrent.futures.html">concurrent.futures</a> : les threads simples de Python.</li><li><a href="https://aistudio.google.com/docs/function-calling">Function calling, doc Gemini</a> : les appels en parallèle et à la suite, avec des exemples.</li></ul>
         </article>

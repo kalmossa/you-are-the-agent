@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Where do good test cases come from? | Become an AI agent engineer</title>
     <meta name="description" content="Real exchanges, made-up cases to fill the gaps, and two people who mark without talking to each other. A test set is something you grow." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/test-data/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/test-data/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/test-data/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/test-data/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/test-data/","@type":"LearningResource","name":"Where do good test cases come from?","description":"Real exchanges, made-up cases to fill the gaps, and two people who mark without talking to each other. A test set is something you grow.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/test-data/","@type":"LearningResource","name":"Where do good test cases come from?","description":"Real exchanges, made-up cases to fill the gaps, and two people who mark without talking to each other. A test set is something you grow.","learningResourceType":"lesson","timeRequired":"PT7M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/test-data/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 10</span> Measuring</summary><ol><li data-lesson="first-eval" ><a href="../../learn/first-eval/" >Your first evaluation</a></li><li data-lesson="test-data" class="here"><a href="../../learn/test-data/" aria-current="page">Where do good test cases come from?</a></li><li data-lesson="graders" ><a href="../../learn/graders/" >Marking: the result or the path?</a></li><li data-lesson="llm-judge" ><a href="../../learn/llm-judge/" >A model as a judge</a></li><li data-lesson="conversations" ><a href="../../learn/conversations/" >Testing a real conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../learn/luck-or-progress/" >Progress, or a lucky day?</a></li><li data-lesson="error-analysis" ><a href="../../learn/error-analysis/" >Reading the failures</a></li><li data-lesson="benchmarks" ><a href="../../learn/benchmarks/" >Reading a benchmark without being fooled</a></li><li data-lesson="eval-tools" ><a href="../../learn/eval-tools/" >Tools for measuring and watching</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 11</span> Measuring</summary><ol><li data-lesson="first-eval" ><a href="../../learn/first-eval/" >Your first evaluation</a></li><li data-lesson="test-data" class="here"><a href="../../learn/test-data/" aria-current="page">Where do good test cases come from?</a></li><li data-lesson="graders" ><a href="../../learn/graders/" >Marking: the result or the path?</a></li><li data-lesson="llm-judge" ><a href="../../learn/llm-judge/" >A model as a judge</a></li><li data-lesson="conversations" ><a href="../../learn/conversations/" >Testing a real conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../learn/luck-or-progress/" >Progress, or a lucky day?</a></li><li data-lesson="error-analysis" ><a href="../../learn/error-analysis/" >Reading the failures</a></li><li data-lesson="benchmarks" ><a href="../../learn/benchmarks/" >Reading a benchmark without being fooled</a></li><li data-lesson="eval-tools" ><a href="../../learn/eval-tools/" >Tools for measuring and watching</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#evals">Chapter 10</a>, lesson 2 of 9 <span>6 min</span></p>
+        <p class="crumb"><a href="../../learn/#evals">Chapter 11</a>, lesson 2 of 9 <span>7 min</span></p>
         <h1>Where do good test cases come from?</h1>
         <p class="short">Real exchanges, made-up cases to fill the gaps, and two people who mark without talking to each other. A test set is something you grow.</p>
         <article class="prose">
@@ -79,6 +79,12 @@ read together: [14, 16]</code></pre></figure>
 <h2>A test set needs looking after</h2>
 <ul><li><strong>Two sets.</strong> One you look at every day, one you only open before a release. If the first goes up and the second doesn't, you've learnt your cases by heart.</li><li><strong>One case per real failure.</strong> The same day.</li><li><strong>Cases that leave.</strong> The summer offer is over? So is its case.</li><li><strong>A label on each one</strong>: the subject, how serious it is, where it comes from. &quot;96%&quot; becomes &quot;99% on codes, 71% on refunds&quot;.</li></ul>
 <aside class="note trap"><strong>The trap</strong><p>Serious mistakes are rare, and chance won't show you any. If one answer in a thousand is dangerous, a hundred cases drawn at random almost certainly contain none. Go looking for them on purpose, and count them separately.</p></aside>
+<h2>Keeping cases under lock and key</h2>
+<p>If you look at the same cases every day while correcting your prompt, you end up writing it <strong>for them</strong>. So split them in two: a working set, which you read as much as you like, and a control set, which you only run before a release, without reading the details.</p>
+<p>If the first goes up and the second doesn't move, you haven't improved anything: you've learned the answers.</p>
+<p>Think of the <strong>weight</strong> too. Real messages at random give your average level. But a serious, rare case won't be among them. Make two scores: one on the ordinary, one on the dangerous, and never mix them into a single average.</p>
+<aside class="note try"><strong>Your turn</strong><p>Your 100 cases all come from March. The agent will be online all year. What is missing?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Everything March doesn't show: heatwaves and air conditioning, holidays, summer groups, the new rules of January. Add made-up cases for each season, marked as such, then replace them through the year. And note the date of each case: a case from March can become <strong>wrong</strong> when the rule changes.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>: what a good test set is made of.</li><li><a href="https://docs.ragas.io/en/stable/getstarted/rag_testset_generation/">Generating a test set, Ragas docs</a>: questions made from your own documents.</li><li><a href="https://hamel.dev/blog/posts/evals/">Hamel Husain's blog</a>: the practice, with real products.</li></ul>
         </article>

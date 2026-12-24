@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr" data-page="lesson" data-id="python-you-need">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Le Python utile | Devenir ingénieur IA agentique</title>
+    <meta name="description" content="Fonctions, dictionnaires, erreurs, environnements. Une petite partie du langage sert tous les jours." />
+    <meta name="theme-color" content="#1a1c1f" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/python-you-need/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/python-you-need/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/python-you-need/" />
+    <meta property="og:title" content="Le Python utile | Devenir ingénieur IA agentique" />
+    <meta property="og:description" content="Fonctions, dictionnaires, erreurs, environnements. Une petite partie du langage sert tous les jours." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/python-you-need/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/python-you-need/","@type":"LearningResource","name":"Le Python utile","description":"Fonctions, dictionnaires, erreurs, environnements. Une petite partie du langage sert tous les jours.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <link rel="stylesheet" href="../../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Aller à la leçon</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../../fr/" aria-label="Tu es l'agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 137 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(106 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(145 0)" d="M27 8C24 2 20 0 14 0C6 0 1 4 1 11C1 19 7 21 14 22C22 23 28 26 28 33C28 40 22 44 14 44C7 44 2 41 0 36"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0V44H24"/><path transform="translate(38 0)" d="M1 0V11"/><path transform="translate(54 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(100 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(146 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(185 0)" d="M0 44V0L29 44V0"/><path transform="translate(228 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
+      <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../../learn/python-you-need/" hreflang="en" lang="en" data-lang="en">English</a>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 2</span> Les compétences d'à côté</summary><ol><li data-lesson="how-to-use-this" ><a href="../../../fr/cours/how-to-use-this/" >Ce qu'il faut maîtriser à côté</a></li><li data-lesson="python-you-need" class="here"><a href="../../../fr/cours/python-you-need/" aria-current="page">Le Python utile</a></li><li data-lesson="terminal-and-linux" ><a href="../../../fr/cours/terminal-and-linux/" >Le terminal et Linux</a></li><li data-lesson="git-and-github" ><a href="../../../fr/cours/git-and-github/" >Git et GitHub</a></li><li data-lesson="web-and-apis" ><a href="../../../fr/cours/web-and-apis/" >Le web et les API</a></li><li data-lesson="json-and-types" ><a href="../../../fr/cours/json-and-types/" >Le JSON et les types</a></li><li data-lesson="async-and-queues" ><a href="../../../fr/cours/async-and-queues/" >Attendre sans bloquer</a></li><li data-lesson="sql-and-databases" ><a href="../../../fr/cours/sql-and-databases/" >Les bases de données</a></li><li data-lesson="debug-and-test" ><a href="../../../fr/cours/debug-and-test/" >Déboguer et tester</a></li><li data-lesson="clean-projects" ><a href="../../../fr/cours/clean-projects/" >Ranger un projet</a></li><li data-lesson="maths-in-brief" ><a href="../../../fr/cours/maths-in-brief/" >Les maths, juste ce qu'il faut</a></li><li data-lesson="machine-learning-in-brief" ><a href="../../../fr/cours/machine-learning-in-brief/" >Le machine learning en une leçon</a></li><li data-lesson="web-pages-in-brief" ><a href="../../../fr/cours/web-pages-in-brief/" >Montrer son agent : la page web</a></li><li data-lesson="security-basics" ><a href="../../../fr/cours/security-basics/" >Les bases de la sécurité</a></li><li data-lesson="working-with-people" ><a href="../../../fr/cours/working-with-people/" >Travailler avec les autres</a></li></ol></details>
+        <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../../fr/cours/#groundwork">Chapitre 2</a>, leçon 2 sur 15 <span>4 min</span></p>
+        <h1>Le Python utile</h1>
+        <p class="short">Fonctions, dictionnaires, erreurs, environnements. Une petite partie du langage sert tous les jours.</p>
+        <article class="prose">
+<p>Python est la langue la plus demandée dans ce métier. Bonne nouvelle : un agent n'utilise qu'une petite partie du langage.</p>
+<h2>Ce que tu verras partout</h2>
+<figure class="listing "><pre tabindex="0"><code><span class="c-keyword">from</span> dataclasses <span class="c-keyword">import</span> dataclass
+
+@dataclass
+<span class="c-keyword">class</span> Booking:
+    number: str
+    nights: int
+    paid: bool = <span class="c-keyword">False</span>
+
+<span class="c-keyword">def</span> unpaid(bookings: list[Booking]) -&gt; list[str]:
+    <span class="c-keyword">return</span> [b.number <span class="c-keyword">for</span> b <span class="c-keyword">in</span> bookings <span class="c-keyword">if</span> <span class="c-keyword">not</span> b.paid]
+
+print(unpaid([Booking(<span class="c-string">&quot;B-204&quot;</span>, <span class="c-number">2</span>), Booking(<span class="c-string">&quot;B-205&quot;</span>, <span class="c-number">1</span>, paid=<span class="c-keyword">True</span>)]))  <span class="c-comment"># ['B-204']</span></code></pre></figure>
+<p>Tout est là : une <strong>classe de données</strong>, des <strong>types</strong> écrits à côté des noms, une <strong>liste en une ligne</strong>. Ajoute les dictionnaires (<code>{&quot;role&quot;: &quot;user&quot;}</code>), les fichiers (<code>pathlib</code>) et le JSON (<code>json.loads</code>), et tu lis presque tout le code de ce cours.</p>
+<h2>Les erreurs</h2>
+<figure class="listing "><pre tabindex="0"><code><span class="c-keyword">try</span>:
+    booking = find(<span class="c-string">&quot;B-999&quot;</span>)
+<span class="c-keyword">except</span> KeyError:
+    answer = <span class="c-string">&quot;Cette réservation n'existe pas.&quot;</span></code></pre></figure>
+<p>Attrape <strong>l'erreur précise</strong> que tu sais traiter. Un <code>except:</code> tout seul cache aussi tes fautes de frappe.</p>
+<h2>Un environnement par projet</h2>
+<p>Deux projets veulent deux versions de la même bibliothèque ? Chacun a son <strong>environnement virtuel</strong>, un dossier à lui. Aujourd'hui, <code>uv</code> fait tout : <code>uv init</code>, <code>uv add pydantic</code>, <code>uv run main.py</code>. Il écrit aussi un fichier de verrou, avec les versions exactes, pour que ça marche pareil chez les autres.</p>
+<h2>Ce qui vient ensuite</h2>
+<ul><li><strong>Les générateurs</strong> (<code>yield</code>) : rendre les résultats un par un. C'est le streaming.</li><li><strong>Les décorateurs</strong> (<code>@tool</code>) : beaucoup de frameworks s'en servent pour déclarer un outil.</li><li><strong><code>with</code></strong> : ouvrir quelque chose et être sûr de le refermer.</li></ul>
+<aside class="note try"><strong>À toi</strong><p>Écris une fonction qui reçoit un texte et rend un dictionnaire : chaque mot, et combien de fois il apparaît. Sans bibliothèque.</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p><code>counts = {}</code>, puis pour chaque mot de <code>text.lower().split()</code> : <code>counts[word] = counts.get(word, 0) + 1</code>. La méthode <code>get</code> avec une valeur par défaut évite l'erreur du premier passage. Ensuite, découvre <code>collections.Counter</code>, qui le fait en un appel.</p></details>
+<h2 class="sources">Pour aller plus loin</h2>
+<ul><li><a href="https://docs.python.org/fr/3/tutorial/">Le tutoriel Python</a> : l'officiel, en français.</li><li><a href="https://docs.astral.sh/uv/">uv</a> : projets, versions et environnements.</li><li><a href="https://realpython.com">Real Python</a> : des articles clairs, une notion à la fois.</li><li><a href="https://exercism.org/tracks/python">Exercism, Python</a> : des exercices gratuits, avec des retours.</li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="python-you-need-1"><legend>1. Pourquoi éviter <code>except:</code> sans préciser l'erreur ?</legend>
+        <ul><li><button type="button" >Python l'interdit</button><p class="why">C'est permis, et c'est bien le problème.</p></li><li><button type="button" data-right>Ça cache aussi les erreurs que tu n'avais pas prévues</button><p class="why">Une faute de frappe devient invisible.</p></li><li><button type="button" >C'est plus lent</button><p class="why">La vitesse ne change pas.</p></li></ul></fieldset><fieldset class="q" data-q="python-you-need-2"><legend>2. À quoi sert un environnement virtuel ?</legend>
+        <ul><li><button type="button" >À accélérer Python</button><p class="why">Le programme tourne à la même vitesse.</p></li><li><button type="button" >À protéger l'ordinateur d'un code dangereux</button><p class="why">Ce serait un bac à sable. L'environnement n'isole que les bibliothèques.</p></li><li><button type="button" data-right>À garder les bibliothèques d'un projet séparées des autres</button><p class="why">Deux projets peuvent avoir deux versions différentes.</p></li></ul></fieldset><fieldset class="q" data-q="python-you-need-3"><legend>3. Que fait <code>yield</code> ?</legend>
+        <ul><li><button type="button" data-right>Il rend une valeur à la fois</button><p class="why">C'est ce qu'il faut pour afficher un texte au fur et à mesure.</p></li><li><button type="button" >Il rend toute la liste d'un coup</button><p class="why">C'est le rôle de <code>return</code>.</p></li><li><button type="button" >Il arrête le programme</button><p class="why">La fonction se met en pause, puis reprend.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../../fr/cours/how-to-use-this/"><small>Leçon précédente</small>Ce qu'il faut maîtriser à côté</a><a class="after" href="../../../fr/cours/terminal-and-linux/"><small>Leçon suivante</small>Le terminal et Linux</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Gratuit et open source. Faits vérifiés le 24 décembre 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/fr/14-groundwork.md">Corriger cette page sur GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../../src/learn.js"></script>
+  </body>
+</html>

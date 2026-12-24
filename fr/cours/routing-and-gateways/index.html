@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Le bon modèle, par la bonne porte | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Envoie les questions simples à un petit modèle, garde un plan de secours, et fais passer tous les appels par un seul endroit." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/routing-and-gateways/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/routing-and-gateways/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/routing-and-gateways/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/routing-and-gateways/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/routing-and-gateways/","@type":"LearningResource","name":"Le bon modèle, par la bonne porte","description":"Envoie les questions simples à un petit modèle, garde un plan de secours, et fais passer tous les appels par un seul endroit.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/routing-and-gateways/","@type":"LearningResource","name":"Le bon modèle, par la bonne porte","description":"Envoie les questions simples à un petit modèle, garde un plan de secours, et fais passer tous les appels par un seul endroit.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/routing-and-gateways/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 12</span> En production</summary><ol><li data-lesson="traces" ><a href="../../../fr/cours/traces/" >Voir ce que l'agent a fait</a></li><li data-lesson="cost" ><a href="../../../fr/cours/cost/" >Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" class="here"><a href="../../../fr/cours/routing-and-gateways/" aria-current="page">Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" ><a href="../../../fr/cours/agent-api/" >Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" ><a href="../../../fr/cours/incidents/" >Quand ça casse</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 13</span> En production</summary><ol><li data-lesson="traces" ><a href="../../../fr/cours/traces/" >Voir ce que l'agent a fait</a></li><li data-lesson="cost" ><a href="../../../fr/cours/cost/" >Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" class="here"><a href="../../../fr/cours/routing-and-gateways/" aria-current="page">Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" ><a href="../../../fr/cours/agent-api/" >Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" ><a href="../../../fr/cours/incidents/" >Quand ça casse</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 12</a>, leçon 4 sur 10 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 13</a>, leçon 4 sur 10 <span>5 min</span></p>
         <h1>Le bon modèle, par la bonne porte</h1>
         <p class="short">Envoie les questions simples à un petit modèle, garde un plan de secours, et fais passer tous les appels par un seul endroit.</p>
         <article class="prose">
@@ -87,6 +87,12 @@
 <ul><li><strong>LiteLLM</strong> : libre, à installer chez toi. Une bibliothèque Python ou un serveur.</li><li><strong>OpenRouter</strong> : un service en ligne, un compte pour des centaines de modèles. Très pratique pour comparer.</li><li>Les grands clouds et des entreprises comme Cloudflare ou Kong ont la leur.</li></ul>
 <aside class="note trap"><strong>Le piège</strong><p>Un modèle de secours n'est pas un jumeau. Un prompt réglé pour l'un peut rater avec l'autre, et le cache repart de zéro. Passe tes évaluations sur le secours <strong>avant</strong> d'en avoir besoin.</p></aside>
 <p>Et note bien : la passerelle voit tout passer, clés et données comprises. Choisis-la et protège-la comme une banque.</p>
+<h2>Régler l'aiguillage</h2>
+<p>Un aiguillage se trompe dans deux sens. Une question facile envoyée au gros modèle coûte quelques centimes. Une question <strong>difficile</strong> envoyée au petit donne une mauvaise réponse. Les deux erreurs n'ont pas le même prix : en cas de doute, monte.</p>
+<p>Pour le régler, prends 200 vraies demandes et passe-les <strong>toutes</strong> aux deux modèles. Tu sais alors lesquelles le petit réussit. Compare trois lignes : tout au petit, tout au gros, avec aiguillage. Si l'aiguillage n'est pas nettement mieux que l'une des deux, supprime-le : c'est une pièce de moins à entretenir.</p>
+<p>Autre méthode : la <strong>cascade</strong>. Le petit répond, un contrôle vérifie, et on ne monte que si ça échoue. Très bien quand le contrôle est sûr, comme un test ou un schéma.</p>
+<aside class="note try"><strong>À toi</strong><p>Le petit modèle réussit 80 % des demandes pour 1 centime. Le gros, 97 % pour 10 centimes. Combien coûte la cascade, avec un contrôle parfait ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Tout le monde paie 1 centime, et 20 % paient 10 de plus : 1 + 0,2 × 10 = <strong>3 centimes</strong> en moyenne, trois fois moins que le gros. La réussite approche celle du gros. Le prix caché : ces 20 % attendent deux réponses. Et un contrôle qui laisse passer la moitié des erreurs ferait tomber tout l'intérêt.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://docs.litellm.ai">LiteLLM</a>, <a href="https://openrouter.ai/docs">OpenRouter</a></li><li><a href="https://arxiv.org/abs/2305.05176">FrugalGPT</a> : l'article qui a lancé l'idée des cascades.</li></ul>
         </article>

@@ -51,6 +51,22 @@ Beaucoup de projets meurent entre la première case et la troisième, parce que 
 
 !job Le poste de **forward deployed engineer** est exactement ça : chez le client, du besoin flou jusqu'à la production. Si tu aimes autant écouter que coder, cherche ces annonces.
 
+## Le calcul honnête
+« L'agent fait gagner 10 minutes par demande, 2 000 demandes par mois, donc 333 heures. » Ce chiffre est presque toujours faux. Retire :
+
+- les demandes où il échoue, et le temps de **rattraper** ;
+- le temps de relecture ;
+- les demandes qui se réglaient déjà toutes seules ;
+- le coût des appels et de l'entretien.
+
+Avec 70 % de réussite, 2 minutes de relecture sur toutes, et 5 minutes pour rattraper un échec : 14 000 − 4 000 − 3 000 = 7 000 minutes, soit 117 heures. C'est trois fois moins, et c'est toujours très bien. Surtout, personne ne pourra démonter ton chiffre.
+
+Demande enfin ce que devient ce temps. S'il ne sert à rien de précis, le gain restera sur le papier.
+
+!try Dans cet exemple, qu'est-ce qui rapporte le plus : passer de 70 à 80 % de réussite, ou relire en 1 minute au lieu de 2 ?
+
+!answer 200 réussites de plus : 2 000 minutes gagnées, et 200 rattrapages évités, soit 1 000 de plus : **3 000**. La relecture plus rapide : 2 000 × 1 = **2 000**. La qualité gagne ici, mais améliorer l'écran de relecture prend peut-être deux jours, contre deux mois pour ces dix points. Compare toujours le gain à l'effort.
+
 @links
 - [Architecture decision records](https://adr.github.io/) : des modèles d'une page.
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) : commencer simple, et ajouter seulement ce qui se justifie.
@@ -110,6 +126,17 @@ Tu n'as pas besoin des six. Le 2 et le 4, bien finis, couvrent la plupart des en
 
 !trap Le projet trop gros. « Un assistant qui gère toute ma vie » ne sera jamais fini. « Un agent qui prépare ma liste de courses à partir du frigo » le sera dimanche.
 
+## Couper jusqu'à pouvoir finir
+Un projet meurt parce qu'il est trop gros. Décris-le en une phrase, puis coupe : **une** sorte d'utilisateur, **une** tâche, **une** source de données. Pas de comptes, pas de paiement, pas de belle page au début.
+
+La première semaine, vise un résultat laid, mais complet : une vraie entrée, une vraie sortie, dix cas mesurés. Tout le reste s'ajoute sur quelque chose qui marche déjà. Écris aussi une liste « pas maintenant ». Les bonnes idées y vont, au lieu d'entrer dans le projet.
+
+Le plus parlant pour un recruteur : l'histoire. « 58 % au départ. J'ai lu les échecs, la recherche ratait les tableaux. 81 % après. Voici ce qui échoue encore. »
+
+!try Coupe ce projet : « Un assistant qui gère toute la vie administrative d'une famille. »
+
+!answer « Il lit une photo de facture et dit quand la payer. » Une personne, une tâche, une source. Trente factures à toi, masquées, comme cas de test. Trois champs mesurés : montant, date, organisme. En deux semaines, tu as un outil qui te sert vraiment. Et « gérer toute la vie administrative » reste la dernière ligne du README, sous « la suite ».
+
 @links
 - [AI Engineering Hub](https://github.com/patchy631/ai-engineering-hub) : des dizaines d'exemples à lire pour trouver des idées.
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents)
@@ -168,6 +195,21 @@ Contribuer à un projet libre marche aussi très bien. Commence par corriger une
 
 !job Prépare trois histoires de deux minutes : un bug difficile, un choix que tu regrettes, une fois où les chiffres t'ont donné tort. Presque toutes les questions sur ton expérience se répondent avec l'une des trois.
 
+## La démo de trois minutes
+On te dira : « Montrez-moi. » Prépare toujours la même suite :
+
+1. **le problème**, en une phrase et une personne : « Nadia répond quarante fois à la même question » ;
+2. **un cas simple** qui marche, en vrai ;
+3. **un cas piégé** : l'agent refuse, ou demande ;
+4. **les chiffres**, et comment tu les as eus ;
+5. **ce qui échoue encore**, et ce que tu ferais ensuite.
+
+Les points 3 et 5 font la différence : presque personne ne les montre. Garde une vidéo de secours, car le réseau tombera en panne ce jour-là. Et entraîne-toi avec quelqu'un qui n'est pas du métier : là où il fronce les sourcils, simplifie.
+
+!try Réécris cette ligne de CV : « Développement d'un chatbot IA avec LangChain, RAG, Pinecone et Docker. »
+
+!answer « Assistant qui répond aux voyageurs d'un logement : 86 % de bonnes réponses sur 120 vraies questions, passage à une personne sinon. Recherche hybride, évaluations à chaque changement. » Ce que ça fait, un chiffre avec sa mesure, puis deux choix techniques. N'écris que des nombres que tu peux expliquer : c'est la première chose qu'on te demandera.
+
 @links
 - [Oh Shit, Git!?!](https://ohshitgit.com/fr) : pour réparer un dépôt sans pleurer.
 - [Retirer un secret de Git, doc GitHub](https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
@@ -224,6 +266,21 @@ La dernière est l'une des meilleures réponses qui existent.
 - **Tes projets** : on creusera jusqu'à ce que tu dises « je ne sais pas ». C'est normal, c'est le but.
 
 !job La page [Entretien](../entretien/) a des dizaines de questions avec ce qu'on attend, cinq cas de conception corrigés et des bugs à trouver. Réponds **à voix haute**, avant de lire. C'est désagréable, et c'est ce qui marche.
+
+## Un sujet, déroulé
+« Concevez un agent pour le support d'une boutique en ligne. » Une bonne réponse commence par des questions, avec une hypothèse pour chacune :
+
+- combien de demandes ? *disons 3 000 par jour* ;
+- lesquelles ? *la moitié : « où est mon colis ? »* ;
+- le pire ? *rembourser à tort, montrer la commande d'un autre*.
+
+Tu peux alors trancher. Suivi de colis : du code et un appel, pas d'agent. Retours et litiges : un agent avec quatre outils, l'identité prise dans la connexion, une limite de remboursement, une personne au-delà. Mesure : 100 vraies demandes, avec l'état final vérifié. Mise en ligne : d'abord des brouillons relus par l'équipe.
+
+Dis à voix haute ce que tu **ne** fais pas, et pourquoi. C'est ce qu'on retient.
+
+!try On te coupe : « Et si le modèle tombe en panne ? » Réponds en trente secondes.
+
+!answer « Le suivi de colis continue, il peut se passer du modèle. Pour le reste, on bascule vers un second fournisseur, testé sur les mêmes cas. S'il tombe aussi, la demande va dans la file de l'équipe, et le client reçoit un délai honnête. Un disjoncteur évite d'attendre à chaque fois. Et on répète cette panne une fois par trimestre, sinon on découvrira que le secours ne marche pas. »
 
 @links
 - [AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/), le livre de Chip Huyen : la meilleure vue d'ensemble pour préparer un entretien.
@@ -286,6 +343,21 @@ Et la meilleure de toutes : les traces de ton propre agent.
 Tu as lu le cours. C'est la moitié facile. Choisis **un** problème agaçant autour de toi, et mets une première version en ligne ce week-end. Elle sera bancale. Tu écriras dix cas de test, tu liras ses erreurs, tu la répareras. À la troisième réparation, tu fais ce métier.
 
 !nadia Merci de m'avoir accompagnée jusqu'ici. Mon studio tourne, les casseroles sont à leur place, et je dors la nuit. À ton tour de construire quelque chose. Et si ce cours t'a aidé, une étoile sur GitHub aide les autres à le trouver.
+
+## Lire un article de recherche en vingt minutes
+Pas de la première à la dernière ligne :
+
+1. **résumé et conclusion** : qu'affirment-ils ?
+2. **figures et tableaux** : de combien, et par rapport à quoi ?
+3. **la méthode, en diagonale** : pourrais-je l'expliquer avec un dessin ?
+4. **les limites** : souvent la partie la plus honnête ;
+5. **le code** : existe-t-il ? quelqu'un d'autre a-t-il retrouvé le résultat ?
+
+Puis écris trois lignes : l'idée, la preuve, « est-ce que ça change quelque chose pour moi ? ». La plupart du temps, la réponse est non, et c'est très bien. Tu auras passé vingt minutes, et pas une semaine.
+
+!try Un article annonce « 30 % d'erreurs en moins » avec une nouvelle méthode de mémoire. Quelles questions avant de l'essayer ?
+
+!answer 30 % de quoi : de 40 à 28 erreurs sur 100, ou de 10 à 7 ? Comparé à quoi : une vraie solution actuelle, ou une version volontairement faible ? Sur combien de cas, avec combien d'essais ? À quel coût, en tokens et en secondes ? Et ton agent a-t-il seulement un problème de mémoire ? Si tes traces n'en montrent pas, range l'article et passe à la suite.
 
 @links
 - [Le code de ce cours](https://github.com/kalmossa/you-are-the-agent) : une erreur, une idée ? Ouvre une *issue*.

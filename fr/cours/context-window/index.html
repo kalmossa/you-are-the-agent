@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>La fenêtre de contexte | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Tout ce que le modèle peut lire et écrire en une fois tient dans un espace limité. Ce qui n'y est pas n'existe pas." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/context-window/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/context-window/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/context-window/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/context-window/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/context-window/","@type":"LearningResource","name":"La fenêtre de contexte","description":"Tout ce que le modèle peut lire et écrire en une fois tient dans un espace limité. Ce qui n'y est pas n'existe pas.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/context-window/","@type":"LearningResource","name":"La fenêtre de contexte","description":"Tout ce que le modèle peut lire et écrire en une fois tient dans un espace limité. Ce qui n'y est pas n'existe pas.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/context-window/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 2</span> Comment marche un modèle</summary><ol><li data-lesson="tokens" ><a href="../../../fr/cours/tokens/" >Les tokens : ce que le modèle lit vraiment</a></li><li data-lesson="next-token" ><a href="../../../fr/cours/next-token/" >Il devine la suite, un morceau à la fois</a></li><li data-lesson="context-window" class="here"><a href="../../../fr/cours/context-window/" aria-current="page">La fenêtre de contexte</a></li><li data-lesson="reasoning-models" ><a href="../../../fr/cours/reasoning-models/" >Les modèles qui réfléchissent</a></li><li data-lesson="choose-a-model" ><a href="../../../fr/cours/choose-a-model/" >Choisir un modèle</a></li><li data-lesson="run-an-open-model" ><a href="../../../fr/cours/run-an-open-model/" >Faire tourner un modèle ouvert</a></li><li data-lesson="prompt-or-train" ><a href="../../../fr/cours/prompt-or-train/" >Prompt, documents ou entraînement ?</a></li><li data-lesson="fine-tuning" ><a href="../../../fr/cours/fine-tuning/" >Entraîner un peu : LoRA, DPO, distillation</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 3</span> Comment marche un modèle</summary><ol><li data-lesson="tokens" ><a href="../../../fr/cours/tokens/" >Les tokens : ce que le modèle lit vraiment</a></li><li data-lesson="next-token" ><a href="../../../fr/cours/next-token/" >Il devine la suite, un morceau à la fois</a></li><li data-lesson="context-window" class="here"><a href="../../../fr/cours/context-window/" aria-current="page">La fenêtre de contexte</a></li><li data-lesson="reasoning-models" ><a href="../../../fr/cours/reasoning-models/" >Les modèles qui réfléchissent</a></li><li data-lesson="choose-a-model" ><a href="../../../fr/cours/choose-a-model/" >Choisir un modèle</a></li><li data-lesson="run-an-open-model" ><a href="../../../fr/cours/run-an-open-model/" >Faire tourner un modèle ouvert</a></li><li data-lesson="prompt-or-train" ><a href="../../../fr/cours/prompt-or-train/" >Prompt, documents ou entraînement ?</a></li><li data-lesson="fine-tuning" ><a href="../../../fr/cours/fine-tuning/" >Entraîner un peu : LoRA, DPO, distillation</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#model">Chapitre 2</a>, leçon 3 sur 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#model">Chapitre 3</a>, leçon 3 sur 8 <span>5 min</span></p>
         <h1>La fenêtre de contexte</h1>
         <p class="short">Tout ce que le modèle peut lire et écrire en une fois tient dans un espace limité. Ce qui n'y est pas n'existe pas.</p>
         <article class="prose">
@@ -67,6 +67,13 @@
 <p>Lis toujours cette raison d'arrêt avant d'utiliser la réponse. C'est une ligne, et elle t'évite des bugs incompréhensibles.</p>
 <h2>Plus grand n'est pas gratuit</h2>
 <p>Une fenêtre d'un million de tokens ne veut pas dire qu'il faut la remplir. Plus tu mets de texte, plus c'est cher, plus c'est lent, et plus le modèle risque de passer à côté de l'essentiel. Le bon réflexe : mettre <strong>ce qu'il faut pour l'étape en cours</strong>, et rien d'autre. Tout le <a href="../../../fr/cours/context-engineering/">chapitre 5</a> est là-dessus.</p>
+<h2>Faire son budget</h2>
+<p>Traite la fenêtre comme une valise. Avant de coder, écris ce que tu y mets :</p>
+<div class="table"><table><thead><tr><th scope="col">Morceau</th><th scope="col">Tokens</th></tr></thead><tbody><tr><th scope="row">Règles</th><td>1 500</td></tr><tr><th scope="row">Descriptions d'outils</th><td>4 000</td></tr><tr><th scope="row">Documents trouvés</th><td>6 000</td></tr><tr><th scope="row">Historique</th><td>10 000</td></tr><tr><th scope="row">Réserve pour la réponse</th><td>4 000</td></tr></tbody></table></div>
+<p>Deux choses sautent aux yeux. Les outils pèsent souvent plus que les règles. Et il faut garder une <strong>réserve</strong> : si la fenêtre est pleine au moment d'écrire, la réponse est coupée.</p>
+<p>Fixe un plafond à chaque ligne, et mesure-le dans le code. Un débordement se voit alors tout de suite, au lieu d'arriver au quarantième échange d'un client.</p>
+<aside class="note try"><strong>À toi</strong><p>Ton agent fait 30 étapes, et chaque résultat d'outil ajoute 2 000 tokens. Il part de 5 000. Combien lit-il en tout, sans cache ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>À l'étape n, il relit 5 000 + 2 000 × (n − 1). En additionnant les 30 étapes : 150 000 + 2 000 × 435 = 1 020 000 tokens. Un million, pour une conversation qui n'en contient « que » 63 000 à la fin. Le coût grandit avec le <strong>carré</strong> du nombre d'étapes. Voilà pourquoi raccourcir les résultats rapporte autant.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Fenêtres de contexte, doc Claude</a></li><li><a href="https://developers.openai.com/api/docs/guides/conversation-state">L'état d'une conversation, doc OpenAI</a> : la même idée chez un autre fournisseur.</li><li><a href="https://aistudio.google.com/docs/long-context">Long context, doc Gemini</a> : ce que change une très grande fenêtre, et ses limites.</li></ul>
         </article>

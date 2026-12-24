@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Feeding the search, and keeping it up to date | Become an AI agent engineer</title>
     <meta name="description" content="Read, clean, cut, store, then do it again every night. An assistant that quotes last year's price has a plumbing problem, not a model problem." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/data-pipeline/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/data-pipeline/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/data-pipeline/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/data-pipeline/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/data-pipeline/","@type":"LearningResource","name":"Feeding the search, and keeping it up to date","description":"Read, clean, cut, store, then do it again every night. An assistant that quotes last year's price has a plumbing problem, not a model problem.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/data-pipeline/","@type":"LearningResource","name":"Feeding the search, and keeping it up to date","description":"Read, clean, cut, store, then do it again every night. An assistant that quotes last year's price has a plumbing problem, not a model problem.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/data-pipeline/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 6</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" class="here"><a href="../../learn/data-pipeline/" aria-current="page">Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 7</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" class="here"><a href="../../learn/data-pipeline/" aria-current="page">Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#knowledge">Chapter 6</a>, lesson 4 of 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../learn/#knowledge">Chapter 7</a>, lesson 4 of 10 <span>6 min</span></p>
         <h1>Feeding the search, and keeping it up to date</h1>
         <p class="short">Read, clean, cut, store, then do it again every night. An assistant that quotes last year's price has a plumbing problem, not a model problem.</p>
         <article class="prose">
@@ -96,6 +96,12 @@ a guest reads ['A late check-out costs 20 euros.']</code></pre></figure>
 <h2>Watching it like a product</h2>
 <p>Four figures: how many documents, the age of the oldest, how many failed last night, how many empty pieces. An unreadable file goes into a &quot;look at this&quot; folder, it doesn't block the others. And if 40% of the documents disappear at once, stop and ask: the source is probably down.</p>
 <aside class="note trap"><strong>The trap</strong><p>Changing the vector model means computing <strong>everything</strong> again: old and new vectors can't be compared. Prepare the new index next to the old one, test it, then switch.</p></aside>
+<h2>Keeping the path of each sentence</h2>
+<p>A customer disputes an answer. You have to be able to go back up: this sentence comes from this piece, from this page, from this <strong>version</strong> of the file, read on this day. Without that thread, each complaint becomes an investigation.</p>
+<p>So store with each piece: the address of the source, its version, the date it was read, the version of your cutting program, and <strong>who is allowed to read it</strong>. That last point is often forgotten: a confidential document, once cut up, ends up in everyone's answers.</p>
+<p>And when you improve your cutting, build the new index <strong>next to</strong> the old one. Compare them on your questions, switch, keep the old one for a week.</p>
+<aside class="note try"><strong>Your turn</strong><p>Last night, the import read 0 documents, with no error. This morning, the program concluded that all of them had been deleted, and emptied the index. How do you avoid it?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>A rule of plain sense before any deletion: if more than 10% of the documents disappear at once, you erase nothing and warn someone. An empty folder is far more often a broken connection than a real clean-up. And mark as deleted instead of deleting: going back then takes a minute.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://docling-project.github.io/docling/">Docling</a>: turns PDFs, Word files and pictures into tidy text. Free software.</li><li><a href="https://docs.unstructured.io">Unstructured</a>: the same idea, with many connectors.</li><li><a href="https://docs.dagster.io">Dagster</a> and <a href="https://airflow.apache.org/docs/">Airflow</a>: chaining, running again, watching.</li></ul>
         </article>

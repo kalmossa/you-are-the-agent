@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Résumer sans perdre l'essentiel | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Quand la fenêtre se remplit, vide d'abord les gros résultats, puis résume le reste. Le risque : perdre le détail qui comptait." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/compaction/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/compaction/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/compaction/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/compaction/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/compaction/","@type":"LearningResource","name":"Résumer sans perdre l'essentiel","description":"Quand la fenêtre se remplit, vide d'abord les gros résultats, puis résume le reste. Le risque : perdre le détail qui comptait.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/compaction/","@type":"LearningResource","name":"Résumer sans perdre l'essentiel","description":"Quand la fenêtre se remplit, vide d'abord les gros résultats, puis résume le reste. Le risque : perdre le détail qui comptait.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/compaction/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 5</span> Contexte et mémoire</summary><ol><li data-lesson="context-engineering" ><a href="../../../fr/cours/context-engineering/" >Choisir ce que le modèle voit</a></li><li data-lesson="context-rot" ><a href="../../../fr/cours/context-rot/" >Pourquoi un long contexte abîme les réponses</a></li><li data-lesson="compaction" class="here"><a href="../../../fr/cours/compaction/" aria-current="page">Résumer sans perdre l'essentiel</a></li><li data-lesson="prompt-caching" ><a href="../../../fr/cours/prompt-caching/" >Le cache de prompt</a></li><li data-lesson="kinds-of-memory" ><a href="../../../fr/cours/kinds-of-memory/" >De quoi se souvient un agent ?</a></li><li data-lesson="keeping-memory" ><a href="../../../fr/cours/keeping-memory/" >Tenir une mémoire propre</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Contexte et mémoire</summary><ol><li data-lesson="context-engineering" ><a href="../../../fr/cours/context-engineering/" >Choisir ce que le modèle voit</a></li><li data-lesson="context-rot" ><a href="../../../fr/cours/context-rot/" >Pourquoi un long contexte abîme les réponses</a></li><li data-lesson="compaction" class="here"><a href="../../../fr/cours/compaction/" aria-current="page">Résumer sans perdre l'essentiel</a></li><li data-lesson="prompt-caching" ><a href="../../../fr/cours/prompt-caching/" >Le cache de prompt</a></li><li data-lesson="kinds-of-memory" ><a href="../../../fr/cours/kinds-of-memory/" >De quoi se souvient un agent ?</a></li><li data-lesson="keeping-memory" ><a href="../../../fr/cours/keeping-memory/" >Tenir une mémoire propre</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#context">Chapitre 5</a>, leçon 3 sur 6 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#context">Chapitre 6</a>, leçon 3 sur 6 <span>5 min</span></p>
         <h1>Résumer sans perdre l'essentiel</h1>
         <p class="short">Quand la fenêtre se remplit, vide d'abord les gros résultats, puis résume le reste. Le risque : perdre le détail qui comptait.</p>
         <article class="prose">
@@ -104,6 +104,12 @@ Keep word for word: the request, names, numbers, dates, addresses, decisions and
 <p><strong>Couper au mauvais endroit.</strong> Une demande d'outil et son résultat vont ensemble. Sépare-les, et l'API refuse la liste. C'est le rôle de la boucle <code>while</code> dans le code.</p>
 <p><strong>Résumer un résumé de résumé.</strong> À chaque passage, des détails disparaissent. Pour un long travail, garde aussi des notes dans un fichier : lui ne s'use pas.</p>
 <aside class="note job"><strong>Au travail</strong><p>Certaines API savent faire la compaction toutes seules, ou effacer les vieux résultats. C'est pratique. Mais teste ce qui survit : pose une question sur un détail du début, juste après le résumé.</p></aside>
+<h2>Vérifier un résumé</h2>
+<p>Un résumé raté ne fait pas de bruit. L'agent continue, sûr de lui, avec une information en moins. Il faut donc le tester comme le reste.</p>
+<p>Avant de résumer, prépare cinq à dix questions dont la réponse est dans la conversation : le budget, l'allergie, la décision prise, l'essai qui a raté. Après le résumé, pose-les en ne donnant <strong>que</strong> le résumé. Chaque mauvaise réponse montre ce que ta consigne de résumé oublie.</p>
+<p>Un détail se perd presque toujours : ce qui n'a <strong>pas</strong> marché. L'agent refait alors la même erreur une heure plus tard. Donne à cette liste une place à elle : « Déjà essayé, sans succès ».</p>
+<aside class="note try"><strong>À toi</strong><p>Pourquoi garder la demande d'origine mot pour mot, plutôt que de la résumer aussi ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Parce que chaque reformulation la déforme un peu. « Un dîner pour huit, simple, plutôt froid » devient « un dîner pour huit », puis « un repas ». Au quatrième résumé, l'agent sert une raclette. La demande est courte et c'est le but de tout le travail : elle mérite ses cinquante tokens, intacts, jusqu'à la fin.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/compaction">Compaction, doc Claude</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Modifier le contexte, doc Claude</a></li><li><a href="https://openai.github.io/openai-agents-python/sessions/">Sessions, OpenAI Agents SDK</a> : comment un framework garde et raccourcit l'historique.</li></ul>
         </article>

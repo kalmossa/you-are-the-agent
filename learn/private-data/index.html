@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Private data | Become an AI agent engineer</title>
     <meta name="description" content="Everything the agent reads goes somewhere: to the provider, into the traces, into the memory. Send as little as possible, and know where it goes." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/private-data/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/private-data/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/private-data/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/private-data/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/private-data/","@type":"LearningResource","name":"Private data","description":"Everything the agent reads goes somewhere: to the provider, into the traces, into the memory. Send as little as possible, and know where it goes.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/private-data/","@type":"LearningResource","name":"Private data","description":"Everything the agent reads goes somewhere: to the provider, into the traces, into the memory. Send as little as possible, and know where it goes.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/private-data/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 11</span> Security</summary><ol><li data-lesson="prompt-injection" ><a href="../../learn/prompt-injection/" >Prompt injection</a></li><li data-lesson="lethal-trifecta" ><a href="../../learn/lethal-trifecta/" >The lethal trifecta</a></li><li data-lesson="guardrails" ><a href="../../learn/guardrails/" >Guardrails</a></li><li data-lesson="private-data" class="here"><a href="../../learn/private-data/" aria-current="page">Private data</a></li><li data-lesson="law-and-ethics" ><a href="../../learn/law-and-ethics/" >The law, bias, and what we owe people</a></li><li data-lesson="agent-identity" ><a href="../../learn/agent-identity/" >On whose behalf does it act?</a></li><li data-lesson="agents-that-pay" ><a href="../../learn/agents-that-pay/" >When an agent pays</a></li><li data-lesson="red-team" ><a href="../../learn/red-team/" >Attacking your own agent</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 12</span> Security</summary><ol><li data-lesson="prompt-injection" ><a href="../../learn/prompt-injection/" >Prompt injection</a></li><li data-lesson="lethal-trifecta" ><a href="../../learn/lethal-trifecta/" >The lethal trifecta</a></li><li data-lesson="guardrails" ><a href="../../learn/guardrails/" >Guardrails</a></li><li data-lesson="private-data" class="here"><a href="../../learn/private-data/" aria-current="page">Private data</a></li><li data-lesson="law-and-ethics" ><a href="../../learn/law-and-ethics/" >The law, bias, and what we owe people</a></li><li data-lesson="agent-identity" ><a href="../../learn/agent-identity/" >On whose behalf does it act?</a></li><li data-lesson="agents-that-pay" ><a href="../../learn/agents-that-pay/" >When an agent pays</a></li><li data-lesson="red-team" ><a href="../../learn/red-team/" >Attacking your own agent</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#security">Chapter 11</a>, lesson 4 of 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#security">Chapter 12</a>, lesson 4 of 8 <span>5 min</span></p>
         <h1>Private data</h1>
         <p class="short">Everything the agent reads goes somewhere: to the provider, into the traces, into the memory. Send as little as possible, and know where it goes.</p>
         <article class="prose">
@@ -98,6 +98,12 @@ patterns = {
 <p>In Europe, the <strong>GDPR</strong> applies as soon as data concerns a person: a clear reason, only what's strictly needed, a limited time, and the right to have it all erased. In practice: a contract with your provider, the place where it handles the data, and a delete button that <em>also</em> reaches memories and vectors.</p>
 <p>The European <strong>AI Act</strong> adds rules depending on the risk. Since 2 August 2026, a person must know that they're talking to an AI. &quot;High-risk&quot; uses, such as sorting job applicants or granting a loan, have heavy obligations that arrive in December 2027. This isn't legal advice: for a real product, ask someone whose job it is. <a href="../../learn/law-and-ethics/">The next lesson</a> goes further.</p>
 <aside class="note trap"><strong>The trap</strong><p>A developer copies a hundred real conversations into a test file, and the file goes to GitHub. Mask the data <strong>before</strong> it enters your tests, not after.</p></aside>
+<h2>Masking without making the agent stupid</h2>
+<p>Replacing every name with <code>[NAME]</code> protects, but the model can no longer tell anyone apart: &quot;[NAME] lent their key to [NAME]&quot;. Use <strong>stable</strong> labels: <code>PERSON_1</code>, <code>PERSON_2</code>, <code>MAIL_1</code>. Your code keeps the list on your side, and puts the real names back in the answer.</p>
+<p>Beware of what remains. &quot;The only pharmacist in Cassel, born in 1961&quot; contains no name, and points to a single person. That's the difference between <strong>pseudonymous</strong> and <strong>anonymous</strong>, and the law makes it too: pseudonymous data is still personal data.</p>
+<p>Finally, test the detection on your own texts: rare names, numbers with spaces, spelling mistakes.</p>
+<aside class="note try"><strong>Your turn</strong><p>The agent has to write &quot;Hello Nora&quot; without the provider seeing the first name. How?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>The model receives &quot;PERSON_1 asks for the arrival time&quot; and writes &quot;Hello PERSON_1, you can arrive from 3 pm&quot;. Your code replaces it at the end. Check that the label comes back intact, because the model can damage it. And think of pronouns: when in doubt, ask for sentences that don't depend on them.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://microsoft.github.io/presidio/">Presidio</a>: an open source detector of personal data.</li><li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/">Guidance on AI and data protection, by the ICO</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">The AI Act, on the Commission's site</a></li></ul>
         </article>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>When to ask a person | Become an AI agent engineer</title>
     <meta name="description" content="Approving everything makes the agent useless. Approving nothing makes it dangerous. The right line depends on what can be undone." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/human-in-the-loop/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/human-in-the-loop/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/human-in-the-loop/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/human-in-the-loop/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/human-in-the-loop/","@type":"LearningResource","name":"When to ask a person","description":"Approving everything makes the agent useless. Approving nothing makes it dangerous. The right line depends on what can be undone.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/human-in-the-loop/","@type":"LearningResource","name":"When to ask a person","description":"Approving everything makes the agent useless. Approving nothing makes it dangerous. The right line depends on what can be undone.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/human-in-the-loop/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 8</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" ><a href="../../learn/sandbox/" >The sandbox</a></li><li data-lesson="hooks-and-checks" ><a href="../../learn/hooks-and-checks/" >Check, don't believe</a></li><li data-lesson="human-in-the-loop" class="here"><a href="../../learn/human-in-the-loop/" aria-current="page">When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li><li data-lesson="coding-agents" ><a href="../../learn/coding-agents/" >Coding with an agent every day</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 9</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" ><a href="../../learn/sandbox/" >The sandbox</a></li><li data-lesson="hooks-and-checks" ><a href="../../learn/hooks-and-checks/" >Check, don't believe</a></li><li data-lesson="human-in-the-loop" class="here"><a href="../../learn/human-in-the-loop/" aria-current="page">When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li><li data-lesson="coding-agents" ><a href="../../learn/coding-agents/" >Coding with an agent every day</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#harness">Chapter 8</a>, lesson 4 of 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#harness">Chapter 9</a>, lesson 4 of 7 <span>5 min</span></p>
         <h1>When to ask a person</h1>
         <p class="short">Approving everything makes the agent useless. Approving nothing makes it dangerous. The right line depends on what can be undone.</p>
         <article class="prose">
@@ -110,6 +110,12 @@ rules = {
 <h2>Taking back control</h2>
 <p>The opposite matters too: the person must be able to <strong>interrupt</strong> the agent, correct it (&quot;no, the other folder&quot;) and let it go on, without losing the work already done. This is called <em>steering</em>. Think of the stop button as well, the one that stops <em>everything</em>, at once.</p>
 <aside class="note trap"><strong>The trap</strong><p>Yes-fatigue. After fifty pointless requests, people accept the fifty-first without reading. Fewer requests, better written, protect more than many requests.</p></aside>
+<h2>Watching the approvals themselves</h2>
+<p>An approval is only useful if someone reads it. So measure three things: the share of requests accepted, the time spent on each, and what was corrected.</p>
+<p>If 99% are accepted in two seconds, nobody is looking any more. Either the action has no risk and you can stop asking, or it's risky and the screen has to change: fewer requests, better grouped, with anything unusual made obvious.</p>
+<p>From time to time, slip in a request that is <strong>wrong</strong> on purpose, after telling the team that it will happen. If it goes through, you know it before a real incident.</p>
+<aside class="note try"><strong>Your turn</strong><p>Write the approval request for a refund of €180, when the average is €40.</p></aside>
+<details class="solution"><summary>See an answer</summary><p>&quot;Refund <strong>€180</strong> to Nora Martin, booking B-204. Reason: no heating two nights out of three. Paid: €270. <strong>Unusual: 4 times the average refund.</strong> Proof: photo from 12 March, message at 9:40 pm. [Refund €180] [Change the amount] [Refuse]&quot;. The button repeats the action and the amount: nobody clicks &quot;OK&quot; without knowing on what.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">Interrupts, LangGraph docs</a></li><li><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">Human in the loop, OpenAI Agents SDK</a></li><li><a href="https://code.claude.com/docs/en/permissions">Permissions, Claude Code</a>: a real example of &quot;allow, ask, deny&quot; rules.</li></ul>
         </article>

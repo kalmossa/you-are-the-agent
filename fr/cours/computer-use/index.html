@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Utiliser un écran comme une personne | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Quand un logiciel n'a pas d'API, l'agent peut regarder l'écran, cliquer et taper. C'est puissant, lent, et ça se surveille de près." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/computer-use/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/computer-use/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/computer-use/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/computer-use/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/computer-use/","@type":"LearningResource","name":"Utiliser un écran comme une personne","description":"Quand un logiciel n'a pas d'API, l'agent peut regarder l'écran, cliquer et taper. C'est puissant, lent, et ça se surveille de près.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/computer-use/","@type":"LearningResource","name":"Utiliser un écran comme une personne","description":"Quand un logiciel n'a pas d'API, l'agent peut regarder l'écran, cliquer et taper. C'est puissant, lent, et ça se surveille de près.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/computer-use/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" class="here"><a href="../../../fr/cours/computer-use/" aria-current="page">Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 5</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" class="here"><a href="../../../fr/cours/computer-use/" aria-current="page">Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 7 sur 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 5</a>, leçon 7 sur 8 <span>5 min</span></p>
         <h1>Utiliser un écran comme une personne</h1>
         <p class="short">Quand un logiciel n'a pas d'API, l'agent peut regarder l'écran, cliquer et taper. C'est puissant, lent, et ça se surveille de près.</p>
         <article class="prose">
@@ -68,6 +68,12 @@
 <ol><li>Une machine à part, un profil vide, jamais ton navigateur.</li><li>Une liste de sites autorisés.</li><li>Un compte créé pour lui, avec peu de droits.</li><li>Une personne pour les achats, les envois et les suppressions.</li><li>Les mots de passe tapés par ton programme, pas donnés au modèle.</li></ol>
 <p>Et respecte les sites : lis leurs conditions, n'essaie pas de contourner un CAPTCHA, ne va pas plus vite qu'une personne. S'ils proposent une API, c'est elle qu'il faut prendre.</p>
 <aside class="note trap"><strong>Le piège</strong><p>La démo réussit neuf fois sur dix, et tout le monde applaudit. Sur quarante demandes par semaine, ça fait quatre salles mal réservées. Demande-toi qui les verra, et comment.</p></aside>
+<h2>Prouver que le clic a marché</h2>
+<p>Une API te répond « fait ». Un écran, non. L'agent clique, et suppose. C'est là que naissent les pires erreurs : le formulaire rempli mais jamais envoyé, l'achat fait deux fois.</p>
+<p>Pour chaque étape, écris donc <strong>ce qu'on doit voir après</strong> : « l'adresse contient <code>/confirmation</code> », « le numéro de commande est affiché ». Si ce n'est pas là, l'étape a échoué, même sans message d'erreur. Et avant de recommencer une action qui compte, l'agent va d'abord vérifier si elle n'a pas déjà eu lieu, dans la liste des commandes par exemple.</p>
+<p>Garde les captures d'écran de chaque étape. Quand un site change son bouton de place, ce sont elles qui te le diront.</p>
+<aside class="note try"><strong>À toi</strong><p>L'agent doit télécharger 12 factures sur un site, une par mois. À la sixième, le site le déconnecte. Que doit-il se passer ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Il reconnaît la page de connexion, qui n'est pas ce qu'il attendait, et s'arrête : ce n'est pas à lui de taper un mot de passe. Il demande à une personne de se reconnecter. À la reprise, il regarde ce qui est déjà dans le dossier, avec un nom clair comme <code>2026-06.pdf</code>, et repart à la sixième. Pas de liste en mémoire : le dossier <strong>est</strong> la mémoire.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a> : un navigateur pour ton agent, par la structure de la page.</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use, doc Claude</a> : l'écran entier, et les précautions.</li><li><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">Computer use, doc OpenAI</a></li><li><a href="https://docs.browser-use.com">Browser Use</a> : une bibliothèque Python en open source.</li></ul>
         </article>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How a model calls a tool | Become an AI agent engineer</title>
     <meta name="description" content="It doesn't. It writes a request in JSON, and your code decides what to do with it." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/tool-calling/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/tool-calling/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/tool-calling/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/tool-calling/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/tool-calling/","@type":"LearningResource","name":"How a model calls a tool","description":"It doesn't. It writes a request in JSON, and your code decides what to do with it.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/tool-calling/","@type":"LearningResource","name":"How a model calls a tool","description":"It doesn't. It writes a request in JSON, and your code decides what to do with it.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/tool-calling/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 4</span> The loop and the tools</summary><ol><li data-lesson="agent-loop" ><a href="../../learn/agent-loop/" >Build the loop yourself</a></li><li data-lesson="tool-calling" class="here"><a href="../../learn/tool-calling/" aria-current="page">How a model calls a tool</a></li><li data-lesson="tool-design" ><a href="../../learn/tool-design/" >Designing good tools</a></li><li data-lesson="tool-results" ><a href="../../learn/tool-results/" >Results and errors: what the tool answers</a></li><li data-lesson="parallel-calls" ><a href="../../learn/parallel-calls/" >Several tools at once</a></li><li data-lesson="kinds-of-tools" ><a href="../../learn/kinds-of-tools/" >The toolbox of an agent</a></li><li data-lesson="computer-use" ><a href="../../learn/computer-use/" >Using a screen like a person</a></li><li data-lesson="loop-limits" ><a href="../../learn/loop-limits/" >Knowing when to stop</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 5</span> The loop and the tools</summary><ol><li data-lesson="agent-loop" ><a href="../../learn/agent-loop/" >Build the loop yourself</a></li><li data-lesson="tool-calling" class="here"><a href="../../learn/tool-calling/" aria-current="page">How a model calls a tool</a></li><li data-lesson="tool-design" ><a href="../../learn/tool-design/" >Designing good tools</a></li><li data-lesson="tool-results" ><a href="../../learn/tool-results/" >Results and errors: what the tool answers</a></li><li data-lesson="parallel-calls" ><a href="../../learn/parallel-calls/" >Several tools at once</a></li><li data-lesson="kinds-of-tools" ><a href="../../learn/kinds-of-tools/" >The toolbox of an agent</a></li><li data-lesson="computer-use" ><a href="../../learn/computer-use/" >Using a screen like a person</a></li><li data-lesson="loop-limits" ><a href="../../learn/loop-limits/" >Knowing when to stop</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#tools">Chapter 4</a>, lesson 2 of 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#tools">Chapter 5</a>, lesson 2 of 8 <span>5 min</span></p>
         <h1>How a model calls a tool</h1>
         <p class="short">It doesn't. It writes a request in JSON, and your code decides what to do with it.</p>
         <article class="prose">
@@ -76,6 +76,12 @@
 <p>A setting, often called <code>tool_choice</code>, tells the model what it may do:</p>
 <ul><li><strong>auto</strong>: it decides. That's the normal case.</li><li><strong>none</strong>: no tool this time. Useful to force a conclusion.</li><li><strong>required</strong> or <strong>any</strong>: it must call one, whichever it likes.</li><li><strong>a given tool</strong>: it must call that one. It's another way to get a structured output.</li></ul>
 <aside class="note trap"><strong>The trap</strong><p>The arguments come from a model, so treat them like a form filled in by a stranger. Is the amount positive? Is this file really in the allowed folder? Does this booking belong to the person who is talking? The answer to the last question must <strong>never</strong> come from the model: take the identity from the session, not from the arguments.</p></aside>
+<h2>Reading a tool call with suspicion</h2>
+<p>A tool call is a <strong>proposal</strong>, written by a model that may have read a trapped text. Between the proposal and the action, your code goes through four gates, always the same:</p>
+<ol><li>the tool exists, and this agent is allowed to use it;</li><li>the arguments have the right shape;</li><li>the <strong>person</strong> has the right to do this, on this very object;</li><li>the action is reasonable: amount, frequency, time of day.</li></ol>
+<p>Put these gates in <strong>one</strong> function, which every tool goes through. If each tool does them in its own way, one of them will forget a gate. And what comes from the sign-in, such as the identity of the customer, is never an argument of the tool.</p>
+<aside class="note try"><strong>Your turn</strong><p>The model calls <code>cancel_booking(number=&quot;B-204&quot;)</code>. The booking exists. What else has to be checked?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>That it belongs to the person signed in; that it isn't already cancelled or under way; that the deadline to cancel hasn't passed; that the person really <strong>asked</strong> to cancel, and not only for the price of it. The last point is settled by a clear confirmation in the conversation, saved with the action.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Using tools, Claude docs</a></li><li><a href="https://developers.openai.com/api/docs/guides/function-calling">Function calling, OpenAI docs</a></li><li><a href="https://json-schema.org/understanding-json-schema">Understanding JSON Schema</a></li></ul>
         </article>

@@ -36,6 +36,20 @@ Avec une réponse en streaming, trois choses à prévoir :
 - **La connexion peut couper au milieu.** Garde ce qui est arrivé, et n'enregistre pas un bout de phrase comme si c'était la réponse.
 - **Tu ne peux plus vérifier avant d'afficher.** Si une réponse doit passer un contrôle, montre plutôt l'avancement (« je cherche ta réservation… ») et affiche le texte une fois validé.
 
+## Garder la conversation chez toi
+En base, une conversation tient dans deux tables : `conversations` (à qui, quand, quel modèle) et `messages` (l'ordre, le rôle, le contenu en JSON, les tokens). Quelques choix t'éviteront des ennuis :
+
+- **n'efface pas** un message corrigé, ajoute la nouvelle version : tu voudras comprendre ce qui s'est passé ;
+- garde le contenu **complet**, appels d'outils compris, sinon tu ne pourras pas reprendre ;
+- note la version du prompt avec chaque réponse ;
+- décide tout de suite d'une durée de conservation.
+
+Deux onglets ouverts sur la même conversation peuvent écrire en même temps. Un numéro d'ordre unique par conversation force le second à attendre ou à recharger.
+
+!try Un client modifie son troisième message, alors que la conversation en a dix. Que deviennent les sept suivants ?
+
+!answer Ils répondaient à une phrase qui n'existe plus. On crée une **branche** : les deux premiers messages sont partagés, le nouveau troisième ouvre un autre chemin, l'ancien reste consultable. En base, il suffit que chaque message connaisse son **parent**. L'historique envoyé au modèle, c'est la remontée de parent en parent.
+
 @links
 - [Streaming, doc Claude](https://platform.claude.com/docs/en/build-with-claude/streaming)
 - [Streaming, doc Ollama](https://docs.ollama.com/capabilities/streaming)
@@ -98,6 +112,21 @@ Mets ce qui ne change jamais en premier, et ce qui change à la fin : la date, l
 !trap Écrire « IMPORTANT » et « JAMAIS » partout ne renforce rien. Quand tout est en majuscules, plus rien ne l'est. Garde le ton fort pour une seule règle, celle qui compte vraiment. Et ce qui ne doit **vraiment** jamais arriver ne se règle pas dans un prompt : ça se bloque dans le code.
 
 !job Traite ton prompt comme du code : dans Git, relu par quelqu'un, avec des tests. Chaque règle devrait correspondre à un échec réel. Si tu ne sais plus pourquoi une ligne est là, retire-la et relance les tests.
+
+## Un exemple, avant et après
+Avant :
+
+> Tu es un assistant utile et professionnel. Sois précis. Ne fais pas d'erreurs. Réponds toujours poliment.
+
+Tout est vrai, rien n'est utile : le modèle aurait fait pareil sans. Après :
+
+> Tu réponds aux clients du studio de Nadia, par message. Ils sont souvent en route, sur leur téléphone : trois phrases au plus. Tes seules sources sont le guide et la réservation. Si la réponse n'y est pas, dis-le et propose de demander à Nadia. Ne promets jamais un remboursement : seule Nadia décide.
+
+La seconde version dit **qui lit, dans quelle situation, avec quelles sources, et quoi faire quand ça coince**. Et elle donne les raisons. Un modèle qui sait pourquoi il faut être court gère mieux les cas que tu n'as pas prévus.
+
+!try Prends chaque phrase de ton prompt et demande : « si je l'enlève, qu'est-ce qui change ? » Teste vraiment, sur dix cas.
+
+!answer Tu en supprimeras sans doute un tiers. Certaines ne changent rien : dehors. D'autres se contredisent (« sois complet » et « sois bref ») : choisis. Quelques-unes corrigent un vieux problème d'un ancien modèle. Un prompt vit comme du code : on en retire aussi.
 
 @links
 - [Bonnes pratiques de prompt, doc Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
@@ -174,6 +203,17 @@ C'est plus clair, et c'est un premier rempart contre les textes piégés. Un pre
 
 !job Une technique ne vaut que si *tes* tests montent. Change une seule chose à la fois, relance les cas, garde ou jette. Sans ça, tu collectionnes des superstitions.
 
+## Travailler un prompt avec méthode
+Le piège, c'est de corriger pour le dernier cas vu. La méthode, elle, tient en cinq gestes : une liste de cas, une mesure de départ, **un seul** changement, une nouvelle mesure, et on garde ou on jette. Note chaque essai : la phrase changée, le score, ce qui a cassé.
+
+Quand un cas résiste, demande au modèle : « voici la consigne, voici ta réponse, voici ce que j'attendais. Qu'est-ce qui, dans la consigne, t'a mené là ? » Son explication n'est pas une preuve, mais elle montre souvent une phrase ambiguë que tu ne voyais plus.
+
+Des outils comme DSPy automatisent cette recherche. Ils ne servent à rien sans la liste de cas : c'est elle qui fait le travail.
+
+!try Un modèle doit classer des avis en positif, négatif, mitigé. Il met presque tout en « mitigé ». Propose deux corrections à tester séparément.
+
+!answer 1. Définir : « mitigé : au moins un point positif **et** un point négatif précis ». 2. Montrer trois exemples limites, comme « Très bien, juste un peu bruyant », avec la réponse voulue. Teste chacune seule, sinon tu ne sauras pas laquelle a servi. Et vérifie que les vrais mitigés ne sont pas passés ailleurs.
+
 @links
 - [Prompting Guide](https://www.promptingguide.ai/fr) : le catalogue complet, en français.
 - [Montrer des exemples, doc Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
@@ -238,6 +278,21 @@ Invoice.model_validate_json(reply)  # lève une erreur si quelque chose cloche
 
 `format` chez Ollama, `response_format` ou `text.format` chez OpenAI, `output_config.format` chez Claude. Les arguments des outils suivent la même idée, avec un mode *strict*. Et si une réponse est refusée ou coupée par la limite de sortie, le JSON peut être incomplet : lis la raison d'arrêt.
 
+## Quand la forme est bonne, et le fond faux
+Un schéma garantit un nombre dans `amount`. Il ne garantit pas que ce soit **le bon**. Pire, il peut pousser à inventer : si `phone` est obligatoire et absent du texte, le modèle en fabriquera un très crédible.
+
+Trois protections :
+
+- rends **facultatif** tout ce qui peut manquer, et dis quoi mettre dans ce cas ;
+- demande la **preuve** : un champ `quote` avec les mots exacts du texte. Ton code vérifie que la citation existe vraiment, c'est une simple recherche ;
+- vérifie les liens entre champs : la fin après le début, le total égal à la somme des lignes.
+
+La deuxième est la plus rentable. Une citation introuvable signale une invention, sans aucun appel de plus.
+
+!try Dessine le schéma pour extraire d'un mail : la demande principale, les dates, l'urgence. Comment gérer « la semaine prochaine » ?
+
+!answer `request` : un choix dans une liste, avec `other`. `urgency` : trois valeurs définies. `dates` : une liste, peut-être vide, où chaque élément a `text` (« la semaine prochaine ») et `iso_start`, `iso_end`. Le modèle a besoin de la date du mail pour calculer, donc donne-la-lui. Encore plus sûr : il ne rend que le texte, et ton code calcule.
+
 @links
 - [Réponses structurées, doc Claude](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 - [Réponses structurées, doc Ollama](https://docs.ollama.com/capabilities/structured-outputs)
@@ -298,6 +353,17 @@ On y revient avec [[resume-and-replay|la reprise après une panne]].
 
 !trap Donne toujours un délai maximum à chaque appel. Sans lui, une connexion morte bloque ton agent pour toujours, sans erreur et sans alerte. C'est la panne la plus discrète.
 
+## Le disjoncteur
+Réessayer aide quand la panne dure deux secondes. Quand elle dure une heure, mille clients qui réessaient chacun cinq fois empêchent le service de se relever.
+
+Le **disjoncteur** (*circuit breaker*) compte les échecs. Au-delà d'un seuil, il « s'ouvre » : on n'appelle plus du tout, on répond tout de suite par la solution de secours. Après une minute, il laisse passer un essai. S'il réussit, tout reprend.
+
+La solution de secours se prépare à froid : un autre fournisseur, un modèle plus petit, une réponse gardée en mémoire, ou un honnête « je note ta demande et je reviens vers toi ». Et une seule couche réessaie. Si le navigateur, ton serveur et la bibliothèque essaient chacun trois fois, un clic fait 27 appels.
+
+!try Un appel coûte 10 secondes avant d'échouer, et tu réessaies 3 fois en attendant 1, 2 puis 4 secondes. Combien de temps attend le client avant le message d'erreur ? Est-ce acceptable ?
+
+!answer Quatre essais de 10 secondes, plus 7 secondes d'attente : 47 secondes. Personne ne reste. Fixe plutôt un **budget de temps total**, par exemple 15 secondes, partagé entre tous les essais. Quand il est épuisé, on passe à la solution de secours, quel que soit le nombre d'essais restants.
+
 @links
 - [Backoff et jitter, par AWS](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) : l'article de référence, avec les courbes.
 - [Erreurs, doc Claude](https://platform.claude.com/docs/en/api/errors)
@@ -353,6 +419,17 @@ C'est la **chaîne** : trois étapes, chacune remplaçable, et tu gardes le text
 Au téléphone, tout se joue sur le délai : au-delà d'une seconde, la conversation devient pénible. Il faut aussi savoir s'arrêter quand la personne coupe la parole, et relire à voix haute ce qui compte : « Donc samedi 14 mars, c'est bien ça ? »
 
 !trap Une image peut contenir des ordres. Un texte blanc sur fond blanc, un panneau dans une capture d'écran : pour le modèle, c'est du texte comme un autre. Tout ce qu'on dit sur [[prompt-injection|les textes piégés]] vaut aussi pour les photos.
+
+## Extraire d'un document sans se faire avoir
+Un modèle lit très bien une facture propre. Il lit aussi, avec la même assurance, une facture floue. Le problème n'est pas l'erreur, c'est qu'elle ne se voit pas.
+
+Une chaîne solide : d'abord le texte déjà présent dans le PDF, s'il existe, car il est exact et gratuit. Sinon, l'image, assez grande pour que tu lises toi-même. Ensuite, des contrôles de bon sens : la somme des lignes fait le total, la date n'est pas dans le futur, le numéro a la bonne forme. Enfin, ce qui échoue part vers une personne, avec l'image à côté des champs.
+
+Mesure **par champ**, pas par document. « 97 % » peut cacher un montant faux une fois sur dix, au milieu de vingt champs faciles.
+
+!try Sur 1 000 factures, 40 échouent au contrôle du total. Que fais-tu de ces 40, et que peux-tu en apprendre ?
+
+!answer Une personne les corrige, et chaque correction est enregistrée : image, réponse du modèle, bonne réponse. Tu as gratuitement 40 cas de test, tous difficiles. Regroupe-les : souvent, la moitié vient d'un même fournisseur ou d'un même défaut, comme les remises en négatif, et une phrase dans la consigne en règle vingt d'un coup.
 
 @links
 - [Vision, doc Claude](https://platform.claude.com/docs/en/build-with-claude/vision)
@@ -417,6 +494,19 @@ La **chaîne** (transcription, modèle, synthèse) laisse voir le texte à chaqu
 Rejoue des enregistrements avec du bruit de rue, des accents, des gens âgés, un enfant qui crie derrière. Mesure le délai au 95e centile, les coupures de parole, les passages à une personne, et surtout : **est-ce que le rendez-vous est bon ?**
 
 !trap Dis dès le début que c'est une IA, et que l'appel est enregistré s'il l'est. En Europe, la première phrase est une obligation, et la seconde demande une vraie raison. Une voix clonée sans accord écrit, c'est non.
+
+## Quand il faut être sûr
+Au téléphone, « B comme Bernard » et « D comme Denis » se ressemblent. Tout ce qui compte se **confirme**, mais pas tout, sinon l'appel devient un interrogatoire.
+
+- **À répéter** : nom, date, montant, numéro. « Le quinze mars, pour deux nuits, c'est bien ça ? »
+- **À confirmer sans demander** : « Très bien, je regarde pour mars. » La personne corrige si besoin.
+- **À ne pas faire à la voix** : un numéro de carte. Envoie un lien.
+
+Prévois aussi la sortie. Après deux incompréhensions de suite, on ne demande pas une troisième fois : on passe à une personne, avec un résumé pour qu'elle ne reparte pas de zéro. Et dis au début que c'est une IA. Dans l'Union européenne, c'est une obligation.
+
+!try Écris la réponse de l'agent quand il n'a pas entendu, la première fois, puis la deuxième.
+
+!answer Première fois, change la question au lieu de la répéter : « Je n'ai pas bien entendu la date. C'est quel jour du mois ? » On passe d'une question ouverte à une question courte. Deuxième fois : « La ligne n'est pas très bonne. Je peux t'envoyer un message pour finir par écrit, ou te passer quelqu'un. Tu préfères quoi ? » Jamais « Je n'ai pas compris » deux fois de suite.
 
 @links
 - [LiveKit Agents](https://docs.livekit.io/agents/) : tour de parole, interruptions, téléphone, en open source.

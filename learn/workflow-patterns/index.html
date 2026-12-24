@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The five workflow patterns | Become an AI agent engineer</title>
     <meta name="description" content="Chain, route, run in parallel, hand out, correct. With these five, many products don't need an agent." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/","@type":"LearningResource","name":"The five workflow patterns","description":"Chain, route, run in parallel, hand out, correct. With these five, many products don't need an agent.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/","@type":"LearningResource","name":"The five workflow patterns","description":"Chain, route, run in parallel, hand out, correct. With these five, many products don't need an agent.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/workflow-patterns/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 9</span> Architectures</summary><ol><li data-lesson="workflow-patterns" class="here"><a href="../../learn/workflow-patterns/" aria-current="page">The five workflow patterns</a></li><li data-lesson="agent-patterns" ><a href="../../learn/agent-patterns/" >Ways to make an agent reason</a></li><li data-lesson="multi-agent" ><a href="../../learn/multi-agent/" >Several agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../learn/handoffs-and-a2a/" >Handing over</a></li><li data-lesson="frameworks" ><a href="../../learn/frameworks/" >Which framework to choose?</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 10</span> Architectures</summary><ol><li data-lesson="workflow-patterns" class="here"><a href="../../learn/workflow-patterns/" aria-current="page">The five workflow patterns</a></li><li data-lesson="agent-patterns" ><a href="../../learn/agent-patterns/" >Ways to make an agent reason</a></li><li data-lesson="multi-agent" ><a href="../../learn/multi-agent/" >Several agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../learn/handoffs-and-a2a/" >Handing over</a></li><li data-lesson="frameworks" ><a href="../../learn/frameworks/" >Which framework to choose?</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#architecture">Chapter 9</a>, lesson 1 of 5 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#architecture">Chapter 10</a>, lesson 1 of 5 <span>5 min</span></p>
         <h1>The five workflow patterns</h1>
         <p class="short">Chain, route, run in parallel, hand out, correct. With these five, many products don't need an agent.</p>
         <article class="prose">
@@ -95,6 +95,12 @@
     <span class="c-keyword">return</span> text</code></pre></figure>
 <p>Nothing magical: Python functions that call others. And they combine: route first, then chain.</p>
 <aside class="note trap"><strong>The trap</strong><p>Don't pile up patterns because they're elegant. Each step adds delay, a price and a way to fail. Add one when your measurements show that it pays.</p></aside>
+<h2>Placing checks between the steps</h2>
+<p>A chain of five steps that are each right 95% of the time is only right 77% of the time. But if a check stops the mistake after the second step, it costs next to nothing. So each joint is a chance to verify.</p>
+<p>The cheapest check comes first: code (&quot;the plan has between 3 and 7 points&quot;, &quot;each price exists in the database&quot;). Then, if needed, a model that answers <strong>one</strong> precise question.</p>
+<p>When a check fails, there are three ways out: redo the step with the reason for the failure, only once; take another path; hand it to a person. Never carry on hoping.</p>
+<aside class="note try"><strong>Your turn</strong><p>Draw the chain to translate a 50-page manual, with the same technical words everywhere.</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Extract the technical terms and fix their translation, approved by a person (15 minutes well spent). Translate the sections in <strong>parallel</strong>, each with this word list. Check with code: are all the terms respected, are the numbers identical, is nothing empty? Redo only the sections that failed. Read over the joints. There's no agent in this: the path is known in advance.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>: where these five names come from.</li><li><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">Workflows and agents, LangGraph docs</a>: the same patterns, in code.</li><li><a href="https://github.com/humanlayer/12-factor-agents">12-factor agents</a>: why many good products remain mostly code.</li></ul>
         </article>

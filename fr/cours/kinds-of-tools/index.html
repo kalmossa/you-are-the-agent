@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>La boîte à outils d'un agent | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Recherche, code, base de données, messages, fichiers, navigateur : ce que chaque famille permet, et ce qu'elle peut casser." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-tools/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/kinds-of-tools/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-tools/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-tools/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-tools/","@type":"LearningResource","name":"La boîte à outils d'un agent","description":"Recherche, code, base de données, messages, fichiers, navigateur : ce que chaque famille permet, et ce qu'elle peut casser.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-tools/","@type":"LearningResource","name":"La boîte à outils d'un agent","description":"Recherche, code, base de données, messages, fichiers, navigateur : ce que chaque famille permet, et ce qu'elle peut casser.","learningResourceType":"lesson","timeRequired":"PT8M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/kinds-of-tools/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" class="here"><a href="../../../fr/cours/kinds-of-tools/" aria-current="page">La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 5</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" class="here"><a href="../../../fr/cours/kinds-of-tools/" aria-current="page">La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 6 sur 8 <span>6 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 5</a>, leçon 6 sur 8 <span>8 min</span></p>
         <h1>La boîte à outils d'un agent</h1>
         <p class="short">Recherche, code, base de données, messages, fichiers, navigateur : ce que chaque famille permet, et ce qu'elle peut casser.</p>
         <article class="prose">
@@ -85,6 +85,12 @@ ROOT = Path(<span class="c-string">&quot;work&quot;</span>).resolve()
 <h2>L'ordinateur et le navigateur</h2>
 <p>L'agent regarde une capture d'écran, puis clique et tape. C'est lent, et moins fiable qu'une API. Garde ça pour les logiciels qui n'offrent rien d'autre. Dans un navigateur, lire la structure de la page plutôt qu'une image est souvent plus rapide et plus exact.</p>
 <aside class="note job"><strong>Au travail</strong><p>Dans l'ordre de préférence : une API, puis un outil en ligne de commande, puis le navigateur, puis l'écran. Plus tu descends, plus c'est lent et fragile.</p></aside>
+<h2>Outil étroit ou outil large ?</h2>
+<p>Un outil <strong>étroit</strong> fait une seule chose : <code>send_door_code(booking)</code>. Un outil <strong>large</strong> permet presque tout : un terminal, du SQL libre, un navigateur.</p>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Étroit</th><th scope="col">Large</th></tr></thead><tbody><tr><th scope="row">Cas imprévus</th><td>Bloqué</td><td>S'en sort</td></tr><tr><th scope="row">Facile à surveiller</th><td>Oui</td><td>Non</td></tr><tr><th scope="row">Dégât possible</th><td>Connu</td><td>Inconnu</td></tr><tr><th scope="row">Pour qui</th><td>Des clients</td><td>Une équipe, dans un bac à sable</td></tr></tbody></table></div>
+<p>La bonne méthode : commence large <strong>pour toi</strong>, dans un endroit sans danger, et lis ce que l'agent en fait. Les trois ou quatre gestes qui reviennent deviennent des outils étroits. Ceux-là partent en production.</p>
+<aside class="note try"><strong>À toi</strong><p>Ton agent d'analyse a un terminal. Dans ses traces, il refait sans cesse la même suite : télécharger le fichier du jour, enlever les doublons, calculer un total. Que fais-tu ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Un outil <code>daily_total(date)</code>, qui fait les trois en un appel. Tu gagnes des étapes, des tokens, et surtout la même méthode de calcul à chaque fois. Garde le terminal pour les questions nouvelles. Si, après un mois, il ne sert presque plus, retire-le : c'est un risque en moins.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use, doc Claude</a></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a> : un navigateur pour agents, qui lit la structure des pages.</li><li><a href="https://developers.openai.com/api/docs/guides/tools">Outils proposés par OpenAI</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool">Bash tool, doc Claude</a> : donner un terminal à un agent, et ses précautions.</li><li><a href="https://docs.slack.dev">Slack, doc développeurs</a> : pour écrire dans une équipe là où elle se trouve déjà.</li></ul>
         </article>

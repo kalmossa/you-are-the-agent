@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Les bases vectorielles | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Une base qui retrouve très vite les vecteurs les plus proches. Souvent, celle que tu as déjà suffit." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/vector-search/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/vector-search/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/vector-search/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/vector-search/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/vector-search/","@type":"LearningResource","name":"Les bases vectorielles","description":"Une base qui retrouve très vite les vecteurs les plus proches. Souvent, celle que tu as déjà suffit.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/vector-search/","@type":"LearningResource","name":"Les bases vectorielles","description":"Une base qui retrouve très vite les vecteurs les plus proches. Souvent, celle que tu as déjà suffit.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/vector-search/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" class="here"><a href="../../../fr/cours/vector-search/" aria-current="page">Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" class="here"><a href="../../../fr/cours/vector-search/" aria-current="page">Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 6</a>, leçon 2 sur 10 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 7</a>, leçon 2 sur 10 <span>5 min</span></p>
         <h1>Les bases vectorielles</h1>
         <p class="short">Une base qui retrouve très vite les vecteurs les plus proches. Souvent, celle que tu as déjà suffit.</p>
         <article class="prose">
@@ -71,6 +71,12 @@
 <h2>Tenir l'index à jour</h2>
 <p>Un document change : son ancien vecteur est faux. Un document disparaît : son vecteur doit partir aussi. Prévois ce chemin dès le début, avec une empreinte du texte pour ne recalculer que ce qui a changé.</p>
 <aside class="note trap"><strong>Le piège</strong><p>« Quelle base vectorielle ? » est la question que tout le monde pose, et celle qui change le moins le résultat. Le découpage, la recherche par mots et le tri final comptent bien plus.</p></aside>
+<h2>Régler un index approché</h2>
+<p>Un index approché est rapide parce qu'il ne regarde pas tout. L'un des plus courants, <strong>HNSW</strong>, ressemble à un réseau de routes : des autoroutes entre grandes zones, puis des routes, puis des rues. On part de l'autoroute et on se rapproche.</p>
+<p>Il a surtout un bouton : combien de voisins explorer pendant la recherche. Plus haut, on retrouve mieux, et on attend plus. Pour le régler, prends 200 questions, calcule la <strong>vraie</strong> réponse avec une recherche exacte, et compare. « L'index retrouve 97 % des vrais voisins en 8 ms » est une phrase d'ingénieur.</p>
+<p>Et sous environ cent mille vecteurs, une recherche exacte est souvent assez rapide. Pas d'index, pas de réglage, aucun oubli.</p>
+<aside class="note try"><strong>À toi</strong><p>Tu filtres sur « studio B-204 », puis tu demandes les dix plus proches. L'index te rend deux résultats, alors qu'il en existe trente. Pourquoi ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>L'index a d'abord cherché les plus proches <strong>parmi tous</strong> les studios, puis enlevé ceux qui ne vont pas. Il n'en restait que deux. Solutions : une base qui filtre pendant la recherche, un index par client quand ils sont gros, ou une recherche exacte sur le petit groupe déjà filtré. Trente lignes, ça se compare en un clin d'œil.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://github.com/pgvector/pgvector">pgvector</a></li><li><a href="https://qdrant.tech/documentation/search/filtering/">Qdrant, les filtres</a></li><li><a href="https://github.com/facebookresearch/faiss">Faiss</a> : la bibliothèque de Meta pour chercher vite parmi des millions de vecteurs.</li><li><a href="https://docs.trychroma.com">Chroma</a> : une base de vecteurs simple à lancer sur son ordinateur.</li></ul>
         </article>

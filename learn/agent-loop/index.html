@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Build the loop yourself | Become an AI agent engineer</title>
     <meta name="description" content="Twenty lines of Python, no framework. Once you've written them, no tool of the trade will look like magic again." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/","@type":"LearningResource","name":"Build the loop yourself","description":"Twenty lines of Python, no framework. Once you've written them, no tool of the trade will look like magic again.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/","@type":"LearningResource","name":"Build the loop yourself","description":"Twenty lines of Python, no framework. Once you've written them, no tool of the trade will look like magic again.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/agent-loop/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 4</span> The loop and the tools</summary><ol><li data-lesson="agent-loop" class="here"><a href="../../learn/agent-loop/" aria-current="page">Build the loop yourself</a></li><li data-lesson="tool-calling" ><a href="../../learn/tool-calling/" >How a model calls a tool</a></li><li data-lesson="tool-design" ><a href="../../learn/tool-design/" >Designing good tools</a></li><li data-lesson="tool-results" ><a href="../../learn/tool-results/" >Results and errors: what the tool answers</a></li><li data-lesson="parallel-calls" ><a href="../../learn/parallel-calls/" >Several tools at once</a></li><li data-lesson="kinds-of-tools" ><a href="../../learn/kinds-of-tools/" >The toolbox of an agent</a></li><li data-lesson="computer-use" ><a href="../../learn/computer-use/" >Using a screen like a person</a></li><li data-lesson="loop-limits" ><a href="../../learn/loop-limits/" >Knowing when to stop</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 5</span> The loop and the tools</summary><ol><li data-lesson="agent-loop" class="here"><a href="../../learn/agent-loop/" aria-current="page">Build the loop yourself</a></li><li data-lesson="tool-calling" ><a href="../../learn/tool-calling/" >How a model calls a tool</a></li><li data-lesson="tool-design" ><a href="../../learn/tool-design/" >Designing good tools</a></li><li data-lesson="tool-results" ><a href="../../learn/tool-results/" >Results and errors: what the tool answers</a></li><li data-lesson="parallel-calls" ><a href="../../learn/parallel-calls/" >Several tools at once</a></li><li data-lesson="kinds-of-tools" ><a href="../../learn/kinds-of-tools/" >The toolbox of an agent</a></li><li data-lesson="computer-use" ><a href="../../learn/computer-use/" >Using a screen like a person</a></li><li data-lesson="loop-limits" ><a href="../../learn/loop-limits/" >Knowing when to stop</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#tools">Chapter 4</a>, lesson 1 of 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#tools">Chapter 5</a>, lesson 1 of 8 <span>5 min</span></p>
         <h1>Build the loop yourself</h1>
         <p class="short">Twenty lines of Python, no framework. Once you've written them, no tool of the trade will look like magic again.</p>
         <article class="prose">
@@ -86,6 +86,12 @@
 <ul><li><strong>You keep the answer of the model as it is</strong>, with its requests for tools, before adding the results. Otherwise it sees results without knowing who asked for them.</li><li><strong>An error doesn't crash the loop.</strong> It becomes a result, which the model reads and corrects.</li><li><strong>The step limit is in the code</strong>, not in the prompt.</li></ul>
 <p>The whole file is 70 lines long: <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/agent.py">agent.py</a>. Run it, then break it: remove a tool, set <code>max_steps=2</code>, write a bad description. You'll learn more in ten minutes than from three tutorials.</p>
 <aside class="note job"><strong>At work</strong><p>&quot;Write me an agent loop on the board, without a library&quot; is a real interview question. Practise writing it again from memory.</p></aside>
+<h2>The breakdowns of a first loop</h2>
+<p>Everyone meets them, in this order:</p>
+<ul><li><strong>It calls a tool that doesn't exist.</strong> Answer with the list of the real names, instead of crashing.</li><li><strong>It gives incomplete arguments.</strong> Say which field is missing. It nearly always corrects it on the next turn.</li><li><strong>It repeats the same call.</strong> Keep the calls already made. At the second identical one, remind it of the result; at the third, stop.</li><li><strong>It says &quot;done&quot; without having done anything.</strong> Don't believe the sentence, look at the state: the booking exists, or it doesn't.</li></ul>
+<p>The last one is the most dangerous, because everything looks normal.</p>
+<aside class="note try"><strong>Your turn</strong><p>Add a stop to the loop when the same tool is called three times with the same arguments. How do you compare two calls?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Make a key: <code>key = name + json.dumps(args, sort_keys=True)</code>. Sorting the keys matters, because <code>{&quot;a&quot;:1,&quot;b&quot;:2}</code> and <code>{&quot;b&quot;:2,&quot;a&quot;:1}</code> are the same request. Count the keys in a dictionary. Beware of one honest exception: a tool such as &quot;where is the delivery?&quot; may be called again on purpose. For that one, allow more tries, with a wait in between.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://arxiv.org/abs/2210.03629">ReAct</a>: the original paper.</li><li><a href="https://docs.ollama.com/capabilities/tool-calling">Tool calling with Ollama</a></li></ul>
         </article>

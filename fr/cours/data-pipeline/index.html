@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Alimenter la recherche, et la garder à jour | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Lire, nettoyer, découper, ranger, puis recommencer chaque nuit. Un assistant qui cite un tarif de l'an dernier a un problème de tuyauterie, pas de modèle." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/data-pipeline/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/data-pipeline/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/data-pipeline/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/data-pipeline/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/data-pipeline/","@type":"LearningResource","name":"Alimenter la recherche, et la garder à jour","description":"Lire, nettoyer, découper, ranger, puis recommencer chaque nuit. Un assistant qui cite un tarif de l'an dernier a un problème de tuyauterie, pas de modèle.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/data-pipeline/","@type":"LearningResource","name":"Alimenter la recherche, et la garder à jour","description":"Lire, nettoyer, découper, ranger, puis recommencer chaque nuit. Un assistant qui cite un tarif de l'an dernier a un problème de tuyauterie, pas de modèle.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/data-pipeline/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" class="here"><a href="../../../fr/cours/data-pipeline/" aria-current="page">Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" class="here"><a href="../../../fr/cours/data-pipeline/" aria-current="page">Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 6</a>, leçon 4 sur 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 7</a>, leçon 4 sur 10 <span>6 min</span></p>
         <h1>Alimenter la recherche, et la garder à jour</h1>
         <p class="short">Lire, nettoyer, découper, ranger, puis recommencer chaque nuit. Un assistant qui cite un tarif de l'an dernier a un problème de tuyauterie, pas de modèle.</p>
         <article class="prose">
@@ -96,6 +96,12 @@ a guest reads ['A late check-out costs 20 euros.']</code></pre></figure>
 <h2>Le surveiller comme un produit</h2>
 <p>Quatre chiffres : combien de documents, l'âge du plus ancien, combien ont échoué cette nuit, combien de morceaux vides. Un fichier illisible va dans un dossier « à regarder », il ne bloque pas les autres. Et si 40 % des documents disparaissent d'un coup, on s'arrête et on demande : c'est sans doute la source qui est en panne.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Changer de modèle de vecteurs oblige à <strong>tout</strong> recalculer : les anciens et les nouveaux ne se comparent pas. Prépare le nouvel index à côté, teste-le, puis bascule.</p></aside>
+<h2>Garder le chemin de chaque phrase</h2>
+<p>Un client conteste une réponse. Tu dois pouvoir remonter : cette phrase vient de ce morceau, de cette page, de cette <strong>version</strong> du fichier, lue tel jour. Sans ce fil, chaque plainte devient une enquête.</p>
+<p>Range donc avec chaque morceau : l'adresse de la source, sa version, la date de lecture, la version de ton programme de découpage, et <strong>qui a le droit de le lire</strong>. Ce dernier point est souvent oublié : un document confidentiel, une fois découpé, se retrouve dans les réponses de tout le monde.</p>
+<p>Et quand tu améliores ton découpage, construis le nouvel index <strong>à côté</strong> de l'ancien. Compare-les sur tes questions, bascule, garde l'ancien une semaine.</p>
+<aside class="note try"><strong>À toi</strong><p>La nuit dernière, l'import a lu 0 document, sans erreur. Ce matin, le programme a conclu que tous avaient été supprimés, et a vidé l'index. Comment l'éviter ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Une règle de bon sens avant toute suppression : si plus de 10 % des documents disparaissent d'un coup, on n'efface rien et on prévient quelqu'un. Un dossier vide est bien plus souvent une panne de connexion qu'un vrai ménage. Et marque comme supprimé au lieu de supprimer : revenir en arrière prend alors une minute.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://docling-project.github.io/docling/">Docling</a> : transformer des PDF, Word et images en texte bien rangé. Libre.</li><li><a href="https://docs.unstructured.io">Unstructured</a> : la même idée, avec beaucoup de connecteurs.</li><li><a href="https://docs.dagster.io">Dagster</a> et <a href="https://airflow.apache.org/docs/">Airflow</a> : enchaîner, relancer et surveiller.</li></ul>
         </article>

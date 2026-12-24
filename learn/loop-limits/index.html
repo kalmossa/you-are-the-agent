@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Knowing when to stop | Become an AI agent engineer</title>
     <meta name="description" content="A loop with no limit ends up costing a lot or going round in circles. Set ceilings in the code, and plan a clean ending." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/loop-limits/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/loop-limits/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/loop-limits/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/loop-limits/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/loop-limits/","@type":"LearningResource","name":"Knowing when to stop","description":"A loop with no limit ends up costing a lot or going round in circles. Set ceilings in the code, and plan a clean ending.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/loop-limits/","@type":"LearningResource","name":"Knowing when to stop","description":"A loop with no limit ends up costing a lot or going round in circles. Set ceilings in the code, and plan a clean ending.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/loop-limits/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 4</span> The loop and the tools</summary><ol><li data-lesson="agent-loop" ><a href="../../learn/agent-loop/" >Build the loop yourself</a></li><li data-lesson="tool-calling" ><a href="../../learn/tool-calling/" >How a model calls a tool</a></li><li data-lesson="tool-design" ><a href="../../learn/tool-design/" >Designing good tools</a></li><li data-lesson="tool-results" ><a href="../../learn/tool-results/" >Results and errors: what the tool answers</a></li><li data-lesson="parallel-calls" ><a href="../../learn/parallel-calls/" >Several tools at once</a></li><li data-lesson="kinds-of-tools" ><a href="../../learn/kinds-of-tools/" >The toolbox of an agent</a></li><li data-lesson="computer-use" ><a href="../../learn/computer-use/" >Using a screen like a person</a></li><li data-lesson="loop-limits" class="here"><a href="../../learn/loop-limits/" aria-current="page">Knowing when to stop</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 5</span> The loop and the tools</summary><ol><li data-lesson="agent-loop" ><a href="../../learn/agent-loop/" >Build the loop yourself</a></li><li data-lesson="tool-calling" ><a href="../../learn/tool-calling/" >How a model calls a tool</a></li><li data-lesson="tool-design" ><a href="../../learn/tool-design/" >Designing good tools</a></li><li data-lesson="tool-results" ><a href="../../learn/tool-results/" >Results and errors: what the tool answers</a></li><li data-lesson="parallel-calls" ><a href="../../learn/parallel-calls/" >Several tools at once</a></li><li data-lesson="kinds-of-tools" ><a href="../../learn/kinds-of-tools/" >The toolbox of an agent</a></li><li data-lesson="computer-use" ><a href="../../learn/computer-use/" >Using a screen like a person</a></li><li data-lesson="loop-limits" class="here"><a href="../../learn/loop-limits/" aria-current="page">Knowing when to stop</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#tools">Chapter 4</a>, lesson 8 of 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#tools">Chapter 5</a>, lesson 8 of 8 <span>5 min</span></p>
         <h1>Knowing when to stop</h1>
         <p class="short">A loop with no limit ends up costing a lot or going round in circles. Set ceilings in the code, and plan a clean ending.</p>
         <article class="prose">
@@ -75,6 +75,12 @@ seen = Counter()
 <h2>Too tight is bad as well</h2>
 <p>In our experiment, we gave qwen careful rules such as &quot;check before you act&quot;. It caused fewer accidents (22 instead of 30), but ran out of steps 19 times instead of 9. Checking costs steps. If you ask for care, leave room for it.</p>
 <aside class="note job"><strong>At work</strong><p>To choose your limit, look at your successful runs. If they usually take 12 steps and 20 at worst, set 30. Then watch how many tasks hit the ceiling: it's a very good alarm signal.</p></aside>
+<h2>Seeing that it's going round in circles</h2>
+<p>A ceiling stops the agent too late: it has already burned its thirty steps. You can notice earlier, with simple signs:</p>
+<ul><li>the same request, three times;</li><li>two actions that undo each other: open, close, open;</li><li>the same error, twice in a row;</li><li>five steps with nothing new: no file changed, no more information.</li></ul>
+<p>At the first sign, add a message: &quot;You've tried this twice, with the same result. Change your approach, or say what is blocking you.&quot; Often, it's enough. At the second sign, you stop and hand over, with a summary of what was tried.</p>
+<aside class="note try"><strong>Your turn</strong><p>Where do good ceilings come from? You have the traces of 500 successful requests: 95% end in fewer than 9 steps, the longest took 22.</p></aside>
+<details class="solution"><summary>See an answer</summary><p>A ceiling around 25 lets every known success through. But from the tenth step on, it's unusual: write it in the log, and add a reminder (&quot;finish or ask for help&quot;). Two limits are better than one: the first warns, the second cuts. And do the calculation again when you change models.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>: stopping conditions.</li><li><a href="https://github.com/kalmossa/you-are-the-agent#how-a-real-ai-did">Our full experiment</a>: 60 games, with and without the rules.</li><li><a href="https://github.com/humanlayer/12-factor-agents">12-factor agents</a>: principles to keep control of the loop in your code.</li></ul>
         </article>

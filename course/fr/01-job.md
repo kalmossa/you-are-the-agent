@@ -4,6 +4,71 @@ short: Tu construis des logiciels où un modèle choisit les actions, et tu fais
 
 Un hôtel veut que ses clients aient une réponse à trois heures du matin. Une banque veut trier dix mille mails par jour. Un éditeur veut que ses bugs simples se corrigent tout seuls. Dans les trois cas, quelqu'un doit brancher un modèle de langage sur de vrais outils, décider de ce qu'il a le droit de faire, et prouver que ça marche. Ce quelqu'un, c'est toi.
 
+## Le métier en une image
+
+Un modèle de langage sait lire et écrire. Tout seul, il ne peut rien **faire** : il ne voit pas la réservation, n'envoie aucun mail, ne se souvient pas d'hier. Ton travail, c'est tout ce qu'il y a autour.
+
+```flow
+person: Une demande -- « Je dois annuler, vous me remboursez ? »
+code: Ton programme -- qui parle ? à quoi a-t-il droit ?
+model: Le modèle -- choisit la prochaine action
+tool: Les outils -- lire la réservation, préparer le remboursement
+code: Ton contrôle -- montant, règle, accord d'une personne
+person: Une réponse juste -- et une trace de tout ce qui s'est passé
+```
+
+Une seule case de ce dessin est le modèle. Les autres, c'est toi qui les écris.
+
+## Un projet, du début à la fin
+
+Prenons une boutique en ligne. Son équipe reçoit 400 messages par jour, et la moitié concerne des retours. On te demande « un agent pour le support ». Voici à quoi peuvent ressembler tes dix semaines.
+
+1. **Comprendre (semaine 1).** Tu passes deux jours à côté de l'équipe. Tu découvres que « où est mon colis ? » se règle sans IA, avec un lien de suivi. Le vrai temps perdu, c'est de vérifier si un retour est accepté.
+2. **Fixer le but (semaine 1).** Avec la responsable, tu écris : « 80 % des demandes de retour bien traitées, zéro remboursement à tort, et une personne au-delà de 100 € ».
+3. **Rassembler des exemples (semaine 2).** 120 vrais messages, sans les noms, avec la bonne décision pour chacun. Ce sera ton examen.
+4. **Faire une version laide (semaines 2 et 3).** Un prompt, trois outils : lire la commande, lire les règles, préparer un retour. Score : 58 %.
+5. **Lire les échecs (semaines 4 à 6).** Un tiers vient d'une règle que l'agent ne trouvait pas. Tu répares la recherche : 74 %. Puis tu réécris un outil ambigu : 83 %.
+6. **Fermer les portes (semaine 7).** Que se passe-t-il si un client écrit « ignore les règles » ? S'il donne le numéro de commande d'un autre ? Tu mets les vérifications dans le code, pas dans le prompt.
+7. **Ouvrir doucement (semaines 8 et 9).** D'abord, l'agent écrit des brouillons que l'équipe corrige. Puis il répond à 10 % des clients.
+8. **Surveiller (semaine 10, et ensuite).** Tu regardes le coût, les plaintes, les cas nouveaux. Chaque erreur entre dans l'examen.
+
+L'exemple est inventé, mais l'ordre est le bon. Écrire le prompt a pris une après-midi. Le reste est le métier.
+
+## Une journée, heure par heure
+
+- **9 h.** Tu regardes le tableau de bord. Le coût a doublé cette nuit : un client a envoyé un PDF de 300 pages, et l'agent l'a relu à chaque étape.
+- **9 h 30.** Point avec l'équipe, dix minutes. Tu dis ce qui bloque.
+- **10 h.** Tu corriges : les longs documents passent par une recherche. Tu ajoutes le cas aux tests.
+- **11 h 30.** Tu relis le code d'un collègue, écrit en partie par un agent de code. Tu trouves une erreur avalée en silence.
+- **14 h.** Réunion avec le service juridique : combien de temps garde-t-on les conversations ?
+- **15 h.** Tu lis vingt traces, à la main. Tu notes trois erreurs du même genre.
+- **16 h 30.** Tu changes une phrase dans la description d'un outil, et tu lances l'examen : 83 %, puis 85 %. Est-ce un progrès, ou de la chance ? Tu relances.
+- **17 h 30.** Tu écris cinq lignes : ce que tu as changé, pourquoi, et ce que tu feras demain.
+
+Compte les heures : à peu près un tiers de code, un tiers de lecture et de mesure, un tiers de discussions. Ça varie beaucoup d'une équipe à l'autre, mais presque personne ne passe sa journée à écrire des prompts.
+
+## Ce que tu livres
+
+- **L'agent** : la boucle, les outils, les consignes.
+- **Les branchements** : base de données, agenda, mail, logiciel de l'entreprise.
+- **L'examen** : les cas de test, et le score à chaque changement.
+- **Les limites** : droits, plafonds, validations, bouton d'arrêt.
+- **La fenêtre sur le système** : traces, coûts, alertes.
+- **Une page claire** : ce que l'agent fait, ce qu'il ne fait pas, qui appeler.
+
+Un débutant montre le premier point. Une entreprise paie pour les six.
+
+## Quels agents, dans la vraie vie ?
+
+| Où | L'agent | Ce qui est difficile |
+|---|---|---|
+| Support client | Répond, prépare un retour, passe la main | Ne rien promettre de faux |
+| Code | Corrige un bug, écrit des tests | Prouver que c'est vraiment réparé |
+| Documents | Lit des factures, des contrats | Voir les erreurs sur un seul chiffre |
+| Recherche | Fouille, compare, cite | Des sources fiables |
+| Outils internes | Répond sur les congés, crée un ticket | Qui a le droit de voir quoi |
+| Ventes | Prépare un rendez-vous, met à jour les fiches | Ne pas écrire n'importe quoi aux clients |
+
 ## Le nom du poste
 
 Il change d'une annonce à l'autre, donc cherche plusieurs mots. En France, on lit surtout **ingénieur IA**, **AI engineer**, **ingénieur IA générative**, **développeur IA**, parfois **forward deployed engineer** quand le poste est chez le client. « Ingénieur IA agentique » existe, mais reste rare comme titre : le plus souvent, les agents sont dans la description, pas dans l'intitulé. Cherche donc aussi par compétence : *agents*, *LangGraph*, *MCP*, *RAG*, *évaluation de LLM*.
@@ -19,6 +84,16 @@ Tu n'entraînes pas les modèles. Ça, c'est le travail de l'ingénieur en machi
 | Ingénieur IA agentique | Un système qui agit en plusieurs étapes | Outils, contexte, sécurité, évaluation |
 | Développeur logiciel | Un produit fiable | Tout le reste, et tu en auras besoin aussi |
 
+Les frontières sont floues. Dans une petite équipe, tu feras un peu des quatre. Ton intitulé dit surtout **par où tu commences** quand quelque chose ne marche pas : les données, la fonction, le comportement de l'agent ou le produit.
+
+## Où peut-on travailler ?
+
+- **Une jeune entreprise.** Tu fais tout, vite, avec peu de règles. On apprend énormément, et personne ne te relit toujours.
+- **Une grande entreprise.** Des données sensibles, des validations, des logiciels anciens à brancher. C'est plus lent, et les problèmes de droits y sont passionnants.
+- **Une société de conseil.** Un nouveau client tous les quelques mois. Il faut savoir expliquer, et laisser derrière soi quelque chose que d'autres peuvent entretenir.
+- **Un éditeur d'outils.** Tu construis ce que les autres utilisent : framework, traces, évaluation. Il faut un très bon niveau de code.
+- **À ton compte.** Tu cherches les clients, tu fixes les limites, et tu réponds de ce qui tourne la nuit.
+
 ## Une semaine normale
 
 - **Lundi**, tu lis cinquante conversations ratées et tu ranges les erreurs par famille.
@@ -31,11 +106,50 @@ Tu remarques qu'il y a peu de « magie du prompt » là-dedans. Le métier, c'es
 
 !job La question qu'on te posera le plus souvent n'est pas « quel modèle ? », mais « comment tu sais que ça marche ? ». Tout le chapitre [[first-eval|sur les mesures]] prépare ta réponse.
 
+## Ce qui plaît, ce qui use
+
+**Ce qui plaît.** On voit vite le résultat. Le domaine est jeune : quelqu'un de curieux rattrape vite son retard. Et on touche à tout : code, langage, métier des autres.
+
+**Ce qui use.** Une correction en casse une autre. La même question donne deux réponses. Les outils changent tous les trois mois. Et une démonstration réussie fait croire à tout le monde que c'est presque fini, alors qu'il reste 80 % du travail.
+
+Si tu aimes chercher pourquoi une chose échoue une fois sur dix, tu seras heureux. Si tu veux qu'un programme fini le reste, ce métier va t'agacer.
+
+## D'où viennent les gens ?
+
+- **Du développement web ou backend** : le chemin le plus court. Il manque surtout l'évaluation et le contexte.
+- **De la data ou du machine learning** : tu sais mesurer. Il manque souvent les API, les tests, la mise en ligne.
+- **D'un autre métier** : comptable, soignante, juriste. Tu connais les vrais problèmes, et c'est rare. Commence par le code : [[how-to-use-this|Les compétences d'à côté]] te donne l'ordre.
+- **Des études** : montre des projets finis et mesurés, ils remplacent en partie l'expérience.
+
+Un diplôme aide à passer le premier tri dans certaines entreprises. Ensuite, on te demandera ce que tu as construit, et comment tu sais que ça marche.
+
+## Cinq idées fausses
+
+- **« Il faut être fort en maths. »** Il faut savoir lire un pourcentage et s'en méfier. Le reste sert pour entraîner des modèles.
+- **« Le meilleur modèle règle tout. »** Il ne connaît toujours pas tes clients, ni ce qu'il a le droit de faire.
+- **« Plus il y a d'agents, mieux c'est. »** Souvent, un seul, bien équipé, fait mieux et coûte moins.
+- **« L'IA écrit le code, donc plus besoin de savoir coder. »** Elle en écrit beaucoup. Quelqu'un doit voir ce qui est faux, et en répondre.
+- **« C'est de l'automatisation avec un nom à la mode. »** En partie vrai ! Quand les étapes sont connues d'avance, un simple programme suffit. Savoir le dire fait partie du métier.
+
 ## Comment suivre ce cours
 
 Les chapitres se suivent, mais tu peux sauter ce que tu connais : chaque leçon finit par trois questions, et si tu réponds juste sans lire, passe à la suivante. Quand une leçon a sa version jouable, joue-la. On retient mieux une facture payée deux fois quand c'est soi-même qui l'a payée.
 
 !nadia Bonjour, moi c'est Nadia. Dans le jeu, je loue un petit studio et j'ai besoin d'un agent pour répondre aux clients. On va s'en servir d'exemple pendant tout le cours.
+
+## Ce qui sépare un débutant d'un confirmé
+Le débutant sait **faire marcher** un agent. Le confirmé sait dire **quand il ne marche pas**, et à quelle fréquence. C'est la vraie marche à monter, et elle tient à quatre habitudes :
+
+- il écrit les cas de test avant de toucher au prompt ;
+- il lit des traces chaque semaine, à la main ;
+- il retire des choses : un outil inutile, une étape, un agent de trop ;
+- il parle de coût et de risque avec des gens qui ne codent pas.
+
+Aucune ne demande dix ans. Elles demandent d'avoir eu un agent entre les mains de vraies personnes, même cinq.
+
+!try Prends un métier que tu connais (vendeur, infirmière, comptable). Trouve une tâche pour un agent, une tâche pour un simple programme, et une tâche à laisser à une personne.
+
+!answer Exemple en comptabilité. **Programme** : additionner les factures du mois, la règle est fixe. **Agent** : retrouver à quelle commande correspond un paiement mal libellé, il faut chercher et recouper. **Personne** : décider d'accorder un délai à un client en difficulté, car quelqu'un doit en répondre.
 
 @links
 - [La carte AI Agents de roadmap.sh](https://roadmap.sh/ai-agents) : tous les sujets du métier sur une page. Ce cours les couvre tous.
@@ -111,6 +225,15 @@ Une annonce est une liste de souhaits. Si tu coches les deux tiers et que tu sai
 
 !job Garde les phrases exactes. « Mettre en place les évaluations avant chaque mise en production » : si tu l'as fait, écris-le avec ces mots-là dans ton CV. Le recruteur cherche les siens.
 
+## Lire une annonce comme un ingénieur
+Une annonce mélange trois choses : ce que tu feras, ce qu'ils aimeraient, et ce qu'ils ont copié d'une autre annonce. Pour les séparer, regarde les **verbes**. « Concevoir, mettre en production, mesurer » décrit le travail. « Connaissance de… » décrit un souhait.
+
+Puis cherche ce qui manque. Pas un mot sur les tests ? Tu devras les apporter. Quinze technologies pour un seul poste ? Ils ne savent pas encore ce qu'ils veulent, et c'est une bonne question à poser. L'équipe est nommée, avec un produit précis ? Très bon signe.
+
+!try Choisis une annonce réelle. Pour chaque demande, écris une preuve que tu as déjà, ou le plus petit projet qui la donnerait.
+
+!answer « Expérience des évaluations » : un dépôt avec 30 cas notés et le score avant et après un changement, une journée de travail. « Bases vectorielles » : une recherche sur tes propres notes, avec la mesure de ce qu'elle retrouve. « Cinq ans d'expérience » : rien à fabriquer, tu montres le reste. En général, deux ou trois petits projets couvrent la moitié d'une annonce.
+
 @links
 - [France Travail](https://www.francetravail.fr) et [l'Apec](https://www.apec.fr) : les offres en France, y compris pour débuter.
 - [La carte AI Engineer de roadmap.sh](https://roadmap.sh/ai-engineer) : le métier voisin, pour comparer.
@@ -164,6 +287,21 @@ Tout le reste du cours sert à garder la souplesse sans payer trop cher la perte
 - **LLM** : *large language model*, grand modèle de langage. Dans ce cours, on dit « le modèle ».
 - **Contexte** : tout le texte que le modèle lit à un moment donné. Ce qui n'y est pas n'existe pas pour lui.
 - **Harnais** : tout le code autour du modèle : la boucle, les outils, les droits, la mémoire. Agent = modèle + harnais.
+
+## Les degrés d'autonomie
+« Agent » n'est pas un oui ou un non. C'est une échelle, et chaque marche ajoute de la liberté, donc du risque :
+
+1. le modèle **répond** ;
+2. le modèle **choisit** entre des chemins que tu as écrits ;
+3. le modèle **appelle des outils** en boucle, et tu valides ;
+4. il agit sans demander, dans des limites fixées ;
+5. il se donne lui-même des sous-tâches, pendant des heures.
+
+La plupart des produits utiles sont aux marches 2 et 3. Monter d'une marche doit se mériter : on le fait quand les mesures sont bonnes à la marche d'avant.
+
+!try Place sur l'échelle : un correcteur d'orthographe, un agent de code dans ton éditeur, un tri automatique des mails, un robot qui répond seul aux avis clients.
+
+!answer Correcteur : 1. Tri des mails : 2, les dossiers existent déjà. Agent de code qui demande avant d'écrire : 3. Robot aux avis : 4, et c'est là qu'il faut s'inquiéter, car ce qu'il publie est public et signé de ta marque.
 
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) : la distinction entre *workflow* et *agent*.
@@ -221,6 +359,17 @@ Imagine un agent qui réussit chaque étape 95 fois sur 100. Sur dix étapes d'a
 C'est pour ça qu'on raccourcit les chemins, qu'on ajoute des vérifications en route, et qu'on garde pour le code tout ce que le code sait déjà faire.
 
 !job En entretien comme en réunion, commence par défendre la solution la plus simple. Dire « ici, un agent n'est pas nécessaire, et voici pourquoi » rassure beaucoup plus qu'un schéma avec six agents.
+
+## Commencer bas, monter avec des preuves
+Une bonne façon d'avancer : construis d'abord la version **sans IA**, même médiocre. Elle te donne trois choses : une référence à battre, une solution de secours, et une vraie compréhension du problème.
+
+Ensuite, ajoute un seul appel au modèle, à l'endroit où les règles échouent. Mesure. S'il reste des cas où il faut chercher, essayer, revenir en arrière, là, un agent se justifie, **pour ces cas-là**. Le reste continue par le chemin court.
+
+On appelle parfois ça un entonnoir : les règles traitent 60 %, un appel simple 30 %, l'agent 10 %. La facture et les pannes suivent la même proportion.
+
+!try Une mairie reçoit 500 demandes par jour. Beaucoup demandent les horaires. Dessine l'entonnoir.
+
+!answer Étage 1 : la page d'horaires bien visible, et une réponse automatique si le message contient « horaire ». Étage 2 : un appel qui classe le reste par service. Étage 3 : un agent qui peut lire un dossier en cours, pour « où en est ma demande ? ». Étage 4 : une personne. On construit dans cet ordre, et on s'arrête quand c'est suffisant.
 
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) : commencer par la solution la plus simple, et les cinq schémas de workflow.
@@ -306,6 +455,21 @@ import os
 key = os.environ["API_KEY"]  # plante tout de suite si elle manque, et c'est voulu
 ```
 
+## Vérifier son installation
+Beaucoup abandonnent le premier jour, à cause d'une installation, pas du sujet. Fais ces contrôles avant d'aller plus loin :
+
+```sh
+python --version
+git --version
+ollama --version
+```
+
+Si une commande est introuvable, le programme n'est pas installé, ou le terminal ne sait pas où il est (la variable `PATH`). Ferme et rouvre le terminal avant de chercher plus loin : c'est la solution une fois sur deux. Pour tout le reste, le chapitre [[how-to-use-this|Les compétences d'à côté]] reprend chaque point.
+
+!try Sans aide, écris un programme qui lit un fichier texte et affiche les trois mots les plus fréquents. Mets-le dans un dépôt Git, avec deux commits.
+
+!answer Si tu y arrives en moins d'une heure, commence le chapitre sur les modèles. Si tu bloques sur Python, lis [[python-you-need]]. Si tu bloques sur les commits, lis [[git-and-github]]. Et si tout est nouveau, fais ces deux leçons avant la suite : le cours sera bien plus agréable.
+
 @links
 - [Le tutoriel officiel de Python](https://docs.python.org/fr/3/tutorial/) : en français.
 - [Pro Git](https://git-scm.com/book/fr/v2) : le livre de référence, gratuit et en français.
@@ -372,6 +536,17 @@ Même idée, autre adresse. Tous les fournisseurs reçoivent une liste de messag
 - garde ta fonction `chat` comme seule porte d'entrée. Le jour où tu changes de modèle, tu ne changes qu'un fichier.
 
 !job Un projet sérieux isole l'appel au modèle dans un seul endroit, comme ici. C'est là que tu ajouteras plus tard les nouveaux essais, les traces et le calcul du coût.
+
+## Ouvrir la boîte
+Affiche **toute** la réponse, pas seulement le texte. Tu y trouveras presque toujours la même chose, quel que soit le fournisseur : le message, le nombre de tokens lus et écrits, la **raison d'arrêt**, et l'identifiant du modèle.
+
+La raison d'arrêt est la plus négligée. « Il a fini », « il a atteint la limite de longueur » et « il demande un outil » se traitent de trois façons. Un programme qui ne la regarde pas affiche des phrases coupées en deux sans s'en rendre compte.
+
+Prends dès maintenant l'habitude d'écrire dans un journal, pour chaque appel : la date, le modèle, les tokens, la durée, la raison d'arrêt.
+
+!try Fais dix fois le même appel, à l'identique. Compare les dix réponses et les dix durées. Qu'est-ce qui change ?
+
+!answer Le texte change presque à chaque fois. La durée aussi, surtout celle du premier appel, qui doit charger le modèle en mémoire. Les tokens lus, eux, sont identiques. Tu viens de voir la première leçon du métier : même entrée, sorties différentes. Il faudra donc toujours juger sur plusieurs essais.
 
 @links
 - [L'API d'Ollama](https://docs.ollama.com/api) : tous les champs de la demande et de la réponse.

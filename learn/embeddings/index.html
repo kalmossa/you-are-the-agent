@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Embeddings: searching by meaning | Become an AI agent engineer</title>
     <meta name="description" content="An embedding turns a text into a list of numbers, so that two texts with a similar meaning give similar lists." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/embeddings/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/embeddings/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/embeddings/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/embeddings/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/embeddings/","@type":"LearningResource","name":"Embeddings: searching by meaning","description":"An embedding turns a text into a list of numbers, so that two texts with a similar meaning give similar lists.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/embeddings/","@type":"LearningResource","name":"Embeddings: searching by meaning","description":"An embedding turns a text into a list of numbers, so that two texts with a similar meaning give similar lists.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/embeddings/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 6</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" class="here"><a href="../../learn/embeddings/" aria-current="page">Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 7</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" class="here"><a href="../../learn/embeddings/" aria-current="page">Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#knowledge">Chapter 6</a>, lesson 1 of 10 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#knowledge">Chapter 7</a>, lesson 1 of 10 <span>5 min</span></p>
         <h1>Embeddings: searching by meaning</h1>
         <p class="short">An embedding turns a text into a list of numbers, so that two texts with a similar meaning give similar lists.</p>
         <article class="prose">
@@ -85,6 +85,12 @@ question = [<span class="c-number">0.8</span>, <span class="c-number">0.0</span>
 <aside class="note trap"><strong>The trap</strong><p>Codes, references and names have little &quot;meaning&quot;. A vector search for <code>E-4012</code> will gladly bring back <code>E-4021</code>. That's why you also keep the <a href="../../learn/hybrid-search/">search by words</a>.</p></aside>
 <h2>What else they're for</h2>
 <p>Finding duplicates, grouping a thousand reviews by theme, spotting a message unlike any other. And it's very cheap: hundreds of times less than a call to a large model.</p>
+<h2>A morning to choose yours</h2>
+<p>Public rankings measure texts that aren't yours. Do this instead: 50 real questions, the right passage for each, three embedding models. For each question, is the right passage in the first five? A single figure per model, on your texts.</p>
+<p>Four details sometimes change more than the choice of the model:</p>
+<ul><li>some want a word in front (&quot;query:&quot;, &quot;passage:&quot;). Forgetting it makes the results drop;</li><li>a text longer than the limit is cut, <strong>without warning</strong>;</li><li>shorter vectors take less room, often for a small loss;</li><li>changing models forces you to calculate <strong>everything</strong> again: two models don't speak the same language.</li></ul>
+<aside class="note try"><strong>Your turn</strong><p>For a search, &quot;The flat accepts dogs&quot; and &quot;The flat doesn't accept dogs&quot; are nearly identical. Why, and what do you do?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>An embedding mostly captures the <strong>subject</strong>, and both talk about dogs and a flat. The negation weighs little. So don't ask it to decide: the search brings back both passages, and the model answers by reading them. For an important yes or no, keep a real <code>pets_allowed</code> field and filter on it.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://huggingface.co/spaces/mteb/leaderboard">MTEB</a>: the leaderboard of embedding models, by language and by task.</li><li><a href="https://sbert.net">Sentence Transformers</a>: the Python library to run some at home.</li><li><a href="https://aistudio.google.com/docs/embeddings">Embeddings, Gemini docs</a>: an embedding model behind an API, with its settings.</li></ul>
         </article>

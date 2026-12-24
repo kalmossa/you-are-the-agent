@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How MCP works inside | Become an AI agent engineer</title>
     <meta name="description" content="JSON messages between a client and a server, three things to offer, two ways to carry them. Since July 2026, without sessions." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/inside-mcp/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/inside-mcp/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/inside-mcp/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/inside-mcp/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/inside-mcp/","@type":"LearningResource","name":"How MCP works inside","description":"JSON messages between a client and a server, three things to offer, two ways to carry them. Since July 2026, without sessions.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/inside-mcp/","@type":"LearningResource","name":"How MCP works inside","description":"JSON messages between a client and a server, three things to offer, two ways to carry them. Since July 2026, without sessions.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/inside-mcp/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 7</span> MCP and Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../learn/why-mcp/" >MCP: a common socket for tools</a></li><li data-lesson="inside-mcp" class="here"><a href="../../learn/inside-mcp/" aria-current="page">How MCP works inside</a></li><li data-lesson="build-an-mcp-server" ><a href="../../learn/build-an-mcp-server/" >Writing your own MCP server</a></li><li data-lesson="mcp-security" ><a href="../../learn/mcp-security/" >MCP and security</a></li><li data-lesson="mcp-extensions" ><a href="../../learn/mcp-extensions/" >Extensions: interfaces and long tasks</a></li><li data-lesson="too-many-tools" ><a href="../../learn/too-many-tools/" >When there are too many tools</a></li><li data-lesson="skills" ><a href="../../learn/skills/" >Skills: know-how in a folder</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 8</span> MCP and Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../learn/why-mcp/" >MCP: a common socket for tools</a></li><li data-lesson="inside-mcp" class="here"><a href="../../learn/inside-mcp/" aria-current="page">How MCP works inside</a></li><li data-lesson="build-an-mcp-server" ><a href="../../learn/build-an-mcp-server/" >Writing your own MCP server</a></li><li data-lesson="mcp-security" ><a href="../../learn/mcp-security/" >MCP and security</a></li><li data-lesson="mcp-extensions" ><a href="../../learn/mcp-extensions/" >Extensions: interfaces and long tasks</a></li><li data-lesson="too-many-tools" ><a href="../../learn/too-many-tools/" >When there are too many tools</a></li><li data-lesson="skills" ><a href="../../learn/skills/" >Skills: know-how in a folder</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#mcp">Chapter 7</a>, lesson 2 of 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#mcp">Chapter 8</a>, lesson 2 of 7 <span>5 min</span></p>
         <h1>How MCP works inside</h1>
         <p class="short">JSON messages between a client and a server, three things to offer, two ways to carry them. Since July 2026, without sessions.</p>
         <article class="prose">
@@ -71,6 +71,12 @@
 <p>Version <code>2026-07-28</code> made many things simpler. If a tutorial mentions <code>initialize</code>, <code>Mcp-Session-Id</code> or the SSE transport, it describes the old version.</p>
 <ul><li><strong>No more sessions.</strong> Each request carries all it needs, including the version of the protocol and what the client can do. Any copy of the server can answer.</li><li><strong>Requests in several rounds.</strong> When something is missing, the server returns <code>input_required</code> with its question, and the client sends the same request again with the answer.</li><li><strong>Lists that can be kept.</strong> The server says how long its list of tools stays valid, and always returns it in the same order. Your <a href="../../learn/prompt-caching/">prompt cache</a> is grateful.</li></ul>
 <aside class="note job"><strong>At work</strong><p>When a server &quot;doesn't work&quot;, open the official <strong>Inspector</strong>, plug it in, and call the tool by hand. In a minute, you'll know whether the problem is in the server or in your agent.</p></aside>
+<h2>Debugging a silent server</h2>
+<p>&quot;My server doesn't work in the application.&quot; Don't look at the application first, it rarely shows the error. Go down floor by floor:</p>
+<ol><li>does the program start <strong>by itself</strong>, in a terminal, with the same command?</li><li>does the <strong>Inspector</strong> see the list of tools?</li><li>does a call by hand return the right result?</li><li>only then: the application's settings file, its paths, its variables;</li><li>finally, its logs, where the answer often is.</li></ol>
+<p>The most common mistake on a local server is still a debugging <code>print</code>: standard output is reserved for messages, one extra line and the application no longer understands anything.</p>
+<aside class="note try"><strong>Your turn</strong><p>The tool works in the Inspector, but the agent never calls it. Where is the problem?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Not in the protocol: in the <strong>description</strong>. The agent sees the tool, but doesn't understand when to use it. Check that it says in which case to use it, with the words people use. Also see whether it's drowned among sixty others, or whether a tool of the application already does the same thing.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://modelcontextprotocol.io/docs/learn/architecture">The architecture of MCP</a></li><li><a href="https://modelcontextprotocol.io/specification/latest">The specification</a></li><li><a href="https://github.com/modelcontextprotocol/inspector">MCP Inspector</a></li></ul>
         </article>

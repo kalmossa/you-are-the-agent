@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr" data-page="lesson" data-id="git-and-github">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Git et GitHub | Devenir ingénieur IA agentique</title>
+    <meta name="description" content="Git garde chaque version de ton travail. GitHub permet d'y travailler à plusieurs, et de le montrer." />
+    <meta name="theme-color" content="#1a1c1f" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/git-and-github/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/git-and-github/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/git-and-github/" />
+    <meta property="og:title" content="Git et GitHub | Devenir ingénieur IA agentique" />
+    <meta property="og:description" content="Git garde chaque version de ton travail. GitHub permet d'y travailler à plusieurs, et de le montrer." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/git-and-github/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/git-and-github/","@type":"LearningResource","name":"Git et GitHub","description":"Git garde chaque version de ton travail. GitHub permet d'y travailler à plusieurs, et de le montrer.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <link rel="stylesheet" href="../../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Aller à la leçon</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../../fr/" aria-label="Tu es l'agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 137 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(106 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(145 0)" d="M27 8C24 2 20 0 14 0C6 0 1 4 1 11C1 19 7 21 14 22C22 23 28 26 28 33C28 40 22 44 14 44C7 44 2 41 0 36"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0V44H24"/><path transform="translate(38 0)" d="M1 0V11"/><path transform="translate(54 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(100 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(146 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(185 0)" d="M0 44V0L29 44V0"/><path transform="translate(228 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
+      <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../../learn/git-and-github/" hreflang="en" lang="en" data-lang="en">English</a>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 2</span> Les compétences d'à côté</summary><ol><li data-lesson="how-to-use-this" ><a href="../../../fr/cours/how-to-use-this/" >Ce qu'il faut maîtriser à côté</a></li><li data-lesson="python-you-need" ><a href="../../../fr/cours/python-you-need/" >Le Python utile</a></li><li data-lesson="terminal-and-linux" ><a href="../../../fr/cours/terminal-and-linux/" >Le terminal et Linux</a></li><li data-lesson="git-and-github" class="here"><a href="../../../fr/cours/git-and-github/" aria-current="page">Git et GitHub</a></li><li data-lesson="web-and-apis" ><a href="../../../fr/cours/web-and-apis/" >Le web et les API</a></li><li data-lesson="json-and-types" ><a href="../../../fr/cours/json-and-types/" >Le JSON et les types</a></li><li data-lesson="async-and-queues" ><a href="../../../fr/cours/async-and-queues/" >Attendre sans bloquer</a></li><li data-lesson="sql-and-databases" ><a href="../../../fr/cours/sql-and-databases/" >Les bases de données</a></li><li data-lesson="debug-and-test" ><a href="../../../fr/cours/debug-and-test/" >Déboguer et tester</a></li><li data-lesson="clean-projects" ><a href="../../../fr/cours/clean-projects/" >Ranger un projet</a></li><li data-lesson="maths-in-brief" ><a href="../../../fr/cours/maths-in-brief/" >Les maths, juste ce qu'il faut</a></li><li data-lesson="machine-learning-in-brief" ><a href="../../../fr/cours/machine-learning-in-brief/" >Le machine learning en une leçon</a></li><li data-lesson="web-pages-in-brief" ><a href="../../../fr/cours/web-pages-in-brief/" >Montrer son agent : la page web</a></li><li data-lesson="security-basics" ><a href="../../../fr/cours/security-basics/" >Les bases de la sécurité</a></li><li data-lesson="working-with-people" ><a href="../../../fr/cours/working-with-people/" >Travailler avec les autres</a></li></ol></details>
+        <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../../fr/cours/#groundwork">Chapitre 2</a>, leçon 4 sur 15 <span>3 min</span></p>
+        <h1>Git et GitHub</h1>
+        <p class="short">Git garde chaque version de ton travail. GitHub permet d'y travailler à plusieurs, et de le montrer.</p>
+        <article class="prose">
+<p>Un agent de code vient de modifier douze fichiers, et plus rien ne marche. Avec Git, tu reviens en arrière en dix secondes. Sans, tu passes la soirée à chercher.</p>
+<h2>Les quatre endroits</h2>
+<figure class="flow wide "><ol><li><span class="box person"><b>Tes fichiers</b></span></li><li><span class="box code"><b>La zone de préparation</b><small>git add</small></span></li><li><span class="box code"><b>Ton historique</b><small>git commit</small></span></li><li><span class="box tool"><b>GitHub</b><small>git push</small></span></li></ol></figure>
+<p>La plupart des confusions viennent de là : on ne sait plus où se trouve son changement. <code>git status</code> répond toujours.</p>
+<h2>Travailler à plusieurs</h2>
+<ol><li>Tu crées une <strong>branche</strong> pour ton idée.</li><li>Tu fais de <strong>petits commits</strong>, avec un message qui dit pourquoi.</li><li>Tu ouvres une <strong>pull request</strong> : les autres relisent, les tests tournent.</li><li>On <strong>fusionne</strong>, et la branche disparaît.</li></ol>
+<p>Un <strong>conflit</strong>, c'est quand deux personnes ont changé la même ligne. Git te montre les deux versions, tu choisis, tu relances les tests. Ce n'est pas une panne.</p>
+<h2>Se sortir d'affaire</h2>
+<div class="table"><table><thead><tr><th scope="col">Problème</th><th scope="col">Solution</th></tr></thead><tbody><tr><th scope="row">Je veux jeter mes modifications</th><td><code>git restore fichier</code></td></tr><tr><th scope="row">Mon dernier message est mauvais, et pas encore envoyé</th><td><code>git commit --amend</code></td></tr><tr><th scope="row">Un commit déjà envoyé casse tout</th><td><code>git revert &lt;commit&gt;</code></td></tr><tr><th scope="row">J'ai perdu un commit</th><td><code>git reflog</code></td></tr><tr><th scope="row">Quel commit a introduit le bug ?</th><td><code>git bisect</code></td></tr></tbody></table></div>
+<p><code>revert</code> ajoute un commit qui annule. Sur une branche partagée, préfère-le toujours à ce qui réécrit l'histoire.</p>
+<aside class="note job"><strong>Au travail</strong><p>On lira ton historique avant ton code. Dix commits clairs valent mieux qu'un seul nommé « final v2 ».</p></aside>
+<aside class="note try"><strong>À toi</strong><p>Sur un dépôt d'essai : crée une branche, change une ligne, enregistre. Reviens sur <code>main</code>, change <strong>la même ligne</strong> autrement, enregistre, puis fusionne.</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Tu obtiens un conflit, exprès. Ouvre le fichier : entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> et <code>=======</code>, c'est ta version de <code>main</code> ; entre <code>=======</code> et <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, celle de la branche. Garde ce qu'il faut, efface les trois marques, puis <code>git add</code> et <code>git commit</code>. Après l'avoir fait une fois au calme, ça ne fait plus peur.</p></details>
+<h2 class="sources">Pour aller plus loin</h2>
+<ul><li><a href="https://learngitbranching.js.org/?locale=fr_FR">Learn Git Branching</a> : un jeu en français pour voir les branches bouger.</li><li><a href="https://git-scm.com/book/fr/v2">Pro Git</a> : le livre de référence, gratuit et en français.</li><li><a href="https://skills.github.com">GitHub Skills</a> : de petits cours à faire dans de vrais dépôts.</li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="git-and-github-1"><legend>1. Un commit déjà partagé casse le site. Quelle commande ?</legend>
+        <ul><li><button type="button" ><code>git commit --amend</code></button><p class="why">Elle ne corrige que ton dernier commit pas encore envoyé.</p></li><li><button type="button" ><code>git reset --hard</code></button><p class="why">Elle réécrit l'histoire que les autres ont déjà.</p></li><li><button type="button" data-right><code>git revert</code></button><p class="why">Elle ajoute un commit qui annule, sans rien effacer.</p></li></ul></fieldset><fieldset class="q" data-q="git-and-github-2"><legend>2. Qu'est-ce qu'un conflit ?</legend>
+        <ul><li><button type="button" data-right>Deux changements sur la même ligne</button><p class="why">Git ne peut pas choisir à ta place.</p></li><li><button type="button" >Une panne de Git</button><p class="why">Git fait exactement son travail.</p></li><li><button type="button" >Deux branches qui portent le même nom</button><p class="why">Le nom n'y est pour rien.</p></li></ul></fieldset><fieldset class="q" data-q="git-and-github-3"><legend>3. Pourquoi de petits commits ?</legend>
+        <ul><li><button type="button" >Pour en avoir beaucoup sur son profil</button><p class="why">Personne de sérieux ne compte ça.</p></li><li><button type="button" data-right>On relit et on annule un changement à la fois</button><p class="why">Un gros mélange ne s'annule qu'en entier.</p></li><li><button type="button" >Git refuse les gros</button><p class="why">Il les accepte très bien.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../../fr/cours/terminal-and-linux/"><small>Leçon précédente</small>Le terminal et Linux</a><a class="after" href="../../../fr/cours/web-and-apis/"><small>Leçon suivante</small>Le web et les API</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Gratuit et open source. Faits vérifiés le 24 décembre 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/fr/14-groundwork.md">Corriger cette page sur GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../../src/learn.js"></script>
+  </body>
+</html>

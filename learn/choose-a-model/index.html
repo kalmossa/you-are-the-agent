@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Choosing a model | Become an AI agent engineer</title>
     <meta name="description" content="Start from your task and your limits, take three candidates, and let your own tests decide." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/choose-a-model/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/choose-a-model/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/choose-a-model/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/choose-a-model/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/choose-a-model/","@type":"LearningResource","name":"Choosing a model","description":"Start from your task and your limits, take three candidates, and let your own tests decide.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/choose-a-model/","@type":"LearningResource","name":"Choosing a model","description":"Start from your task and your limits, take three candidates, and let your own tests decide.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/choose-a-model/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 2</span> How a model works</summary><ol><li data-lesson="tokens" ><a href="../../learn/tokens/" >Tokens: what the model really reads</a></li><li data-lesson="next-token" ><a href="../../learn/next-token/" >It guesses what comes next, one piece at a time</a></li><li data-lesson="context-window" ><a href="../../learn/context-window/" >The context window</a></li><li data-lesson="reasoning-models" ><a href="../../learn/reasoning-models/" >Models that think first</a></li><li data-lesson="choose-a-model" class="here"><a href="../../learn/choose-a-model/" aria-current="page">Choosing a model</a></li><li data-lesson="run-an-open-model" ><a href="../../learn/run-an-open-model/" >Run an open model</a></li><li data-lesson="prompt-or-train" ><a href="../../learn/prompt-or-train/" >Prompt, documents or training?</a></li><li data-lesson="fine-tuning" ><a href="../../learn/fine-tuning/" >Training a little: LoRA, DPO, distillation</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 3</span> How a model works</summary><ol><li data-lesson="tokens" ><a href="../../learn/tokens/" >Tokens: what the model really reads</a></li><li data-lesson="next-token" ><a href="../../learn/next-token/" >It guesses what comes next, one piece at a time</a></li><li data-lesson="context-window" ><a href="../../learn/context-window/" >The context window</a></li><li data-lesson="reasoning-models" ><a href="../../learn/reasoning-models/" >Models that think first</a></li><li data-lesson="choose-a-model" class="here"><a href="../../learn/choose-a-model/" aria-current="page">Choosing a model</a></li><li data-lesson="run-an-open-model" ><a href="../../learn/run-an-open-model/" >Run an open model</a></li><li data-lesson="prompt-or-train" ><a href="../../learn/prompt-or-train/" >Prompt, documents or training?</a></li><li data-lesson="fine-tuning" ><a href="../../learn/fine-tuning/" >Training a little: LoRA, DPO, distillation</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#model">Chapter 2</a>, lesson 5 of 8 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#model">Chapter 3</a>, lesson 5 of 8 <span>4 min</span></p>
         <h1>Choosing a model</h1>
         <p class="short">Start from your task and your limits, take three candidates, and let your own tests decide.</p>
         <article class="prose">
@@ -65,6 +65,12 @@
 <h2>The model isn't everything</h2>
 <p>The same model does much better in a good harness. And two models with the same score don't go wrong in the same places. We had two small models play the missions of our game: 17 passed out of 60 for one, 19 for the other. But the first pays the same invoice twice, and the second makes something up nearly half the time when it doesn't have the answer. The figures are on the <a href="https://github.com/kalmossa/you-are-the-agent">page of the project</a>. If you change models, run your tests again. And before you pay more, improve your tools and your context.</p>
 <aside class="note job"><strong>At work</strong><p>Keep a record of your decision: the candidates, the cases, the scores, the price. In six months a new model will come out, and you'll be able to redo the comparison in an hour.</p></aside>
+<h2>The one-hour test</h2>
+<p>The rankings give you three candidates. To choose, run your own test:</p>
+<ol><li>take 30 real requests, 10 of them hard;</li><li>run them on the three models, with the <strong>same</strong> prompt;</li><li>shuffle the answers and mark them <strong>without knowing</strong> where they come from;</li><li>work out the cost and the time per successful request.</li></ol>
+<p>Step 3 changes everything. When you know the brand, you mark the brand. And do this test again whenever a model comes out: with the cases ready, it really takes an hour. This small collection is worth more than any subscription.</p>
+<aside class="note try"><strong>Your turn</strong><p>Model A: 90% success, 1 cent per try. Model B: 98%, 5 cents. A failure costs €2 of human work. Which one do you choose?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>For 100 requests. A: €1 of calls and 10 failures, so €21. B: €5 of calls and 2 failures, so €9. The model that is &quot;five times dearer&quot; comes out more than twice as cheap. If a failure only cost 10 cents, A would win: €2 against €5.20. The price of a mistake decides, not the price of a token.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://artificialanalysis.ai">Artificial Analysis</a>: quality, price and speed side by side.</li><li><a href="https://lmarena.ai">Arena</a>: people vote between two anonymous answers.</li><li><a href="https://ollama.com/library">The Ollama library</a>: open models to try at home.</li></ul>
         </article>

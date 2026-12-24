@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MCP: a common socket for tools | Become an AI agent engineer</title>
     <meta name="description" content="Instead of coding the same connection again for each application, you write a server once, and every compatible agent uses it." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/why-mcp/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/why-mcp/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/why-mcp/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/why-mcp/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/why-mcp/","@type":"LearningResource","name":"MCP: a common socket for tools","description":"Instead of coding the same connection again for each application, you write a server once, and every compatible agent uses it.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/why-mcp/","@type":"LearningResource","name":"MCP: a common socket for tools","description":"Instead of coding the same connection again for each application, you write a server once, and every compatible agent uses it.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/why-mcp/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 7</span> MCP and Skills</summary><ol><li data-lesson="why-mcp" class="here"><a href="../../learn/why-mcp/" aria-current="page">MCP: a common socket for tools</a></li><li data-lesson="inside-mcp" ><a href="../../learn/inside-mcp/" >How MCP works inside</a></li><li data-lesson="build-an-mcp-server" ><a href="../../learn/build-an-mcp-server/" >Writing your own MCP server</a></li><li data-lesson="mcp-security" ><a href="../../learn/mcp-security/" >MCP and security</a></li><li data-lesson="mcp-extensions" ><a href="../../learn/mcp-extensions/" >Extensions: interfaces and long tasks</a></li><li data-lesson="too-many-tools" ><a href="../../learn/too-many-tools/" >When there are too many tools</a></li><li data-lesson="skills" ><a href="../../learn/skills/" >Skills: know-how in a folder</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 8</span> MCP and Skills</summary><ol><li data-lesson="why-mcp" class="here"><a href="../../learn/why-mcp/" aria-current="page">MCP: a common socket for tools</a></li><li data-lesson="inside-mcp" ><a href="../../learn/inside-mcp/" >How MCP works inside</a></li><li data-lesson="build-an-mcp-server" ><a href="../../learn/build-an-mcp-server/" >Writing your own MCP server</a></li><li data-lesson="mcp-security" ><a href="../../learn/mcp-security/" >MCP and security</a></li><li data-lesson="mcp-extensions" ><a href="../../learn/mcp-extensions/" >Extensions: interfaces and long tasks</a></li><li data-lesson="too-many-tools" ><a href="../../learn/too-many-tools/" >When there are too many tools</a></li><li data-lesson="skills" ><a href="../../learn/skills/" >Skills: know-how in a folder</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#mcp">Chapter 7</a>, lesson 1 of 7 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#mcp">Chapter 8</a>, lesson 1 of 7 <span>4 min</span></p>
         <h1>MCP: a common socket for tools</h1>
         <p class="short">Instead of coding the same connection again for each application, you write a server once, and every compatible agent uses it.</p>
         <article class="prose">
@@ -63,6 +63,12 @@
 <h2>When to use it?</h2>
 <div class="table"><table><thead><tr><th scope="col">Situation</th><th scope="col">Choice</th></tr></thead><tbody><tr><th scope="row">One tool, for a single agent, in your own code</th><td>A simple function</td></tr><tr><th scope="row">The same tool for several applications</th><td>An MCP server</td></tr><tr><th scope="row">A well-known service: GitHub, Notion, Postgres</th><td>An existing server, from a publisher you trust</td></tr><tr><th scope="row">An agent that has a terminal</th><td>Often, the service's own command is enough</td></tr></tbody></table></div>
 <aside class="note trap"><strong>The trap</strong><p>An MCP server added &quot;just to try&quot; sometimes brings forty tools and 15,000 tokens of descriptions, read at every step. Count them before you leave it plugged in.</p></aside>
+<h2>The question of the multiplier</h2>
+<p>Without a standard, 5 applications and 8 services need 40 connections, each one written and repaired separately. With a common socket: 5 clients and 8 servers, so 13. The whole interest lies in that difference.</p>
+<p>Do the sum for your own case, it's sometimes disappointing. <strong>One</strong> application and <strong>two</strong> services make 2 connections without a standard, 3 with one. A simple function is enough, and it's easier to debug.</p>
+<p>MCP becomes interesting when tools are written by one team and used by another, when you want customers to plug their own assistant into your product, or when the same tool has to serve in the editor, the chat and a night robot.</p>
+<aside class="note try"><strong>Your turn</strong><p>Your company has a single agent, with six tools, all in the same repository. Someone suggests moving everything to MCP &quot;to be clean&quot;. What do you answer?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>&quot;Not now.&quot; We would add programs to launch, connections to protect and one more layer to search for breakdowns, with no new use. Keep the tools tidy, with clear names and types: exposing them through MCP later will take a day. The day a second application needs them, we do it.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://modelcontextprotocol.io">The official MCP site</a></li><li><a href="https://registry.modelcontextprotocol.io">The official registry</a>: the published servers.</li><li><a href="https://huggingface.co/learn/mcp-course">MCP Course, Hugging Face</a>: a free course that starts from scratch.</li></ul>
         </article>

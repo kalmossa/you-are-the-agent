@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Les extensions : interfaces et longues tâches | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Au-delà des outils simples : afficher une vraie interface dans la conversation, ou lancer un travail d'une heure et revenir le chercher." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/mcp-extensions/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/mcp-extensions/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/mcp-extensions/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/mcp-extensions/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/mcp-extensions/","@type":"LearningResource","name":"Les extensions : interfaces et longues tâches","description":"Au-delà des outils simples : afficher une vraie interface dans la conversation, ou lancer un travail d'une heure et revenir le chercher.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/mcp-extensions/","@type":"LearningResource","name":"Les extensions : interfaces et longues tâches","description":"Au-delà des outils simples : afficher une vraie interface dans la conversation, ou lancer un travail d'une heure et revenir le chercher.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/mcp-extensions/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> MCP et Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../../fr/cours/why-mcp/" >MCP : une prise commune pour les outils</a></li><li data-lesson="inside-mcp" ><a href="../../../fr/cours/inside-mcp/" >Comment MCP marche à l'intérieur</a></li><li data-lesson="build-an-mcp-server" ><a href="../../../fr/cours/build-an-mcp-server/" >Écrire son serveur MCP</a></li><li data-lesson="mcp-security" ><a href="../../../fr/cours/mcp-security/" >MCP et la sécurité</a></li><li data-lesson="mcp-extensions" class="here"><a href="../../../fr/cours/mcp-extensions/" aria-current="page">Les extensions : interfaces et longues tâches</a></li><li data-lesson="too-many-tools" ><a href="../../../fr/cours/too-many-tools/" >Quand il y a trop d'outils</a></li><li data-lesson="skills" ><a href="../../../fr/cours/skills/" >Les skills : un savoir-faire dans un dossier</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 8</span> MCP et Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../../fr/cours/why-mcp/" >MCP : une prise commune pour les outils</a></li><li data-lesson="inside-mcp" ><a href="../../../fr/cours/inside-mcp/" >Comment MCP marche à l'intérieur</a></li><li data-lesson="build-an-mcp-server" ><a href="../../../fr/cours/build-an-mcp-server/" >Écrire son serveur MCP</a></li><li data-lesson="mcp-security" ><a href="../../../fr/cours/mcp-security/" >MCP et la sécurité</a></li><li data-lesson="mcp-extensions" class="here"><a href="../../../fr/cours/mcp-extensions/" aria-current="page">Les extensions : interfaces et longues tâches</a></li><li data-lesson="too-many-tools" ><a href="../../../fr/cours/too-many-tools/" >Quand il y a trop d'outils</a></li><li data-lesson="skills" ><a href="../../../fr/cours/skills/" >Les skills : un savoir-faire dans un dossier</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#mcp">Chapitre 7</a>, leçon 5 sur 7 <span>3 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#mcp">Chapitre 8</a>, leçon 5 sur 7 <span>4 min</span></p>
         <h1>Les extensions : interfaces et longues tâches</h1>
         <p class="short">Au-delà des outils simples : afficher une vraie interface dans la conversation, ou lancer un travail d'une heure et revenir le chercher.</p>
         <article class="prose">
@@ -66,6 +66,12 @@
 <h2>Et les autres</h2>
 <p>Il existe aussi des extensions pour publier des <a href="../../../fr/cours/skills/">skills</a> depuis un serveur, recevoir des événements, ou se connecter au nom d'une entreprise plutôt que d'une personne. Elles ont trois niveaux de maturité : expérimentale, bêta, stable. Regarde ce niveau avant de bâtir un produit dessus.</p>
 <aside class="note job"><strong>Au travail</strong><p>Une extension n'est utile que si les applications de tes utilisateurs la connaissent. Vérifie la liste des clients compatibles avant de commencer, et prévois toujours une version en texte.</p></aside>
+<h2>Utiliser une extension sans se piéger</h2>
+<p>Une extension n'est pas comprise partout. Si ton outil ne marche <strong>que</strong> dans une interface graphique, il est inutile dans un terminal. Construis donc en deux couches : une réponse en texte, complète et juste, puis l'interface <strong>en plus</strong> pour ceux qui savent l'afficher.</p>
+<p>Au moment de se connecter, client et serveur se disent ce qu'ils savent faire. Lis cette liste et adapte-toi, au lieu de deviner selon le nom de l'application.</p>
+<p>Même prudence pour les tâches longues : si le client ne les connaît pas, rends vite un numéro de suivi et propose un second outil, <code>job_status(id)</code>. C'est moins élégant, et ça marche partout.</p>
+<aside class="note try"><strong>À toi</strong><p>Ton outil montre un plan de salle où l'on choisit sa place. Que rend-il à un client sans interface ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>La même information, en texte : « 12 places libres. Côté fenêtre : 4A, 7A, 9F. Près de la sortie : 1C. » Et un outil <code>book_seat(&quot;4A&quot;)</code>. Regarde bien : cette version est aussi la seule utilisable avec un lecteur d'écran. Faire la couche texte d'abord sert donc deux fois.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://modelcontextprotocol.io/extensions/overview">Les extensions de MCP</a></li><li><a href="https://modelcontextprotocol.io/extensions/apps/overview">MCP Apps</a></li><li><a href="https://modelcontextprotocol.io/extensions/tasks/overview">MCP Tasks</a></li></ul>
         </article>

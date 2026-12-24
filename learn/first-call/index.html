@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Your first call to a model | Become an AI agent engineer</title>
     <meta name="description" content="Install a free model on your computer, send it a message, and look at what it uses." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/first-call/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/first-call/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/first-call/" />
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,7 +44,7 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/first-call/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
       <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 1</span> The job</summary><ol><li data-lesson="the-job" ><a href="../../learn/the-job/" >AI agent engineer: what is this job?</a></li><li data-lesson="what-ads-ask" ><a href="../../learn/what-ads-ask/" >What job ads really ask for</a></li><li data-lesson="what-is-an-agent" ><a href="../../learn/what-is-an-agent/" >What exactly is an agent?</a></li><li data-lesson="agent-or-not" ><a href="../../learn/agent-or-not/" >Do you really need an agent?</a></li><li data-lesson="before-you-start" ><a href="../../learn/before-you-start/" >What to know before you start</a></li><li data-lesson="first-call" class="here"><a href="../../learn/first-call/" aria-current="page">Your first call to a model</a></li></ol></details>
@@ -109,6 +109,12 @@ trapped in the gluten network to create airy pockets that expand during baking.
 <p>Same idea, another address. Every provider takes a list of messages and returns a message, with a few different field names. When you need one:</p>
 <ul><li>read the provider's quickstart page, on the day: model names change several times a year;</li><li>set a spending limit in the console <strong>before</strong> the first call;</li><li>keep your <code>chat</code> function as the only way in. The day you change models, you change one file.</li></ul>
 <aside class="note job"><strong>At work</strong><p>A serious project keeps the call to the model in a single place, as here. That's where you'll later add the retries, the traces and the cost.</p></aside>
+<h2>Opening the box</h2>
+<p>Print <strong>the whole</strong> answer, not only the text. You'll nearly always find the same things, whoever the provider is: the message, the number of tokens read and written, the <strong>stop reason</strong>, and the name of the model.</p>
+<p>The stop reason is the most neglected. &quot;It finished&quot;, &quot;it reached the length limit&quot; and &quot;it's asking for a tool&quot; are handled in three ways. A program that doesn't look at it shows sentences cut in half without noticing.</p>
+<p>From now on, get used to writing in a log, for each call: the date, the model, the tokens, the time it took, the stop reason.</p>
+<aside class="note try"><strong>Your turn</strong><p>Make the same call ten times, exactly the same. Compare the ten answers and the ten durations. What changes?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>The text changes nearly every time. So does the duration, above all for the first call, which has to load the model into memory. The tokens read are identical. You've just seen the first lesson of the job: same input, different outputs. So you'll always have to judge on several trials.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://docs.ollama.com/api">The Ollama API</a>: every field of the request and the answer.</li><li><a href="https://github.com/kalmossa/you-are-the-agent/tree/main/course/code">The code of the course</a>: all the files, ready to run.</li></ul>
         </article>
@@ -117,7 +123,7 @@ trapped in the gluten network to create airy pockets that expand during baking.
         <ul><li><button type="button" data-right>No, it only reads the messages sent this time</button><p class="why">For it to &quot;remember&quot;, your code must send the whole conversation again.</p></li><li><button type="button" >Yes, if the model is local</button><p class="why">Local or remote, it's the same.</p></li><li><button type="button" >Yes, within the same session</button><p class="why">There is no session: each call starts from nothing.</p></li></ul></fieldset><fieldset class="q" data-q="first-call-2"><legend>2. Why send all your calls to the model through a single function?</legend>
         <ul><li><button type="button" >Because Ollama requires it</button><p class="why">You could call the address from anywhere.</p></li><li><button type="button" data-right>To change models, or add retries and traces, in one place</button><p class="why">The rest of the code stays as it is.</p></li><li><button type="button" >To go faster</button><p class="why">It makes no difference to speed.</p></li></ul></fieldset><fieldset class="q" data-q="first-call-3"><legend>3. Your call function returns the answer, then (32, 33). What do these two numbers mean?</legend>
         <ul><li><button type="button" >32 tries, 33% of them right</button><p class="why">There was only one call.</p></li><li><button type="button" data-right>32 tokens read and 33 written</button><p class="why">Those two numbers make the bill and fill the window.</p></li><li><button type="button" >32 seconds and 33 words</button><p class="why">They're tokens, not time or words.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
-        <nav class="around"><a class="before" href="../../learn/before-you-start/"><small>Previous lesson</small>What to know before you start</a><a class="after" href="../../learn/tokens/"><small>Next lesson</small>Tokens: what the model really reads</a></nav>
+        <nav class="around"><a class="before" href="../../learn/before-you-start/"><small>Previous lesson</small>What to know before you start</a><a class="after" href="../../learn/how-to-use-this/"><small>Next lesson</small>What to master on the side</a></nav>
       </main>
     </div>
     <footer class="course-foot"><p>Free and open source. Facts checked on 24 December 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/en/01-job.md">Correct this page on GitHub</a></p></footer>

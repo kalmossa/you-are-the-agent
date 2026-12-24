@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>What to know before you start | Become an AI agent engineer</title>
     <meta name="description" content="Python, HTTP, JSON, Git, a little SQL. You don't need to be an expert, or to know the maths of machine learning." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/before-you-start/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/before-you-start/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/before-you-start/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/before-you-start/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/before-you-start/","@type":"LearningResource","name":"What to know before you start","description":"Python, HTTP, JSON, Git, a little SQL. You don't need to be an expert, or to know the maths of machine learning.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/before-you-start/","@type":"LearningResource","name":"What to know before you start","description":"Python, HTTP, JSON, Git, a little SQL. You don't need to be an expert, or to know the maths of machine learning.","learningResourceType":"lesson","timeRequired":"PT8M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/before-you-start/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
       <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 1</span> The job</summary><ol><li data-lesson="the-job" ><a href="../../learn/the-job/" >AI agent engineer: what is this job?</a></li><li data-lesson="what-ads-ask" ><a href="../../learn/what-ads-ask/" >What job ads really ask for</a></li><li data-lesson="what-is-an-agent" ><a href="../../learn/what-is-an-agent/" >What exactly is an agent?</a></li><li data-lesson="agent-or-not" ><a href="../../learn/agent-or-not/" >Do you really need an agent?</a></li><li data-lesson="before-you-start" class="here"><a href="../../learn/before-you-start/" aria-current="page">What to know before you start</a></li><li data-lesson="first-call" ><a href="../../learn/first-call/" >Your first call to a model</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#job">Chapter 1</a>, lesson 5 of 6 <span>6 min</span></p>
+        <p class="crumb"><a href="../../learn/#job">Chapter 1</a>, lesson 5 of 6 <span>8 min</span></p>
         <h1>What to know before you start</h1>
         <p class="short">Python, HTTP, JSON, Git, a little SQL. You don't need to be an expert, or to know the maths of machine learning.</p>
         <article class="prose">
@@ -79,6 +79,14 @@ git restore agent.py          <span class="c-comment"> # throw away a change you
 <figure class="listing "><pre tabindex="0"><code><span class="c-keyword">import</span> os
 
 key = os.environ[<span class="c-string">&quot;API_KEY&quot;</span>]  <span class="c-comment"># crashes at once if it's missing, and that's on purpose</span></code></pre></figure>
+<h2>Checking your setup</h2>
+<p>Many people give up on the first day because of an installation, not because of the subject. Do these checks before going further:</p>
+<figure class="listing "><pre tabindex="0"><code>python --version
+git --version
+ollama --version</code></pre></figure>
+<p>If a command can't be found, the program isn't installed, or the terminal doesn't know where it is (the <code>PATH</code> variable). Close and reopen the terminal before searching further: half the time, that's the solution. For everything else, the chapter <a href="../../learn/how-to-use-this/">Skills on the side</a> takes up each point.</p>
+<aside class="note try"><strong>Your turn</strong><p>Without help, write a program that reads a text file and prints the three most frequent words. Put it in a Git repository, with two commits.</p></aside>
+<details class="solution"><summary>See an answer</summary><p>If you manage in less than an hour, start the chapter about models. If you're stuck on Python, read <a href="../../learn/python-you-need/">The Python you need</a>. If you're stuck on commits, read <a href="../../learn/git-and-github/">Git and GitHub</a>. And if everything is new, do those two lessons before going on: the course will be much more pleasant.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://docs.python.org/3/tutorial/">The official Python tutorial</a></li><li><a href="https://git-scm.com/book/en/v2">Pro Git</a>: the reference book, free.</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP">MDN: HTTP</a>: methods, headers, status codes.</li></ul>
         </article>

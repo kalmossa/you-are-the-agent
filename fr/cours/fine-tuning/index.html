@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Entraîner un peu : LoRA, DPO, distillation | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Quand le prompt et les documents ne suffisent plus, on peut donner une habitude à un modèle. Le plus dur n'est pas l'entraînement, c'est de réunir de bons exemples." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/fine-tuning/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/fine-tuning/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/fine-tuning/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/fine-tuning/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/fine-tuning/","@type":"LearningResource","name":"Entraîner un peu : LoRA, DPO, distillation","description":"Quand le prompt et les documents ne suffisent plus, on peut donner une habitude à un modèle. Le plus dur n'est pas l'entraînement, c'est de réunir de bons exemples.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/fine-tuning/","@type":"LearningResource","name":"Entraîner un peu : LoRA, DPO, distillation","description":"Quand le prompt et les documents ne suffisent plus, on peut donner une habitude à un modèle. Le plus dur n'est pas l'entraînement, c'est de réunir de bons exemples.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/fine-tuning/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 2</span> Comment marche un modèle</summary><ol><li data-lesson="tokens" ><a href="../../../fr/cours/tokens/" >Les tokens : ce que le modèle lit vraiment</a></li><li data-lesson="next-token" ><a href="../../../fr/cours/next-token/" >Il devine la suite, un morceau à la fois</a></li><li data-lesson="context-window" ><a href="../../../fr/cours/context-window/" >La fenêtre de contexte</a></li><li data-lesson="reasoning-models" ><a href="../../../fr/cours/reasoning-models/" >Les modèles qui réfléchissent</a></li><li data-lesson="choose-a-model" ><a href="../../../fr/cours/choose-a-model/" >Choisir un modèle</a></li><li data-lesson="run-an-open-model" ><a href="../../../fr/cours/run-an-open-model/" >Faire tourner un modèle ouvert</a></li><li data-lesson="prompt-or-train" ><a href="../../../fr/cours/prompt-or-train/" >Prompt, documents ou entraînement ?</a></li><li data-lesson="fine-tuning" class="here"><a href="../../../fr/cours/fine-tuning/" aria-current="page">Entraîner un peu : LoRA, DPO, distillation</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 3</span> Comment marche un modèle</summary><ol><li data-lesson="tokens" ><a href="../../../fr/cours/tokens/" >Les tokens : ce que le modèle lit vraiment</a></li><li data-lesson="next-token" ><a href="../../../fr/cours/next-token/" >Il devine la suite, un morceau à la fois</a></li><li data-lesson="context-window" ><a href="../../../fr/cours/context-window/" >La fenêtre de contexte</a></li><li data-lesson="reasoning-models" ><a href="../../../fr/cours/reasoning-models/" >Les modèles qui réfléchissent</a></li><li data-lesson="choose-a-model" ><a href="../../../fr/cours/choose-a-model/" >Choisir un modèle</a></li><li data-lesson="run-an-open-model" ><a href="../../../fr/cours/run-an-open-model/" >Faire tourner un modèle ouvert</a></li><li data-lesson="prompt-or-train" ><a href="../../../fr/cours/prompt-or-train/" >Prompt, documents ou entraînement ?</a></li><li data-lesson="fine-tuning" class="here"><a href="../../../fr/cours/fine-tuning/" aria-current="page">Entraîner un peu : LoRA, DPO, distillation</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#model">Chapitre 2</a>, leçon 8 sur 8 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#model">Chapitre 3</a>, leçon 8 sur 8 <span>6 min</span></p>
         <h1>Entraîner un peu : LoRA, DPO, distillation</h1>
         <p class="short">Quand le prompt et les documents ne suffisent plus, on peut donner une habitude à un modèle. Le plus dur n'est pas l'entraînement, c'est de réunir de bons exemples.</p>
         <article class="prose">
@@ -69,6 +69,12 @@
 <h2>Ce qui tourne mal</h2>
 <ul><li><strong>Il a appris par cœur.</strong> Parfait sur les exemples, mauvais sur le reste. C'est le <em>surapprentissage</em> : arrête plus tôt, ou varie les exemples.</li><li><strong>Il a oublié le reste.</strong> Excellent pour ranger, incapable d'appeler un outil. Teste aussi ce que tu ne voulais <em>pas</em> changer.</li><li><strong>Les données étaient privées.</strong> Un modèle peut réciter ce qu'il a vu. On ne retire pas un nom d'un modèle entraîné : on recommence.</li><li><strong>Le modèle de base est remplacé.</strong> L'adaptateur ne marche qu'avec le sien. Garde tes données et ton script : ce sont eux, ton trésor.</li></ul>
 <aside class="note job"><strong>Au travail</strong><p>En entretien, raconte la décision plus que la technique : « Le prompt plafonnait à 88 %, l'entraînement donnait 93 % pour un dixième du prix, et on gardait le grand modèle pour les cas incertains. »</p></aside>
+<h2>Préparer les exemples, 80 % du travail</h2>
+<p>Quelques centaines d'exemples <strong>excellents</strong> battent des milliers de moyens. Le modèle imite tout, y compris les défauts : si un exemple sur dix contient une formule vide, il en écrira une fois sur dix.</p>
+<p>Contrôle quatre points avant de lancer quoi que ce soit : aucun doublon ; aucun exemple de test dans l'entraînement ; des cas où la bonne réponse est « je ne sais pas » ; aucune donnée personnelle, car un modèle peut réciter ce qu'il a vu.</p>
+<p>Et regarde les deux courbes pendant l'entraînement. L'erreur sur les exemples appris baisse toujours. Quand l'erreur sur les <strong>autres</strong> remonte, arrête : il apprend par cœur.</p>
+<aside class="note try"><strong>À toi</strong><p>Tu as 2 000 conversations de support. Avant d'entraîner, tu en lis 50 et tu en trouves 15 où l'employé se trompe. Que fais-tu ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Surtout pas lancer l'entraînement : 30 % d'erreurs enseignées, c'est un modèle qui se trompe avec assurance. Trie d'abord, avec un modèle juge puis une vérification humaine, et garde peut-être 500 bonnes conversations. Et profites-en : ces 15 erreurs montrent un problème de formation des employés, plus urgent que le modèle.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://huggingface.co/docs/trl/index">TRL</a> : la bibliothèque la plus utilisée pour SFT et DPO.</li><li><a href="https://huggingface.co/docs/peft/main/en/conceptual_guides/lora">LoRA expliqué</a> : pourquoi si peu de paramètres suffisent.</li><li><a href="https://huggingface.co/learn/llm-course/fr">Le cours de Hugging Face</a> : gratuit, en français, avec des carnets à lancer.</li><li><a href="https://unsloth.ai/docs">Unsloth</a> : entraîner avec peu de mémoire.</li></ul>
         </article>

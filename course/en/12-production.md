@@ -45,6 +45,17 @@ A figure matters by its **change**. Raise an alert on what moves suddenly: three
 
 !trap "No errors" doesn't mean "all is well". An agent that politely makes up an answer returns a lovely code 200. Mark a sample of *real* answers every day.
 
+## Reading a trace in three minutes
+Don't read from beginning to end. First the **request** and the **last answer**: what's wrong? Then go back up and look for **the first thing that is false**. Everything after it is only a consequence.
+
+At that place, a single question: did it have what it needed to do well? If not, the problem comes earlier: search, tool, context. If it did, it's the instruction or the model.
+
+Finally, look at the shape. A step far longer than the others. A series of identical calls. A huge result. A gap of forty seconds. You quickly learn to see them at a glance.
+
+!try You have 100,000 traces a day. Which ones do you keep?
+
+!answer All those with an error, a bad review, a handover to a person, an unusual cost or duration. Plus a small sample **at random**, 1% for example: without it, you'd only see the problems you already know how to look for. The decision is made at the end of the request, when you know how it finished. And everything is erased after a written delay.
+
 @links
 - [OpenTelemetry for generative AI](https://github.com/open-telemetry/semantic-conventions-genai)
 - [Langfuse](https://langfuse.com/docs), [Phoenix](https://arize.com/docs/phoenix), [LangSmith](https://docs.langchain.com/langsmith/home), [DeepEval](https://deepeval.com)
@@ -106,6 +117,19 @@ The ceiling must be in *your* code. An alert from the provider that arrives the 
 Compare with what it replaces. An answer at 8 cents that saves Nadia five minutes is a very good deal. The same answer on a free site with a million visitors isn't. **The economics of the product** are part of the job.
 
 !job Know how to do this calculation in your head, out loud: "5,000 requests a day, 6 steps, 5,000 tokens read per step on average, so 150 million tokens a day…" You'll be asked for it in design interviews.
+
+## The sum on the back of an envelope
+Before you build, estimate. 2,000 conversations a day, 6 steps each, 5,000 tokens read per step, 300 written. Example prices: €1 per million read, €5 per million written.
+
+- read: 2,000 × 6 × 5,000 = 60 million, so €60;
+- written: 2,000 × 6 × 300 = 3.6 million, so €18;
+- **€78 a day**, about €2,300 a month.
+
+This sum takes three minutes and changes projects. It also shows where to act: reading makes up three quarters. A cache that divides by ten 4,000 of the 5,000 tokens read brings those €60 down to 17.
+
+!try In this example, your boss suggests forcing answers to be half as long. How much is saved?
+
+!answer €9 a day out of 78, or 12%, at the risk of less useful answers. Going from 6 to 5 steps saves €13, and speeds everything up. Caching saves €43. Always calculate before you choose: the most obvious idea is rarely the most profitable. And count per **successful** request: a customer who has to come back costs twice.
 
 @links
 - [Prompt caching, Claude docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
@@ -169,6 +193,24 @@ The average lies. With a median of 3 seconds and a p95 of 25 seconds, one person
 
 !trap An automatic retry doubles the wait. With three tries of 30 seconds, your real limit is 90 seconds. Give a time limit to the **whole request**, not only to each call.
 
+## A budget of seconds
+Decide on the total time, then share it out like money:
+
+| Step | Budget |
+|---|---|
+| Network and queue | 0.3 s |
+| Search | 0.4 s |
+| First word of the model | 0.8 s |
+| Rest of the answer | 3 s |
+
+Each step now has an owner and a limit. When the total slips, you know which one overflowed, instead of arguing.
+
+Measure two things for the model: the time before the **first** word, which mostly depends on what you make it read, and the speed of the next ones, which depends on the length of the answer. The remedies are different: shorten the input or cache on one side, write less on the other.
+
+!try The agent takes 12 seconds: 4 steps of 3 seconds, one after the other. Suggest three ideas, with what they gain.
+
+!answer Two of the four steps are independent reads: in parallel, you gain 3 s. The first step always chooses the same tool: do it directly in code, 3 s less. That leaves 6 s, with the text shown as it comes: the person starts reading by the fourth second. Changing models wasn't even necessary.
+
 @links
 - [Reducing latency, Claude docs](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency)
 - [Latency optimisation, OpenAI docs](https://developers.openai.com/api/docs/guides/latency-optimization)
@@ -230,6 +272,17 @@ A **gateway** (*LLM gateway*, *AI gateway*) is a single door between your progra
 !trap A fallback model isn't a twin. A prompt tuned for one can fail with the other, and the cache starts from zero. Run your evaluations on the fallback **before** you need it.
 
 And note this: the gateway sees everything go by, keys and data included. Choose it and protect it like a bank.
+
+## Tuning the router
+A router can be wrong in two directions. An easy question sent to the large model costs a few cents. A **hard** question sent to the small one gives a bad answer. The two mistakes don't have the same price: when in doubt, go up.
+
+To tune it, take 200 real requests and give **all** of them to both models. You then know which ones the small one gets right. Compare three lines: all to the small one, all to the large one, with routing. If routing isn't clearly better than one of the other two, remove it: that's one part less to look after.
+
+Another method: the **cascade**. The small one answers, a check verifies, and you only go up if it fails. Very good when the check is reliable, such as a test or a schema.
+
+!try The small model gets 80% of requests right for 1 cent. The large one, 97% for 10 cents. How much does the cascade cost, with a perfect check?
+
+!answer Everyone pays 1 cent, and 20% pay 10 more: 1 + 0.2 × 10 = **3 cents** on average, three times less than the large one. The success rate comes close to the large model's. The hidden price: those 20% wait for two answers. And a check that lets half of the mistakes through would ruin the whole point.
 
 @links
 - [LiteLLM](https://docs.litellm.ai), [OpenRouter](https://openrouter.ai/docs)
@@ -308,6 +361,17 @@ An agent spends its time waiting. In Python, `async` lets one program wait for a
 
 !trap While writing this page, we asked for a number that doesn't exist. The API answered 200, then stopped dead. Once the first byte has left, it's too late to say 404. Check everything **before** you open the stream: that's what `Depends(find)` does.
 
+## Thinking about disconnection
+The phone goes into a tunnel in the middle of the answer. What happens? Three common bad answers: everything is lost; everything starts again and the action is done twice; the agent carries on for nobody and no one sees the result.
+
+The right one: the work belongs to the **server**, not to the connection. Each event has a number and is written to the database. When the phone comes back, it says "I was at 41", and receives the rest. The SSE protocol plans for exactly that, with the `Last-Event-ID` header.
+
+The same goes for the "stop" button: it's a real request sent to the server, not just a closed window. The agent looks at it between two steps and stops cleanly.
+
+!try The user double-clicks on "Send". How do you avoid two agents?
+
+!answer Disabling the button helps, but isn't enough: the network can repeat a request too. The browser creates a unique identifier **before** sending, and adds it to the request. The server has a uniqueness constraint on it: the second request receives the number of the job already started, instead of creating another. Both clicks then follow the same agent.
+
 @links
 - [FastAPI](https://fastapi.tiangolo.com): its tutorial is excellent.
 - [SSE streams in FastAPI](https://fastapi.tiangolo.com/tutorial/server-sent-events/)
@@ -376,6 +440,17 @@ And if Nora sends two messages one after the other? Decide: make the second one 
 [[run-an-open-model|Running an open model]] on your own machines, with vLLM for example, makes sense for data that mustn't leave or a very large, steady volume. Otherwise, an API almost always works out cheaper, once you count the graphics cards that sit waiting and the team's time.
 
 !job Know how to tell the story of a deployment from start to finish, even a small one: the address, the traffic, the price per day, the last failure and what you changed afterwards. It's what separates "I followed a tutorial" from "I ran it".
+
+## Dying cleanly
+A server is restarted all the time: update, breakdown, savings. If an agent is working at that moment, its step is lost.
+
+The system warns first, with a signal, and leaves some time, often 30 seconds. Your program then has to: take no new work, finish the current step or give it back to the queue, write down where it is, then switch off. It's called a **graceful shutdown**.
+
+Add two addresses for checks. "Am I alive?" is used to restart a stuck program. "Am I ready?" is used not to send it customers while it's loading. Don't put the model provider in the first: if it goes down, all your servers would restart in a loop, for nothing.
+
+!try You update while an agent has been waiting two days for a person's approval. What becomes of it?
+
+!answer Nothing should be running while it waits: its state is in the database, with the version of the program that created it. When the answer arrives, a new server takes over. The trap is the **format**: if the new version reads the state differently, the old one can't be read. Keep reading the old form for a while, and test resuming from one version to the next.
 
 @links
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents): principles for reliable agents in production.
@@ -464,6 +539,21 @@ Servers, database, permissions: if you create them with a mouse, nobody can make
 
 !trap A pull request from a stranger can contain a test that prints your keys. GitHub doesn't give secrets to outside copies of a repository, unless you force it to. Don't.
 
+## A small, repeatable image
+Your first image will weigh 1.5 GB and take five minutes at each change. Three ideas are enough:
+
+- **the order of the lines**: first copy the list of libraries, install, then copy your code. Docker keeps the steps that haven't changed, so a change of code reinstalls nothing;
+- **two stages**: one to build, one to run, which only keeps the result;
+- **a `.dockerignore`**: without it, your `.env` files and your Git history go into the image.
+
+And don't run the program as `root`: one line, `USER app`, is enough.
+
+Keep the same object from the test to production. You don't build again for production, you **promote** the image that was tested.
+
+!try The evaluations take 40 minutes and cost €6. Should they run at each commit?
+
+!answer No, in stages. At each commit: the tests without a model, under two minutes, free. On each pull request that touches a prompt, a tool or the model: twenty important cases. Every night and before a release: everything. A check that is too slow always ends up being bypassed, so keep the first stage very fast.
+
 @links
 - [Docker, getting started](https://docs.docker.com/get-started/): an afternoon is enough.
 - [Kubernetes basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/): with a small cluster at home.
@@ -535,6 +625,20 @@ All three offer credits or a free tier to begin with, but often ask for a bank c
 And if you'd rather not give a card: this whole course runs on your computer, and Docker at home already shows the main ideas.
 
 !job "Do you know Azure?" "I've deployed on AWS: a container, a queue, an identity with few permissions, traces. On Azure, I'd look for the same bricks." That's an engineer's answer. A certificate can help you through the first sorting, above all at consulting firms. It doesn't replace a project.
+
+## Reading a price page
+The price of the model is shown in large type. The bill often comes from elsewhere:
+
+- what runs **even with no customers**: a vector database, a reserved machine;
+- the **logs**: keeping every complete trace sometimes costs more than the calls;
+- data that **leaves** the cloud, or changes region;
+- forgotten test environments.
+
+On the first day, do three things: a budget alert, a label per project on each resource, and an end date for anything temporary. Careful, with many providers an alert **warns** but cuts nothing.
+
+!try Your demo only gets ten visits a day. You have a server switched on all the time and a managed vector database. What do you change?
+
+!answer A service that goes down to zero when nobody comes, accepting a few seconds to wake up. And a small PostgreSQL database, or even a file, instead of the vector database: with a few thousand pieces, exact search is enough. The bill goes from tens of euros to almost nothing. Keep the large architecture for the day you have a crowd, and explain this choice in your README.
 
 @links
 - [Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html): at AWS.
@@ -617,6 +721,17 @@ Providers retire old models, on a given date. Subscribe to the announcements. A 
 
 !trap Conversations in progress. If you change the tools while a guest is chatting, the history talks about tools that no longer exist. Let old conversations finish with the old version.
 
+## How many people for a trial?
+Giving the new version to 5% of people is careful, provided you know **what you expect**. Write it beforehand: "I stop if handovers to a person go over 12%, or if the cost doubles".
+
+Then count. If 100 people a day try it and the problem affects one in a hundred, you'll see one a day: one morning proves nothing. For major damage, a few hours are enough; for a small drop in quality, it takes days.
+
+Keep each person in the **same** version. A customer who changes version in the middle of a conversation sees an agent that contradicts itself.
+
+!try The new version gets better marks, but people ask more questions afterwards. Good news or bad?
+
+!answer You can't tell without reading. Perhaps they trust it and ask for more: very good. Perhaps the answer is pleasant but incomplete, and they have to insist: bad. Read thirty conversations on each side. And before the trial, choose a measure close to the real aim: "problem solved without coming back within 24 hours".
+
 @links
 - [Managing prompts, Langfuse docs](https://langfuse.com/docs/prompt-management/overview)
 - [Models soon to be retired, at Claude](https://platform.claude.com/docs/en/about-claude/model-deprecations)
@@ -684,6 +799,19 @@ A **report** within the week: what happened, minute by minute, the effect on peo
 Then the most important part: the failure becomes a [[test-data|test case]].
 
 !job "Tell me about an incident." They are looking for someone who has lived through one and talks about it calmly. No incident? Cause one: cut your model while your project is running, and write down what happens.
+
+## The report, on an example
+> **Summary.** On 3 March, from 2:05 pm to 3:20 pm, the agent gave 11 guests a wrong door code.
+> **What happened.** An update of the guide mixed up two flats. The agent read the wrong one.
+> **How we found out.** A guest called. No alert.
+> **Why it was possible.** Nothing checks that the code matches the flat on the booking.
+> **What we're changing.** 1. The code comes from the booking, no longer from the guide (Sam, 5 March). 2. An alert if a code is refused twice (Lina, 8 March). 3. This case joins the evaluations (done).
+
+No culprit, but names on the **actions**. And the most useful question is "why didn't we see it ourselves?".
+
+!try During the incident, you find the cause and you have a ten-line fix. Do you put it online at once?
+
+!answer No, first stop the damage: go back to the previous version, or switch the feature off, and give the eleven guests the right code. A fix written under pressure often creates the second incident. Once people are out of trouble, you fix it calmly, with a test that fails before and passes after.
 
 @links
 - [Service level objectives, Google's SRE book](https://sre.google/sre-book/service-level-objectives/): free online.

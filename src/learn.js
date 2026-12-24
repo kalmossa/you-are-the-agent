@@ -2,6 +2,7 @@
 import { words } from "./course-words.js";
 import { listen, reset } from "./quiz.js";
 import { course, keepCourse, storage } from "./storage.js";
+import { followTheme } from "./theme.js";
 
 const page = document.documentElement;
 const t = words[page.lang];
@@ -10,12 +11,7 @@ page.classList.add("js");
 
 /* On every page */
 
-document.querySelector(".lamp").addEventListener("click", () => {
-  const off = page.dataset.lamp !== "off";
-  if (off) page.dataset.lamp = "off";
-  else delete page.dataset.lamp;
-  storage.set("lamp", !off);
-});
+followTheme();
 document.querySelector(".other-lang").addEventListener("click", ({ currentTarget }) => storage.set("lang", currentTarget.dataset.lang));
 
 function showProgress() {

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Putting your agent behind an API | Become an AI agent engineer</title>
     <meta name="description" content="The website, the app and the phone will all talk to your agent through a web address. Here is a small API that stands up, and the traps you find in it." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-api/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-api/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-api/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/agent-api/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/agent-api/","@type":"LearningResource","name":"Putting your agent behind an API","description":"The website, the app and the phone will all talk to your agent through a web address. Here is a small API that stands up, and the traps you find in it.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/agent-api/","@type":"LearningResource","name":"Putting your agent behind an API","description":"The website, the app and the phone will all talk to your agent through a web address. Here is a small API that stands up, and the traps you find in it.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/agent-api/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 12</span> In production</summary><ol><li data-lesson="traces" ><a href="../../learn/traces/" >Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="agent-api" class="here"><a href="../../learn/agent-api/" aria-current="page">Putting your agent behind an API</a></li><li data-lesson="deployment" ><a href="../../learn/deployment/" >Going live</a></li><li data-lesson="containers-and-ci" ><a href="../../learn/containers-and-ci/" >Containers and CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../learn/cloud-platforms/" >AWS, Azure, Google: the agent platforms</a></li><li data-lesson="versions-and-releases" ><a href="../../learn/versions-and-releases/" >Changing without breaking</a></li><li data-lesson="incidents" ><a href="../../learn/incidents/" >When it breaks</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 13</span> In production</summary><ol><li data-lesson="traces" ><a href="../../learn/traces/" >Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="agent-api" class="here"><a href="../../learn/agent-api/" aria-current="page">Putting your agent behind an API</a></li><li data-lesson="deployment" ><a href="../../learn/deployment/" >Going live</a></li><li data-lesson="containers-and-ci" ><a href="../../learn/containers-and-ci/" >Containers and CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../learn/cloud-platforms/" >AWS, Azure, Google: the agent platforms</a></li><li data-lesson="versions-and-releases" ><a href="../../learn/versions-and-releases/" >Changing without breaking</a></li><li data-lesson="incidents" ><a href="../../learn/incidents/" >When it breaks</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#production">Chapter 12</a>, lesson 5 of 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../learn/#production">Chapter 13</a>, lesson 5 of 10 <span>6 min</span></p>
         <h1>Putting your agent behind an API</h1>
         <p class="short">The website, the app and the phone will all talk to your agent through a web address. Here is a small API that stands up, and the traps you find in it.</p>
         <article class="prose">
@@ -113,6 +113,12 @@ data: &quot;ok&quot;</code></pre></figure>
 <h2>Waiting without blocking</h2>
 <p>An agent spends its time waiting. In Python, <code>async</code> lets one program wait for a hundred answers at once. On one condition: never slip in a call that blocks, such as <code>requests.get</code> or a heavy sum. It freezes <em>everyone</em>, and nothing tells you, except the complaints.</p>
 <aside class="note trap"><strong>The trap</strong><p>While writing this page, we asked for a number that doesn't exist. The API answered 200, then stopped dead. Once the first byte has left, it's too late to say 404. Check everything <strong>before</strong> you open the stream: that's what <code>Depends(find)</code> does.</p></aside>
+<h2>Thinking about disconnection</h2>
+<p>The phone goes into a tunnel in the middle of the answer. What happens? Three common bad answers: everything is lost; everything starts again and the action is done twice; the agent carries on for nobody and no one sees the result.</p>
+<p>The right one: the work belongs to the <strong>server</strong>, not to the connection. Each event has a number and is written to the database. When the phone comes back, it says &quot;I was at 41&quot;, and receives the rest. The SSE protocol plans for exactly that, with the <code>Last-Event-ID</code> header.</p>
+<p>The same goes for the &quot;stop&quot; button: it's a real request sent to the server, not just a closed window. The agent looks at it between two steps and stops cleanly.</p>
+<aside class="note try"><strong>Your turn</strong><p>The user double-clicks on &quot;Send&quot;. How do you avoid two agents?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Disabling the button helps, but isn't enough: the network can repeat a request too. The browser creates a unique identifier <strong>before</strong> sending, and adds it to the request. The server has a uniqueness constraint on it: the second request receives the number of the job already started, instead of creating another. Both clicks then follow the same agent.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://fastapi.tiangolo.com">FastAPI</a>: its tutorial is excellent.</li><li><a href="https://fastapi.tiangolo.com/tutorial/server-sent-events/">SSE streams in FastAPI</a></li><li><a href="https://docs.python.org/3/library/asyncio.html">asyncio</a>: waiting, in Python.</li><li><a href="https://www.standardwebhooks.com">Standard Webhooks</a>: signing and checking a webhook.</li></ul>
         </article>

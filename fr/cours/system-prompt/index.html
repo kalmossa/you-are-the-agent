@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Écrire un bon prompt système | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Écris-le comme une fiche pour un remplaçant : son rôle, ce qu'il a, ce qu'il doit faire, ce qu'il n'a pas le droit de faire, et quand il doit demander." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/system-prompt/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/system-prompt/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/system-prompt/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/system-prompt/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/system-prompt/","@type":"LearningResource","name":"Écrire un bon prompt système","description":"Écris-le comme une fiche pour un remplaçant : son rôle, ce qu'il a, ce qu'il doit faire, ce qu'il n'a pas le droit de faire, et quand il doit demander.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/system-prompt/","@type":"LearningResource","name":"Écrire un bon prompt système","description":"Écris-le comme une fiche pour un remplaçant : son rôle, ce qu'il a, ce qu'il doit faire, ce qu'il n'a pas le droit de faire, et quand il doit demander.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/system-prompt/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 3</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" class="here"><a href="../../../fr/cours/system-prompt/" aria-current="page">Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" ><a href="../../../fr/cours/prompt-techniques/" >Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" ><a href="../../../fr/cours/structured-outputs/" >Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" ><a href="../../../fr/cours/failed-calls/" >Quand l'appel échoue</a></li><li data-lesson="images-and-voice" ><a href="../../../fr/cours/images-and-voice/" >Images, documents et voix</a></li><li data-lesson="voice-agents" ><a href="../../../fr/cours/voice-agents/" >Un agent au téléphone</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" class="here"><a href="../../../fr/cours/system-prompt/" aria-current="page">Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" ><a href="../../../fr/cours/prompt-techniques/" >Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" ><a href="../../../fr/cours/structured-outputs/" >Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" ><a href="../../../fr/cours/failed-calls/" >Quand l'appel échoue</a></li><li data-lesson="images-and-voice" ><a href="../../../fr/cours/images-and-voice/" >Images, documents et voix</a></li><li data-lesson="voice-agents" ><a href="../../../fr/cours/voice-agents/" >Un agent au téléphone</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 3</a>, leçon 2 sur 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 4</a>, leçon 2 sur 7 <span>5 min</span></p>
         <h1>Écrire un bon prompt système</h1>
         <p class="short">Écris-le comme une fiche pour un remplaçant : son rôle, ce qu'il a, ce qu'il doit faire, ce qu'il n'a pas le droit de faire, et quand il doit demander.</p>
         <article class="prose">
@@ -78,6 +78,14 @@ Deux phrases, dans la langue du client. Pas d'excuses à rallonge.
 <p>Mets ce qui ne change jamais en premier, et ce qui change à la fin : la date, le nom du client, sa réservation. C'est plus clair, et c'est ce qui permet au <a href="../../../fr/cours/prompt-caching/">cache</a> de marcher.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Écrire « IMPORTANT » et « JAMAIS » partout ne renforce rien. Quand tout est en majuscules, plus rien ne l'est. Garde le ton fort pour une seule règle, celle qui compte vraiment. Et ce qui ne doit <strong>vraiment</strong> jamais arriver ne se règle pas dans un prompt : ça se bloque dans le code.</p></aside>
 <aside class="note job"><strong>Au travail</strong><p>Traite ton prompt comme du code : dans Git, relu par quelqu'un, avec des tests. Chaque règle devrait correspondre à un échec réel. Si tu ne sais plus pourquoi une ligne est là, retire-la et relance les tests.</p></aside>
+<h2>Un exemple, avant et après</h2>
+<p>Avant :</p>
+<blockquote><p>Tu es un assistant utile et professionnel. Sois précis. Ne fais pas d'erreurs. Réponds toujours poliment.</p></blockquote>
+<p>Tout est vrai, rien n'est utile : le modèle aurait fait pareil sans. Après :</p>
+<blockquote><p>Tu réponds aux clients du studio de Nadia, par message. Ils sont souvent en route, sur leur téléphone : trois phrases au plus. Tes seules sources sont le guide et la réservation. Si la réponse n'y est pas, dis-le et propose de demander à Nadia. Ne promets jamais un remboursement : seule Nadia décide.</p></blockquote>
+<p>La seconde version dit <strong>qui lit, dans quelle situation, avec quelles sources, et quoi faire quand ça coince</strong>. Et elle donne les raisons. Un modèle qui sait pourquoi il faut être court gère mieux les cas que tu n'as pas prévus.</p>
+<aside class="note try"><strong>À toi</strong><p>Prends chaque phrase de ton prompt et demande : « si je l'enlève, qu'est-ce qui change ? » Teste vraiment, sur dix cas.</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Tu en supprimeras sans doute un tiers. Certaines ne changent rien : dehors. D'autres se contredisent (« sois complet » et « sois bref ») : choisis. Quelques-unes corrigent un vieux problème d'un ancien modèle. Un prompt vit comme du code : on en retire aussi.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Bonnes pratiques de prompt, doc Claude</a></li><li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">Guide de prompt, doc OpenAI</a></li><li><a href="https://aistudio.google.com/docs/prompting-strategies">Prompting strategies, doc Gemini</a> : les conseils de Google, à comparer avec les deux autres.</li></ul>
         </article>

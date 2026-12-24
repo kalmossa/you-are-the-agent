@@ -32,6 +32,20 @@ Le fichier entier fait 70 lignes : [agent.py](https://github.com/kalmossa/you-ar
 
 !job « Écris-moi une boucle d'agent au tableau, sans bibliothèque » est une vraie question d'entretien. Entraîne-toi à la réécrire de mémoire.
 
+## Les pannes de la première boucle
+Tout le monde les rencontre, dans cet ordre :
+
+- **Il appelle un outil qui n'existe pas.** Réponds-lui avec la liste des vrais noms, au lieu de planter.
+- **Il rend des arguments incomplets.** Dis quel champ manque. Il corrige presque toujours au tour suivant.
+- **Il répète le même appel.** Garde les appels déjà faits. Au deuxième identique, rappelle le résultat ; au troisième, arrête.
+- **Il dit « c'est fait » sans avoir rien fait.** Ne crois pas la phrase, regarde l'état : la réservation existe, ou pas.
+
+La dernière est la plus dangereuse, car tout a l'air normal.
+
+!try Ajoute à la boucle un arrêt quand le même outil est appelé trois fois avec les mêmes arguments. Comment comparer deux appels ?
+
+!answer Fabrique une clé : `key = name + json.dumps(args, sort_keys=True)`. Le tri des clés compte, car `{"a":1,"b":2}` et `{"b":2,"a":1}` sont la même demande. Compte les clés dans un dictionnaire. Attention à une exception honnête : un outil comme « où en est la livraison ? » peut être rappelé exprès. Pour lui, permets plus d'essais, avec une attente entre deux.
+
 @links
 - [ReAct](https://arxiv.org/abs/2210.03629) : l'article d'origine.
 - [L'appel d'outils avec Ollama](https://docs.ollama.com/capabilities/tool-calling)
@@ -101,6 +115,20 @@ Un réglage, souvent nommé `tool_choice`, dit au modèle ce qu'il peut faire :
 
 !trap Les arguments viennent d'un modèle, donc traite-les comme un formulaire rempli par un inconnu. Le montant est-il positif ? Ce fichier est-il bien dans le dossier autorisé ? Cette réservation appartient-elle à la personne qui parle ? La réponse à la dernière question ne doit **jamais** venir du modèle : prends l'identité dans la session, pas dans les arguments.
 
+## Lire un appel d'outil avec méfiance
+Un appel d'outil est une **proposition**, écrite par un modèle qui a peut-être lu un texte piégé. Entre la proposition et l'action, ton code passe quatre portes, toujours les mêmes :
+
+1. l'outil existe, et cet agent y a droit ;
+2. les arguments ont la bonne forme ;
+3. la **personne** a le droit de faire ça, sur cet objet-là ;
+4. l'action est raisonnable : montant, fréquence, heure.
+
+Mets ces portes dans **une seule** fonction, par où passent tous les outils. Si chaque outil les refait à sa façon, l'un d'eux en oubliera une. Et ce qui vient de la connexion, comme l'identité du client, n'est jamais un argument de l'outil.
+
+!try Le modèle appelle `cancel_booking(number="B-204")`. La réservation existe. Que faut-il encore vérifier ?
+
+!answer Qu'elle appartient à la personne connectée ; qu'elle n'est pas déjà annulée ou commencée ; que le délai d'annulation n'est pas passé ; que la personne a bien **demandé** l'annulation, et pas seulement son prix. Le dernier point se règle par une confirmation claire dans la conversation, enregistrée avec l'action.
+
 @links
 - [Utiliser des outils, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 - [Appel de fonctions, doc OpenAI](https://developers.openai.com/api/docs/guides/function-calling)
@@ -159,6 +187,17 @@ Le deuxième dit **ce que ça fait, quand s'en servir, quand ne pas s'en servir,
 !trap Quand tu ne sais pas dire en une phrase lequel de deux outils il faut utiliser, le modèle ne saura pas non plus. Fusionne-les, ou réécris les deux descriptions ensemble.
 
 !job Pour améliorer un outil, lis dix parties où il a été mal utilisé, puis demande au modèle lui-même : « voici la description et les erreurs, qu'est-ce qui prête à confusion ? » Il est étonnamment bon à ça. Garde ensuite la version qui fait monter tes tests.
+
+## Tester un outil sans agent
+Un outil a un lecteur, le modèle. Avant de le brancher, fais-le lire. Donne la description seule à un modèle et pose-lui cinq questions : quand t'en servir ? quand ne pas t'en servir ? que mets-tu dans ce champ ? que se passe-t-il si ça échoue ? en quoi est-il différent de cet autre outil ?
+
+Chaque mauvaise réponse montre un trou dans ta description. C'est plus rapide que d'attendre qu'un agent se trompe.
+
+Ensuite, une fois en service, compte trois choses par outil : combien de fois il est appelé, combien de fois il échoue, combien de fois il est appelé **à la place** d'un autre. Un outil jamais appelé se retire. Deux outils confondus se fusionnent, ou se renomment.
+
+!try Deux outils existent : `search_docs` et `find_article`. L'agent les confond une fois sur trois. Trois solutions ?
+
+!answer Du mieux au moins bien. Les fusionner en un seul, avec un paramètre `source`. Les renommer selon leur contenu : `search_house_guide` et `search_legal_texts`. Écrire dans chacun : « pour X, utilise plutôt l'autre ». Ajouter une règle dans le prompt système vient en dernier : elle est loin de l'endroit où le modèle choisit.
 
 @links
 - [Écrire des outils efficaces pour des agents](https://www.anthropic.com/research/writing-tools-for-agents)
@@ -228,6 +267,22 @@ Un outil qui rend 20 000 lignes noie l'agent. Prévois :
 
 !trap Une liste vide rendue à la place d'une erreur est la source de beaucoup de « l'agent invente ». Il n'a pas inventé : on lui a dit qu'il n'y avait rien.
 
+## Dire la suite, pas seulement l'échec
+Un résultat est aussi une occasion de guider. Compare :
+
+```json
+{"found": 0}
+{"found": 0, "searched": "guests named 'Dupond'", "hint": "No exact match. 2 close names: Dupont, Dupon. Ask which one."}
+```
+
+Avec la première, l'agent annonce « ce client n'existe pas ». Avec la seconde, il pose la bonne question. Le conseil arrive **au moment** où il est utile, ce qui vaut mieux qu'une règle de plus dans un prompt de trois pages.
+
+Autres petits plus qui changent tout : l'heure à laquelle la donnée a été lue, le nombre total quand tu n'en montres qu'une partie, et l'unité de chaque nombre. « 12 » ne veut rien dire. « 12 nuits », si.
+
+!try Un outil de recherche rend 847 résultats. Qu'est-ce que tu renvoies à l'agent ?
+
+!answer Les dix premiers, courts, avec de quoi ouvrir chacun (un numéro). Puis `"total": 847` et un conseil : « trop de résultats, ajoute une ville ou une date ». S'il en a vraiment besoin de tous, écris-les dans un fichier et rends le chemin. Ne coupe jamais en silence : l'agent conclurait qu'il n'y en a que dix.
+
 @links
 - [Écrire des outils efficaces pour des agents](https://www.anthropic.com/research/writing-tools-for-agents) : la partie sur les réponses et les erreurs.
 - [Gérer les appels d'outils, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
@@ -279,6 +334,17 @@ Lire dix fichiers à la fois ne pose aucun problème. Mais deux actions qui modi
 ## Aider le modèle à le faire
 
 Une phrase dans le prompt suffit souvent : « quand plusieurs lectures sont indépendantes, demande-les dans la même réponse ». Et si un outil est presque toujours appelé trois fois de suite, fais-lui accepter une liste : `weather(cities)`.
+
+## Quand l'un des trois échoue
+Trois recherches partent en même temps. Deux répondent, une plante. Que faire ? Ne jette pas les deux bonnes. Rends **trois** résultats, dont un qui dit son erreur, chacun avec le numéro de sa demande. Le modèle décide : réessayer, ou continuer sans.
+
+Donne aussi une limite de temps commune. Sinon, la plus lente décide pour toutes. Et pense à ceux que tu appelles : dix lectures en parallèle, multipliées par cent clients, font mille connexions d'un coup sur ta base.
+
+Pour savoir si ça vaut la peine, regarde une trace. Des appels courts et indépendants, l'un derrière l'autre, c'est du temps gratuit à reprendre. Si chacun a besoin du précédent, rien à gagner.
+
+!try Ces quatre appels peuvent-ils partir ensemble ? Lire la météo, lire la réservation, envoyer le code à la personne de la réservation, lire les horaires de train.
+
+!answer Les trois lectures, oui : elles ne dépendent de rien et ne changent rien. L'envoi, non : il a besoin de la réservation, et il ne se rattrape pas. Il part donc après, seul. Résultat : deux temps au lieu de quatre, sans aucun risque en plus.
 
 @links
 - [Appels en parallèle, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use)
@@ -372,6 +438,22 @@ L'agent regarde une capture d'écran, puis clique et tape. C'est lent, et moins 
 
 !job Dans l'ordre de préférence : une API, puis un outil en ligne de commande, puis le navigateur, puis l'écran. Plus tu descends, plus c'est lent et fragile.
 
+## Outil étroit ou outil large ?
+Un outil **étroit** fait une seule chose : `send_door_code(booking)`. Un outil **large** permet presque tout : un terminal, du SQL libre, un navigateur.
+
+| | Étroit | Large |
+|---|---|---|
+| Cas imprévus | Bloqué | S'en sort |
+| Facile à surveiller | Oui | Non |
+| Dégât possible | Connu | Inconnu |
+| Pour qui | Des clients | Une équipe, dans un bac à sable |
+
+La bonne méthode : commence large **pour toi**, dans un endroit sans danger, et lis ce que l'agent en fait. Les trois ou quatre gestes qui reviennent deviennent des outils étroits. Ceux-là partent en production.
+
+!try Ton agent d'analyse a un terminal. Dans ses traces, il refait sans cesse la même suite : télécharger le fichier du jour, enlever les doublons, calculer un total. Que fais-tu ?
+
+!answer Un outil `daily_total(date)`, qui fait les trois en un appel. Tu gagnes des étapes, des tokens, et surtout la même méthode de calcul à chaque fois. Garde le terminal pour les questions nouvelles. Si, après un mois, il ne sert presque plus, retire-le : c'est un risque en moins.
+
 @links
 - [Computer use, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp) : un navigateur pour agents, qui lit la structure des pages.
@@ -444,6 +526,17 @@ Et respecte les sites : lis leurs conditions, n'essaie pas de contourner un CAPT
 
 !trap La démo réussit neuf fois sur dix, et tout le monde applaudit. Sur quarante demandes par semaine, ça fait quatre salles mal réservées. Demande-toi qui les verra, et comment.
 
+## Prouver que le clic a marché
+Une API te répond « fait ». Un écran, non. L'agent clique, et suppose. C'est là que naissent les pires erreurs : le formulaire rempli mais jamais envoyé, l'achat fait deux fois.
+
+Pour chaque étape, écris donc **ce qu'on doit voir après** : « l'adresse contient `/confirmation` », « le numéro de commande est affiché ». Si ce n'est pas là, l'étape a échoué, même sans message d'erreur. Et avant de recommencer une action qui compte, l'agent va d'abord vérifier si elle n'a pas déjà eu lieu, dans la liste des commandes par exemple.
+
+Garde les captures d'écran de chaque étape. Quand un site change son bouton de place, ce sont elles qui te le diront.
+
+!try L'agent doit télécharger 12 factures sur un site, une par mois. À la sixième, le site le déconnecte. Que doit-il se passer ?
+
+!answer Il reconnaît la page de connexion, qui n'est pas ce qu'il attendait, et s'arrête : ce n'est pas à lui de taper un mot de passe. Il demande à une personne de se reconnecter. À la reprise, il regarde ce qui est déjà dans le dossier, avec un nom clair comme `2026-06.pdf`, et repart à la sixième. Pas de liste en mémoire : le dossier **est** la mémoire.
+
 @links
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp) : un navigateur pour ton agent, par la structure de la page.
 - [Computer use, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) : l'écran entier, et les précautions.
@@ -511,6 +604,20 @@ Couper net au milieu laisse un travail à moitié fait et un utilisateur sans no
 Dans notre expérience, on a donné des règles de prudence à qwen, comme « vérifie avant d'agir ». Il a causé moins d'accidents (22 au lieu de 30), mais il a manqué d'étapes 19 fois au lieu de 9. Vérifier coûte des étapes. Si tu demandes de la prudence, laisse la place de la faire.
 
 !job Pour choisir ta limite, regarde tes parties réussies. Si elles prennent 12 étapes en général et 20 au pire, mets 30. Puis surveille combien de tâches touchent le plafond : c'est un très bon signal d'alarme.
+
+## Voir qu'il tourne en rond
+Un plafond arrête l'agent trop tard : il a déjà brûlé ses trente étapes. On peut s'en apercevoir avant, avec des signes simples :
+
+- la même demande, trois fois ;
+- deux actions qui s'annulent : ouvrir, fermer, ouvrir ;
+- la même erreur, deux fois de suite ;
+- cinq étapes sans rien de nouveau : aucun fichier changé, aucune information en plus.
+
+Au premier signe, ajoute un message : « Tu as essayé ça deux fois, avec le même résultat. Change d'approche, ou dis ce qui te bloque. » Souvent, ça suffit. Au deuxième signe, on arrête et on passe la main, avec un résumé de ce qui a été tenté.
+
+!try D'où viennent les bons plafonds ? Tu as les traces de 500 demandes réussies : 95 % se terminent en moins de 9 étapes, la plus longue en a pris 22.
+
+!answer Un plafond vers 25 laisse passer toutes les réussites connues. Mais dès la dixième étape, c'est inhabituel : écris-le dans le journal, et ajoute un rappel (« termine ou demande de l'aide »). Deux seuils valent mieux qu'un : le premier prévient, le second coupe. Et refais le calcul quand tu changes de modèle.
 
 @links
 - [Construire des agents efficaces](https://www.anthropic.com/research/building-effective-agents) : les conditions d'arrêt.

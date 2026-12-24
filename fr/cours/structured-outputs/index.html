@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Des réponses que ton code peut lire | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Donne la forme exacte que tu attends. L'API la garantit, mais le contenu, c'est à toi de le vérifier." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/structured-outputs/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/structured-outputs/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/structured-outputs/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/structured-outputs/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/structured-outputs/","@type":"LearningResource","name":"Des réponses que ton code peut lire","description":"Donne la forme exacte que tu attends. L'API la garantit, mais le contenu, c'est à toi de le vérifier.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/structured-outputs/","@type":"LearningResource","name":"Des réponses que ton code peut lire","description":"Donne la forme exacte que tu attends. L'API la garantit, mais le contenu, c'est à toi de le vérifier.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/structured-outputs/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 3</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" ><a href="../../../fr/cours/system-prompt/" >Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" ><a href="../../../fr/cours/prompt-techniques/" >Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" class="here"><a href="../../../fr/cours/structured-outputs/" aria-current="page">Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" ><a href="../../../fr/cours/failed-calls/" >Quand l'appel échoue</a></li><li data-lesson="images-and-voice" ><a href="../../../fr/cours/images-and-voice/" >Images, documents et voix</a></li><li data-lesson="voice-agents" ><a href="../../../fr/cours/voice-agents/" >Un agent au téléphone</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" ><a href="../../../fr/cours/system-prompt/" >Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" ><a href="../../../fr/cours/prompt-techniques/" >Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" class="here"><a href="../../../fr/cours/structured-outputs/" aria-current="page">Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" ><a href="../../../fr/cours/failed-calls/" >Quand l'appel échoue</a></li><li data-lesson="images-and-voice" ><a href="../../../fr/cours/images-and-voice/" >Images, documents et voix</a></li><li data-lesson="voice-agents" ><a href="../../../fr/cours/voice-agents/" >Un agent au téléphone</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 3</a>, leçon 4 sur 7 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 4</a>, leçon 4 sur 7 <span>6 min</span></p>
         <h1>Des réponses que ton code peut lire</h1>
         <p class="short">Donne la forme exacte que tu attends. L'API la garantit, mais le contenu, c'est à toi de le vérifier.</p>
         <article class="prose">
@@ -101,6 +101,13 @@ Invoice.model_json_schema()         <span class="c-comment"># à donner à l'API
 Invoice.model_validate_json(reply)  <span class="c-comment"># lève une erreur si quelque chose cloche</span></code></pre></figure>
 <h2>Le nom change, l'idée reste</h2>
 <p><code>format</code> chez Ollama, <code>response_format</code> ou <code>text.format</code> chez OpenAI, <code>output_config.format</code> chez Claude. Les arguments des outils suivent la même idée, avec un mode <em>strict</em>. Et si une réponse est refusée ou coupée par la limite de sortie, le JSON peut être incomplet : lis la raison d'arrêt.</p>
+<h2>Quand la forme est bonne, et le fond faux</h2>
+<p>Un schéma garantit un nombre dans <code>amount</code>. Il ne garantit pas que ce soit <strong>le bon</strong>. Pire, il peut pousser à inventer : si <code>phone</code> est obligatoire et absent du texte, le modèle en fabriquera un très crédible.</p>
+<p>Trois protections :</p>
+<ul><li>rends <strong>facultatif</strong> tout ce qui peut manquer, et dis quoi mettre dans ce cas ;</li><li>demande la <strong>preuve</strong> : un champ <code>quote</code> avec les mots exacts du texte. Ton code vérifie que la citation existe vraiment, c'est une simple recherche ;</li><li>vérifie les liens entre champs : la fin après le début, le total égal à la somme des lignes.</li></ul>
+<p>La deuxième est la plus rentable. Une citation introuvable signale une invention, sans aucun appel de plus.</p>
+<aside class="note try"><strong>À toi</strong><p>Dessine le schéma pour extraire d'un mail : la demande principale, les dates, l'urgence. Comment gérer « la semaine prochaine » ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p><code>request</code> : un choix dans une liste, avec <code>other</code>. <code>urgency</code> : trois valeurs définies. <code>dates</code> : une liste, peut-être vide, où chaque élément a <code>text</code> (« la semaine prochaine ») et <code>iso_start</code>, <code>iso_end</code>. Le modèle a besoin de la date du mail pour calculer, donc donne-la-lui. Encore plus sûr : il ne rend que le texte, et ton code calcule.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">Réponses structurées, doc Claude</a></li><li><a href="https://docs.ollama.com/capabilities/structured-outputs">Réponses structurées, doc Ollama</a></li><li><a href="https://pydantic.dev/docs/">Pydantic</a></li></ul>
         </article>

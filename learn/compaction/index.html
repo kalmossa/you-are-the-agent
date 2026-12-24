@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Summarising without losing what matters | Become an AI agent engineer</title>
     <meta name="description" content="When the window fills up, first empty the big results, then summarise the rest. The risk: losing the detail that counted." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/compaction/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/compaction/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/compaction/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/compaction/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/compaction/","@type":"LearningResource","name":"Summarising without losing what matters","description":"When the window fills up, first empty the big results, then summarise the rest. The risk: losing the detail that counted.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/compaction/","@type":"LearningResource","name":"Summarising without losing what matters","description":"When the window fills up, first empty the big results, then summarise the rest. The risk: losing the detail that counted.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/compaction/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 5</span> Context and memory</summary><ol><li data-lesson="context-engineering" ><a href="../../learn/context-engineering/" >Choosing what the model sees</a></li><li data-lesson="context-rot" ><a href="../../learn/context-rot/" >Why a long context spoils the answers</a></li><li data-lesson="compaction" class="here"><a href="../../learn/compaction/" aria-current="page">Summarising without losing what matters</a></li><li data-lesson="prompt-caching" ><a href="../../learn/prompt-caching/" >The prompt cache</a></li><li data-lesson="kinds-of-memory" ><a href="../../learn/kinds-of-memory/" >What does an agent remember?</a></li><li data-lesson="keeping-memory" ><a href="../../learn/keeping-memory/" >Keeping a clean memory</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 6</span> Context and memory</summary><ol><li data-lesson="context-engineering" ><a href="../../learn/context-engineering/" >Choosing what the model sees</a></li><li data-lesson="context-rot" ><a href="../../learn/context-rot/" >Why a long context spoils the answers</a></li><li data-lesson="compaction" class="here"><a href="../../learn/compaction/" aria-current="page">Summarising without losing what matters</a></li><li data-lesson="prompt-caching" ><a href="../../learn/prompt-caching/" >The prompt cache</a></li><li data-lesson="kinds-of-memory" ><a href="../../learn/kinds-of-memory/" >What does an agent remember?</a></li><li data-lesson="keeping-memory" ><a href="../../learn/keeping-memory/" >Keeping a clean memory</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#context">Chapter 5</a>, lesson 3 of 6 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#context">Chapter 6</a>, lesson 3 of 6 <span>5 min</span></p>
         <h1>Summarising without losing what matters</h1>
         <p class="short">When the window fills up, first empty the big results, then summarise the rest. The risk: losing the detail that counted.</p>
         <article class="prose">
@@ -104,6 +104,12 @@ Keep word for word: the request, names, numbers, dates, addresses, decisions and
 <p><strong>Cutting in the wrong place.</strong> A tool request and its result go together. Separate them, and the API refuses the list. That's what the <code>while</code> loop in the code is for.</p>
 <p><strong>Summarising a summary of a summary.</strong> Details vanish each time. For long work, also keep notes in a file: a file doesn't wear out.</p>
 <aside class="note job"><strong>At work</strong><p>Some APIs can do the compaction by themselves, or clear old results. That's handy. But test what survives: ask a question about a detail from the beginning, right after the summary.</p></aside>
+<h2>Checking a summary</h2>
+<p>A failed summary makes no noise. The agent carries on, sure of itself, with one piece of information less. So it has to be tested like everything else.</p>
+<p>Before summarising, prepare five to ten questions whose answer is in the conversation: the budget, the allergy, the decision made, the attempt that failed. After the summary, ask them while giving <strong>only</strong> the summary. Each wrong answer shows what your summary instruction forgets.</p>
+<p>One detail nearly always gets lost: what did <strong>not</strong> work. The agent then makes the same mistake an hour later. Give that list a place of its own: &quot;Already tried, without success&quot;.</p>
+<aside class="note try"><strong>Your turn</strong><p>Why keep the original request word for word, rather than summarising it too?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Because each rewording bends it a little. &quot;A dinner for eight, simple, rather cold&quot; becomes &quot;a dinner for eight&quot;, then &quot;a meal&quot;. By the fourth summary, the agent serves a fondue. The request is short and it's the aim of all the work: it deserves its fifty tokens, untouched, to the end.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/compaction">Compaction, Claude docs</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Context editing, Claude docs</a></li><li><a href="https://openai.github.io/openai-agents-python/sessions/">Sessions, OpenAI Agents SDK</a>: how a framework keeps and shortens the history.</li></ul>
         </article>

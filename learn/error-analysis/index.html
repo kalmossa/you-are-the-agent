@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Reading the failures | Become an AI agent engineer</title>
     <meta name="description" content="Before you fix anything, read fifty traces and sort the mistakes into families. It's the best-spent hour of your week." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/error-analysis/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/error-analysis/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/error-analysis/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/error-analysis/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/error-analysis/","@type":"LearningResource","name":"Reading the failures","description":"Before you fix anything, read fifty traces and sort the mistakes into families. It's the best-spent hour of your week.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/error-analysis/","@type":"LearningResource","name":"Reading the failures","description":"Before you fix anything, read fifty traces and sort the mistakes into families. It's the best-spent hour of your week.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/error-analysis/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 10</span> Measuring</summary><ol><li data-lesson="first-eval" ><a href="../../learn/first-eval/" >Your first evaluation</a></li><li data-lesson="test-data" ><a href="../../learn/test-data/" >Where do good test cases come from?</a></li><li data-lesson="graders" ><a href="../../learn/graders/" >Marking: the result or the path?</a></li><li data-lesson="llm-judge" ><a href="../../learn/llm-judge/" >A model as a judge</a></li><li data-lesson="conversations" ><a href="../../learn/conversations/" >Testing a real conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../learn/luck-or-progress/" >Progress, or a lucky day?</a></li><li data-lesson="error-analysis" class="here"><a href="../../learn/error-analysis/" aria-current="page">Reading the failures</a></li><li data-lesson="benchmarks" ><a href="../../learn/benchmarks/" >Reading a benchmark without being fooled</a></li><li data-lesson="eval-tools" ><a href="../../learn/eval-tools/" >Tools for measuring and watching</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 11</span> Measuring</summary><ol><li data-lesson="first-eval" ><a href="../../learn/first-eval/" >Your first evaluation</a></li><li data-lesson="test-data" ><a href="../../learn/test-data/" >Where do good test cases come from?</a></li><li data-lesson="graders" ><a href="../../learn/graders/" >Marking: the result or the path?</a></li><li data-lesson="llm-judge" ><a href="../../learn/llm-judge/" >A model as a judge</a></li><li data-lesson="conversations" ><a href="../../learn/conversations/" >Testing a real conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../learn/luck-or-progress/" >Progress, or a lucky day?</a></li><li data-lesson="error-analysis" class="here"><a href="../../learn/error-analysis/" aria-current="page">Reading the failures</a></li><li data-lesson="benchmarks" ><a href="../../learn/benchmarks/" >Reading a benchmark without being fooled</a></li><li data-lesson="eval-tools" ><a href="../../learn/eval-tools/" >Tools for measuring and watching</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#evals">Chapter 10</a>, lesson 7 of 9 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#evals">Chapter 11</a>, lesson 7 of 9 <span>4 min</span></p>
         <h1>Reading the failures</h1>
         <p class="short">Before you fix anything, read fifty traces and sort the mistakes into families. It's the best-spent hour of your week.</p>
         <article class="prose">
@@ -64,6 +64,12 @@
 <h2>A few traps</h2>
 <ul><li><strong>Handing it all to a model.</strong> It can help you sort, <em>after</em> you've read about thirty. Before that, it produces families that sound reasonable and are wrong.</li><li><strong>Reading only the final answer.</strong> The mistake is often five steps earlier.</li><li><strong>Doing it as a group without agreeing.</strong> Choose one person who knows the field to decide.</li></ul>
 <aside class="note job"><strong>At work</strong><p>Make it a regular meeting: an hour a week, thirty traces, the whole team. That's what good teams do, and it's a very good answer to &quot;how do you improve your agents?&quot;.</p></aside>
+<h2>An example, from start to finish</h2>
+<p>Fifty traces from Nadia's flat, read one morning. The raw notes: &quot;answers a French guest in English&quot;, &quot;arrival time of the wrong flat&quot;, &quot;offers the car park, there isn't one&quot;… Grouped:</p>
+<div class="table"><table><thead><tr><th scope="col">Family</th><th scope="col">Times</th><th scope="col">How serious</th></tr></thead><tbody><tr><th scope="row">Wrong flat</th><td>9</td><td>Very</td></tr><tr><th scope="row">Invents a feature</th><td>5</td><td>Very</td></tr><tr><th scope="row">Wrong language</th><td>4</td><td>A little</td></tr><tr><th scope="row">Too long</th><td>12</td><td>A little</td></tr></tbody></table></div>
+<p>You don't start with &quot;too long&quot;, even though it comes first. The wrong flat leaves someone outside at 10 pm. And it has a single cause: the search doesn't filter by flat. One line of code, nine mistakes fewer.</p>
+<aside class="note try"><strong>Your turn</strong><p>You've read 50 traces and found 4 families. Should you read 200 more?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Carry on as long as <strong>new</strong> families appear. If the last twenty traces brought nothing new, stop and repair. Come back to read after each correction, because a big mistake often hides another. And choose well what you read: to the traces taken at random, add those where the customer got angry or asked for a person.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://hamel.dev/blog/posts/evals-faq/">The guide to evals</a>, by Hamel Husain and Shreya Shankar: very practical on error analysis.</li><li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices, OpenAI docs</a>: what comes next, once your errors are sorted.</li><li><a href="https://hamel.dev/blog/posts/field-guide/">A Field Guide to Improving AI Products, Hamel Husain</a>: the method applied to real products.</li></ul>
         </article>

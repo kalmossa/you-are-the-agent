@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Training a little: LoRA, DPO, distillation | Become an AI agent engineer</title>
     <meta name="description" content="When the prompt and the documents are no longer enough, you can give a model a habit. The hard part isn't the training, it's gathering good examples." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/fine-tuning/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/fine-tuning/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/fine-tuning/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/fine-tuning/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/fine-tuning/","@type":"LearningResource","name":"Training a little: LoRA, DPO, distillation","description":"When the prompt and the documents are no longer enough, you can give a model a habit. The hard part isn't the training, it's gathering good examples.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/fine-tuning/","@type":"LearningResource","name":"Training a little: LoRA, DPO, distillation","description":"When the prompt and the documents are no longer enough, you can give a model a habit. The hard part isn't the training, it's gathering good examples.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/fine-tuning/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 2</span> How a model works</summary><ol><li data-lesson="tokens" ><a href="../../learn/tokens/" >Tokens: what the model really reads</a></li><li data-lesson="next-token" ><a href="../../learn/next-token/" >It guesses what comes next, one piece at a time</a></li><li data-lesson="context-window" ><a href="../../learn/context-window/" >The context window</a></li><li data-lesson="reasoning-models" ><a href="../../learn/reasoning-models/" >Models that think first</a></li><li data-lesson="choose-a-model" ><a href="../../learn/choose-a-model/" >Choosing a model</a></li><li data-lesson="run-an-open-model" ><a href="../../learn/run-an-open-model/" >Run an open model</a></li><li data-lesson="prompt-or-train" ><a href="../../learn/prompt-or-train/" >Prompt, documents or training?</a></li><li data-lesson="fine-tuning" class="here"><a href="../../learn/fine-tuning/" aria-current="page">Training a little: LoRA, DPO, distillation</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 3</span> How a model works</summary><ol><li data-lesson="tokens" ><a href="../../learn/tokens/" >Tokens: what the model really reads</a></li><li data-lesson="next-token" ><a href="../../learn/next-token/" >It guesses what comes next, one piece at a time</a></li><li data-lesson="context-window" ><a href="../../learn/context-window/" >The context window</a></li><li data-lesson="reasoning-models" ><a href="../../learn/reasoning-models/" >Models that think first</a></li><li data-lesson="choose-a-model" ><a href="../../learn/choose-a-model/" >Choosing a model</a></li><li data-lesson="run-an-open-model" ><a href="../../learn/run-an-open-model/" >Run an open model</a></li><li data-lesson="prompt-or-train" ><a href="../../learn/prompt-or-train/" >Prompt, documents or training?</a></li><li data-lesson="fine-tuning" class="here"><a href="../../learn/fine-tuning/" aria-current="page">Training a little: LoRA, DPO, distillation</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#model">Chapter 2</a>, lesson 8 of 8 <span>5 min</span></p>
+        <p class="crumb"><a href="../../learn/#model">Chapter 3</a>, lesson 8 of 8 <span>6 min</span></p>
         <h1>Training a little: LoRA, DPO, distillation</h1>
         <p class="short">When the prompt and the documents are no longer enough, you can give a model a habit. The hard part isn't the training, it's gathering good examples.</p>
         <article class="prose">
@@ -69,6 +69,12 @@
 <h2>What goes wrong</h2>
 <ul><li><strong>It learnt by heart.</strong> Perfect on the examples, bad on the rest. That's <em>overfitting</em>: stop earlier, or vary the examples.</li><li><strong>It forgot everything else.</strong> Excellent at sorting, unable to call a tool. Also test what you did <em>not</em> want to change.</li><li><strong>The data was private.</strong> A model can recite what it saw. You can't take a name out of a trained model: you start again.</li><li><strong>The base model gets replaced.</strong> The adapter only works with its own. Keep your data and your script: they are the treasure.</li></ul>
 <aside class="note job"><strong>At work</strong><p>In an interview, tell the decision more than the technique: &quot;The prompt levelled off at 88%, training gave 93% for a tenth of the price, and we kept the large model for the uncertain cases.&quot;</p></aside>
+<h2>Preparing the examples, 80% of the work</h2>
+<p>A few hundred <strong>excellent</strong> examples beat thousands of average ones. The model imitates everything, faults included: if one example in ten holds an empty phrase, it will write one time in ten.</p>
+<p>Check four points before launching anything: no duplicates; no test example in the training; some cases where the right answer is &quot;I don't know&quot;; no personal data, because a model can recite what it has seen.</p>
+<p>And watch both curves during training. The error on the examples it learns always goes down. When the error on the <strong>others</strong> goes up again, stop: it's learning by heart.</p>
+<aside class="note try"><strong>Your turn</strong><p>You have 2,000 support conversations. Before training, you read 50 and find 15 where the employee is wrong. What do you do?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Above all, don't launch the training: 30% of mistakes taught makes a model that is wrong with confidence. Sort first, with a judge model then a human check, and keep perhaps 500 good conversations. And make use of it: those 15 mistakes show that the employees need training, which is more urgent than the model.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://huggingface.co/docs/trl/index">TRL</a>: the most used library for SFT and DPO.</li><li><a href="https://huggingface.co/docs/peft/main/en/conceptual_guides/lora">LoRA explained</a>: why so few parameters are enough.</li><li><a href="https://huggingface.co/learn/llm-course">The Hugging Face course</a>: free, with notebooks to run.</li><li><a href="https://unsloth.ai/docs">Unsloth</a>: training with little memory.</li></ul>
         </article>

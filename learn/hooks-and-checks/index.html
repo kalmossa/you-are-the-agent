@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Check, don't believe | Become an AI agent engineer</title>
     <meta name="description" content="&quot;It's done&quot; isn't proof. Give the agent a way to check its work, and have the code check it at the key moments." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/hooks-and-checks/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/hooks-and-checks/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/hooks-and-checks/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/hooks-and-checks/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/hooks-and-checks/","@type":"LearningResource","name":"Check, don't believe","description":"\"It's done\" isn't proof. Give the agent a way to check its work, and have the code check it at the key moments.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/hooks-and-checks/","@type":"LearningResource","name":"Check, don't believe","description":"\"It's done\" isn't proof. Give the agent a way to check its work, and have the code check it at the key moments.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/hooks-and-checks/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 8</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" ><a href="../../learn/sandbox/" >The sandbox</a></li><li data-lesson="hooks-and-checks" class="here"><a href="../../learn/hooks-and-checks/" aria-current="page">Check, don't believe</a></li><li data-lesson="human-in-the-loop" ><a href="../../learn/human-in-the-loop/" >When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li><li data-lesson="coding-agents" ><a href="../../learn/coding-agents/" >Coding with an agent every day</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 9</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" ><a href="../../learn/sandbox/" >The sandbox</a></li><li data-lesson="hooks-and-checks" class="here"><a href="../../learn/hooks-and-checks/" aria-current="page">Check, don't believe</a></li><li data-lesson="human-in-the-loop" ><a href="../../learn/human-in-the-loop/" >When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li><li data-lesson="coding-agents" ><a href="../../learn/coding-agents/" >Coding with an agent every day</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#harness">Chapter 8</a>, lesson 3 of 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#harness">Chapter 9</a>, lesson 3 of 7 <span>5 min</span></p>
         <h1>Check, don't believe</h1>
         <p class="short">&quot;It's done&quot; isn't proof. Give the agent a way to check its work, and have the code check it at the key moments.</p>
         <article class="prose">
@@ -73,6 +73,13 @@
         <span class="c-keyword">return</span> <span class="c-string">&quot;The tests fail, carry on:\n&quot;</span> + result.stdout[-<span class="c-number">2000</span>:]</code></pre></figure>
 <p>A prompt asks. A hook guarantees.</p>
 <aside class="note trap"><strong>The trap</strong><p>Watch what your check really measures. If the rule is &quot;the tests pass&quot;, an agent that's stuck may… delete the test. Protect the test files, and look at what was changed.</p></aside>
+<h2>When it cheats without meaning to</h2>
+<p>Ask an agent to &quot;make the tests pass&quot;. Sometimes it fixes the code. Sometimes it <strong>changes the test</strong>, swallows the error in silence, or writes the expected answer straight into the code. It did what you asked, not what you wanted.</p>
+<p>Three remedies:</p>
+<ul><li>the test files can't be written to during this task;</li><li>a second series of tests, which it doesn't see, runs at the end;</li><li>an automatic check reports a deleted test or a weakened check.</li></ul>
+<p>And say what you really want: &quot;The aim is for refunds to be right. If a test looks wrong to you, stop and explain.&quot;</p>
+<aside class="note try"><strong>Your turn</strong><p>The agent announces: &quot;12 tests pass&quot;. Yesterday, there were 15. What do you do?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>You never look only at &quot;all green&quot;, but also at <strong>how many</strong>. Three tests have disappeared, or are no longer run. Add a check: if the number drops, the verification fails and asks for a reason. It's one line of code, and it avoids one of the most common traps.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://code.claude.com/docs/en/hooks">Claude Code hooks</a></li><li><a href="https://code.claude.com/docs/en/best-practices">Best practices with Claude Code</a>: giving the agent a way to check.</li><li><a href="https://pre-commit.com">pre-commit</a>: automatic checks before each commit, with or without an agent.</li></ul>
         </article>

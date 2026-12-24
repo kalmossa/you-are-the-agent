@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cutting up the documents | Become an AI agent engineer</title>
     <meta name="description" content="A piece must make sense by itself. Cut at headings and paragraphs, and write down where it comes from." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/chunking/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/chunking/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/chunking/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/chunking/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/chunking/","@type":"LearningResource","name":"Cutting up the documents","description":"A piece must make sense by itself. Cut at headings and paragraphs, and write down where it comes from.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/chunking/","@type":"LearningResource","name":"Cutting up the documents","description":"A piece must make sense by itself. Cut at headings and paragraphs, and write down where it comes from.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/chunking/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 6</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" class="here"><a href="../../learn/chunking/" aria-current="page">Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 7</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" class="here"><a href="../../learn/chunking/" aria-current="page">Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#knowledge">Chapter 6</a>, lesson 3 of 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../learn/#knowledge">Chapter 7</a>, lesson 3 of 10 <span>6 min</span></p>
         <h1>Cutting up the documents</h1>
         <p class="short">A piece must make sense by itself. Cut at headings and paragraphs, and write down where it comes from.</p>
         <article class="prose">
@@ -98,6 +98,12 @@ A late check-out costs 15 euros.&quot;&quot;&quot;</span>
 <h2>Clean before you cut</h2>
 <p>A PDF with its repeated headers, a table turned to mush, a website menu on every page: no setting makes up for that. Open ten pieces at random and read them. If <strong>you</strong> don't understand them, neither will the model.</p>
 <aside class="note trap"><strong>The trap</strong><p>Never cut a table in the middle. Rows without their header are numbers without names. Keep it whole, or repeat the header in each piece.</p></aside>
+<h2>Looking at your pieces</h2>
+<p>Nobody does it, and half the problems hide there. Print thirty pieces at random and read each one <strong>alone</strong>, as if you knew nothing about the document. Does it mean anything?</p>
+<p>You'll see pieces that begin with &quot;It is therefore forbidden to…&quot; without saying what. A table cut in two, with figures and no column titles. A page footer repeated a hundred times. A table of contents, champion of every search because it contains all the words.</p>
+<p>For each one, a simple remedy: add the title of the section in front, keep a table whole, delete what repeats itself.</p>
+<aside class="note try"><strong>Your turn</strong><p>A 40-page contract has numbered articles that refer to each other (&quot;subject to article 12&quot;). How do you cut it?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>One article per piece, whatever the length, with the title of the contract and of the chapter in front. Note the references in a field on the side: <code>refers_to: [12]</code>. When you find article 5, you add article 12 to the context. Cutting every 500 tokens would separate the rule from its exception, which is the worst possible mistake with a contract.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.anthropic.com/research/contextual-retrieval">Contextual retrieval</a>: the method and its figures.</li><li><a href="https://www.trychroma.com/research/evaluating-chunking">Evaluating chunking, by Chroma</a></li><li><a href="https://docs.langchain.com/oss/python/integrations/splitters">Text splitters, LangChain docs</a>: ready-made ways of cutting, by type of document.</li></ul>
         </article>

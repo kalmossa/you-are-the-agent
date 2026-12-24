@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Words and meaning: hybrid search | Become an AI agent engineer</title>
     <meta name="description" content="Vectors understand meaning, words find exact names. Together, then sorted by a second model, they're much better." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/hybrid-search/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/hybrid-search/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/hybrid-search/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/hybrid-search/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/hybrid-search/","@type":"LearningResource","name":"Words and meaning: hybrid search","description":"Vectors understand meaning, words find exact names. Together, then sorted by a second model, they're much better.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/hybrid-search/","@type":"LearningResource","name":"Words and meaning: hybrid search","description":"Vectors understand meaning, words find exact names. Together, then sorted by a second model, they're much better.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/hybrid-search/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 6</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" class="here"><a href="../../learn/hybrid-search/" aria-current="page">Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 7</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" class="here"><a href="../../learn/hybrid-search/" aria-current="page">Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#knowledge">Chapter 6</a>, lesson 5 of 10 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#knowledge">Chapter 7</a>, lesson 5 of 10 <span>5 min</span></p>
         <h1>Words and meaning: hybrid search</h1>
         <p class="short">Vectors understand meaning, words find exact names. Together, then sorted by a second model, they're much better.</p>
         <article class="prose">
@@ -96,6 +96,19 @@
 <h2>Rewriting the question</h2>
 <p>&quot;And what about the dog?&quot; can't be searched as it is. Before searching, have it rewritten with the history: &quot;Are dogs allowed in the flat?&quot;. For a question with several parts, make several searches.</p>
 <aside class="note job"><strong>At work</strong><p>The order that works: first BM25 (an hour's work), measure; then vectors, measure; then reranking, measure. Stop when the gain is no longer worth the complexity. Sometimes, that's after the first step.</p></aside>
+<h2>Why merge ranks, not scores</h2>
+<p>The search by words gives a score like 14.2. The one by meaning, 0.83. Adding them makes no sense: they aren't in the same units. Merging by <strong>rank</strong> gets round the problem: first here, third there.</p>
+<figure class="listing "><pre tabindex="0"><code><span class="c-keyword">def</span> fuse(*rankings, k=<span class="c-number">60</span>):
+    scores = {}
+    <span class="c-keyword">for</span> ranking <span class="c-keyword">in</span> rankings:
+        <span class="c-keyword">for</span> place, item <span class="c-keyword">in</span> enumerate(ranking, <span class="c-number">1</span>):
+            scores[item] = scores.get(item, <span class="c-number">0</span>) + <span class="c-number">1</span> / (k + place)
+    <span class="c-keyword">return</span> sorted(scores, key=scores.get, reverse=<span class="c-keyword">True</span>)
+
+print(fuse([<span class="c-string">&quot;a&quot;</span>, <span class="c-string">&quot;b&quot;</span>, <span class="c-string">&quot;c&quot;</span>], [<span class="c-string">&quot;c&quot;</span>, <span class="c-string">&quot;a&quot;</span>, <span class="c-string">&quot;d&quot;</span>]))  <span class="c-comment"># ['a', 'c', 'b', 'd']</span></code></pre></figure>
+<p><code>a</code> wins: well placed on both sides. The number 60 softens the gap between first and second, so that a single list doesn't decide everything.</p>
+<aside class="note try"><strong>Your turn</strong><p>Your hybrid search is worse than the search by meaning alone. How is that possible?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>The search by words may be bringing back noise: a text whose plurals or accents aren't handled, or words that are too common. The merge gives it half of the votes. Measure each one on its own, then repair the weaker, or give it less weight. Adding a method improves nothing by itself.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf">The original paper on rank fusion</a></li><li><a href="https://www.anthropic.com/research/contextual-retrieval">Contextual retrieval</a>: the gains, measured step by step.</li><li><a href="https://www.elastic.co/docs/solutions/search/hybrid-search">Hybrid search, Elastic</a>: the same recipe in a very common search engine.</li></ul>
         </article>

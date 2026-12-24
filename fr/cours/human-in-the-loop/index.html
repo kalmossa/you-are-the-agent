@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quand demander à une personne | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Tout valider rend l'agent inutile. Ne rien valider le rend dangereux. La bonne ligne dépend de ce qu'on peut annuler." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/human-in-the-loop/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/human-in-the-loop/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/human-in-the-loop/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/human-in-the-loop/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/human-in-the-loop/","@type":"LearningResource","name":"Quand demander à une personne","description":"Tout valider rend l'agent inutile. Ne rien valider le rend dangereux. La bonne ligne dépend de ce qu'on peut annuler.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/human-in-the-loop/","@type":"LearningResource","name":"Quand demander à une personne","description":"Tout valider rend l'agent inutile. Ne rien valider le rend dangereux. La bonne ligne dépend de ce qu'on peut annuler.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/human-in-the-loop/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 8</span> Le harnais</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../../fr/cours/what-is-a-harness/" >Le harnais : tout sauf le modèle</a></li><li data-lesson="sandbox" ><a href="../../../fr/cours/sandbox/" >Le bac à sable</a></li><li data-lesson="hooks-and-checks" ><a href="../../../fr/cours/hooks-and-checks/" >Vérifier au lieu de croire</a></li><li data-lesson="human-in-the-loop" class="here"><a href="../../../fr/cours/human-in-the-loop/" aria-current="page">Quand demander à une personne</a></li><li data-lesson="long-tasks" ><a href="../../../fr/cours/long-tasks/" >Les travaux de plusieurs heures</a></li><li data-lesson="resume-and-replay" ><a href="../../../fr/cours/resume-and-replay/" >Reprendre après une panne</a></li><li data-lesson="coding-agents" ><a href="../../../fr/cours/coding-agents/" >Coder tous les jours avec un agent</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 9</span> Le harnais</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../../fr/cours/what-is-a-harness/" >Le harnais : tout sauf le modèle</a></li><li data-lesson="sandbox" ><a href="../../../fr/cours/sandbox/" >Le bac à sable</a></li><li data-lesson="hooks-and-checks" ><a href="../../../fr/cours/hooks-and-checks/" >Vérifier au lieu de croire</a></li><li data-lesson="human-in-the-loop" class="here"><a href="../../../fr/cours/human-in-the-loop/" aria-current="page">Quand demander à une personne</a></li><li data-lesson="long-tasks" ><a href="../../../fr/cours/long-tasks/" >Les travaux de plusieurs heures</a></li><li data-lesson="resume-and-replay" ><a href="../../../fr/cours/resume-and-replay/" >Reprendre après une panne</a></li><li data-lesson="coding-agents" ><a href="../../../fr/cours/coding-agents/" >Coder tous les jours avec un agent</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#harness">Chapitre 8</a>, leçon 4 sur 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#harness">Chapitre 9</a>, leçon 4 sur 7 <span>5 min</span></p>
         <h1>Quand demander à une personne</h1>
         <p class="short">Tout valider rend l'agent inutile. Ne rien valider le rend dangereux. La bonne ligne dépend de ce qu'on peut annuler.</p>
         <article class="prose">
@@ -110,6 +110,12 @@ rules = {
 <h2>Reprendre la main</h2>
 <p>L'inverse compte aussi : la personne doit pouvoir <strong>interrompre</strong> l'agent, corriger (« non, l'autre dossier ») et le laisser repartir, sans perdre le travail déjà fait. On appelle ça le <em>steering</em>. Pense aussi au bouton d'arrêt, celui qui arrête <em>tout</em>, tout de suite.</p>
 <aside class="note trap"><strong>Le piège</strong><p>La fatigue du « oui ». Après cinquante demandes sans intérêt, on accepte la cinquante et unième sans lire. Moins de demandes, mieux écrites, protègent davantage que beaucoup de demandes.</p></aside>
+<h2>Surveiller les validations elles-mêmes</h2>
+<p>Une validation n'est utile que si quelqu'un lit. Mesure donc trois choses : la part de demandes acceptées, le temps passé sur chacune, et ce qui a été corrigé.</p>
+<p>Si 99 % sont acceptées en deux secondes, plus personne ne regarde. Soit l'action est sans risque et on peut arrêter de demander, soit elle est risquée et il faut changer l'écran : moins de demandes, mieux regroupées, avec ce qui sort de l'ordinaire en évidence.</p>
+<p>Glisse de temps en temps une demande <strong>fausse</strong> exprès, en prévenant l'équipe que ça arrivera. Si elle passe, tu le sais avant un vrai incident.</p>
+<aside class="note try"><strong>À toi</strong><p>Écris la demande de validation pour un remboursement de 180 €, alors que la moyenne est de 40 €.</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>« Rembourser <strong>180 €</strong> à Nora Martin, réservation B-204. Raison : chauffage en panne deux nuits sur trois. Payé : 270 €. <strong>Inhabituel : 4 fois le remboursement moyen.</strong> Preuve : photo du 12 mars, message de 21 h 40. [Rembourser 180 €] [Changer le montant] [Refuser] ». Le bouton redit l'action et le montant : on ne clique pas « OK » sans savoir sur quoi.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">Interruptions, doc LangGraph</a></li><li><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/">Personne dans la boucle, SDK OpenAI Agents</a></li><li><a href="https://code.claude.com/docs/en/permissions">Permissions, Claude Code</a> : un exemple réel de règles « autoriser, demander, refuser ».</li></ul>
         </article>

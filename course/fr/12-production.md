@@ -45,6 +45,17 @@ Un chiffre vaut par sa **variation**. Alerte sur ce qui change d'un coup : trois
 
 !trap « Aucune erreur » ne veut pas dire « tout va bien ». Un agent qui invente une réponse polie rend un beau code 200. Note chaque jour un échantillon de *vraies* réponses.
 
+## Lire une trace en trois minutes
+Ne lis pas du début à la fin. D'abord la **demande** et la **dernière réponse** : qu'est-ce qui cloche ? Ensuite, remonte et cherche **la première chose fausse**. Tout ce qui vient après n'est qu'une conséquence.
+
+À cet endroit, une seule question : avait-il ce qu'il fallait pour bien faire ? Si non, le problème est avant : recherche, outil, contexte. Si oui, c'est la consigne ou le modèle.
+
+Regarde enfin la forme. Une étape beaucoup plus longue que les autres. Une série d'appels identiques. Un résultat énorme. Un trou de quarante secondes. On apprend vite à les voir d'un coup d'œil.
+
+!try Tu as 100 000 traces par jour. Lesquelles garder ?
+
+!answer Toutes celles qui ont une erreur, un avis négatif, un passage à une personne, un coût ou une durée anormale. Plus un petit échantillon **au hasard**, 1 % par exemple : sans lui, tu ne verrais que les problèmes que tu sais déjà chercher. La décision se prend à la fin de la demande, quand on sait comment elle s'est terminée. Et tout s'efface après un délai écrit.
+
 @links
 - [OpenTelemetry pour l'IA générative](https://github.com/open-telemetry/semantic-conventions-genai)
 - [Langfuse](https://langfuse.com/docs), [Phoenix](https://arize.com/docs/phoenix), [LangSmith](https://docs.langchain.com/langsmith/home), [DeepEval](https://deepeval.com)
@@ -106,6 +117,19 @@ Le plafond doit être dans *ton* code. Une alerte du fournisseur qui arrive le l
 Compare avec ce que ça remplace. Une réponse à 8 centimes qui évite cinq minutes à Nadia est une très bonne affaire. La même réponse sur un site gratuit avec un million de visiteurs ne l'est pas. **L'économie du produit** fait partie du métier.
 
 !job Sache faire ce calcul de tête, à voix haute : « 5 000 demandes par jour, 6 étapes, 5 000 tokens lus en moyenne par étape, donc 150 millions de tokens par jour… » On te le demandera dans les entretiens de conception.
+
+## Le calcul sur une serviette
+Avant de construire, estime. 2 000 conversations par jour, 6 étapes chacune, 5 000 tokens lus par étape, 300 écrits. Prix d'exemple : 1 € le million lu, 5 € le million écrit.
+
+- lu : 2 000 × 6 × 5 000 = 60 millions, soit 60 € ;
+- écrit : 2 000 × 6 × 300 = 3,6 millions, soit 18 € ;
+- **78 € par jour**, environ 2 300 € par mois.
+
+Ce calcul prend trois minutes et change des projets. Il montre aussi où agir : la lecture pèse les trois quarts. Un cache qui divise par dix 4 000 des 5 000 tokens lus ramène ces 60 € à 17.
+
+!try Dans cet exemple, ton chef propose d'imposer des réponses deux fois plus courtes. Combien gagne-t-on ?
+
+!answer 9 € par jour sur 78, soit 12 %, au risque de réponses moins utiles. Passer de 6 à 5 étapes économise 13 €, et accélère tout. Mettre en cache rapporte 43 €. Toujours calculer avant de choisir : l'idée la plus évidente est rarement la plus rentable. Et compte par demande **réussie** : un client qui doit revenir coûte deux fois.
 
 @links
 - [Le cache de prompt, doc Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
@@ -169,6 +193,24 @@ La moyenne ment. Avec une médiane de 3 secondes et un p95 de 25 secondes, une p
 
 !trap Un nouvel essai automatique double l'attente. Avec trois essais de 30 secondes, ta limite réelle est de 90 secondes. Donne un délai à la **demande entière**, pas seulement à chaque appel.
 
+## Un budget de secondes
+Décide du temps total, puis partage-le comme de l'argent :
+
+| Étape | Budget |
+|---|---|
+| Réseau et file d'attente | 0,3 s |
+| Recherche | 0,4 s |
+| Premier mot du modèle | 0,8 s |
+| Suite de la réponse | 3 s |
+
+Chaque étape a maintenant un propriétaire et une limite. Quand le total dérape, tu sais laquelle a débordé, au lieu de discuter.
+
+Mesure deux choses pour le modèle : le temps avant le **premier** mot, qui dépend surtout de ce que tu lui fais lire, et la vitesse des suivants, qui dépend de la longueur de la réponse. Les remèdes sont différents : raccourcir l'entrée ou mettre en cache d'un côté, écrire moins de l'autre.
+
+!try L'agent met 12 secondes : 4 étapes de 3 secondes, l'une après l'autre. Propose trois pistes, avec leur gain.
+
+!answer Deux des quatre étapes sont des lectures indépendantes : en parallèle, on gagne 3 s. La première étape choisit toujours le même outil : le faire directement en code, 3 s de moins. Il reste 6 s, avec le texte affiché au fur et à mesure : la personne lit dès la quatrième seconde. Changer de modèle n'était même pas nécessaire.
+
 @links
 - [Réduire la latence, doc Claude](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency)
 - [Optimiser la latence, doc OpenAI](https://developers.openai.com/api/docs/guides/latency-optimization)
@@ -230,6 +272,17 @@ Une **passerelle** (*LLM gateway*, *AI gateway*) est une porte unique entre tes 
 !trap Un modèle de secours n'est pas un jumeau. Un prompt réglé pour l'un peut rater avec l'autre, et le cache repart de zéro. Passe tes évaluations sur le secours **avant** d'en avoir besoin.
 
 Et note bien : la passerelle voit tout passer, clés et données comprises. Choisis-la et protège-la comme une banque.
+
+## Régler l'aiguillage
+Un aiguillage se trompe dans deux sens. Une question facile envoyée au gros modèle coûte quelques centimes. Une question **difficile** envoyée au petit donne une mauvaise réponse. Les deux erreurs n'ont pas le même prix : en cas de doute, monte.
+
+Pour le régler, prends 200 vraies demandes et passe-les **toutes** aux deux modèles. Tu sais alors lesquelles le petit réussit. Compare trois lignes : tout au petit, tout au gros, avec aiguillage. Si l'aiguillage n'est pas nettement mieux que l'une des deux, supprime-le : c'est une pièce de moins à entretenir.
+
+Autre méthode : la **cascade**. Le petit répond, un contrôle vérifie, et on ne monte que si ça échoue. Très bien quand le contrôle est sûr, comme un test ou un schéma.
+
+!try Le petit modèle réussit 80 % des demandes pour 1 centime. Le gros, 97 % pour 10 centimes. Combien coûte la cascade, avec un contrôle parfait ?
+
+!answer Tout le monde paie 1 centime, et 20 % paient 10 de plus : 1 + 0,2 × 10 = **3 centimes** en moyenne, trois fois moins que le gros. La réussite approche celle du gros. Le prix caché : ces 20 % attendent deux réponses. Et un contrôle qui laisse passer la moitié des erreurs ferait tomber tout l'intérêt.
 
 @links
 - [LiteLLM](https://docs.litellm.ai), [OpenRouter](https://openrouter.ai/docs)
@@ -308,6 +361,17 @@ Un agent passe son temps à attendre. En Python, `async` permet à un même prog
 
 !trap En écrivant cette page, on a demandé un numéro qui n'existe pas. L'API a répondu 200, puis s'est arrêtée net. Une fois le premier octet parti, il est trop tard pour dire 404. Vérifie tout **avant** d'ouvrir le flux : c'est le rôle de `Depends(find)`.
 
+## Penser à la déconnexion
+Le téléphone entre dans un tunnel au milieu de la réponse. Que se passe-t-il ? Trois mauvaises réponses courantes : tout est perdu ; tout recommence et l'action est faite deux fois ; l'agent continue dans le vide et personne ne voit le résultat.
+
+La bonne : le travail appartient au **serveur**, pas à la connexion. Chaque événement a un numéro et s'écrit en base. Quand le téléphone revient, il dit « j'en étais au 41 », et reçoit la suite. Le protocole SSE prévoit exactement ça, avec l'en-tête `Last-Event-ID`.
+
+Même chose pour le bouton « stop » : c'est une vraie demande envoyée au serveur, pas juste une fenêtre fermée. L'agent la regarde entre deux étapes et s'arrête proprement.
+
+!try L'utilisateur double-clique sur « Envoyer ». Comment éviter deux agents ?
+
+!answer Désactiver le bouton aide, mais ne suffit pas : le réseau aussi peut répéter une demande. Le navigateur crée un identifiant unique **avant** d'envoyer, et l'ajoute à la demande. Le serveur a une contrainte d'unicité dessus : la seconde demande reçoit le numéro du travail déjà lancé, au lieu d'en créer un autre. Les deux clics suivent alors le même agent.
+
 @links
 - [FastAPI](https://fastapi.tiangolo.com/fr/) : le tutoriel, en français, est excellent.
 - [Le flux SSE dans FastAPI](https://fastapi.tiangolo.com/tutorial/server-sent-events/)
@@ -376,6 +440,17 @@ Et si Nora envoie deux messages coup sur coup ? Décide : faire attendre le seco
 [[run-an-open-model|Faire tourner un modèle ouvert]] sur ses propres machines, avec vLLM par exemple, a du sens pour des données qui ne doivent pas sortir ou un très gros volume régulier. Sinon, une API revient presque toujours moins cher, une fois comptés les cartes graphiques qui attendent et le temps de l'équipe.
 
 !job Sache raconter un déploiement en entier, même petit : l'adresse, le trafic, le prix par jour, la dernière panne et ce que tu as changé après. C'est ce qui distingue « j'ai suivi un tutoriel » de « je l'ai fait tourner ».
+
+## Mourir proprement
+Un serveur est redémarré tout le temps : mise à jour, panne, économie. Si un agent travaille à ce moment-là, son étape est perdue.
+
+Le système prévient d'abord, avec un signal, et laisse un délai, souvent 30 secondes. Ton programme doit alors : ne plus prendre de nouveau travail, finir l'étape en cours ou la rendre à la file, écrire où il en est, puis s'éteindre. Ça s'appelle un **arrêt propre**.
+
+Ajoute deux adresses de contrôle. « Suis-je vivant ? » sert à redémarrer un programme bloqué. « Suis-je prêt ? » sert à ne pas lui envoyer de clients tant qu'il charge. Ne mets pas le fournisseur du modèle dans la première : s'il tombe, tous tes serveurs redémarreraient en boucle, pour rien.
+
+!try Tu mets à jour pendant qu'un agent attend la validation d'une personne depuis deux jours. Que devient-il ?
+
+!answer Rien ne doit tourner pendant qu'il attend : son état est en base, avec la version du programme qui l'a créé. Quand la réponse arrive, un serveur neuf reprend. Le piège est le **format** : si la nouvelle version lit l'état autrement, l'ancien est illisible. Garde la lecture de l'ancienne forme quelque temps, et teste une reprise d'une version à l'autre.
 
 @links
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) : des principes pour des agents fiables en production.
@@ -464,6 +539,21 @@ Serveurs, base, droits : si tu les crées à la souris, personne ne sait les ref
 
 !trap Une pull request venue d'un inconnu peut contenir un test qui affiche tes clés. GitHub ne donne pas les secrets aux copies extérieures d'un dépôt, sauf si tu l'y forces. Ne l'y force pas.
 
+## Une image petite et reproductible
+Ta première image fera 1,5 Go et prendra cinq minutes à chaque changement. Trois idées suffisent :
+
+- **l'ordre des lignes** : copie d'abord la liste des bibliothèques, installe, puis copie ton code. Docker garde les étapes inchangées, donc un changement de code ne réinstalle rien ;
+- **deux étages** : un pour construire, un pour tourner, qui ne garde que le résultat ;
+- **un `.dockerignore`** : sans lui, tes fichiers `.env` et ton historique Git partent dans l'image.
+
+Et ne lance pas le programme en `root` : une ligne `USER app` suffit.
+
+Garde le même objet du test à la production. On ne reconstruit pas pour la production, on **promeut** l'image qui a été testée.
+
+!try Les évaluations prennent 40 minutes et coûtent 6 €. Faut-il les lancer à chaque commit ?
+
+!answer Non, en étages. À chaque commit : les tests sans modèle, moins de deux minutes, gratuits. Sur chaque pull request qui touche un prompt, un outil ou le modèle : vingt cas importants. Chaque nuit et avant une mise en ligne : tout. Un contrôle trop lent finit toujours par être contourné, alors garde le premier étage très rapide.
+
 @links
 - [Docker, pour commencer](https://docs.docker.com/get-started/) : une après-midi suffit.
 - [Kubernetes, les bases](https://kubernetes.io/fr/docs/tutorials/kubernetes-basics/) : en français, avec un petit cluster chez soi.
@@ -535,6 +625,20 @@ Les trois offrent des crédits ou un palier gratuit pour débuter, mais demanden
 Et si tu ne veux pas de carte : tout ce cours marche sur ton ordinateur, et Docker chez toi montre déjà l'essentiel.
 
 !job « Vous connaissez Azure ? » « J'ai déployé sur AWS : un conteneur, une file, une identité avec peu de droits, des traces. Sur Azure, je chercherais les mêmes briques. » C'est une réponse d'ingénieur. Une certification peut aider à passer le premier tri, surtout chez les cabinets de conseil. Elle ne remplace pas un projet.
+
+## Lire une page de prix
+Le prix du modèle est affiché en grand. La facture vient souvent d'ailleurs :
+
+- ce qui tourne **même sans client** : une base vectorielle, une machine réservée ;
+- les **journaux** : garder chaque trace complète coûte parfois plus que les appels ;
+- les données qui **sortent** du nuage, ou changent de région ;
+- les environnements de test oubliés.
+
+Le premier jour, fais trois choses : une alerte de budget, une étiquette par projet sur chaque ressource, et une date de fin pour ce qui est temporaire. Attention, chez beaucoup de fournisseurs, une alerte **prévient** mais ne coupe rien.
+
+!try Ta démo ne reçoit que dix visites par jour. Tu as un serveur allumé en permanence et une base vectorielle gérée. Que changes-tu ?
+
+!answer Un service qui descend à zéro quand personne ne vient, en acceptant quelques secondes au réveil. Et une petite base PostgreSQL, ou même un fichier, à la place de la base vectorielle : avec quelques milliers de morceaux, la recherche exacte suffit. La facture passe de dizaines d'euros à presque rien. Garde la grosse architecture pour le jour où tu as du monde, et explique ce choix dans ton README.
 
 @links
 - [Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) : chez AWS.
@@ -617,6 +721,17 @@ Les fournisseurs retirent les anciens modèles, avec une date. Abonne-toi aux an
 
 !trap Les conversations en cours. Si tu changes les outils pendant qu'un client discute, l'historique parle d'outils qui n'existent plus. Laisse finir les anciennes conversations avec l'ancienne version.
 
+## Combien de monde pour un essai ?
+Mettre la nouvelle version chez 5 % des gens est prudent, à condition de savoir **ce que tu attends**. Écris-le avant : « j'arrête si le passage à une personne dépasse 12 %, ou si le coût double ».
+
+Puis compte. Si 100 personnes par jour l'essaient et que le problème touche une sur cent, tu en verras un par jour : un matin ne prouve rien. Pour les gros dégâts, quelques heures suffisent ; pour une petite baisse de qualité, il faut des jours.
+
+Garde chaque personne dans la **même** version. Un client qui change de version au milieu de sa conversation voit un agent qui se contredit.
+
+!try La nouvelle version est mieux notée, mais les gens posent plus de questions ensuite. Bonne ou mauvaise nouvelle ?
+
+!answer Impossible à dire sans lire. Peut-être qu'ils ont confiance et demandent plus : très bien. Peut-être que la réponse est agréable, mais incomplète, et qu'ils doivent insister : mauvais. Lis trente conversations de chaque côté. Et choisis avant l'essai une mesure proche du vrai but : « problème réglé sans revenir dans les 24 heures ».
+
 @links
 - [Gérer ses prompts, doc Langfuse](https://langfuse.com/docs/prompt-management/overview)
 - [Les modèles bientôt retirés, chez Claude](https://platform.claude.com/docs/en/about-claude/model-deprecations)
@@ -684,6 +799,19 @@ Un **compte rendu** dans la semaine : ce qui s'est passé, minute par minute, l'
 Puis le plus important : la panne devient un [[test-data|cas de test]].
 
 !job « Racontez-moi un incident. » Ils cherchent quelqu'un qui en a vécu un et qui en parle calmement. Pas d'incident ? Provoque-le : coupe ton modèle pendant que ton projet tourne, et note ce qui se passe.
+
+## Le rapport, sur un exemple
+> **Résumé.** Le 3 mars, de 14 h 05 à 15 h 20, l'agent a donné un mauvais code de porte à 11 voyageurs.
+> **Ce qui s'est passé.** Une mise à jour du guide a mélangé deux logements. L'agent a lu le mauvais.
+> **Comment on l'a su.** Un voyageur a appelé. Aucune alerte.
+> **Pourquoi c'était possible.** Rien ne vérifie que le code correspond au logement de la réservation.
+> **Ce qu'on change.** 1. Le code vient de la réservation, plus du guide (Sam, 5 mars). 2. Une alerte si un code est refusé deux fois (Lina, 8 mars). 3. Ce cas entre dans les évaluations (fait).
+
+Pas de coupable, mais des noms sur les **actions**. Et la question la plus utile est « pourquoi ne l'avons-nous pas vu nous-mêmes ? ».
+
+!try Pendant l'incident, tu trouves la cause et tu as une correction de dix lignes. Tu la mets en ligne tout de suite ?
+
+!answer Non, d'abord arrête le dégât : reviens à la version d'avant, ou coupe la fonction, et préviens les onze voyageurs avec le bon code. Une correction écrite sous pression crée souvent le deuxième incident. Une fois les gens hors de danger, tu corriges au calme, avec un test qui échoue avant et passe après.
 
 @links
 - [Les objectifs de service, livre SRE de Google](https://sre.google/sre-book/service-level-objectives/) : gratuit en ligne.

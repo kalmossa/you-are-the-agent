@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lire un benchmark sans se faire avoir | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Un classement dit qui est fort à un examen donné. Il aide à choisir des candidats, pas à prédire ton résultat." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/benchmarks/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/benchmarks/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/benchmarks/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/benchmarks/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/benchmarks/","@type":"LearningResource","name":"Lire un benchmark sans se faire avoir","description":"Un classement dit qui est fort à un examen donné. Il aide à choisir des candidats, pas à prédire ton résultat.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/benchmarks/","@type":"LearningResource","name":"Lire un benchmark sans se faire avoir","description":"Un classement dit qui est fort à un examen donné. Il aide à choisir des candidats, pas à prédire ton résultat.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/benchmarks/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 10</span> Mesurer</summary><ol><li data-lesson="first-eval" ><a href="../../../fr/cours/first-eval/" >Ta première évaluation</a></li><li data-lesson="test-data" ><a href="../../../fr/cours/test-data/" >D'où viennent les bons cas de test ?</a></li><li data-lesson="graders" ><a href="../../../fr/cours/graders/" >Noter : le résultat ou le chemin ?</a></li><li data-lesson="llm-judge" ><a href="../../../fr/cours/llm-judge/" >Un modèle comme juge</a></li><li data-lesson="conversations" ><a href="../../../fr/cours/conversations/" >Tester une vraie conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../../fr/cours/luck-or-progress/" >Progrès, ou coup de chance ?</a></li><li data-lesson="error-analysis" ><a href="../../../fr/cours/error-analysis/" >Lire les échecs</a></li><li data-lesson="benchmarks" class="here"><a href="../../../fr/cours/benchmarks/" aria-current="page">Lire un benchmark sans se faire avoir</a></li><li data-lesson="eval-tools" ><a href="../../../fr/cours/eval-tools/" >Les outils pour mesurer et surveiller</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 11</span> Mesurer</summary><ol><li data-lesson="first-eval" ><a href="../../../fr/cours/first-eval/" >Ta première évaluation</a></li><li data-lesson="test-data" ><a href="../../../fr/cours/test-data/" >D'où viennent les bons cas de test ?</a></li><li data-lesson="graders" ><a href="../../../fr/cours/graders/" >Noter : le résultat ou le chemin ?</a></li><li data-lesson="llm-judge" ><a href="../../../fr/cours/llm-judge/" >Un modèle comme juge</a></li><li data-lesson="conversations" ><a href="../../../fr/cours/conversations/" >Tester une vraie conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../../fr/cours/luck-or-progress/" >Progrès, ou coup de chance ?</a></li><li data-lesson="error-analysis" ><a href="../../../fr/cours/error-analysis/" >Lire les échecs</a></li><li data-lesson="benchmarks" class="here"><a href="../../../fr/cours/benchmarks/" aria-current="page">Lire un benchmark sans se faire avoir</a></li><li data-lesson="eval-tools" ><a href="../../../fr/cours/eval-tools/" >Les outils pour mesurer et surveiller</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#evals">Chapitre 10</a>, leçon 8 sur 9 <span>3 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#evals">Chapitre 11</a>, leçon 8 sur 9 <span>4 min</span></p>
         <h1>Lire un benchmark sans se faire avoir</h1>
         <p class="short">Un classement dit qui est fort à un examen donné. Il aide à choisir des candidats, pas à prédire ton résultat.</p>
         <article class="prose">
@@ -62,6 +62,11 @@
 <h2>À quoi ça sert vraiment</h2>
 <p>À passer de cinquante modèles à trois. Ensuite, <a href="../../../fr/cours/first-eval/">tes vingt cas</a> décident. Et si tu publies tes propres chiffres, donne tout : le modèle, le harnais, le nombre d'essais, les échecs. C'est rare, donc remarqué.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Quand une mesure devient un objectif, elle cesse d'être une bonne mesure. Ça vaut aussi pour ton propre jeu de test : renouvelle-le, avec des cas frais.</p></aside>
+<h2>Trois façons dont un score ment</h2>
+<ul><li><strong>La fuite.</strong> Les questions circulent sur internet, donc dans les textes d'apprentissage. Le modèle reconnaît l'examen. C'est pour ça que des examens secrets ou renouvelés chaque mois existent.</li><li><strong>Le harnais.</strong> Pour un agent, la note mesure le modèle <strong>et</strong> tout ce qu'on a mis autour. Deux équipes donnent dix points d'écart au même modèle.</li><li><strong>Les réglages.</strong> Un seul essai ou le meilleur de dix ? Une minute ou une heure de réflexion ? À quel prix ?</li></ul>
+<p>Avant de citer un score, trouve donc : la date, le nombre de cas, le nombre d'essais, le coût, et qui l'a mesuré. Si c'est le vendeur, attends une mesure indépendante.</p>
+<aside class="note try"><strong>À toi</strong><p>Le modèle X a 71 % à un test de code de 500 tâches, le modèle Y 73 %. Lequel est le meilleur ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>On ne sait pas. Avec 500 tâches, l'incertitude de chaque score est d'environ 4 points de chaque côté : 2 points d'écart ne prouvent rien. Et même vrai, cet écart porte sur des projets libres en Python, pas sur ton application. Les deux passent au tour suivant : tes trente cas, avec leur coût et leur durée.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.swebench.com">SWE-bench</a>, <a href="https://www.tbench.ai">Terminal-Bench</a>, <a href="https://github.com/sierra-research/tau2-bench">τ-bench</a>, <a href="https://gorilla.cs.berkeley.edu/leaderboard.html">BFCL</a></li></ul>
         </article>

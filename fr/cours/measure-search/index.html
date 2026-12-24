@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mesurer sa recherche | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Note la recherche et la réponse séparément. Cinquante questions avec leurs bonnes pages suffisent pour savoir ce qui progresse." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/measure-search/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/measure-search/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/measure-search/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/measure-search/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/measure-search/","@type":"LearningResource","name":"Mesurer sa recherche","description":"Note la recherche et la réponse séparément. Cinquante questions avec leurs bonnes pages suffisent pour savoir ce qui progresse.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/measure-search/","@type":"LearningResource","name":"Mesurer sa recherche","description":"Note la recherche et la réponse séparément. Cinquante questions avec leurs bonnes pages suffisent pour savoir ce qui progresse.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/measure-search/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" class="here"><a href="../../../fr/cours/measure-search/" aria-current="page">Mesurer sa recherche</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" class="here"><a href="../../../fr/cours/measure-search/" aria-current="page">Mesurer sa recherche</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 6</a>, leçon 10 sur 10 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 7</a>, leçon 10 sur 10 <span>5 min</span></p>
         <h1>Mesurer sa recherche</h1>
         <p class="short">Note la recherche et la réponse séparément. Cinquante questions avec leurs bonnes pages suffisent pour savoir ce qui progresse.</p>
         <article class="prose">
@@ -74,6 +74,12 @@
 <h2>Lire le résultat</h2>
 <div class="table"><table><thead><tr><th scope="col">Recherche</th><th scope="col">Réponse</th><th scope="col">Ce qu'il faut travailler</th></tr></thead><tbody><tr><th scope="row">Mauvaise</th><td>Mauvaise</td><td>Découpage, recherche hybride, reranking</td></tr><tr><th scope="row">Bonne</th><td>Mauvaise</td><td>Consignes, nombre de pages, modèle</td></tr><tr><th scope="row">Mauvaise</th><td>Bonne</td><td>Méfiance : le modèle répond de mémoire</td></tr></tbody></table></div>
 <p>La dernière ligne surprend toujours. Une réponse juste sans la bonne page est un coup de chance qui ne durera pas.</p>
+<h2>Fabriquer le jeu de questions en une après-midi</h2>
+<p>Pas de vraies questions ? Commence ainsi : prends 50 morceaux au hasard, et demande à un modèle d'écrire, pour chacun, une question dont la réponse s'y trouve. Relis tout. Jette celles qui recopient les mots du texte : elles sont trop faciles, et personne ne parle comme ça.</p>
+<p>Ajoute ensuite à la main ce qu'un modèle ne pense jamais à écrire : des fautes, des questions de trois mots, deux demandes en une, et dix questions <strong>sans réponse</strong> dans tes documents. Ces dernières mesurent si l'agent sait se taire.</p>
+<p>Dès que de vraies personnes s'en servent, remplace petit à petit ces questions par les leurs.</p>
+<aside class="note try"><strong>À toi</strong><p>Le bon passage est trouvé 92 fois sur 100 dans les cinq premiers, mais 55 fois seulement en première place. Est-ce grave ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Ça dépend de la suite. Si tu donnes cinq passages au modèle, 92 % compte, et le reste n'est qu'un peu de bruit. Si tu affiches un seul résultat à une personne, c'est mauvais. La bonne réponse : ajouter un reranking, qui remet les cinq dans l'ordre. C'est exactement son métier, et le gain se mesure tout de suite.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://docs.ragas.io">Ragas</a> : ces mesures, prêtes à l'emploi.</li><li><a href="https://huggingface.co/learn/cookbook/en/rag_evaluation">Évaluer un RAG, par Hugging Face</a></li><li><a href="https://en.wikipedia.org/wiki/Evaluation_measures_%28information_retrieval%29">Evaluation measures, Wikipedia</a> : toutes les mesures d'une recherche, avec leurs formules.</li></ul>
         </article>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Suivre les liens : les graphes | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Certaines réponses ne sont dans aucun passage : elles sont dans les relations entre plusieurs. Un graphe sert à ça, et il coûte assez cher pour bien y réfléchir." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/knowledge-graphs/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/knowledge-graphs/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/knowledge-graphs/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/knowledge-graphs/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/knowledge-graphs/","@type":"LearningResource","name":"Suivre les liens : les graphes","description":"Certaines réponses ne sont dans aucun passage : elles sont dans les relations entre plusieurs. Un graphe sert à ça, et il coûte assez cher pour bien y réfléchir.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/knowledge-graphs/","@type":"LearningResource","name":"Suivre les liens : les graphes","description":"Certaines réponses ne sont dans aucun passage : elles sont dans les relations entre plusieurs. Un graphe sert à ça, et il coûte assez cher pour bien y réfléchir.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/knowledge-graphs/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" class="here"><a href="../../../fr/cours/knowledge-graphs/" aria-current="page">Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" class="here"><a href="../../../fr/cours/knowledge-graphs/" aria-current="page">Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 6</a>, leçon 9 sur 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 7</a>, leçon 9 sur 10 <span>6 min</span></p>
         <h1>Suivre les liens : les graphes</h1>
         <p class="short">Certaines réponses ne sont dans aucun passage : elles sont dans les relations entre plusieurs. Un graphe sert à ça, et il coûte assez cher pour bien y réfléchir.</p>
         <article class="prose">
@@ -79,6 +79,12 @@
 <h2>Comment décider</h2>
 <p>Prends trente vraies questions. Compte celles qui demandent de relier deux documents ou plus. Moins de cinq ? Reste au RAG, avec une <a href="../../../fr/cours/agentic-search/">recherche en plusieurs étapes</a> : l'agent suivra les liens lui-même. Beaucoup, et les liens existent déjà dans une base (clients, contrats, pièces) ? Utilise <strong>ces liens-là</strong> : ils sont justes, eux.</p>
 <aside class="note job"><strong>Au travail</strong><p>« Et pourquoi pas un graphe ? » est une question fréquente. Une bonne réponse commence par le nombre de questions qui en ont besoin.</p></aside>
+<h2>Mettre d'accord les noms</h2>
+<p>Dans tes documents, il y a « N. Martin », « Nora Martin », « Mme Martin » et « Nora ». Une personne, ou trois ? Tant que ce n'est pas réglé, ton graphe est faux : les liens partent de points différents.</p>
+<p>Ce travail s'appelle la <strong>résolution d'entités</strong>. Dans l'ordre : comparer d'abord ce qui identifie vraiment, un mail, un numéro ; puis rapprocher les noms semblables ; puis demander à un modèle, avec le contexte ; et faire trancher les cas douteux par une personne.</p>
+<p>Garde toujours la trace de <strong>pourquoi</strong> deux points ont été réunis. Une mauvaise fusion est pire qu'un doublon : elle donne à quelqu'un l'histoire d'un autre, et il faut pouvoir la défaire.</p>
+<aside class="note try"><strong>À toi</strong><p>Deux clients s'appellent « Paul Durand », à Lille. Mails différents, même téléphone. Une ou deux personnes ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Tu ne peux pas le savoir, et c'est la bonne réponse. Ce peut être une personne avec deux mails, ou un père et son fils sur la même ligne. Ne fusionne pas : ajoute un lien « peut-être la même personne », avec la raison. L'agent peut alors demander, au lieu de lire la facture du père au fils.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://microsoft.github.io/graphrag/">GraphRAG</a> : la méthode, le code et ses modes de recherche.</li><li><a href="https://neo4j.com/docs/">Neo4j</a> : la base de graphes la plus connue.</li><li><a href="https://help.getzep.com/graphiti/getting-started/welcome">Graphiti</a> : un graphe qui retient <em>quand</em> une chose était vraie, pour la mémoire d'un agent.</li></ul>
         </article>

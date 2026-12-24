@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tools for measuring and watching | Become an AI agent engineer</title>
     <meta name="description" content="Langfuse, LangSmith, Phoenix, Ragas, DeepEval, Promptfoo: they do two different jobs. Start with a file, then choose by what gets in your way." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/eval-tools/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/eval-tools/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/eval-tools/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/eval-tools/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/eval-tools/","@type":"LearningResource","name":"Tools for measuring and watching","description":"Langfuse, LangSmith, Phoenix, Ragas, DeepEval, Promptfoo: they do two different jobs. Start with a file, then choose by what gets in your way.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/eval-tools/","@type":"LearningResource","name":"Tools for measuring and watching","description":"Langfuse, LangSmith, Phoenix, Ragas, DeepEval, Promptfoo: they do two different jobs. Start with a file, then choose by what gets in your way.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/eval-tools/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 10</span> Measuring</summary><ol><li data-lesson="first-eval" ><a href="../../learn/first-eval/" >Your first evaluation</a></li><li data-lesson="test-data" ><a href="../../learn/test-data/" >Where do good test cases come from?</a></li><li data-lesson="graders" ><a href="../../learn/graders/" >Marking: the result or the path?</a></li><li data-lesson="llm-judge" ><a href="../../learn/llm-judge/" >A model as a judge</a></li><li data-lesson="conversations" ><a href="../../learn/conversations/" >Testing a real conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../learn/luck-or-progress/" >Progress, or a lucky day?</a></li><li data-lesson="error-analysis" ><a href="../../learn/error-analysis/" >Reading the failures</a></li><li data-lesson="benchmarks" ><a href="../../learn/benchmarks/" >Reading a benchmark without being fooled</a></li><li data-lesson="eval-tools" class="here"><a href="../../learn/eval-tools/" aria-current="page">Tools for measuring and watching</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 11</span> Measuring</summary><ol><li data-lesson="first-eval" ><a href="../../learn/first-eval/" >Your first evaluation</a></li><li data-lesson="test-data" ><a href="../../learn/test-data/" >Where do good test cases come from?</a></li><li data-lesson="graders" ><a href="../../learn/graders/" >Marking: the result or the path?</a></li><li data-lesson="llm-judge" ><a href="../../learn/llm-judge/" >A model as a judge</a></li><li data-lesson="conversations" ><a href="../../learn/conversations/" >Testing a real conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../learn/luck-or-progress/" >Progress, or a lucky day?</a></li><li data-lesson="error-analysis" ><a href="../../learn/error-analysis/" >Reading the failures</a></li><li data-lesson="benchmarks" ><a href="../../learn/benchmarks/" >Reading a benchmark without being fooled</a></li><li data-lesson="eval-tools" class="here"><a href="../../learn/eval-tools/" aria-current="page">Tools for measuring and watching</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#evals">Chapter 10</a>, lesson 9 of 9 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#evals">Chapter 11</a>, lesson 9 of 9 <span>5 min</span></p>
         <h1>Tools for measuring and watching</h1>
         <p class="short">Langfuse, LangSmith, Phoenix, Ragas, DeepEval, Promptfoo: they do two different jobs. Start with a file, then choose by what gets in your way.</p>
         <article class="prose">
@@ -65,6 +65,25 @@
 <h2>Beware of ready-made marks</h2>
 <p>&quot;Faithfulness: 0.87.&quot; Behind it, there is almost always a judge model with a prompt written by someone else. Before you trust it, compare it with <a href="../../learn/test-data/">humans</a> on thirty of your answers. A simple check of your own, &quot;is the price quoted the one in the database?&quot;, beats a clever mark nobody can explain.</p>
 <aside class="note job"><strong>At work</strong><p>&quot;Do you know LangSmith?&quot; If you've done the same with Phoenix, say so: &quot;I've used Phoenix, it works the same way: traces, test sets, comparing versions.&quot; Then show a bug you found with it.</p></aside>
+<h2>Your own tool, in twenty lines</h2>
+<p>Before you compare ten products, see how little it takes:</p>
+<figure class="listing "><pre tabindex="0"><code><span class="c-keyword">import</span> json, sys
+
+<span class="c-keyword">def</span> run_all(cases, agent, check, tries=<span class="c-number">3</span>):
+    results = {}
+    <span class="c-keyword">for</span> case <span class="c-keyword">in</span> cases:
+        wins = sum(check(case, agent(case[<span class="c-string">&quot;message&quot;</span>])) <span class="c-keyword">for</span> _ <span class="c-keyword">in</span> range(tries))
+        results[case[<span class="c-string">&quot;id&quot;</span>]] = wins / tries
+    <span class="c-keyword">return</span> results
+
+<span class="c-keyword">def</span> compare(old, new):
+    <span class="c-keyword">for</span> name <span class="c-keyword">in</span> new:
+        <span class="c-keyword">if</span> new[name] != old.get(name):
+            print(name, old.get(name), <span class="c-string">&quot;-&gt;&quot;</span>, new[name])</code></pre></figure>
+<p>Write the results to a JSON file, with the date and the version of the prompt, and store it in Git. You have the history, the comparison, and the CI can run it.</p>
+<p>You'll need a real tool when people who don't code have to read and mark the traces. That's the best reason for these tools to exist.</p>
+<aside class="note try"><strong>Your turn</strong><p>What do these twenty lines lack for 500 cases?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Running in parallel, with a limit, because 1,500 calls in a row take hours. Resuming: write each result as soon as it arrives. The difference between &quot;the agent was wrong&quot; and &quot;the network dropped&quot;, which mustn't count as a failure. And the total cost shown at the end. Forty more lines, or a ready-made tool: this is the right moment to choose.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://langfuse.com/docs">Langfuse</a>, <a href="https://docs.langchain.com/langsmith/home">LangSmith</a>, <a href="https://arize.com/docs/phoenix">Phoenix</a>, <a href="https://www.braintrust.dev/docs">Braintrust</a>, <a href="https://www.comet.com/docs/opik/">Opik</a>, <a href="https://mlflow.org/docs/latest/genai/">MLflow</a></li><li><a href="https://deepeval.com/docs/getting-started">DeepEval</a>, <a href="https://docs.ragas.io/en/stable/">Ragas</a>, <a href="https://www.promptfoo.dev/docs/intro/">Promptfoo</a>, <a href="https://inspect.aisi.org.uk/">Inspect</a></li></ul>
         </article>

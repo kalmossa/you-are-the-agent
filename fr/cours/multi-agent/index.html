@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Plusieurs agents | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Utile pour chercher dans plusieurs directions à la fois. Coûteux, et risqué quand tout le monde écrit au même endroit." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/multi-agent/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/multi-agent/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/multi-agent/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/multi-agent/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/multi-agent/","@type":"LearningResource","name":"Plusieurs agents","description":"Utile pour chercher dans plusieurs directions à la fois. Coûteux, et risqué quand tout le monde écrit au même endroit.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/multi-agent/","@type":"LearningResource","name":"Plusieurs agents","description":"Utile pour chercher dans plusieurs directions à la fois. Coûteux, et risqué quand tout le monde écrit au même endroit.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/multi-agent/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 9</span> Architectures</summary><ol><li data-lesson="workflow-patterns" ><a href="../../../fr/cours/workflow-patterns/" >Les cinq schémas de workflow</a></li><li data-lesson="agent-patterns" ><a href="../../../fr/cours/agent-patterns/" >Les façons de faire raisonner un agent</a></li><li data-lesson="multi-agent" class="here"><a href="../../../fr/cours/multi-agent/" aria-current="page">Plusieurs agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../../fr/cours/handoffs-and-a2a/" >Se passer la main</a></li><li data-lesson="frameworks" ><a href="../../../fr/cours/frameworks/" >Quel framework choisir ?</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 10</span> Architectures</summary><ol><li data-lesson="workflow-patterns" ><a href="../../../fr/cours/workflow-patterns/" >Les cinq schémas de workflow</a></li><li data-lesson="agent-patterns" ><a href="../../../fr/cours/agent-patterns/" >Les façons de faire raisonner un agent</a></li><li data-lesson="multi-agent" class="here"><a href="../../../fr/cours/multi-agent/" aria-current="page">Plusieurs agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../../fr/cours/handoffs-and-a2a/" >Se passer la main</a></li><li data-lesson="frameworks" ><a href="../../../fr/cours/frameworks/" >Quel framework choisir ?</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#architecture">Chapitre 9</a>, leçon 3 sur 5 <span>3 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#architecture">Chapitre 10</a>, leçon 3 sur 5 <span>4 min</span></p>
         <h1>Plusieurs agents</h1>
         <p class="short">Utile pour chercher dans plusieurs directions à la fois. Coûteux, et risqué quand tout le monde écrit au même endroit.</p>
         <article class="prose">
@@ -67,6 +67,12 @@
 <h2>Lire à plusieurs, écrire à un seul</h2>
 <p>Des agents qui <em>cherchent</em> en parallèle ne se gênent pas. Des agents qui <em>écrivent</em> en parallèle prennent des décisions incompatibles sans le savoir : l'un choisit un style, l'autre l'inverse. La règle qui marche : plusieurs lecteurs, <strong>un seul qui écrit</strong>. Si plusieurs doivent écrire, donne à chacun son dossier ou sa branche.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Quand un groupe d'agents échoue, trouver le coupable est difficile. Avant d'en ajouter un deuxième, assure-toi que tes <a href="../../../fr/cours/traces/">traces</a> montrent qui a demandé quoi à qui.</p></aside>
+<h2>La fiche de mission</h2>
+<p>Quand un groupe d'agents déraille, la cause est souvent la consigne donnée par le chef : « renseigne-toi sur les hôtels ». Trois ouvriers font alors le même travail. Une bonne fiche tient en cinq lignes :</p>
+<ul><li><strong>le but</strong>, et à quoi servira la réponse ;</li><li><strong>la frontière</strong> : ce que les autres font déjà ;</li><li><strong>les sources et les outils</strong> permis ;</li><li><strong>la forme</strong> du retour : cinq lignes, avec les liens ;</li><li><strong>quand s'arrêter</strong> : « au plus dix recherches ; si tu ne trouves pas, dis-le ».</li></ul>
+<p>L'ouvrier ne voit pas la conversation. Tout ce qui compte doit être dans la fiche, y compris ce que le client a refusé.</p>
+<aside class="note try"><strong>À toi</strong><p>Trois agents ont cherché chacun de leur côté. Deux disent « 120 € la nuit », un dit « 95 € ». Que fait le chef ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Pas un vote. Il regarde les sources : les deux premiers ont peut-être lu la même page. Il compare la date, le nombre de personnes, les taxes. Souvent, les deux chiffres sont justes pour deux questions différentes. S'il reste un doute, il lance une vérification précise, ou donne les deux avec l'explication. D'où l'intérêt de demander les liens dès le départ.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.anthropic.com/research/multi-agent-research-system">Notre système de recherche à plusieurs agents</a>, par Anthropic</li><li><a href="https://arxiv.org/abs/2503.13657">Pourquoi les systèmes multi-agents échouent</a> : une étude des pannes.</li><li><a href="https://cognition.com/blog/dont-build-multi-agents">Don't Build Multi-Agents, Cognition</a> : l'avis contraire, à lire juste après le premier.</li></ul>
         </article>

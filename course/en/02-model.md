@@ -39,6 +39,15 @@ price(40_000, 500, 1.0, 5.0)  # 0.0425: reading is 94% of the bill
 
 !trap "Answer in fewer words" cuts the small half of the bill. If your agent is expensive, first look at what it keeps reading: endless rules, tool descriptions, old results nobody removed.
 
+## How a cutting is made
+You start from characters, or even bytes. You look for the most frequent pair in a mountain of texts, and glue it: `t` + `h` becomes `th`. Then you start again, tens of thousands of times. In the end you have a **vocabulary**: common words whole, and pieces for everything else. This method is called **BPE** (*byte pair encoding*).
+
+It explains several oddities. The space belongs to the next word. A capital letter changes the cutting. A typing mistake costs more tokens than the right word. And a language that was rare in the starting texts ends up chopped into small bits.
+
+!try An agent keeps a table of 200 customers in JSON, where each row repeats `"customer_name"`, `"customer_email"` and `"customer_city"`. How do you shrink it without losing information?
+
+!answer Move to CSV: the column names are written once instead of 200 times. You often save around half. Better still, ask yourself whether the model needs all 200 rows: a `find_customer(name)` tool that returns a single one costs next to nothing. Compressing comes after removing.
+
 @links
 - [OpenAI's tokenizer](https://platform.openai.com/tokenizer): paste a text, see the pieces.
 - [The Hugging Face course on tokenizers](https://huggingface.co/learn/llm-course/chapter6/1): how they are made.
@@ -106,6 +115,30 @@ It's the name of the architecture that does this calculation. The idea to rememb
 
 The model learned all this from a huge amount of text, up to a given date. It doesn't know what happened afterwards, unless you give it something to read.
 
+## The same thing, very small
+Here is a complete language model, in a few lines. It counts which word follows which, then draws at random.
+
+```py
+import random
+from collections import defaultdict
+
+text = "the cat sleeps . the dog sleeps . the cat eats .".split()
+after = defaultdict(list)
+for word, following in zip(text, text[1:]):
+    after[word].append(following)
+
+word = "the"
+for _ in range(6):
+    print(word, end=" ")
+    word = random.choice(after[word])
+```
+
+It writes "the dog sleeps . the cat". A large model does the same thing, with two huge differences: it looks at **all** the text before instead of one word, and it learned from a good part of what humanity has written. But it still chooses what comes next, one piece at a time, and can't erase what it has just written.
+
+!try In this small model, how likely is "cat" after "the"? And what would a very low temperature give?
+
+!answer Two times out of three: `after["the"]` holds cat, dog, cat. A very low temperature would always choose the most likely one, so "cat", every time: a text with no surprise, which can go round in circles. A high temperature would bring the chances of cat and dog closer.
+
 @links
 - [The illustrated transformer](https://jalammar.github.io/illustrated-transformer/): the explanation in drawings that everybody quotes.
 - [Neural networks, by 3Blue1Brown](https://www.3blue1brown.com/topics/neural-networks): if you'd like to see the maths move.
@@ -164,6 +197,25 @@ Always read this stop reason before you use the answer. It takes one line, and s
 
 A window of a million tokens doesn't mean you should fill it. The more text you put in, the dearer and slower it gets, and the more likely the model is to miss what matters. The right habit: put in **what this step needs**, and nothing else. The whole of [[context-engineering|chapter 5]] is about that.
 
+## Making a budget
+Treat the window like a suitcase. Before you code, write down what you put in it:
+
+| Piece | Tokens |
+|---|---|
+| Rules | 1,500 |
+| Tool descriptions | 4,000 |
+| Documents found | 6,000 |
+| History | 10,000 |
+| Kept for the answer | 4,000 |
+
+Two things stand out. Tools often weigh more than rules. And you need a **reserve**: if the window is full when it's time to write, the answer is cut.
+
+Set a ceiling for each row, and measure it in the code. An overflow then shows at once, instead of turning up at the fortieth message of a customer.
+
+!try Your agent takes 30 steps, and each tool result adds 2,000 tokens. It starts at 5,000. How much does it read in all, without a cache?
+
+!answer At step n, it reads 5,000 + 2,000 × (n − 1) again. Adding the 30 steps: 150,000 + 2,000 × 435 = 1,020,000 tokens. A million, for a conversation that "only" holds 63,000 at the end. The cost grows with the **square** of the number of steps. That's why shortening the results pays so well.
+
 @links
 - [Context windows, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Conversation state, OpenAI docs](https://developers.openai.com/api/docs/guides/conversation-state): the same idea at another provider.
@@ -218,6 +270,19 @@ The model thinks, asks for a tool, reads the result, thinks again. Many APIs giv
 ## What about "think step by step"?
 
 It was the most famous trick of 2023. With a reasoning model, it's nearly useless: it already does it. With a small model that doesn't reason, asking for the steps or the proof first still helps, and that's what we'll do for [[structured-outputs|structured outputs]].
+
+## What to do with its thoughts?
+The thinking text is tempting to read, and to believe. Be careful: it doesn't always tell the real reason for the answer. Researchers have shown that a model can use a hint without ever mentioning it. Use it to **look for** a mistake, not as proof.
+
+Three practical rules:
+
+- don't show it as it is to a customer: it holds attempts, doubts, sometimes data;
+- keep it in the trace, with the same protections as the rest;
+- during a series of tool calls, send it back to the provider if the documentation asks for it. Otherwise the model loses the thread between two steps.
+
+!try You have 4 tasks: translate a sentence, plan a trip with six constraints, extract a date, find out why a test fails. Which ones deserve thinking?
+
+!answer The trip and the test: there are several paths, and you can go wrong on the way. Translating and extracting are done in one go; thinking mostly adds waiting. The right question: "would a person take a piece of scrap paper?"
 
 @links
 - [Effort, Claude docs](https://platform.claude.com/docs/en/build-with-claude/effort)
@@ -274,6 +339,20 @@ Quality, price, speed. Two of them are easy to get. Providers generally sell thr
 The same model does much better in a good harness. And two models with the same score don't go wrong in the same places. We had two small models play the missions of our game: 17 passed out of 60 for one, 19 for the other. But the first pays the same invoice twice, and the second makes something up nearly half the time when it doesn't have the answer. The figures are on the [page of the project](https://github.com/kalmossa/you-are-the-agent). If you change models, run your tests again. And before you pay more, improve your tools and your context.
 
 !job Keep a record of your decision: the candidates, the cases, the scores, the price. In six months a new model will come out, and you'll be able to redo the comparison in an hour.
+
+## The one-hour test
+The rankings give you three candidates. To choose, run your own test:
+
+1. take 30 real requests, 10 of them hard;
+2. run them on the three models, with the **same** prompt;
+3. shuffle the answers and mark them **without knowing** where they come from;
+4. work out the cost and the time per successful request.
+
+Step 3 changes everything. When you know the brand, you mark the brand. And do this test again whenever a model comes out: with the cases ready, it really takes an hour. This small collection is worth more than any subscription.
+
+!try Model A: 90% success, 1 cent per try. Model B: 98%, 5 cents. A failure costs €2 of human work. Which one do you choose?
+
+!answer For 100 requests. A: €1 of calls and 10 failures, so €21. B: €5 of calls and 2 failures, so €9. The model that is "five times dearer" comes out more than twice as cheap. If a failure only cost 10 cents, A would win: €2 against €5.20. The price of a mistake decides, not the price of a token.
 
 @links
 - [Artificial Analysis](https://artificialanalysis.ai): quality, price and speed side by side.
@@ -343,6 +422,17 @@ Yes, if the data isn't allowed to leave, if the volume is huge and steady, if it
 
 !trap A small model that answers questions well can be bad at calling tools. Try it on *your* work, with your tools, before you count the savings.
 
+## One user, or a hundred?
+On your computer, you measure the speed of **one** answer. On a server, what matters is the **throughput**: how many tokens per second for everybody.
+
+A good server doesn't handle requests one by one. It puts them in a **batch** and moves everyone forward one token at a time. When an answer ends, a new one takes its place at once: that's *continuous batching*. A hundred users then go nearly as fast as ten.
+
+What fills the memory at that point is no longer the model but the **KV cache**: the notes the model keeps on each conversation. Long conversations, fewer users at once.
+
+!try A rented graphics card costs €2 an hour and puts out 1,000 tokens per second when it's full. What is the price of a million tokens? And if it's only used 5% of the time?
+
+!answer An hour gives 3.6 million tokens, so about €0.56 per million. At 5% use, the same million costs €11. That's the whole secret: a model at home only saves money if it works nearly all the time.
+
 @links
 - [Ollama](https://ollama.com): the shortest way to a model at home.
 - [vLLM](https://docs.vllm.ai): serving many people.
@@ -393,6 +483,19 @@ You also need hundreds of clean examples, a test set, and someone to redo the wo
 Two words you'll come across: **LoRA**, a light way of training that only adds a few small settings to the model; and **distillation**, when a small model learns to imitate the answers of a large one. Check that the provider's terms allow it.
 
 !job When someone asks for training, answer with a question: "What did we measure with a good prompt and the right documents?" If there's no number, that's your first task.
+
+## The right diagnosis
+Before you choose a lever, read twenty failures and put each one in one of these three boxes:
+
+- **it didn't know**: the information wasn't in the context. It needs documents;
+- **it didn't understand**: the instruction was vague or contradicted itself. It needs a better prompt;
+- **it knew and understood, but does it badly**: the tone, a rare format, a very particular gesture. There, training can help.
+
+The third box is nearly always the smallest. Many teams train a model to correct failures of the first kind, and discover that it now invents with more confidence.
+
+!try A legal assistant quotes a law that was repealed. A medical assistant writes reports that are too long despite the instruction. A support robot ignores the new price. Which lever for each?
+
+!answer Repealed law: documents, with a date of validity. New price: documents too, it can't guess. Reports too long: first the prompt, with two examples of the right length; if it resists over hundreds of cases, train it on good reports.
 
 @links
 - [The Hugging Face course](https://huggingface.co/learn/llm-course): for the day you want to train.
@@ -467,6 +570,17 @@ The second box takes 80% of the time. A few hundred spotless examples beat ten t
 - **The base model gets replaced.** The adapter only works with its own. Keep your data and your script: they are the treasure.
 
 !job In an interview, tell the decision more than the technique: "The prompt levelled off at 88%, training gave 93% for a tenth of the price, and we kept the large model for the uncertain cases."
+
+## Preparing the examples, 80% of the work
+A few hundred **excellent** examples beat thousands of average ones. The model imitates everything, faults included: if one example in ten holds an empty phrase, it will write one time in ten.
+
+Check four points before launching anything: no duplicates; no test example in the training; some cases where the right answer is "I don't know"; no personal data, because a model can recite what it has seen.
+
+And watch both curves during training. The error on the examples it learns always goes down. When the error on the **others** goes up again, stop: it's learning by heart.
+
+!try You have 2,000 support conversations. Before training, you read 50 and find 15 where the employee is wrong. What do you do?
+
+!answer Above all, don't launch the training: 30% of mistakes taught makes a model that is wrong with confidence. Sort first, with a judge model then a human check, and keep perhaps 500 good conversations. And make use of it: those 15 mistakes show that the employees need training, which is more urgent than the model.
 
 @links
 - [TRL](https://huggingface.co/docs/trl/index): the most used library for SFT and DPO.

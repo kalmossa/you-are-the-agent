@@ -51,6 +51,22 @@ Many projects die between the first box and the third, because the mock-up worke
 
 !job The **forward deployed engineer** role is exactly this: at the customer's, from a vague need all the way to production. If you like listening as much as coding, look for those ads.
 
+## The honest sum
+"The agent saves 10 minutes per request, 2,000 requests a month, so 333 hours." This figure is nearly always wrong. Take away:
+
+- the requests where it fails, and the time to **make up for it**;
+- the time spent reviewing;
+- the requests that already sorted themselves out;
+- the cost of the calls and of the upkeep.
+
+With 70% success, 2 minutes of review on all of them, and 5 minutes to make up for a failure: 14,000 − 4,000 − 3,000 = 7,000 minutes, or 117 hours. It's three times less, and still very good. Above all, nobody will be able to pull your figure apart.
+
+Finally, ask what becomes of that time. If it isn't used for anything precise, the gain will stay on paper.
+
+!try In this example, what pays more: going from 70 to 80% success, or reviewing in 1 minute instead of 2?
+
+!answer 200 more successes: 2,000 minutes saved, and 200 repairs avoided, so 1,000 more: **3,000**. Faster review: 2,000 × 1 = **2,000**. Quality wins here, but improving the review screen may take two days, against two months for those ten points. Always compare the gain with the effort.
+
 @links
 - [Architecture decision records](https://adr.github.io/): one-page templates.
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): start simple, and only add what is justified.
@@ -110,6 +126,17 @@ You don't need all six. Numbers 2 and 4, properly finished, cover most interview
 
 !trap The oversized project. "An assistant that runs my whole life" will never be finished. "An agent that makes my shopping list from what's in the fridge" will be done on Sunday.
 
+## Cutting until you can finish
+A project dies because it's too big. Describe it in one sentence, then cut: **one** kind of user, **one** task, **one** source of data. No accounts, no payment, no beautiful page at the start.
+
+In the first week, aim for a result that is ugly, but complete: a real input, a real output, ten measured cases. Everything else is added to something that already works. Also write a "not now" list. Good ideas go there, instead of entering the project.
+
+What speaks most to a recruiter is the story. "58% at the start. I read the failures, the search was missing tables. 81% after. Here is what still fails."
+
+!try Cut this project: "An assistant that handles all of a family's paperwork."
+
+!answer "It reads a photo of a bill and says when to pay it." One person, one task, one source. Thirty bills of your own, masked, as test cases. Three measured fields: amount, date, company. In two weeks, you have a tool you really use. And "handling all the paperwork" stays the last line of the README, under "what's next".
+
 @links
 - [AI Engineering Hub](https://github.com/patchy631/ai-engineering-hub): dozens of examples to read for ideas.
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents)
@@ -168,6 +195,21 @@ Contributing to an open source project works very well too. Start by correcting 
 
 !job Prepare three two-minute stories: a difficult bug, a choice you regret, a time when the figures proved you wrong. Almost every question about your experience can be answered with one of the three.
 
+## The three-minute demo
+People will say: "Show me." Always prepare the same series:
+
+1. **the problem**, in one sentence and one person: "Nadia answers the same question forty times";
+2. **a simple case** that works, for real;
+3. **a trap**: the agent refuses, or asks;
+4. **the figures**, and how you got them;
+5. **what still fails**, and what you would do next.
+
+Points 3 and 5 make the difference: almost nobody shows them. Keep a video in reserve, because the network will fail that day. And practise with someone outside the field: where they frown, simplify.
+
+!try Rewrite this line of a CV: "Development of an AI chatbot with LangChain, RAG, Pinecone and Docker."
+
+!answer "Assistant that answers the guests of a rental flat: 86% right answers on 120 real questions, handover to a person otherwise. Hybrid search, evaluations at every change." What it does, a figure with its measurement, then two technical choices. Only write numbers you can explain: it's the first thing you'll be asked.
+
 @links
 - [Oh Shit, Git!?!](https://ohshitgit.com): to repair a repository without crying.
 - [Removing a secret from Git, GitHub docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
@@ -224,6 +266,21 @@ The last one is among the best answers there are.
 - **Your projects**: they'll dig until you say "I don't know". That's normal, that's the point.
 
 !job The [Interview](../interview/) page has dozens of questions with what's expected, five design cases with answers, and bugs to find. Answer **out loud**, before you read. It's unpleasant, and it's what works.
+
+## A question, worked through
+"Design an agent for the support of an online shop." A good answer starts with questions, with an assumption for each:
+
+- how many requests? *let's say 3,000 a day*;
+- which ones? *half of them: "where is my parcel?"*;
+- the worst? *refunding by mistake, showing someone else's order*.
+
+Then you can decide. Parcel tracking: code and one call, no agent. Returns and disputes: an agent with four tools, the identity taken from the sign-in, a refund limit, a person beyond it. Measurement: 100 real requests, with the final state checked. Release: first as drafts reviewed by the team.
+
+Say out loud what you're **not** doing, and why. That's what people remember.
+
+!try They interrupt you: "And if the model goes down?" Answer in thirty seconds.
+
+!answer "Parcel tracking carries on, it can do without the model. For the rest, we switch to a second provider, tested on the same cases. If it goes down too, the request goes to the team's queue, and the customer gets an honest delay. A circuit breaker avoids waiting every time. And we rehearse this failure once a quarter, or we'll find out that the fallback doesn't work."
 
 @links
 - [AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/), the book by Chip Huyen: the best overview to prepare for an interview.
@@ -286,6 +343,21 @@ And the best one of all: the traces of your own agent.
 You've read the course. That's the easy half. Choose **one** annoying problem around you, and put a first version online this weekend. It will be wobbly. You'll write ten test cases, read its mistakes, repair it. By the third repair, you're doing this job.
 
 !nadia Thank you for coming this far with me. My flat is running, the saucepans are in their place, and I sleep at night. Now it's your turn to build something. And if this course helped you, a star on GitHub helps others find it.
+
+## Reading a research paper in twenty minutes
+Not from the first line to the last:
+
+1. **abstract and conclusion**: what do they claim?
+2. **figures and tables**: by how much, and compared with what?
+3. **the method, skimmed**: could I explain it with a drawing?
+4. **the limits**: often the most honest part;
+5. **the code**: does it exist? has someone else found the same result?
+
+Then write three lines: the idea, the proof, "does it change anything for me?". Most of the time, the answer is no, and that's fine. You'll have spent twenty minutes, not a week.
+
+!try A paper announces "30% fewer errors" with a new memory method. Which questions before you try it?
+
+!answer 30% of what: from 40 to 28 errors out of 100, or from 10 to 7? Compared with what: a real current solution, or a deliberately weak version? On how many cases, with how many trials? At what cost, in tokens and seconds? And does your agent even have a memory problem? If your traces show none, put the paper away and move on.
 
 @links
 - [The code of this course](https://github.com/kalmossa/you-are-the-agent): a mistake, an idea? Open an issue.

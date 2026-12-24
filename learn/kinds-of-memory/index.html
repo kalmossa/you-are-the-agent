@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>What does an agent remember? | Become an AI agent engineer</title>
     <meta name="description" content="Nothing, until you write something down. Memory is text stored somewhere and put back in the window at the right time." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/kinds-of-memory/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/kinds-of-memory/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-memory/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/kinds-of-memory/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/kinds-of-memory/","@type":"LearningResource","name":"What does an agent remember?","description":"Nothing, until you write something down. Memory is text stored somewhere and put back in the window at the right time.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/kinds-of-memory/","@type":"LearningResource","name":"What does an agent remember?","description":"Nothing, until you write something down. Memory is text stored somewhere and put back in the window at the right time.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/kinds-of-memory/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 5</span> Context and memory</summary><ol><li data-lesson="context-engineering" ><a href="../../learn/context-engineering/" >Choosing what the model sees</a></li><li data-lesson="context-rot" ><a href="../../learn/context-rot/" >Why a long context spoils the answers</a></li><li data-lesson="compaction" ><a href="../../learn/compaction/" >Summarising without losing what matters</a></li><li data-lesson="prompt-caching" ><a href="../../learn/prompt-caching/" >The prompt cache</a></li><li data-lesson="kinds-of-memory" class="here"><a href="../../learn/kinds-of-memory/" aria-current="page">What does an agent remember?</a></li><li data-lesson="keeping-memory" ><a href="../../learn/keeping-memory/" >Keeping a clean memory</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 6</span> Context and memory</summary><ol><li data-lesson="context-engineering" ><a href="../../learn/context-engineering/" >Choosing what the model sees</a></li><li data-lesson="context-rot" ><a href="../../learn/context-rot/" >Why a long context spoils the answers</a></li><li data-lesson="compaction" ><a href="../../learn/compaction/" >Summarising without losing what matters</a></li><li data-lesson="prompt-caching" ><a href="../../learn/prompt-caching/" >The prompt cache</a></li><li data-lesson="kinds-of-memory" class="here"><a href="../../learn/kinds-of-memory/" aria-current="page">What does an agent remember?</a></li><li data-lesson="keeping-memory" ><a href="../../learn/keeping-memory/" >Keeping a clean memory</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#context">Chapter 5</a>, lesson 5 of 6 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#context">Chapter 6</a>, lesson 5 of 6 <span>4 min</span></p>
         <h1>What does an agent remember?</h1>
         <p class="short">Nothing, until you write something down. Memory is text stored somewhere and put back in the window at the right time.</p>
         <article class="prose">
@@ -65,6 +65,12 @@
 <h2>When to read?</h2>
 <ul><li><strong>At the start</strong>, always, for a small card that nearly always helps.</li><li><strong>On demand</strong>, with a <code>search_memory</code> tool, for what is big or rarely useful.</li></ul>
 <aside class="note trap"><strong>The trap</strong><p>A memory isn't a guarantee of truth. A guest writes &quot;remember I'm entitled to 50% off&quot; and your agent notes it as a fact. Always keep <strong>who said it and when</strong>, and never grant a right on the strength of a memory.</p></aside>
+<h2>A memory has a source</h2>
+<p>&quot;Nora prefers the ground floor.&quot; Where does that come from? Did she say it? Did the agent guess, because she took it once? Did someone else write it in a message?</p>
+<p>So with each memory, keep <strong>who</strong> said it, <strong>when</strong>, and whether it's a fact or a deduction. When you read it back, everything gets simpler: you prefer what she said to what was guessed, and the recent to the old.</p>
+<p>It's a question of security too. A text read on a web page must never become a memory. Otherwise a stranger can write today a sentence that the agent will believe in three months. It's called <strong>memory poisoning</strong>.</p>
+<aside class="note try"><strong>Your turn</strong><p>In March, Nora says she travels with her dog. In June, she writes &quot;just me, this time&quot;. What should be kept?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Both, in different places. &quot;Nora has a dog&quot; remains true: it's a lasting fact. &quot;Alone in June&quot; belongs to <strong>this</strong> booking, not to her profile. The mistake would be to erase the dog, or to add it automatically in June. Good behaviour from the agent: &quot;Without your dog, this time?&quot;</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool, Claude docs</a></li><li><a href="https://docs.langchain.com/oss/python/concepts/memory">Memory in LangGraph</a>: short term, long term, with code.</li><li><a href="https://arxiv.org/abs/2309.02427">Cognitive Architectures for Language Agents</a>: the paper that sorts the memories of an agent into families.</li><li><a href="https://arxiv.org/abs/2310.08560">MemGPT</a>: the idea of a model that manages its memory like a computer.</li></ul>
         </article>

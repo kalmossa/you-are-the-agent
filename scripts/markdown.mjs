@@ -93,7 +93,7 @@ export function render(source, options) {
       const [, name, rest] = line.match(/^@(\w+)\s*(.*)$/);
       html.push(name === "links" ? `<h2 class="sources">${esc(options.sources)}</h2>` : options[name](...rest.split(" | ").map((part) => part.trim())));
       i++;
-    } else if (/^!(trap|job|nadia) /.test(line)) {
+    } else if (/^!(trap|job|nadia|try|answer) /.test(line)) {
       const [, kind, words] = line.match(/^!(\w+) (.+)$/);
       html.push(options.callout(kind, text(words)));
       i++;
@@ -105,7 +105,7 @@ export function render(source, options) {
       const items = take((one) => (ordered ? /^\d+\. /.test(one) : one.startsWith("- "))).map((one) => `<li>${text(one.replace(/^(- |\d+\. )/, ""))}</li>`);
       html.push(ordered ? `<ol>${items.join("")}</ol>` : `<ul>${items.join("")}</ul>`);
     } else if (line.startsWith("> ")) html.push(`<blockquote>${take((one) => one.startsWith("> ")).map((one) => `<p>${text(one.slice(2))}</p>`).join("")}</blockquote>`);
-    else html.push(`<p>${text(take((one) => one.trim() && !/^(#{2,3} |```|@|!(trap|job|nadia) |\||- |\d+\. |> )/.test(one)).join(" "))}</p>`);
+    else html.push(`<p>${text(take((one) => one.trim() && !/^(#{2,3} |```|@|!(trap|job|nadia|try|answer) |\||- |\d+\. |> )/.test(one)).join(" "))}</p>`);
   }
   return html.join("\n");
 }

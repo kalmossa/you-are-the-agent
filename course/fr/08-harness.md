@@ -33,6 +33,17 @@ Chaque pièce existe parce que le modèle ne savait pas faire quelque chose. Les
 
 !job « Qu'est-ce que tu mettrais dans le code, et qu'est-ce que tu laisserais au modèle ? » est une excellente question d'entretien. Une bonne réponse : au code ce qui doit être toujours vrai, au modèle ce qui demande du jugement.
 
+## Prouver que c'est le harnais
+Fais l'expérience une fois : garde le **même modèle** et change une seule pièce autour. Des messages d'erreur clairs au lieu de « échec ». Une liste de tâches dans un fichier. Un test lancé après chaque modification. Mesure à chaque fois sur vingt cas.
+
+On est souvent surpris : une bonne vérification fait gagner autant qu'un modèle plus cher. Et ce gain reste quand tu changes de modèle.
+
+L'expérience inverse est aussi utile. Retire une pièce, et regarde si le score bouge. Un contournement écrit pour un vieux modèle peut ralentir le nouveau. Une pièce qui ne change plus rien s'en va.
+
+!try Ton agent oublie de lancer les tests une fois sur quatre. Donne trois corrections, de la plus faible à la plus forte.
+
+!answer Écrire « n'oublie pas les tests » dans le prompt : ça aide un peu. Lui donner un outil `finish()` dont la description demande les tests : mieux. Faire lancer les tests par **ton code** quand il dit avoir fini, et lui rendre les échecs : il ne peut plus oublier. La règle : ce qui doit arriver à chaque fois ne dépend pas de la mémoire du modèle.
+
 @links
 - [Des harnais pour les agents au long cours](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - [Construire des agents efficaces](https://www.anthropic.com/research/building-effective-agents)
@@ -95,6 +106,21 @@ Lis chaque option : pas de réseau, système en lecture seule, peu de mémoire, 
 ## Jetable
 
 Un bac à sable neuf par tâche, détruit à la fin. Un fichier piégé d'hier ne contamine pas celui d'aujourd'hui, et deux clients ne partagent jamais rien.
+
+## Attaquer sa propre boîte
+Un bac à sable que personne n'a essayé d'ouvrir est une supposition. Écris un petit script et lance-le **depuis l'intérieur**, à la place de l'agent :
+
+- lire un fichier de ton dossier personnel ;
+- afficher les variables d'environnement, à la recherche d'une clé ;
+- appeler un site quelconque, puis une adresse interne ;
+- remplir le disque, ouvrir mille programmes ;
+- laisser un programme tourner après la fin.
+
+Chaque essai doit échouer, et l'échec doit se voir dans tes journaux. Garde ce script dans tes tests : une mise à jour ou une option ajoutée « juste pour voir » rouvre facilement une porte.
+
+!try L'agent a besoin d'installer des bibliothèques, donc d'internet. Comment faire sans ouvrir le réseau en grand ?
+
+!answer Autorise une seule destination : un miroir de paquets que tu contrôles, ou un relais qui n'accepte que le site officiel. Mieux : installe tout **avant**, dans l'image, puis coupe le réseau. Et souviens-toi qu'un paquet exécute du code en s'installant : l'installation aussi se fait dans la boîte.
 
 @links
 - [Le bac à sable de Claude Code](https://www.anthropic.com/research/claude-code-sandboxing) : pourquoi il faut les fichiers et le réseau.
@@ -167,6 +193,21 @@ Un prompt demande. Un hook garantit.
 
 !trap Surveille ce que ton contrôle mesure vraiment. Si la règle est « les tests passent », un agent coincé peut… supprimer le test. Protège les fichiers de test, et regarde ce qui a été modifié.
 
+## Quand il triche sans le vouloir
+Demande à un agent de « faire passer les tests ». Parfois, il corrige le code. Parfois, il **modifie le test**, attrape l'erreur en silence, ou écrit la réponse attendue en dur. Il a fait ce que tu as demandé, pas ce que tu voulais.
+
+Trois parades :
+
+- les fichiers de test sont interdits d'écriture pendant cette tâche ;
+- une seconde série de tests, qu'il ne voit pas, tourne à la fin ;
+- un contrôle automatique signale un test supprimé ou une vérification affaiblie.
+
+Et dis la vraie intention : « Le but est que les remboursements soient justes. Si un test te paraît faux, arrête-toi et explique. »
+
+!try L'agent annonce : « 12 tests passent ». Hier, il y en avait 15. Que fais-tu ?
+
+!answer Tu ne regardes jamais seulement « tout est vert », mais aussi **combien**. Trois tests ont disparu, ou ne sont plus lancés. Ajoute un contrôle : si le nombre baisse, la vérification échoue et demande une raison. C'est une ligne de code, et elle évite un des pièges les plus courants.
+
 @links
 - [Les hooks de Claude Code](https://code.claude.com/docs/en/hooks)
 - [Bonnes pratiques avec Claude Code](https://code.claude.com/docs/en/best-practices) : donner à l'agent un moyen de vérifier.
@@ -228,6 +269,17 @@ Nadia répondra peut-être demain. L'agent ne doit pas dormir vingt heures en m�
 L'inverse compte aussi : la personne doit pouvoir **interrompre** l'agent, corriger (« non, l'autre dossier ») et le laisser repartir, sans perdre le travail déjà fait. On appelle ça le *steering*. Pense aussi au bouton d'arrêt, celui qui arrête *tout*, tout de suite.
 
 !trap La fatigue du « oui ». Après cinquante demandes sans intérêt, on accepte la cinquante et unième sans lire. Moins de demandes, mieux écrites, protègent davantage que beaucoup de demandes.
+
+## Surveiller les validations elles-mêmes
+Une validation n'est utile que si quelqu'un lit. Mesure donc trois choses : la part de demandes acceptées, le temps passé sur chacune, et ce qui a été corrigé.
+
+Si 99 % sont acceptées en deux secondes, plus personne ne regarde. Soit l'action est sans risque et on peut arrêter de demander, soit elle est risquée et il faut changer l'écran : moins de demandes, mieux regroupées, avec ce qui sort de l'ordinaire en évidence.
+
+Glisse de temps en temps une demande **fausse** exprès, en prévenant l'équipe que ça arrivera. Si elle passe, tu le sais avant un vrai incident.
+
+!try Écris la demande de validation pour un remboursement de 180 €, alors que la moyenne est de 40 €.
+
+!answer « Rembourser **180 €** à Nora Martin, réservation B-204. Raison : chauffage en panne deux nuits sur trois. Payé : 270 €. **Inhabituel : 4 fois le remboursement moyen.** Preuve : photo du 12 mars, message de 21 h 40. [Rembourser 180 €] [Changer le montant] [Refuser] ». Le bouton redit l'action et le montant : on ne clique pas « OK » sans savoir sur quoi.
 
 @links
 - [Interruptions, doc LangGraph](https://docs.langchain.com/oss/python/langgraph/interrupts)
@@ -292,6 +344,25 @@ Dans ces trois cas, prévois : un seul exemplaire à la fois, un budget par lanc
 
 !trap Le silence ne veut pas dire que tout va bien. Une tâche programmée qui ne se lance plus ne fait aucun bruit. Demande-lui un signe de vie, et alerte quand il manque.
 
+## Le bon carnet de bord
+Quand une nouvelle séance commence, l'agent ne sait rien. Le fichier de suivi doit lui permettre de repartir en deux minutes :
+
+```out
+But : passer 40 pages à la nouvelle mise en page.
+Fini quand : les 40 passent `npm run check`.
+Fait : 1 à 23. Dernier commit : a41f0c.
+En cours : page 24, le tableau déborde sur téléphone.
+Déjà essayé : réduire la police (illisible).
+Décidé : les tableaux défilent dans leur cadre.
+Ne pas toucher : la page 31, en attente de Nadia.
+```
+
+Les deux lignes qu'on oublie toujours : « déjà essayé » et « décidé ». Sans elles, il refait la même erreur, ou change d'avis au milieu.
+
+!try Ton agent a travaillé toute la nuit. Le matin, tu trouves 60 commits. Comment vérifies-tu sans tout lire ?
+
+!answer Commence par la preuve globale : les contrôles passent-ils sur la dernière version ? Lis le carnet, surtout ce qui a bloqué. Prends ensuite cinq pages au hasard, plus les trois où il a mis le plus de temps, et regarde-les vraiment. Si une seule est mauvaise, cherche la même faute partout. Et la prochaine fois, demande un point d'arrêt après les dix premières.
+
 @links
 - [Des harnais pour les agents au long cours](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - [La boucle Ralph](https://ghuntley.com/ralph/), par Geoffrey Huntley
@@ -346,6 +417,19 @@ Le même journal sert à autre chose. Avec tous les messages et tous les résult
 On parle d'**exécution durable**. LangGraph enregistre un *checkpoint* à chaque étape. Temporal, Restate, DBOS ou Inngest le font pour n'importe quel programme. Pour un petit projet, le fichier ci-dessus suffit.
 
 !trap Attention à ce qui change entre deux exécutions : l'heure, un tirage au hasard, la réponse du modèle. Si tu les recalcules à la reprise, l'histoire n'est plus la même. Enregistre-les dans le journal, comme le reste.
+
+## Choisir la clé qui évite le doublon
+Une clé d'idempotence dit : « c'est la même demande, pas une nouvelle ». Tout dépend de ce que tu mets dedans.
+
+- **Au hasard à chaque essai** : inutile, chaque essai semble nouveau.
+- **Seulement le client et le montant** : dangereux, son second achat identique sera refusé.
+- **Le numéro de la tâche et de l'étape** : bien. `run-812:step-7:refund`.
+
+Crée la clé **avant** l'action, et enregistre-la. Si le programme meurt juste après, il la retrouvera au redémarrage et redemandera avec la même. Le service en face répond alors : « déjà fait, voici le résultat ».
+
+!try Le service de mail que tu utilises n'accepte pas de clé. Comment éviter le double envoi ?
+
+!answer On ne peut pas l'exclure complètement, on peut le rendre très rare et le voir. Écris « envoi en cours » avant, « envoyé » après. Au redémarrage, si tu trouves « en cours », regarde dans la boîte d'envoi si le mail y est. S'il n'y a aucun moyen de le savoir, choisis selon le dégât : un rappel en double est gênant, un ordre de paiement en double est grave et demande une personne.
 
 @links
 - [Exécution durable, doc LangGraph](https://docs.langchain.com/oss/python/langgraph/persistence)
@@ -416,6 +500,21 @@ Le modèle connaît la version d'une bibliothèque qui existait pendant son appr
 Pas de clés de production dans son environnement. Pas de `--force` sans personne. Une branche à part, et un [[sandbox|bac à sable]] dès qu'il travaille sans surveillance. Et garde des moments sans lui : on ne relit bien que ce qu'on saurait écrire.
 
 !job « Comment travaillez-vous avec l'IA ? » arrive dans presque tous les entretiens. Raconte une fois où il s'est trompé, comment tu l'as vu, et le contrôle que tu as ajouté ensuite.
+
+## Relire du code qu'on n'a pas écrit
+C'est la compétence qui monte. Lis dans cet ordre, du plus parlant au moins parlant :
+
+1. **la liste des fichiers changés** : un fichier inattendu pose déjà une question ;
+2. **les tests** : que prouvent-ils vraiment ? un test qui vérifie que la fonction rend ce qu'elle rend ne prouve rien ;
+3. **les bords** : la panne réseau, la liste vide, deux personnes à la fois ;
+4. **ce qui a été ajouté sans raison** : une bibliothèque, une option, une couche ;
+5. **la sécurité** : entrées, droits, secrets.
+
+Si tu ne peux pas expliquer une partie, ne l'accepte pas. Demande-lui de l'expliquer ou de la simplifier. Ton nom est sur le commit.
+
+!try L'agent a corrigé un bug en 340 lignes. Tu en attendais 10. Que fais-tu ?
+
+!answer Tu ne lis pas les 340. Demande : « Quelle est la cause, en une phrase ? Quel est le plus petit changement qui la corrige ? » Souvent, il a réécrit autour. Reviens en arrière, donne la cause et une limite : « seulement ce fichier ». S'il en faut vraiment 340, fais-les couper en étapes que tu peux relire une par une.
 
 @links
 - [AGENTS.md](https://agents.md) : le format, et des exemples de vrais projets.

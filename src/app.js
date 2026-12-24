@@ -12,6 +12,8 @@ import { endingsHtml, experimentHtml, homeHtml, lessonHtml, licenceHtml, moodOf,
 import { decide, labEndHtml, labHtml, nextStage, shipLab, startLab, tryLab } from "./office.js";
 import { average, best, dailyGameOf, dailyResult, done, exercises, isPassed, levels, load, loadOffice, loadWorkshop, myStars, recordingOf, saveDaily, saveEnding, saveRental, saveStep, saveWork, saveYear, school, streak, today, warmup, workshop, workStars } from "./progress.js";
 import * as rental from "./rental.js";
+import { words } from "./course-words.js";
+import { followTheme, themeButton } from "./theme.js";
 import * as simulation from "./year.js";
 import { scene } from "./scenes.js";
 import { lessonBox } from "./talk.js";
@@ -23,6 +25,7 @@ import { addressOf, eraseAll, courseAddress, esc, lang, number, save, starsHtml,
 
 const app = document.querySelector("#app");
 const live = document.querySelector("#live");
+followTheme();
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const isCalm = () => lessMotion.matches || !storage.get("motion", true);
 
@@ -51,16 +54,19 @@ const callHtml = (level, { tool, args = {} }) =>
 const reasonOf = ({ reason, reasonFr }) => ((lang === "fr" && reasonFr) || reason || "…").trim();
 
 function headerHtml(middle = "") {
-  const language = (code, name) => `<button data-do="lang" data-value="${code}" lang="${code}" aria-label="${name}" aria-pressed="${lang === code}">${code.toUpperCase()}</button>`;
+  const language = (code, name) => `<button class="other-lang" data-do="lang" data-value="${code}" lang="${code}">${name}</button>`;
   const [read, all] = pagesRead();
   const player = account.current();
   return `<header class="top">
     <a class="brand" href="#/" aria-label="${esc(t().title)}">${mascot("idle", { tall: true })}${mark(lang)}</a>
     ${middle || `<nav class="two-parts" aria-label="${esc(t().parts.title)}"><a href="${courseAddress()}">${esc(t().parts.course)}</a><a href="#/" aria-current="true">${esc(t().parts.game)}</a></nav>`}
-    <nav class="links">
+    <nav class="places">
       <a class="to-notebook" href="#/notebook">${esc(t().notebook)} <small>${read}/${all}</small></a>
       <a class="to-about" href="#/about">${esc(t().about.title)}</a>
-      <span class="langs">${language("en", "English")}${language("fr", "Français")}</span>
+    </nav>
+    <nav class="links">
+      ${lang === "fr" ? language("en", "English") : language("fr", "Français")}
+      ${themeButton(words[lang])}
       <a class="who" href="#/account" title="${esc(t().account.title)}">${player ? esc(player.name) : esc(t().account.guest)}</a>
       <a class="gear" href="#/settings" aria-label="${esc(t().settings.title)}" title="${esc(t().settings.title)}">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></a>
@@ -617,7 +623,7 @@ const actions = {
     quip = null;
     Object.assign(round, { index: 0, word: null });
     render();
-    document.querySelector(`[data-do=lang][data-value=${value}]`).focus();
+    document.querySelector(".other-lang")?.focus();
   },
   setting({ id, value }) {
     if (id === "lang") return actions.lang({ value: JSON.parse(value) });

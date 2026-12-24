@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quand ça casse | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Un seuil décidé à froid, une alerte qui réveille la bonne personne, un bouton d'arrêt, et un compte rendu sans coupable." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/incidents/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/incidents/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/incidents/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/incidents/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/incidents/","@type":"LearningResource","name":"Quand ça casse","description":"Un seuil décidé à froid, une alerte qui réveille la bonne personne, un bouton d'arrêt, et un compte rendu sans coupable.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/incidents/","@type":"LearningResource","name":"Quand ça casse","description":"Un seuil décidé à froid, une alerte qui réveille la bonne personne, un bouton d'arrêt, et un compte rendu sans coupable.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/incidents/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 12</span> En production</summary><ol><li data-lesson="traces" ><a href="../../../fr/cours/traces/" >Voir ce que l'agent a fait</a></li><li data-lesson="cost" ><a href="../../../fr/cours/cost/" >Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" ><a href="../../../fr/cours/routing-and-gateways/" >Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" ><a href="../../../fr/cours/agent-api/" >Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" class="here"><a href="../../../fr/cours/incidents/" aria-current="page">Quand ça casse</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 13</span> En production</summary><ol><li data-lesson="traces" ><a href="../../../fr/cours/traces/" >Voir ce que l'agent a fait</a></li><li data-lesson="cost" ><a href="../../../fr/cours/cost/" >Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" ><a href="../../../fr/cours/routing-and-gateways/" >Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" ><a href="../../../fr/cours/agent-api/" >Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" class="here"><a href="../../../fr/cours/incidents/" aria-current="page">Quand ça casse</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 12</a>, leçon 10 sur 10 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 13</a>, leçon 10 sur 10 <span>5 min</span></p>
         <h1>Quand ça casse</h1>
         <p class="short">Un seuil décidé à froid, une alerte qui réveille la bonne personne, un bouton d'arrêt, et un compte rendu sans coupable.</p>
         <article class="prose">
@@ -69,6 +69,11 @@
 <p>Un <strong>compte rendu</strong> dans la semaine : ce qui s'est passé, minute par minute, l'effet sur les gens, pourquoi personne ne l'a vu plus tôt, et deux ou trois actions avec un nom et une date. <strong>Sans coupable.</strong> « Karim a oublié » n'apprend rien. « Rien ne vérifiait que l'appartement était encore à louer » se répare.</p>
 <p>Puis le plus important : la panne devient un <a href="../../../fr/cours/test-data/">cas de test</a>.</p>
 <aside class="note job"><strong>Au travail</strong><p>« Racontez-moi un incident. » Ils cherchent quelqu'un qui en a vécu un et qui en parle calmement. Pas d'incident ? Provoque-le : coupe ton modèle pendant que ton projet tourne, et note ce qui se passe.</p></aside>
+<h2>Le rapport, sur un exemple</h2>
+<blockquote><p><strong>Résumé.</strong> Le 3 mars, de 14 h 05 à 15 h 20, l'agent a donné un mauvais code de porte à 11 voyageurs.</p><p><strong>Ce qui s'est passé.</strong> Une mise à jour du guide a mélangé deux logements. L'agent a lu le mauvais.</p><p><strong>Comment on l'a su.</strong> Un voyageur a appelé. Aucune alerte.</p><p><strong>Pourquoi c'était possible.</strong> Rien ne vérifie que le code correspond au logement de la réservation.</p><p><strong>Ce qu'on change.</strong> 1. Le code vient de la réservation, plus du guide (Sam, 5 mars). 2. Une alerte si un code est refusé deux fois (Lina, 8 mars). 3. Ce cas entre dans les évaluations (fait).</p></blockquote>
+<p>Pas de coupable, mais des noms sur les <strong>actions</strong>. Et la question la plus utile est « pourquoi ne l'avons-nous pas vu nous-mêmes ? ».</p>
+<aside class="note try"><strong>À toi</strong><p>Pendant l'incident, tu trouves la cause et tu as une correction de dix lignes. Tu la mets en ligne tout de suite ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Non, d'abord arrête le dégât : reviens à la version d'avant, ou coupe la fonction, et préviens les onze voyageurs avec le bon code. Une correction écrite sous pression crée souvent le deuxième incident. Une fois les gens hors de danger, tu corriges au calme, avec un test qui échoue avant et passe après.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://sre.google/sre-book/service-level-objectives/">Les objectifs de service, livre SRE de Google</a> : gratuit en ligne.</li><li><a href="https://sre.google/sre-book/postmortem-culture/">Le compte rendu sans coupable</a> : le même livre.</li><li><a href="https://status.claude.com">L'état de Claude</a> et <a href="https://status.openai.com">d'OpenAI</a> : abonne-toi à ceux que tu utilises.</li></ul>
         </article>

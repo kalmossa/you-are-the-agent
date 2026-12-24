@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Les modèles qui réfléchissent | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Certains modèles écrivent un brouillon avant de répondre. Meilleur sur les problèmes durs, plus lent et plus cher sur les faciles." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/reasoning-models/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/reasoning-models/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/reasoning-models/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/reasoning-models/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/reasoning-models/","@type":"LearningResource","name":"Les modèles qui réfléchissent","description":"Certains modèles écrivent un brouillon avant de répondre. Meilleur sur les problèmes durs, plus lent et plus cher sur les faciles.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/reasoning-models/","@type":"LearningResource","name":"Les modèles qui réfléchissent","description":"Certains modèles écrivent un brouillon avant de répondre. Meilleur sur les problèmes durs, plus lent et plus cher sur les faciles.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/reasoning-models/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 2</span> Comment marche un modèle</summary><ol><li data-lesson="tokens" ><a href="../../../fr/cours/tokens/" >Les tokens : ce que le modèle lit vraiment</a></li><li data-lesson="next-token" ><a href="../../../fr/cours/next-token/" >Il devine la suite, un morceau à la fois</a></li><li data-lesson="context-window" ><a href="../../../fr/cours/context-window/" >La fenêtre de contexte</a></li><li data-lesson="reasoning-models" class="here"><a href="../../../fr/cours/reasoning-models/" aria-current="page">Les modèles qui réfléchissent</a></li><li data-lesson="choose-a-model" ><a href="../../../fr/cours/choose-a-model/" >Choisir un modèle</a></li><li data-lesson="run-an-open-model" ><a href="../../../fr/cours/run-an-open-model/" >Faire tourner un modèle ouvert</a></li><li data-lesson="prompt-or-train" ><a href="../../../fr/cours/prompt-or-train/" >Prompt, documents ou entraînement ?</a></li><li data-lesson="fine-tuning" ><a href="../../../fr/cours/fine-tuning/" >Entraîner un peu : LoRA, DPO, distillation</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 3</span> Comment marche un modèle</summary><ol><li data-lesson="tokens" ><a href="../../../fr/cours/tokens/" >Les tokens : ce que le modèle lit vraiment</a></li><li data-lesson="next-token" ><a href="../../../fr/cours/next-token/" >Il devine la suite, un morceau à la fois</a></li><li data-lesson="context-window" ><a href="../../../fr/cours/context-window/" >La fenêtre de contexte</a></li><li data-lesson="reasoning-models" class="here"><a href="../../../fr/cours/reasoning-models/" aria-current="page">Les modèles qui réfléchissent</a></li><li data-lesson="choose-a-model" ><a href="../../../fr/cours/choose-a-model/" >Choisir un modèle</a></li><li data-lesson="run-an-open-model" ><a href="../../../fr/cours/run-an-open-model/" >Faire tourner un modèle ouvert</a></li><li data-lesson="prompt-or-train" ><a href="../../../fr/cours/prompt-or-train/" >Prompt, documents ou entraînement ?</a></li><li data-lesson="fine-tuning" ><a href="../../../fr/cours/fine-tuning/" >Entraîner un peu : LoRA, DPO, distillation</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#model">Chapitre 2</a>, leçon 4 sur 8 <span>3 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#model">Chapitre 3</a>, leçon 4 sur 8 <span>4 min</span></p>
         <h1>Les modèles qui réfléchissent</h1>
         <p class="short">Certains modèles écrivent un brouillon avant de répondre. Meilleur sur les problèmes durs, plus lent et plus cher sur les faciles.</p>
         <article class="prose">
@@ -66,6 +66,12 @@
 <aside class="note trap"><strong>Le piège</strong><p>Le brouillon n'est pas un aveu. Un modèle peut écrire un raisonnement et répondre pour une autre raison. Sers-t'en pour chercher un bug, pas comme une preuve que la réponse est bonne.</p></aside>
 <h2>Et « réfléchis étape par étape » ?</h2>
 <p>C'était l'astuce la plus connue de 2023. Avec un modèle de raisonnement, elle ne sert presque plus : il le fait déjà. Avec un petit modèle qui ne raisonne pas, demander d'écrire d'abord les étapes ou la preuve aide encore, et c'est ce qu'on fera pour les <a href="../../../fr/cours/structured-outputs/">réponses structurées</a>.</p>
+<h2>Que faire de ce qu'il pense ?</h2>
+<p>Le texte de réflexion est tentant à lire, et à croire. Prudence : il ne raconte pas toujours la vraie raison de la réponse. Des chercheurs ont montré qu'un modèle peut utiliser un indice sans jamais le mentionner. Sers-t'en pour <strong>chercher</strong> une erreur, pas comme une preuve.</p>
+<p>Trois règles pratiques :</p>
+<ul><li>ne le montre pas tel quel à un client : il contient des essais, des doutes, parfois des données ;</li><li>garde-le dans la trace, avec les mêmes protections que le reste ;</li><li>pendant une suite d'appels d'outils, renvoie-le au fournisseur si la documentation le demande. Sinon, le modèle perd le fil entre deux étapes.</li></ul>
+<aside class="note try"><strong>À toi</strong><p>Tu as 4 tâches : traduire une phrase, planifier un voyage avec six contraintes, extraire une date, trouver pourquoi un test échoue. Lesquelles méritent de la réflexion ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Le voyage et le test : il y a plusieurs pistes, et on peut se tromper en route. Traduire et extraire se font d'un coup ; réfléchir y ajoute surtout de l'attente. La bonne question : « est-ce qu'une personne prendrait un brouillon ? »</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/effort">Effort, doc Claude</a></li><li><a href="https://developers.openai.com/api/docs/guides/reasoning">Modèles de raisonnement, doc OpenAI</a></li><li><a href="https://aistudio.google.com/docs/thinking">Thinking, doc Gemini</a> : le même réglage chez Google.</li></ul>
         </article>

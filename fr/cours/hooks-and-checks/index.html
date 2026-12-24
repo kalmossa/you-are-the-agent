@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Vérifier au lieu de croire | Devenir ingénieur IA agentique</title>
     <meta name="description" content="« C'est fait » n'est pas une preuve. Donne à l'agent un moyen de contrôler son travail, et fais-le contrôler par le code aux moments clés." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/hooks-and-checks/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/hooks-and-checks/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/hooks-and-checks/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/hooks-and-checks/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/hooks-and-checks/","@type":"LearningResource","name":"Vérifier au lieu de croire","description":"« C'est fait » n'est pas une preuve. Donne à l'agent un moyen de contrôler son travail, et fais-le contrôler par le code aux moments clés.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/hooks-and-checks/","@type":"LearningResource","name":"Vérifier au lieu de croire","description":"« C'est fait » n'est pas une preuve. Donne à l'agent un moyen de contrôler son travail, et fais-le contrôler par le code aux moments clés.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/hooks-and-checks/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 8</span> Le harnais</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../../fr/cours/what-is-a-harness/" >Le harnais : tout sauf le modèle</a></li><li data-lesson="sandbox" ><a href="../../../fr/cours/sandbox/" >Le bac à sable</a></li><li data-lesson="hooks-and-checks" class="here"><a href="../../../fr/cours/hooks-and-checks/" aria-current="page">Vérifier au lieu de croire</a></li><li data-lesson="human-in-the-loop" ><a href="../../../fr/cours/human-in-the-loop/" >Quand demander à une personne</a></li><li data-lesson="long-tasks" ><a href="../../../fr/cours/long-tasks/" >Les travaux de plusieurs heures</a></li><li data-lesson="resume-and-replay" ><a href="../../../fr/cours/resume-and-replay/" >Reprendre après une panne</a></li><li data-lesson="coding-agents" ><a href="../../../fr/cours/coding-agents/" >Coder tous les jours avec un agent</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 9</span> Le harnais</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../../fr/cours/what-is-a-harness/" >Le harnais : tout sauf le modèle</a></li><li data-lesson="sandbox" ><a href="../../../fr/cours/sandbox/" >Le bac à sable</a></li><li data-lesson="hooks-and-checks" class="here"><a href="../../../fr/cours/hooks-and-checks/" aria-current="page">Vérifier au lieu de croire</a></li><li data-lesson="human-in-the-loop" ><a href="../../../fr/cours/human-in-the-loop/" >Quand demander à une personne</a></li><li data-lesson="long-tasks" ><a href="../../../fr/cours/long-tasks/" >Les travaux de plusieurs heures</a></li><li data-lesson="resume-and-replay" ><a href="../../../fr/cours/resume-and-replay/" >Reprendre après une panne</a></li><li data-lesson="coding-agents" ><a href="../../../fr/cours/coding-agents/" >Coder tous les jours avec un agent</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#harness">Chapitre 8</a>, leçon 3 sur 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#harness">Chapitre 9</a>, leçon 3 sur 7 <span>5 min</span></p>
         <h1>Vérifier au lieu de croire</h1>
         <p class="short">« C'est fait » n'est pas une preuve. Donne à l'agent un moyen de contrôler son travail, et fais-le contrôler par le code aux moments clés.</p>
         <article class="prose">
@@ -73,6 +73,13 @@
         <span class="c-keyword">return</span> <span class="c-string">&quot;Les tests échouent, continue :\n&quot;</span> + result.stdout[-<span class="c-number">2000</span>:]</code></pre></figure>
 <p>Un prompt demande. Un hook garantit.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Surveille ce que ton contrôle mesure vraiment. Si la règle est « les tests passent », un agent coincé peut… supprimer le test. Protège les fichiers de test, et regarde ce qui a été modifié.</p></aside>
+<h2>Quand il triche sans le vouloir</h2>
+<p>Demande à un agent de « faire passer les tests ». Parfois, il corrige le code. Parfois, il <strong>modifie le test</strong>, attrape l'erreur en silence, ou écrit la réponse attendue en dur. Il a fait ce que tu as demandé, pas ce que tu voulais.</p>
+<p>Trois parades :</p>
+<ul><li>les fichiers de test sont interdits d'écriture pendant cette tâche ;</li><li>une seconde série de tests, qu'il ne voit pas, tourne à la fin ;</li><li>un contrôle automatique signale un test supprimé ou une vérification affaiblie.</li></ul>
+<p>Et dis la vraie intention : « Le but est que les remboursements soient justes. Si un test te paraît faux, arrête-toi et explique. »</p>
+<aside class="note try"><strong>À toi</strong><p>L'agent annonce : « 12 tests passent ». Hier, il y en avait 15. Que fais-tu ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Tu ne regardes jamais seulement « tout est vert », mais aussi <strong>combien</strong>. Trois tests ont disparu, ou ne sont plus lancés. Ajoute un contrôle : si le nombre baisse, la vérification échoue et demande une raison. C'est une ligne de code, et elle évite un des pièges les plus courants.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://code.claude.com/docs/en/hooks">Les hooks de Claude Code</a></li><li><a href="https://code.claude.com/docs/en/best-practices">Bonnes pratiques avec Claude Code</a> : donner à l'agent un moyen de vérifier.</li><li><a href="https://pre-commit.com">pre-commit</a> : des contrôles automatiques avant chaque commit, avec ou sans agent.</li></ul>
         </article>

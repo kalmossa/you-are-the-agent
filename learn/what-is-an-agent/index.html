@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>What exactly is an agent? | Become an AI agent engineer</title>
     <meta name="description" content="A model, some tools, and a loop: it chooses an action, looks at the result, and starts again until it's done." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/what-is-an-agent/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/what-is-an-agent/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/what-is-an-agent/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/what-is-an-agent/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/what-is-an-agent/","@type":"LearningResource","name":"What exactly is an agent?","description":"A model, some tools, and a loop: it chooses an action, looks at the result, and starts again until it's done.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/what-is-an-agent/","@type":"LearningResource","name":"What exactly is an agent?","description":"A model, some tools, and a loop: it chooses an action, looks at the result, and starts again until it's done.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/what-is-an-agent/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
       <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 1</span> The job</summary><ol><li data-lesson="the-job" ><a href="../../learn/the-job/" >AI agent engineer: what is this job?</a></li><li data-lesson="what-ads-ask" ><a href="../../learn/what-ads-ask/" >What job ads really ask for</a></li><li data-lesson="what-is-an-agent" class="here"><a href="../../learn/what-is-an-agent/" aria-current="page">What exactly is an agent?</a></li><li data-lesson="agent-or-not" ><a href="../../learn/agent-or-not/" >Do you really need an agent?</a></li><li data-lesson="before-you-start" ><a href="../../learn/before-you-start/" >What to know before you start</a></li><li data-lesson="first-call" ><a href="../../learn/first-call/" >Your first call to a model</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#job">Chapter 1</a>, lesson 3 of 6 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#job">Chapter 1</a>, lesson 3 of 6 <span>4 min</span></p>
         <h1>What exactly is an agent?</h1>
         <p class="short">A model, some tools, and a loop: it chooses an action, looks at the result, and starts again until it's done.</p>
         <article class="prose">
@@ -64,6 +64,12 @@
 <aside class="note trap"><strong>The trap</strong><p>&quot;Agent&quot; has become an advertising word. When someone shows you theirs, ask one question: who chooses the next step, the code or the model? If it's the code, it's a program with a model inside. Which is often a very good thing, by the way.</p></aside>
 <h2>The few words you need</h2>
 <ul><li><strong>LLM</strong>: large language model. In this course, we just say &quot;the model&quot;.</li><li><strong>Context</strong>: all the text the model reads at a given moment. What isn't in it doesn't exist for the model.</li><li><strong>Harness</strong>: all the code around the model: the loop, the tools, the rights, the memory. Agent = model + harness.</li></ul>
+<h2>Degrees of freedom</h2>
+<p>&quot;Agent&quot; isn't a yes or a no. It's a ladder, and each step adds freedom, so risk:</p>
+<ol><li>the model <strong>answers</strong>;</li><li>the model <strong>chooses</strong> between paths you wrote;</li><li>the model <strong>calls tools</strong> in a loop, and you approve;</li><li>it acts without asking, inside fixed limits;</li><li>it gives itself subtasks, for hours.</li></ol>
+<p>Most useful products are on steps 2 and 3. Going up a step has to be earned: you do it when the measurements are good on the step before.</p>
+<aside class="note try"><strong>Your turn</strong><p>Place these on the ladder: a spelling checker, a coding agent in your editor, automatic sorting of mail, a robot that answers customer reviews by itself.</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Spelling checker: 1. Sorting mail: 2, the folders already exist. A coding agent that asks before it writes: 3. The review robot: 4, and that's where to worry, because what it publishes is public and signed with your brand.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>: the difference between a <em>workflow</em> and an <em>agent</em>.</li><li><a href="https://arxiv.org/abs/2210.03629">ReAct</a>: the research paper that made &quot;reason, then act&quot; popular.</li><li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">LLM Powered Autonomous Agents, Lilian Weng</a>: a long article from 2023 that splits an agent into planning, memory and tools.</li></ul>
         </article>

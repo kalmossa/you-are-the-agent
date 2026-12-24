@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Écrire son serveur MCP | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Une fonction Python avec des types et une docstring devient un outil. Vingt lignes, et n'importe quelle application compatible s'en sert." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/build-an-mcp-server/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/build-an-mcp-server/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/build-an-mcp-server/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/build-an-mcp-server/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/build-an-mcp-server/","@type":"LearningResource","name":"Écrire son serveur MCP","description":"Une fonction Python avec des types et une docstring devient un outil. Vingt lignes, et n'importe quelle application compatible s'en sert.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/build-an-mcp-server/","@type":"LearningResource","name":"Écrire son serveur MCP","description":"Une fonction Python avec des types et une docstring devient un outil. Vingt lignes, et n'importe quelle application compatible s'en sert.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/build-an-mcp-server/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> MCP et Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../../fr/cours/why-mcp/" >MCP : une prise commune pour les outils</a></li><li data-lesson="inside-mcp" ><a href="../../../fr/cours/inside-mcp/" >Comment MCP marche à l'intérieur</a></li><li data-lesson="build-an-mcp-server" class="here"><a href="../../../fr/cours/build-an-mcp-server/" aria-current="page">Écrire son serveur MCP</a></li><li data-lesson="mcp-security" ><a href="../../../fr/cours/mcp-security/" >MCP et la sécurité</a></li><li data-lesson="mcp-extensions" ><a href="../../../fr/cours/mcp-extensions/" >Les extensions : interfaces et longues tâches</a></li><li data-lesson="too-many-tools" ><a href="../../../fr/cours/too-many-tools/" >Quand il y a trop d'outils</a></li><li data-lesson="skills" ><a href="../../../fr/cours/skills/" >Les skills : un savoir-faire dans un dossier</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 8</span> MCP et Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../../fr/cours/why-mcp/" >MCP : une prise commune pour les outils</a></li><li data-lesson="inside-mcp" ><a href="../../../fr/cours/inside-mcp/" >Comment MCP marche à l'intérieur</a></li><li data-lesson="build-an-mcp-server" class="here"><a href="../../../fr/cours/build-an-mcp-server/" aria-current="page">Écrire son serveur MCP</a></li><li data-lesson="mcp-security" ><a href="../../../fr/cours/mcp-security/" >MCP et la sécurité</a></li><li data-lesson="mcp-extensions" ><a href="../../../fr/cours/mcp-extensions/" >Les extensions : interfaces et longues tâches</a></li><li data-lesson="too-many-tools" ><a href="../../../fr/cours/too-many-tools/" >Quand il y a trop d'outils</a></li><li data-lesson="skills" ><a href="../../../fr/cours/skills/" >Les skills : un savoir-faire dans un dossier</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#mcp">Chapitre 7</a>, leçon 3 sur 7 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#mcp">Chapitre 8</a>, leçon 3 sur 7 <span>6 min</span></p>
         <h1>Écrire son serveur MCP</h1>
         <p class="short">Une fonction Python avec des types et une docstring devient un outil. Vingt lignes, et n'importe quelle application compatible s'en sert.</p>
         <article class="prose">
@@ -109,6 +109,12 @@ uv run mcp dev mcp_server.py</code></pre></figure>
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">En local (stdio)</th><th scope="col">En ligne (HTTP)</th></tr></thead><tbody><tr><th scope="row">Installation</th><td>Sur chaque ordinateur</td><td>Une adresse à coller</td></tr><tr><th scope="row">Identité</th><td>Celle de la personne qui le lance</td><td>OAuth, à faire sérieusement</td></tr><tr><th scope="row">Mises à jour</th><td>Chacun met à jour</td><td>Pour tout le monde d'un coup</td></tr><tr><th scope="row">Bien pour</th><td>Fichiers, outils de dev</td><td>Services d'équipe, produits</td></tr></tbody></table></div>
 <h2>Un bon serveur</h2>
 <p>Tout ce qu'on a dit sur les <a href="../../../fr/cours/tool-design/">bons outils</a> vaut ici, en plus important : tu ne sais pas quel agent s'en servira. Cinq outils bien décrits valent mieux que la copie exacte de ton API.</p>
+<h2>Des outils pensés pour une tâche</h2>
+<p>L'erreur classique : transformer chaque adresse de son API en outil. L'agent reçoit <code>list_guests</code>, <code>get_guest</code>, <code>list_bookings</code>, <code>get_booking</code>, <code>list_payments</code>… et doit faire six appels pour une question simple.</p>
+<p>Pars plutôt de ce que les gens demandent. « Qui arrive demain, et ont-ils payé ? » devient <strong>un</strong> outil, <code>arrivals(date)</code>, qui rend le nom, l'heure et le paiement, déjà réunis. Ton serveur fait les six requêtes en interne, vite et sans se tromper.</p>
+<p>Une bonne règle : si deux outils sont toujours appelés l'un après l'autre, ils devraient n'en faire qu'un.</p>
+<aside class="note try"><strong>À toi</strong><p>Ton serveur donne accès à un agenda. Écris les trois outils que tu proposerais, et un que tu refuserais.</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p><code>find_free_slots(people, duration, between)</code>, car c'est la vraie question derrière « on se voit quand ? ». <code>day_summary(date)</code>. <code>propose_meeting(...)</code>, qui crée une proposition que la personne confirme. À refuser : <code>delete_event</code>. Une réunion effacée prévient dix personnes et ne se rattrape pas ; un simple <code>suggest_cancellation</code> rend le même service sans le danger.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://modelcontextprotocol.io/docs/develop/build-server">Construire un serveur</a> : le tutoriel officiel.</li><li><a href="https://github.com/modelcontextprotocol/python-sdk">Le SDK Python</a> et <a href="https://github.com/modelcontextprotocol/typescript-sdk">le SDK TypeScript</a></li></ul>
         </article>

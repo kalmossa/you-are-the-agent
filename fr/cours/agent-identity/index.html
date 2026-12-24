@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Au nom de qui agit-il ? | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Un agent n'est pas toi. Donne-lui sa propre identité, un droit limité, pour peu de temps, et garde une trace de qui a demandé quoi." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-identity/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-identity/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-identity/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-identity/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-identity/","@type":"LearningResource","name":"Au nom de qui agit-il ?","description":"Un agent n'est pas toi. Donne-lui sa propre identité, un droit limité, pour peu de temps, et garde une trace de qui a demandé quoi.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-identity/","@type":"LearningResource","name":"Au nom de qui agit-il ?","description":"Un agent n'est pas toi. Donne-lui sa propre identité, un droit limité, pour peu de temps, et garde une trace de qui a demandé quoi.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/agent-identity/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 11</span> Sécurité</summary><ol><li data-lesson="prompt-injection" ><a href="../../../fr/cours/prompt-injection/" >L'injection de prompt</a></li><li data-lesson="lethal-trifecta" ><a href="../../../fr/cours/lethal-trifecta/" >La triade dangereuse</a></li><li data-lesson="guardrails" ><a href="../../../fr/cours/guardrails/" >Les garde-fous</a></li><li data-lesson="private-data" ><a href="../../../fr/cours/private-data/" >Les données privées</a></li><li data-lesson="law-and-ethics" ><a href="../../../fr/cours/law-and-ethics/" >La loi, les biais, et ce qu'on doit aux gens</a></li><li data-lesson="agent-identity" class="here"><a href="../../../fr/cours/agent-identity/" aria-current="page">Au nom de qui agit-il ?</a></li><li data-lesson="agents-that-pay" ><a href="../../../fr/cours/agents-that-pay/" >Quand un agent paie</a></li><li data-lesson="red-team" ><a href="../../../fr/cours/red-team/" >Attaquer son propre agent</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 12</span> Sécurité</summary><ol><li data-lesson="prompt-injection" ><a href="../../../fr/cours/prompt-injection/" >L'injection de prompt</a></li><li data-lesson="lethal-trifecta" ><a href="../../../fr/cours/lethal-trifecta/" >La triade dangereuse</a></li><li data-lesson="guardrails" ><a href="../../../fr/cours/guardrails/" >Les garde-fous</a></li><li data-lesson="private-data" ><a href="../../../fr/cours/private-data/" >Les données privées</a></li><li data-lesson="law-and-ethics" ><a href="../../../fr/cours/law-and-ethics/" >La loi, les biais, et ce qu'on doit aux gens</a></li><li data-lesson="agent-identity" class="here"><a href="../../../fr/cours/agent-identity/" aria-current="page">Au nom de qui agit-il ?</a></li><li data-lesson="agents-that-pay" ><a href="../../../fr/cours/agents-that-pay/" >Quand un agent paie</a></li><li data-lesson="red-team" ><a href="../../../fr/cours/red-team/" >Attaquer son propre agent</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#security">Chapitre 11</a>, leçon 6 sur 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#security">Chapitre 12</a>, leçon 6 sur 8 <span>5 min</span></p>
         <h1>Au nom de qui agit-il ?</h1>
         <p class="short">Un agent n'est pas toi. Donne-lui sa propre identité, un droit limité, pour peu de temps, et garde une trace de qui a demandé quoi.</p>
         <article class="prose">
@@ -73,6 +73,12 @@
 <ul><li><strong>La connexion.</strong> Les employés entrent avec le compte de leur entreprise : c'est le <strong>SSO</strong>. Avec <strong>OAuth</strong>, la personne autorise l'agent à agir <em>en son nom</em>, pour une liste précise de droits, et elle peut reprendre cet accord.</li><li><strong>La séparation.</strong> Si ton produit sert plusieurs entreprises (<em>multi-tenant</em>), chaque ligne, chaque morceau de document et chaque souvenir porte le nom de la sienne. La base filtre à chaque lecture, pas le modèle.</li></ul>
 <p>Écris un test qui se connecte chez l'une et essaie de lire chez l'autre. Il prend dix minutes, et il évite la pire panne qui soit.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Le compte de l'agent survit souvent au projet. Tiens une liste de tes agents, avec un responsable et une date de fin pour chacun, comme pour n'importe quel compte.</p></aside>
+<h2>Le voyage d'une permission</h2>
+<p>Suis une demande : Nora demande à l'assistant, qui appelle l'agenda. L'agenda devrait pouvoir répondre à trois questions : <strong>pour qui</strong> ? par <strong>quel agent</strong> ? avec <strong>quel droit</strong> ?</p>
+<p>Un bon jeton contient donc les trois : <code>pour : nora</code>, <code>par : assistant-agenda</code>, <code>droit : lire</code>, <code>finit : 10 h 15</code>. Et il ne vaut que pour l'agenda. Volé, il n'ouvre pas les factures.</p>
+<p>L'erreur courante est de faire suivre le jeton reçu tel quel au service suivant. Celui-ci ne sait plus qui parle vraiment. On <strong>échange</strong> plutôt le jeton contre un autre, plus étroit, à chaque passage. C'est une norme, et les services d'identité sérieux le font.</p>
+<aside class="note try"><strong>À toi</strong><p>Nora quitte l'entreprise vendredi. Un agent travaille encore pour elle dans la nuit. Que doit-il se passer ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Il doit s'arrêter de lui-même. Si ses droits viennent de ceux de Nora et ne durent que quelques minutes, le renouvellement échoue dès que son compte est fermé. Si on lui a donné une clé permanente « pour simplifier », il continue des mois. Teste-le : ferme un compte d'essai et chronomètre l'arrêt.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.rfc-editor.org/rfc/rfc8693.html">OAuth, l'échange de jetons</a> : la norme derrière la délégation.</li><li><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">Les dix risques des agents</a>, par l'OWASP</li><li><a href="https://oauth.net/2/">OAuth 2.0</a> : la délégation expliquée, avec des guides.</li><li><a href="https://spiffe.io/docs/latest/spiffe-about/overview/">SPIFFE</a> : donner une identité à un programme plutôt qu'à une personne.</li></ul>
         </article>

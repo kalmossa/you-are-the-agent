@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Seeing what the agent did | Become an AI agent engineer</title>
     <meta name="description" content="One line per call, per tool, per decision. Without traces, you guess. With them, you read." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/traces/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/traces/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/traces/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/traces/","@type":"LearningResource","name":"Seeing what the agent did","description":"One line per call, per tool, per decision. Without traces, you guess. With them, you read.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/traces/","@type":"LearningResource","name":"Seeing what the agent did","description":"One line per call, per tool, per decision. Without traces, you guess. With them, you read.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/traces/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 12</span> In production</summary><ol><li data-lesson="traces" class="here"><a href="../../learn/traces/" aria-current="page">Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="agent-api" ><a href="../../learn/agent-api/" >Putting your agent behind an API</a></li><li data-lesson="deployment" ><a href="../../learn/deployment/" >Going live</a></li><li data-lesson="containers-and-ci" ><a href="../../learn/containers-and-ci/" >Containers and CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../learn/cloud-platforms/" >AWS, Azure, Google: the agent platforms</a></li><li data-lesson="versions-and-releases" ><a href="../../learn/versions-and-releases/" >Changing without breaking</a></li><li data-lesson="incidents" ><a href="../../learn/incidents/" >When it breaks</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 13</span> In production</summary><ol><li data-lesson="traces" class="here"><a href="../../learn/traces/" aria-current="page">Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="agent-api" ><a href="../../learn/agent-api/" >Putting your agent behind an API</a></li><li data-lesson="deployment" ><a href="../../learn/deployment/" >Going live</a></li><li data-lesson="containers-and-ci" ><a href="../../learn/containers-and-ci/" >Containers and CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../learn/cloud-platforms/" >AWS, Azure, Google: the agent platforms</a></li><li data-lesson="versions-and-releases" ><a href="../../learn/versions-and-releases/" >Changing without breaking</a></li><li data-lesson="incidents" ><a href="../../learn/incidents/" >When it breaks</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#production">Chapter 12</a>, lesson 1 of 10 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#production">Chapter 13</a>, lesson 1 of 10 <span>5 min</span></p>
         <h1>Seeing what the agent did</h1>
         <p class="short">One line per call, per tool, per decision. Without traces, you guess. With them, you read.</p>
         <article class="prose">
@@ -104,6 +104,12 @@ spans, stack = [], []
 <ul><li><strong>Quality</strong>: requests solved, handovers to a person, the judge's mark on a sample.</li><li><strong>Cost</strong>: per request <em>solved</em>, not per call.</li><li><strong>Speed</strong>: the usual case (p50) and the slowest 5% (p95).</li><li><strong>Health</strong>: tool errors, loops stopped by the limit, steps per request.</li></ul>
 <p>A figure matters by its <strong>change</strong>. Raise an alert on what moves suddenly: three times more steps since this morning is often an API that changed its answers.</p>
 <aside class="note trap"><strong>The trap</strong><p>&quot;No errors&quot; doesn't mean &quot;all is well&quot;. An agent that politely makes up an answer returns a lovely code 200. Mark a sample of <em>real</em> answers every day.</p></aside>
+<h2>Reading a trace in three minutes</h2>
+<p>Don't read from beginning to end. First the <strong>request</strong> and the <strong>last answer</strong>: what's wrong? Then go back up and look for <strong>the first thing that is false</strong>. Everything after it is only a consequence.</p>
+<p>At that place, a single question: did it have what it needed to do well? If not, the problem comes earlier: search, tool, context. If it did, it's the instruction or the model.</p>
+<p>Finally, look at the shape. A step far longer than the others. A series of identical calls. A huge result. A gap of forty seconds. You quickly learn to see them at a glance.</p>
+<aside class="note try"><strong>Your turn</strong><p>You have 100,000 traces a day. Which ones do you keep?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>All those with an error, a bad review, a handover to a person, an unusual cost or duration. Plus a small sample <strong>at random</strong>, 1% for example: without it, you'd only see the problems you already know how to look for. The decision is made at the end of the request, when you know how it finished. And everything is erased after a written delay.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry for generative AI</a></li><li><a href="https://langfuse.com/docs">Langfuse</a>, <a href="https://arize.com/docs/phoenix">Phoenix</a>, <a href="https://docs.langchain.com/langsmith/home">LangSmith</a>, <a href="https://deepeval.com">DeepEval</a></li><li><a href="https://opentelemetry.io/docs/concepts/observability-primer/">Observability primer, OpenTelemetry</a>: traces, metrics and logs, explained simply.</li></ul>
         </article>

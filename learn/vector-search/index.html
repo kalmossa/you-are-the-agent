@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Vector databases | Become an AI agent engineer</title>
     <meta name="description" content="A database that finds the closest vectors very quickly. Often, the one you already have is enough." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/vector-search/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/vector-search/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/vector-search/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/vector-search/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/vector-search/","@type":"LearningResource","name":"Vector databases","description":"A database that finds the closest vectors very quickly. Often, the one you already have is enough.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/vector-search/","@type":"LearningResource","name":"Vector databases","description":"A database that finds the closest vectors very quickly. Often, the one you already have is enough.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/vector-search/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 6</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" class="here"><a href="../../learn/vector-search/" aria-current="page">Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 7</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" class="here"><a href="../../learn/vector-search/" aria-current="page">Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#knowledge">Chapter 6</a>, lesson 2 of 10 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#knowledge">Chapter 7</a>, lesson 2 of 10 <span>5 min</span></p>
         <h1>Vector databases</h1>
         <p class="short">A database that finds the closest vectors very quickly. Often, the one you already have is enough.</p>
         <article class="prose">
@@ -71,6 +71,12 @@
 <h2>Keeping the index up to date</h2>
 <p>A document changes: its old vector is wrong. A document disappears: its vector must go too. Plan this path from the start, with a fingerprint of the text so that you only recalculate what has changed.</p>
 <aside class="note trap"><strong>The trap</strong><p>&quot;Which vector database?&quot; is the question everybody asks, and the one that changes the result least. Chunking, the search by words and the final sorting matter much more.</p></aside>
+<h2>Tuning an approximate index</h2>
+<p>An approximate index is fast because it doesn't look at everything. One of the most common, <strong>HNSW</strong>, looks like a road network: motorways between large areas, then roads, then streets. You start on the motorway and get closer.</p>
+<p>It mostly has one knob: how many neighbours to explore during the search. Higher, it finds better, and you wait longer. To tune it, take 200 questions, calculate the <strong>true</strong> answer with an exact search, and compare. &quot;The index finds 97% of the true neighbours in 8 ms&quot; is an engineer's sentence.</p>
+<p>And below about a hundred thousand vectors, an exact search is often fast enough. No index, no tuning, nothing missed.</p>
+<aside class="note try"><strong>Your turn</strong><p>You filter on &quot;flat B-204&quot;, then ask for the ten nearest. The index returns two results, while thirty exist. Why?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>The index first looked for the nearest ones <strong>among all</strong> the flats, then removed those that don't fit. Only two were left. Solutions: a database that filters during the search, an index per customer when they are big, or an exact search on the small group already filtered. Thirty rows can be compared in the blink of an eye.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://github.com/pgvector/pgvector">pgvector</a></li><li><a href="https://qdrant.tech/documentation/search/filtering/">Qdrant, filters</a></li><li><a href="https://github.com/facebookresearch/faiss">Faiss</a>: the library from Meta to search millions of vectors fast.</li><li><a href="https://docs.trychroma.com">Chroma</a>: a vector database that is easy to run on your computer.</li></ul>
         </article>

@@ -30,6 +30,20 @@ Trois dimensions écrites à la main suffisent pour comprendre. Un vrai modèle 
 
 Trouver des doublons, regrouper mille avis clients par thème, repérer un message qui ne ressemble à aucun autre. Et c'est très peu cher : des centaines de fois moins qu'un appel à un grand modèle.
 
+## Une matinée pour choisir le sien
+Les classements publics mesurent des textes qui ne sont pas les tiens. Fais plutôt ceci : 50 questions réelles, le bon passage pour chacune, trois modèles d'embedding. Pour chaque question, le bon passage est-il dans les cinq premiers ? Un seul chiffre par modèle, sur tes textes.
+
+Quatre détails changent parfois plus que le choix du modèle :
+
+- certains veulent un mot devant (« query: », « passage: »). L'oublier fait chuter les résultats ;
+- un texte plus long que la limite est coupé, **sans prévenir** ;
+- des vecteurs plus courts prennent moins de place, pour une perte souvent faible ;
+- changer de modèle oblige à **tout** recalculer : deux modèles ne parlent pas la même langue.
+
+!try Pour la recherche, « L'appartement accepte les chiens » et « L'appartement n'accepte pas les chiens » sont presque identiques. Pourquoi, et que faire ?
+
+!answer Un embedding capte surtout le **sujet**, et les deux parlent de chiens et d'appartement. La négation pèse peu. Il ne faut donc pas lui demander de trancher : la recherche ramène les deux passages, et c'est le modèle, en les lisant, qui répond. Pour un oui ou non important, garde un vrai champ `pets_allowed` et filtre dessus.
+
 @links
 - [MTEB](https://huggingface.co/spaces/mteb/leaderboard) : le classement des modèles d'embeddings, par langue et par tâche.
 - [Sentence Transformers](https://sbert.net) : la bibliothèque Python pour en faire tourner chez toi.
@@ -91,6 +105,17 @@ Un document change : son ancien vecteur est faux. Un document disparaît : son v
 
 !trap « Quelle base vectorielle ? » est la question que tout le monde pose, et celle qui change le moins le résultat. Le découpage, la recherche par mots et le tri final comptent bien plus.
 
+## Régler un index approché
+Un index approché est rapide parce qu'il ne regarde pas tout. L'un des plus courants, **HNSW**, ressemble à un réseau de routes : des autoroutes entre grandes zones, puis des routes, puis des rues. On part de l'autoroute et on se rapproche.
+
+Il a surtout un bouton : combien de voisins explorer pendant la recherche. Plus haut, on retrouve mieux, et on attend plus. Pour le régler, prends 200 questions, calcule la **vraie** réponse avec une recherche exacte, et compare. « L'index retrouve 97 % des vrais voisins en 8 ms » est une phrase d'ingénieur.
+
+Et sous environ cent mille vecteurs, une recherche exacte est souvent assez rapide. Pas d'index, pas de réglage, aucun oubli.
+
+!try Tu filtres sur « studio B-204 », puis tu demandes les dix plus proches. L'index te rend deux résultats, alors qu'il en existe trente. Pourquoi ?
+
+!answer L'index a d'abord cherché les plus proches **parmi tous** les studios, puis enlevé ceux qui ne vont pas. Il n'en restait que deux. Solutions : une base qui filtre pendant la recherche, un index par client quand ils sont gros, ou une recherche exacte sur le petit groupe déjà filtré. Trente lignes, ça se compare en un clin d'œil.
+
 @links
 - [pgvector](https://github.com/pgvector/pgvector)
 - [Qdrant, les filtres](https://qdrant.tech/documentation/search/filtering/)
@@ -150,6 +175,17 @@ Chaque morceau commence par son adresse : *Guide de l'appartement > Départ*. C'
 Un PDF avec ses en-têtes répétés, un tableau transformé en bouillie, un menu de site web dans chaque page : aucun réglage ne rattrape ça. Ouvre dix morceaux au hasard et lis-les. Si **toi**, tu ne comprends pas, le modèle non plus.
 
 !trap Ne coupe jamais un tableau au milieu. Les lignes sans leur en-tête sont des nombres sans nom. Garde-le entier, ou répète l'en-tête dans chaque morceau.
+
+## Regarder ses morceaux
+Personne ne le fait, et c'est là que se cachent la moitié des problèmes. Affiche trente morceaux au hasard et lis chacun **seul**, comme si tu ne savais rien du document. Est-ce que ça veut dire quelque chose ?
+
+Tu verras des morceaux qui commencent par « Il est donc interdit de… » sans dire quoi. Un tableau coupé, avec des chiffres sans titre de colonne. Un pied de page répété cent fois. Une table des matières, championne de toutes les recherches parce qu'elle contient tous les mots.
+
+Pour chacun, un remède simple : ajouter le titre de la section devant, garder un tableau entier, supprimer ce qui se répète.
+
+!try Un contrat de 40 pages a des articles numérotés, qui se renvoient les uns aux autres (« sous réserve de l'article 12 »). Comment le découper ?
+
+!answer Un article par morceau, quelle que soit la longueur, avec le titre du contrat et du chapitre devant. Note les renvois dans une information à côté : `refers_to: [12]`. Quand on trouve l'article 5, on ajoute l'article 12 au contexte. Couper tous les 500 tokens séparerait la règle de son exception, ce qui est la pire erreur possible sur un contrat.
 
 @links
 - [Contextual retrieval](https://www.anthropic.com/research/contextual-retrieval) : la méthode et ses chiffres.
@@ -229,6 +265,17 @@ Quatre chiffres : combien de documents, l'âge du plus ancien, combien ont écho
 
 !trap Changer de modèle de vecteurs oblige à **tout** recalculer : les anciens et les nouveaux ne se comparent pas. Prépare le nouvel index à côté, teste-le, puis bascule.
 
+## Garder le chemin de chaque phrase
+Un client conteste une réponse. Tu dois pouvoir remonter : cette phrase vient de ce morceau, de cette page, de cette **version** du fichier, lue tel jour. Sans ce fil, chaque plainte devient une enquête.
+
+Range donc avec chaque morceau : l'adresse de la source, sa version, la date de lecture, la version de ton programme de découpage, et **qui a le droit de le lire**. Ce dernier point est souvent oublié : un document confidentiel, une fois découpé, se retrouve dans les réponses de tout le monde.
+
+Et quand tu améliores ton découpage, construis le nouvel index **à côté** de l'ancien. Compare-les sur tes questions, bascule, garde l'ancien une semaine.
+
+!try La nuit dernière, l'import a lu 0 document, sans erreur. Ce matin, le programme a conclu que tous avaient été supprimés, et a vidé l'index. Comment l'éviter ?
+
+!answer Une règle de bon sens avant toute suppression : si plus de 10 % des documents disparaissent d'un coup, on n'efface rien et on prévient quelqu'un. Un dossier vide est bien plus souvent une panne de connexion qu'un vrai ménage. Et marque comme supprimé au lieu de supprimer : revenir en arrière prend alors une minute.
+
 @links
 - [Docling](https://docling-project.github.io/docling/) : transformer des PDF, Word et images en texte bien rangé. Libre.
 - [Unstructured](https://docs.unstructured.io) : la même idée, avec beaucoup de connecteurs.
@@ -282,6 +329,26 @@ La recherche est rapide mais approximative. Un **reranker** est un modèle plus 
 « Et pour le chien ? » ne se cherche pas tel quel. Avant de chercher, fais-la réécrire avec l'historique : « Les chiens sont-ils acceptés dans le studio ? ». Pour une question à plusieurs volets, fais plusieurs recherches.
 
 !job L'ordre qui marche : d'abord BM25 (une heure de travail), mesure ; puis les vecteurs, mesure ; puis le reranking, mesure. Arrête-toi quand le gain ne vaut plus la complexité. Parfois, c'est après la première étape.
+
+## Pourquoi fusionner des rangs, pas des notes
+La recherche par mots donne une note comme 14,2. Celle par le sens, 0,83. Les additionner n'a aucun sens : ce ne sont pas les mêmes unités. La fusion par **rang** contourne le problème : premier ici, troisième là.
+
+```py
+def fuse(*rankings, k=60):
+    scores = {}
+    for ranking in rankings:
+        for place, item in enumerate(ranking, 1):
+            scores[item] = scores.get(item, 0) + 1 / (k + place)
+    return sorted(scores, key=scores.get, reverse=True)
+
+print(fuse(["a", "b", "c"], ["c", "a", "d"]))  # ['a', 'c', 'b', 'd']
+```
+
+`a` gagne : bien placé des deux côtés. Le nombre 60 adoucit l'écart entre le premier et le deuxième, pour qu'une seule liste ne décide pas de tout.
+
+!try Ta recherche hybride est moins bonne que la recherche par le sens seule. Comment est-ce possible ?
+
+!answer La recherche par mots ramène peut-être du bruit : un texte français sans traitement des accents ou des pluriels, ou des mots trop courants. La fusion lui donne la moitié des voix. Mesure chacune à part, puis répare la plus faible, ou donne-lui moins de poids. Ajouter une méthode n'améliore rien toute seule.
 
 @links
 - [L'article d'origine sur la fusion des rangs](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
@@ -350,6 +417,21 @@ Regarde toujours **d'abord ce que la recherche a rendu**. Le plus souvent, le mo
 
 !trap Les pages trouvées sont du texte écrit par d'autres. Si n'importe qui peut en ajouter une, n'importe qui peut donner des ordres à ton agent. Marque-les comme des données et ne leur accorde aucun droit.
 
+## Quand la réponse est fausse, où chercher ?
+Suis la question comme un colis, et arrête-toi au premier endroit où ça casse :
+
+1. **La réponse est-elle dans les documents ?** Sinon, aucun réglage n'y fera rien.
+2. **Est-elle dans un morceau lisible ?** Regarde le découpage.
+3. **Ce morceau est-il trouvé ?** Regarde la recherche.
+4. **Est-il dans le contexte, et bien placé ?** Regarde le tri et le nombre.
+5. **Le modèle s'en est-il servi ?** Alors seulement, regarde le prompt.
+
+La plupart des gens commencent par l'étape 5, parce que c'est la plus facile à modifier. Compte tes échecs par étape sur trente questions : tu sauras où passer ta semaine.
+
+!try La question est « Peut-on arriver à minuit ? ». Le guide dit « Arrivée de 15 h à 22 h ». L'agent répond « Je n'ai pas trouvé ». Quelle étape ?
+
+!answer Vérifie d'abord l'étape 3 : « minuit » et « 15 h à 22 h » ne se ressemblent pas forcément pour la recherche. Si le morceau est bien trouvé, c'est l'étape 5 : la consigne « réponds seulement si c'est écrit » est prise trop au pied de la lettre. Précise : « tu peux déduire ce qui suit directement du texte ». Puis revérifie qu'il n'invente pas ailleurs.
+
 @links
 - [L'article d'origine du RAG](https://arxiv.org/abs/2005.11401)
 - [Citations, doc Claude](https://platform.claude.com/docs/en/build-with-claude/citations)
@@ -402,6 +484,17 @@ Pour des questions sur des *relations* (« quels fournisseurs dépendent de cett
 - Une limite de recherches, et la consigne de **répondre avec ce qu'il a** en disant ce qui manque.
 
 !job Beaucoup de produits combinent les deux : une recherche simple d'abord, et si rien de convaincant ne sort, on passe la question à l'agent. La plupart des questions restent rapides.
+
+## Savoir quand s'arrêter de chercher
+Un agent qui cherche a deux défauts opposés. Il s'arrête à la première page, qui avait tort. Ou il cherche encore quand il a déjà la réponse.
+
+Fais-lui écrire un petit carnet pendant la recherche : ce que je dois trouver, ce que j'ai trouvé et **où**, ce qui manque, ce qui se contredit. À chaque tour, la question devient simple : la case manquante vaut-elle une recherche de plus ?
+
+Pour les faits importants, demande deux sources **indépendantes**. Attention : dix articles qui recopient le même communiqué comptent pour une seule source. Remonter à l'origine, l'étude, la loi, l'annonce officielle, vaut mieux que d'accumuler.
+
+!try Deux sources sérieuses se contredisent sur un chiffre. Que doit faire l'agent ?
+
+!answer Pas la moyenne, et pas choisir en silence. D'abord regarder si elles parlent de la même chose : même année, même pays, même définition ? C'est l'explication la plus fréquente. Sinon, donner les deux, avec leur date et leur origine, et dire laquelle semble la plus proche de la source première. « Je ne peux pas trancher » est une vraie réponse.
 
 @links
 - [Un système de recherche à plusieurs agents](https://www.anthropic.com/research/multi-agent-research-system)
@@ -477,6 +570,17 @@ Sur cinq questions, ce petit modèle a eu bon **une fois** avec la table, **troi
 Affiche la requête, ou une phrase qui la résume : « J'ai additionné les séjours non payés, annulations exclues. » C'est souvent là que la personne dit « ah non, compte-les aussi ».
 
 !trap Ton test ne doit pas comparer les requêtes, car deux écritures différentes peuvent être justes. Il compare les **résultats**, sur une petite base dont tu connais les réponses par cœur.
+
+## Un dictionnaire pour les mots de la maison
+« Combien de clients actifs ce mois-ci ? » Actif, c'est connecté ? Qui a payé ? Et le mois, à quelle heure commence-t-il ? Dans une entreprise, trois personnes donnent trois chiffres, et chacune a raison selon sa définition.
+
+Écris ces définitions **une seule fois**, avec les gens concernés, sous forme de vues dans la base : `active_customers`, `monthly_revenue`. L'agent lit les vues, pas les tables brutes. On appelle ça une **couche sémantique**.
+
+Le bénéfice dépasse l'IA : les tableaux de bord et les humains utilisent enfin la même définition. Et tu peux tester : la vue est du SQL fixe, relu une fois pour toutes.
+
+!try L'agent répond « 1 284 € de revenus en mars ». Que doit-il ajouter pour qu'on puisse lui faire confiance ?
+
+!answer La définition utilisée (« réservations payées, sans les remboursements »), la période exacte, l'heure de lecture des données, et la requête, repliée mais visible. Avec ça, une comptable repère en dix secondes que les taxes sont comprises. Sans ça, elle doit te croire, et elle aura raison de ne pas le faire.
 
 @links
 - [L'autorisation dans SQLite](https://www.sqlite.org/c3ref/set_authorizer.html) : refuser une action dans la base elle-même.
@@ -560,6 +664,17 @@ Prends trente vraies questions. Compte celles qui demandent de relier deux docum
 
 !job « Et pourquoi pas un graphe ? » est une question fréquente. Une bonne réponse commence par le nombre de questions qui en ont besoin.
 
+## Mettre d'accord les noms
+Dans tes documents, il y a « N. Martin », « Nora Martin », « Mme Martin » et « Nora ». Une personne, ou trois ? Tant que ce n'est pas réglé, ton graphe est faux : les liens partent de points différents.
+
+Ce travail s'appelle la **résolution d'entités**. Dans l'ordre : comparer d'abord ce qui identifie vraiment, un mail, un numéro ; puis rapprocher les noms semblables ; puis demander à un modèle, avec le contexte ; et faire trancher les cas douteux par une personne.
+
+Garde toujours la trace de **pourquoi** deux points ont été réunis. Une mauvaise fusion est pire qu'un doublon : elle donne à quelqu'un l'histoire d'un autre, et il faut pouvoir la défaire.
+
+!try Deux clients s'appellent « Paul Durand », à Lille. Mails différents, même téléphone. Une ou deux personnes ?
+
+!answer Tu ne peux pas le savoir, et c'est la bonne réponse. Ce peut être une personne avec deux mails, ou un père et son fils sur la même ligne. Ne fusionne pas : ajoute un lien « peut-être la même personne », avec la raison. L'agent peut alors demander, au lieu de lire la facture du père au fils.
+
 @links
 - [GraphRAG](https://microsoft.github.io/graphrag/) : la méthode, le code et ses modes de recherche.
 - [Neo4j](https://neo4j.com/docs/) : la base de graphes la plus connue.
@@ -630,6 +745,17 @@ Trois questions, de préférence avec un [[llm-judge|modèle juge]] vérifié pa
 | Mauvaise | Bonne | Méfiance : le modèle répond de mémoire |
 
 La dernière ligne surprend toujours. Une réponse juste sans la bonne page est un coup de chance qui ne durera pas.
+
+## Fabriquer le jeu de questions en une après-midi
+Pas de vraies questions ? Commence ainsi : prends 50 morceaux au hasard, et demande à un modèle d'écrire, pour chacun, une question dont la réponse s'y trouve. Relis tout. Jette celles qui recopient les mots du texte : elles sont trop faciles, et personne ne parle comme ça.
+
+Ajoute ensuite à la main ce qu'un modèle ne pense jamais à écrire : des fautes, des questions de trois mots, deux demandes en une, et dix questions **sans réponse** dans tes documents. Ces dernières mesurent si l'agent sait se taire.
+
+Dès que de vraies personnes s'en servent, remplace petit à petit ces questions par les leurs.
+
+!try Le bon passage est trouvé 92 fois sur 100 dans les cinq premiers, mais 55 fois seulement en première place. Est-ce grave ?
+
+!answer Ça dépend de la suite. Si tu donnes cinq passages au modèle, 92 % compte, et le reste n'est qu'un peu de bruit. Si tu affiches un seul résultat à une personne, c'est mauvais. La bonne réponse : ajouter un reranking, qui remet les cinq dans l'ordre. C'est exactement son métier, et le gain se mesure tout de suite.
 
 @links
 - [Ragas](https://docs.ragas.io) : ces mesures, prêtes à l'emploi.

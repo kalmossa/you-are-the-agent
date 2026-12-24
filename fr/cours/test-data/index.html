@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>D'où viennent les bons cas de test ? | Devenir ingénieur IA agentique</title>
     <meta name="description" content="De vrais échanges, des cas fabriqués pour combler les trous, et deux personnes qui notent sans se parler. Un jeu de test se cultive." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/test-data/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/test-data/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/test-data/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/test-data/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/test-data/","@type":"LearningResource","name":"D'où viennent les bons cas de test ?","description":"De vrais échanges, des cas fabriqués pour combler les trous, et deux personnes qui notent sans se parler. Un jeu de test se cultive.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/test-data/","@type":"LearningResource","name":"D'où viennent les bons cas de test ?","description":"De vrais échanges, des cas fabriqués pour combler les trous, et deux personnes qui notent sans se parler. Un jeu de test se cultive.","learningResourceType":"lesson","timeRequired":"PT7M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/test-data/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 10</span> Mesurer</summary><ol><li data-lesson="first-eval" ><a href="../../../fr/cours/first-eval/" >Ta première évaluation</a></li><li data-lesson="test-data" class="here"><a href="../../../fr/cours/test-data/" aria-current="page">D'où viennent les bons cas de test ?</a></li><li data-lesson="graders" ><a href="../../../fr/cours/graders/" >Noter : le résultat ou le chemin ?</a></li><li data-lesson="llm-judge" ><a href="../../../fr/cours/llm-judge/" >Un modèle comme juge</a></li><li data-lesson="conversations" ><a href="../../../fr/cours/conversations/" >Tester une vraie conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../../fr/cours/luck-or-progress/" >Progrès, ou coup de chance ?</a></li><li data-lesson="error-analysis" ><a href="../../../fr/cours/error-analysis/" >Lire les échecs</a></li><li data-lesson="benchmarks" ><a href="../../../fr/cours/benchmarks/" >Lire un benchmark sans se faire avoir</a></li><li data-lesson="eval-tools" ><a href="../../../fr/cours/eval-tools/" >Les outils pour mesurer et surveiller</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 11</span> Mesurer</summary><ol><li data-lesson="first-eval" ><a href="../../../fr/cours/first-eval/" >Ta première évaluation</a></li><li data-lesson="test-data" class="here"><a href="../../../fr/cours/test-data/" aria-current="page">D'où viennent les bons cas de test ?</a></li><li data-lesson="graders" ><a href="../../../fr/cours/graders/" >Noter : le résultat ou le chemin ?</a></li><li data-lesson="llm-judge" ><a href="../../../fr/cours/llm-judge/" >Un modèle comme juge</a></li><li data-lesson="conversations" ><a href="../../../fr/cours/conversations/" >Tester une vraie conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../../fr/cours/luck-or-progress/" >Progrès, ou coup de chance ?</a></li><li data-lesson="error-analysis" ><a href="../../../fr/cours/error-analysis/" >Lire les échecs</a></li><li data-lesson="benchmarks" ><a href="../../../fr/cours/benchmarks/" >Lire un benchmark sans se faire avoir</a></li><li data-lesson="eval-tools" ><a href="../../../fr/cours/eval-tools/" >Les outils pour mesurer et surveiller</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#evals">Chapitre 10</a>, leçon 2 sur 9 <span>6 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#evals">Chapitre 11</a>, leçon 2 sur 9 <span>7 min</span></p>
         <h1>D'où viennent les bons cas de test ?</h1>
         <p class="short">De vrais échanges, des cas fabriqués pour combler les trous, et deux personnes qui notent sans se parler. Un jeu de test se cultive.</p>
         <article class="prose">
@@ -79,6 +79,12 @@ read together: [14, 16]</code></pre></figure>
 <h2>Un jeu de test, ça s'entretient</h2>
 <ul><li><strong>Deux paquets.</strong> Un que tu regardes tous les jours, un que tu n'ouvres qu'avant une mise en ligne. Si le premier monte et pas le second, tu as appris tes cas par cœur.</li><li><strong>Un cas par vraie panne.</strong> Le jour même.</li><li><strong>Des cas qui partent.</strong> L'offre d'été est finie ? Son cas aussi.</li><li><strong>Une étiquette sur chacun</strong> : le sujet, la gravité, la source. « 96 % » devient « 99 % sur les codes, 71 % sur les remboursements ».</li></ul>
 <aside class="note trap"><strong>Le piège</strong><p>Les erreurs graves sont rares, et le hasard ne t'en montrera pas. Si une réponse sur mille est dangereuse, cent cas tirés au sort n'en contiennent presque sûrement aucune. Va les chercher exprès, et compte-les à part.</p></aside>
+<h2>Garder des cas sous clé</h2>
+<p>Si tu regardes les mêmes cas tous les jours en corrigeant ton prompt, tu finis par l'écrire <strong>pour eux</strong>. Sépare donc en deux : un jeu de travail, que tu lis autant que tu veux, et un jeu de contrôle, que tu ne lances qu'avant une mise en ligne, sans lire les détails.</p>
+<p>Si le premier monte et que le second ne bouge pas, tu n'as rien amélioré : tu as appris les réponses.</p>
+<p>Pense aussi au <strong>poids</strong>. Des vrais messages au hasard donnent ton niveau moyen. Mais un cas grave et rare n'y sera pas. Fais deux scores : l'un sur l'ordinaire, l'autre sur le dangereux, et ne les mélange jamais en une seule moyenne.</p>
+<aside class="note try"><strong>À toi</strong><p>Tes 100 cas viennent tous de mars. L'agent sera en ligne toute l'année. Qu'est-ce qui manque ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Tout ce que mars ne montre pas : les canicules et la climatisation, les fêtes, les groupes de l'été, les nouvelles règles de janvier. Ajoute des cas inventés pour chaque saison, marqués comme tels, puis remplace-les au fil de l'année. Et note la date de chaque cas : un cas de mars peut devenir <strong>faux</strong> quand la règle change.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a> : de quoi est fait un bon jeu de test.</li><li><a href="https://docs.ragas.io/en/stable/getstarted/rag_testset_generation/">Générer un jeu de test, doc Ragas</a> : des questions fabriquées à partir de tes documents.</li><li><a href="https://hamel.dev/blog/posts/evals/">Le blog de Hamel Husain</a> : la pratique, avec de vrais produits.</li></ul>
         </article>

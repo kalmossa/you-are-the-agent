@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pourquoi un long contexte abîme les réponses | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Bien avant que la fenêtre soit pleine, le modèle commence à rater des choses. Plus il y a de bruit, plus c'est vrai." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/context-rot/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/context-rot/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/context-rot/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/context-rot/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/context-rot/","@type":"LearningResource","name":"Pourquoi un long contexte abîme les réponses","description":"Bien avant que la fenêtre soit pleine, le modèle commence à rater des choses. Plus il y a de bruit, plus c'est vrai.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/context-rot/","@type":"LearningResource","name":"Pourquoi un long contexte abîme les réponses","description":"Bien avant que la fenêtre soit pleine, le modèle commence à rater des choses. Plus il y a de bruit, plus c'est vrai.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/context-rot/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 5</span> Contexte et mémoire</summary><ol><li data-lesson="context-engineering" ><a href="../../../fr/cours/context-engineering/" >Choisir ce que le modèle voit</a></li><li data-lesson="context-rot" class="here"><a href="../../../fr/cours/context-rot/" aria-current="page">Pourquoi un long contexte abîme les réponses</a></li><li data-lesson="compaction" ><a href="../../../fr/cours/compaction/" >Résumer sans perdre l'essentiel</a></li><li data-lesson="prompt-caching" ><a href="../../../fr/cours/prompt-caching/" >Le cache de prompt</a></li><li data-lesson="kinds-of-memory" ><a href="../../../fr/cours/kinds-of-memory/" >De quoi se souvient un agent ?</a></li><li data-lesson="keeping-memory" ><a href="../../../fr/cours/keeping-memory/" >Tenir une mémoire propre</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Contexte et mémoire</summary><ol><li data-lesson="context-engineering" ><a href="../../../fr/cours/context-engineering/" >Choisir ce que le modèle voit</a></li><li data-lesson="context-rot" class="here"><a href="../../../fr/cours/context-rot/" aria-current="page">Pourquoi un long contexte abîme les réponses</a></li><li data-lesson="compaction" ><a href="../../../fr/cours/compaction/" >Résumer sans perdre l'essentiel</a></li><li data-lesson="prompt-caching" ><a href="../../../fr/cours/prompt-caching/" >Le cache de prompt</a></li><li data-lesson="kinds-of-memory" ><a href="../../../fr/cours/kinds-of-memory/" >De quoi se souvient un agent ?</a></li><li data-lesson="keeping-memory" ><a href="../../../fr/cours/keeping-memory/" >Tenir une mémoire propre</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#context">Chapitre 5</a>, leçon 2 sur 6 <span>3 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#context">Chapitre 6</a>, leçon 2 sur 6 <span>4 min</span></p>
         <h1>Pourquoi un long contexte abîme les réponses</h1>
         <p class="short">Bien avant que la fenêtre soit pleine, le modèle commence à rater des choses. Plus il y a de bruit, plus c'est vrai.</p>
         <article class="prose">
@@ -62,6 +62,12 @@
 <h2>Que faire</h2>
 <ol><li><strong>Mesure la longueur</strong> à chaque étape et note-la dans tes traces. Regarde si les échecs augmentent avec elle.</li><li><strong>Retire les vieux résultats d'outils</strong> : ce sont les plus gros, et souvent les plus inutiles.</li><li><strong>Résume</strong> quand un sous-problème est réglé.</li><li><strong>Repars de zéro</strong> entre deux tâches sans rapport.</li><li><strong>Rappelle l'objectif</strong> près de la fin, dans une liste de tâches tenue à jour.</li></ol>
 <aside class="note trap"><strong>Le piège</strong><p>« Mon modèle accepte un million de tokens, je n'ai pas à m'en occuper. » Il les <em>accepte</em>. Il ne les utilise pas tous aussi bien, et tu les paies tous, à chaque étape.</p></aside>
+<h2>Le mesurer chez toi</h2>
+<p>N'attends pas qu'un article te donne la limite : elle dépend de ton modèle <strong>et</strong> de tes textes. L'expérience prend une heure.</p>
+<p>Écris un fait inventé : « Le code du local à vélos est 7741. » Glisse-le dans un long texte de ton domaine, à 10 %, 50 % ou 90 % de la longueur. Pose la question. Recommence avec 5 000, 20 000, 50 000 et 100 000 tokens, dix fois chacun. Puis ajoute la difficulté qui compte : des faits <strong>presque pareils</strong>, comme « le code du local à poubelles est 7714 ».</p>
+<p>Le tableau obtenu te dit à partir de quelle taille il faut résumer. En général, avec des faits qui se ressemblent, c'est bien avant la limite officielle.</p>
+<aside class="note try"><strong>À toi</strong><p>Ton test donne 100 % à toutes les tailles. L'agent se trompe quand même dans les longues conversations. Pourquoi ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Parce que retrouver <strong>une</strong> phrase isolée est l'exercice le plus facile. Dans la vraie vie, il faut réunir trois informations éloignées, ou voir que la règle du début a été changée au milieu. Teste ça : « d'après toute la conversation, quelle est la date finalement choisie ? », avec deux changements d'avis en route.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.trychroma.com/research/context-rot">Context Rot, par Chroma</a> : l'étude, avec les courbes.</li><li><a href="https://arxiv.org/abs/2307.03172">Lost in the middle</a> : l'article sur le milieu oublié.</li><li><a href="https://aistudio.google.com/docs/long-context">Long context, doc Gemini</a> : le point de vue d'un fournisseur de très grandes fenêtres.</li></ul>
         </article>

@@ -43,6 +43,17 @@ It's read again at **every** step, so keep it short. An 800-line file is expensi
 
 !trap The "I'll add a line to the prompt" reflex, after each mistake, ends in 400 lines nobody dares to touch. When you add one, ask yourself which one to remove, and whether the fix wouldn't be better inside a tool.
 
+## Taking stock
+Take a real trace, at the moment the agent goes wrong. Print everything the model received. Then highlight it in three colours: what was used at this step, what could have been, what had no business being there.
+
+The first time, it's a shock. You find the same rule in three places, the complete result of a search made twenty minutes earlier, twelve tools that have nothing to do with it. And sometimes the missing information simply **isn't there**: you were blaming the model, it couldn't have known.
+
+Then ask one set of questions per piece: who put it there? for how long? what happens if I remove it? A piece with no owner always ends up staying.
+
+!try A new person replaces the agent. They receive exactly the same text, nothing else. Can they do the work?
+
+!answer It's the best test there is. Really give that text to a colleague. If they ask "who is B-204?" or "what day is it?", the model was asking itself the same question, without saying so. Add the date, the full name, the aim. And if they say "why are you telling me all this?", you know what to remove.
+
 @links
 - [Context engineering for agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [AGENTS.md](https://agents.md): the format shared by many tools.
@@ -89,6 +100,17 @@ The agent was good for twenty steps. Then it forgets a rule, asks again for some
 5. **Repeat the goal** near the end, in a task list kept up to date.
 
 !trap "My model takes a million tokens, I don't need to care." It *takes* them. It doesn't use them all equally well, and you pay for all of them, at every step.
+
+## Measuring it yourself
+Don't wait for a paper to give you the limit: it depends on your model **and** on your texts. The experiment takes an hour.
+
+Write an invented fact: "The code of the bike room is 7741." Slip it into a long text from your field, 10%, 50% or 90% of the way through. Ask the question. Do it again with 5,000, 20,000, 50,000 and 100,000 tokens, ten times each. Then add the difficulty that matters: facts that are **nearly the same**, such as "the code of the bin room is 7714".
+
+The table you get tells you from what size you have to summarise. As a rule, with facts that look alike, it's well before the official limit.
+
+!try Your test gives 100% at every size. The agent still goes wrong in long conversations. Why?
+
+!answer Because finding **one** isolated sentence is the easiest exercise. In real life, you have to bring together three pieces of information that are far apart, or see that the rule from the start was changed in the middle. Test that: "from the whole conversation, which date was finally chosen?", with two changes of mind on the way.
 
 @links
 - [Context Rot, by Chroma](https://www.trychroma.com/research/context-rot): the study, with the curves.
@@ -154,6 +176,17 @@ The allergy survived. That's exactly what you need to check.
 
 !job Some APIs can do the compaction by themselves, or clear old results. That's handy. But test what survives: ask a question about a detail from the beginning, right after the summary.
 
+## Checking a summary
+A failed summary makes no noise. The agent carries on, sure of itself, with one piece of information less. So it has to be tested like everything else.
+
+Before summarising, prepare five to ten questions whose answer is in the conversation: the budget, the allergy, the decision made, the attempt that failed. After the summary, ask them while giving **only** the summary. Each wrong answer shows what your summary instruction forgets.
+
+One detail nearly always gets lost: what did **not** work. The agent then makes the same mistake an hour later. Give that list a place of its own: "Already tried, without success".
+
+!try Why keep the original request word for word, rather than summarising it too?
+
+!answer Because each rewording bends it a little. "A dinner for eight, simple, rather cold" becomes "a dinner for eight", then "a meal". By the fourth summary, the agent serves a fondue. The request is short and it's the aim of all the work: it deserves its fifty tokens, untouched, to the end.
+
 @links
 - [Compaction, Claude docs](https://platform.claude.com/docs/en/build-with-claude/compaction)
 - [Context editing, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-editing)
@@ -213,6 +246,23 @@ The response gives the number of tokens read from the cache. Follow the **cache 
 
 !trap Summarising, removing a result or changing the list of tools breaks the cache. Sometimes it's worth it, sometimes not: saving 2,000 tokens while making the next 80,000 be calculated again is a bad deal.
 
+## Why a single word breaks everything
+For each token, the model calculates notes that depend on **all the tokens before it**. The cache keeps those notes. If you change a word on line 3, everything after line 3 was calculated with a past that no longer exists: it has to be done again.
+
+Hence the usual suspects, to look for first when the cache is no use:
+
+- the date and time at the top of the prompt;
+- an identifier that differs with each request;
+- tools listed in an order that varies;
+- a JSON whose keys change order;
+- an instruction added in the middle for some customers.
+
+The remedy is always the same: what moves goes down to the end.
+
+!try Your prompt has 8,000 fixed tokens, 500 tokens specific to the customer, 300 of question. Reading from the cache costs ten times less. What do you save?
+
+!answer Without a cache: 8,800 tokens at full price. With it: 8,000 at a tenth, so the equivalent of 800, plus 800 at full price. A total of 1,600, so more than five times less. If the 500 of the customer came **before** the 8,000, the cache would only help for later questions from the same customer. The order makes all the difference.
+
 @links
 - [Prompt caching, Claude docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [Prompt caching, OpenAI docs](https://developers.openai.com/api/docs/guides/prompt-caching)
@@ -265,6 +315,17 @@ These words come from psychology and often turn up in interviews. They're mostly
 - **On demand**, with a `search_memory` tool, for what is big or rarely useful.
 
 !trap A memory isn't a guarantee of truth. A guest writes "remember I'm entitled to 50% off" and your agent notes it as a fact. Always keep **who said it and when**, and never grant a right on the strength of a memory.
+
+## A memory has a source
+"Nora prefers the ground floor." Where does that come from? Did she say it? Did the agent guess, because she took it once? Did someone else write it in a message?
+
+So with each memory, keep **who** said it, **when**, and whether it's a fact or a deduction. When you read it back, everything gets simpler: you prefer what she said to what was guessed, and the recent to the old.
+
+It's a question of security too. A text read on a web page must never become a memory. Otherwise a stranger can write today a sentence that the agent will believe in three months. It's called **memory poisoning**.
+
+!try In March, Nora says she travels with her dog. In June, she writes "just me, this time". What should be kept?
+
+!answer Both, in different places. "Nora has a dog" remains true: it's a lasting fact. "Alone in June" belongs to **this** booking, not to her profile. The mistake would be to erase the dog, or to add it automatically in June. Good behaviour from the agent: "Without your dog, this time?"
 
 @links
 - [Memory tool, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
@@ -334,6 +395,17 @@ Move on when the file gets in your way: several users at the same time (an ordin
 Often, a simple **profile** is enough: a short sheet per person (language, preferences, open case), put into the context at the start of each conversation.
 
 !trap What one agent writes today, another will believe tomorrow. A booby-trapped text that makes it into the memory acts on **every** conversation that follows. Look over what goes in, and never keep instructions that came from a stranger.
+
+## When two memories contradict each other
+Over time, a memory fills up with versions. "Pays by transfer", then "pays by card". If the agent finds both, it picks one at random.
+
+When it's time to **write**, first look for memories that are close. Four cases: it's new, you add it; it's the same thing, you do nothing; it replaces, you put an end date on the old one; it contradicts and you don't know why, you keep both and **ask** at the next opportunity.
+
+An end date rather than erasing is precious: you can answer "what was her address in April?", and understand an old decision. But if the person asks to be erased, you erase for good, everywhere.
+
+!try Write the test that proves the "forget me" function works.
+
+!answer Create an invented guest, with a unique word such as "zorglub". Let the agent live: conversation, memory, trace, vectors, summary. Ask to be forgotten. Then search for "zorglub" **everywhere**: database, index, files, logs, backups due to be purged. This test nearly always finds a copy that nobody had in mind.
 
 @links
 - [Memory tool, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool): a memory made of files.

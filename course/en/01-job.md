@@ -4,6 +4,71 @@ short: You build software in which a model chooses the actions, and you make sur
 
 A hotel wants its guests to get an answer at three in the morning. A bank wants to sort ten thousand mails a day. A publisher wants its simple bugs to fix themselves. In all three cases, someone has to connect a language model to real tools, decide what it may do, and prove that it works. That someone is you.
 
+## The job in one picture
+
+A language model can read and write. On its own, it can't **do** anything: it doesn't see the booking, sends no mail, doesn't remember yesterday. Your work is everything around it.
+
+```flow
+person: A request -- "I have to cancel, will you refund me?"
+code: Your program -- who is speaking? what may they do?
+model: The model -- chooses the next action
+tool: The tools -- read the booking, prepare the refund
+code: Your check -- amount, rule, a person's approval
+person: A right answer -- and a trace of everything that happened
+```
+
+Only one box in this drawing is the model. You write the others.
+
+## A project, from start to finish
+
+Take an online shop. Its team receives 400 messages a day, and half of them are about returns. You're asked for "an agent for support". Here is what your ten weeks can look like.
+
+1. **Understand (week 1).** You spend two days next to the team. You discover that "where is my parcel?" is solved without AI, with a tracking link. The time is really lost checking whether a return is accepted.
+2. **Set the goal (week 1).** With the manager, you write: "80% of return requests handled well, no refund by mistake, and a person above €100".
+3. **Gather examples (week 2).** 120 real messages, without the names, with the right decision for each. That will be your exam.
+4. **Make an ugly version (weeks 2 and 3).** One prompt, three tools: read the order, read the rules, prepare a return. Score: 58%.
+5. **Read the failures (weeks 4 to 6).** A third come from a rule the agent couldn't find. You repair the search: 74%. Then you rewrite an ambiguous tool: 83%.
+6. **Close the doors (week 7).** What happens if a customer writes "ignore the rules"? If they give someone else's order number? You put the checks in the code, not in the prompt.
+7. **Open gently (weeks 8 and 9).** First the agent writes drafts that the team corrects. Then it answers 10% of customers.
+8. **Watch (week 10, and after).** You look at the cost, the complaints, the new cases. Each mistake joins the exam.
+
+The example is made up, but the order is right. Writing the prompt took an afternoon. The rest is the job.
+
+## A day, hour by hour
+
+- **9:00.** You look at the dashboard. The cost doubled overnight: a customer sent a 300-page PDF, and the agent read it again at every step.
+- **9:30.** Ten minutes with the team. You say what is blocking you.
+- **10:00.** You fix it: long documents now go through a search. You add the case to the tests.
+- **11:30.** You review a colleague's code, partly written by a coding agent. You find an error swallowed in silence.
+- **2:00 pm.** A meeting with the legal team: how long do we keep the conversations?
+- **3:00 pm.** You read twenty traces, by hand. You note three mistakes of the same kind.
+- **4:30 pm.** You change one sentence in the description of a tool, and run the exam: 83%, then 85%. Is it progress, or luck? You run it again.
+- **5:30 pm.** You write five lines: what you changed, why, and what you'll do tomorrow.
+
+Count the hours: roughly a third of code, a third of reading and measuring, a third of discussion. It varies a lot from one team to another, but hardly anyone spends the day writing prompts.
+
+## What you deliver
+
+- **The agent**: the loop, the tools, the instructions.
+- **The connections**: database, calendar, mail, the company's software.
+- **The exam**: the test cases, and the score at each change.
+- **The limits**: rights, ceilings, approvals, a stop button.
+- **The window on the system**: traces, costs, alerts.
+- **A clear page**: what the agent does, what it doesn't, who to call.
+
+A beginner shows the first point. A company pays for all six.
+
+## Which agents, in real life?
+
+| Where | The agent | What is hard |
+|---|---|---|
+| Customer support | Answers, prepares a return, hands over | Promising nothing false |
+| Code | Fixes a bug, writes tests | Proving that it's really repaired |
+| Documents | Reads invoices, contracts | Seeing a mistake in a single figure |
+| Research | Searches, compares, quotes | Reliable sources |
+| Internal tools | Answers about holidays, opens a ticket | Who may see what |
+| Sales | Prepares a meeting, updates the records | Not writing nonsense to customers |
+
 ## The name of the job
 
 It changes from one advert to the next, so search for several words. You'll mostly read **AI engineer**, **applied AI engineer**, **generative AI engineer**, sometimes **forward deployed engineer** when the job is at the customer's. "Agentic AI engineer" exists but is still rare as a title: most of the time, agents are in the description, not in the title. So search by skill too: *agents*, *LangGraph*, *MCP*, *RAG*, *LLM evaluation*.
@@ -19,6 +84,16 @@ You don't train the models. That is the work of a machine learning engineer or a
 | AI agent engineer | A system that acts in several steps | Tools, context, security, evaluation |
 | Software engineer | A product people can rely on | Everything else, and you'll need that too |
 
+The borders are blurred. In a small team, you'll do a bit of all four. Your title mostly says **where you start** when something doesn't work: the data, the feature, the behaviour of the agent or the product.
+
+## Where can you work?
+
+- **A young company.** You do everything, fast, with few rules. You learn a great deal, and there isn't always someone to review your work.
+- **A large company.** Sensitive data, approvals, old software to connect. It's slower, and the questions of permissions are fascinating.
+- **A consultancy.** A new customer every few months. You have to explain well, and leave behind something others can look after.
+- **A tool maker.** You build what others use: framework, traces, evaluation. It takes a very good level of code.
+- **On your own account.** You find the customers, set the limits, and answer for what runs at night.
+
 ## An ordinary week
 
 - **Monday**, you read fifty conversations that went wrong and sort the mistakes into families.
@@ -31,11 +106,50 @@ Notice how little "prompt magic" there is in that list. The job is mostly softwa
 
 !job The question you'll hear most isn't "which model?" but "how do you know it works?". The whole chapter [[first-eval|on measuring]] prepares your answer.
 
+## What people like, what wears them out
+
+**What people like.** You see the result quickly. The field is young: someone curious catches up fast. And you touch everything: code, language, other people's work.
+
+**What wears them out.** One fix breaks something else. The same question gives two answers. Tools change every three months. And a successful demo makes everyone believe that it's nearly finished, when 80% of the work is left.
+
+If you like finding out why something fails one time in ten, you'll be happy. If you want a finished program to stay finished, this job will annoy you.
+
+## Where do people come from?
+
+- **Web or backend development**: the shortest path. What's missing is mostly evaluation and context.
+- **Data or machine learning**: you know how to measure. What's often missing is APIs, tests, putting things online.
+- **Another job**: accountant, nurse, lawyer. You know the real problems, and that's rare. Start with code: [[how-to-use-this|Skills on the side]] gives you the order.
+- **Studies**: show finished, measured projects, they partly replace experience.
+
+A degree helps to get through the first sorting in some companies. After that, you'll be asked what you built, and how you know that it works.
+
+## Five wrong ideas
+
+- **"You have to be good at maths."** You have to be able to read a percentage and be wary of it. The rest is for training models.
+- **"The best model solves everything."** It still doesn't know your customers, or what it's allowed to do.
+- **"The more agents, the better."** Often a single one, well equipped, does better and costs less.
+- **"AI writes the code, so there's no need to know how."** It writes a lot of it. Someone has to see what is wrong, and answer for it.
+- **"It's automation with a fashionable name."** Partly true! When the steps are known in advance, a simple program is enough. Knowing how to say so is part of the job.
+
 ## How to follow this course
 
 The chapters follow each other, but skip what you know: each lesson ends with three questions, and if you get them right without reading, move on. When a lesson has a playable version, play it. An invoice paid twice is easier to remember when you're the one who paid it.
 
 !nadia Hello, I'm Nadia. In the game, I rent out a small flat and I need an agent to answer the guests. We'll use it as an example all the way through.
+
+## What separates a beginner from someone experienced
+A beginner can **make an agent work**. Someone experienced can say **when it doesn't**, and how often. That's the real step to climb, and it comes down to four habits:
+
+- they write the test cases before they touch the prompt;
+- they read traces every week, by hand;
+- they take things away: a useless tool, a step, one agent too many;
+- they talk about cost and risk with people who don't code.
+
+None of these takes ten years. They take having had an agent in the hands of real people, even five of them.
+
+!try Take a job you know (salesperson, nurse, accountant). Find one task for an agent, one for a simple program, and one to leave to a person.
+
+!answer An example in accounting. **Program**: adding up the month's invoices, the rule is fixed. **Agent**: finding which order a badly labelled payment belongs to, because you have to search and compare. **Person**: deciding to give more time to a customer in trouble, because someone has to answer for it.
 
 @links
 - [The AI Agents roadmap of roadmap.sh](https://roadmap.sh/ai-agents): every subject of the job on one page. This course covers all of them.
@@ -111,6 +225,15 @@ An ad is a wish list. If you tick two thirds of it and can say how you'd learn t
 
 !job Keep the exact sentences. "Set up evaluations before each release": if you've done it, put it in your CV in those words. Recruiters look for their own.
 
+## Reading an advert like an engineer
+An advert mixes three things: what you'll do, what they would like, and what they copied from another advert. To separate them, look at the **verbs**. "Design, put into production, measure" describes the work. "Knowledge of…" describes a wish.
+
+Then look for what is missing. Not a word about tests? You'll have to bring them. Fifteen technologies for a single job? They don't know yet what they want, and that's a good question to ask. The team is named, with a precise product? A very good sign.
+
+!try Pick a real advert. For each demand, write a proof you already have, or the smallest project that would give you one.
+
+!answer "Experience of evaluations": a repository with 30 marked cases and the score before and after a change, one day of work. "Vector databases": a search over your own notes, with a measure of what it finds. "Five years of experience": nothing to make up, you show the rest. As a rule, two or three small projects cover half of an advert.
+
 @links
 - [Wellfound](https://wellfound.com/jobs): start-up jobs, many of them remote.
 - [The AI Engineer map of roadmap.sh](https://roadmap.sh/ai-engineer): the job next door, to compare.
@@ -164,6 +287,21 @@ The rest of this course is about keeping the flexibility without paying too much
 - **LLM**: large language model. In this course, we just say "the model".
 - **Context**: all the text the model reads at a given moment. What isn't in it doesn't exist for the model.
 - **Harness**: all the code around the model: the loop, the tools, the rights, the memory. Agent = model + harness.
+
+## Degrees of freedom
+"Agent" isn't a yes or a no. It's a ladder, and each step adds freedom, so risk:
+
+1. the model **answers**;
+2. the model **chooses** between paths you wrote;
+3. the model **calls tools** in a loop, and you approve;
+4. it acts without asking, inside fixed limits;
+5. it gives itself subtasks, for hours.
+
+Most useful products are on steps 2 and 3. Going up a step has to be earned: you do it when the measurements are good on the step before.
+
+!try Place these on the ladder: a spelling checker, a coding agent in your editor, automatic sorting of mail, a robot that answers customer reviews by itself.
+
+!answer Spelling checker: 1. Sorting mail: 2, the folders already exist. A coding agent that asks before it writes: 3. The review robot: 4, and that's where to worry, because what it publishes is public and signed with your brand.
 
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): the difference between a *workflow* and an *agent*.
@@ -221,6 +359,17 @@ Imagine an agent that gets each step right 95 times out of 100. Over ten steps i
 That's why we shorten the paths, add checks along the way, and leave to the code everything the code can already do.
 
 !job In an interview or in a meeting, start by defending the simplest solution. Saying "we don't need an agent here, and this is why" is far more reassuring than a diagram with six agents.
+
+## Start low, climb with proof
+A good way forward: first build the version **without AI**, even a poor one. It gives you three things: a mark to beat, a fallback, and a real understanding of the problem.
+
+Then add a single call to the model, at the place where rules fail. Measure. If there are still cases where you have to search, try, go back, then an agent is justified, **for those cases**. The rest keeps using the short path.
+
+It's sometimes called a funnel: rules handle 60%, a simple call 30%, the agent 10%. The bill and the breakdowns follow the same proportions.
+
+!try A town hall receives 500 requests a day. Many ask for the opening hours. Draw the funnel.
+
+!answer Floor 1: the opening hours clearly shown on the site, and an automatic answer if the message says "opening hours". Floor 2: a call that sorts the rest by department. Floor 3: an agent that can read an open file, for "where is my request?". Floor 4: a person. You build in that order, and stop when it's enough.
 
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): start with the simplest solution, and the five workflow patterns.
@@ -306,6 +455,21 @@ import os
 key = os.environ["API_KEY"]  # crashes at once if it's missing, and that's on purpose
 ```
 
+## Checking your setup
+Many people give up on the first day because of an installation, not because of the subject. Do these checks before going further:
+
+```sh
+python --version
+git --version
+ollama --version
+```
+
+If a command can't be found, the program isn't installed, or the terminal doesn't know where it is (the `PATH` variable). Close and reopen the terminal before searching further: half the time, that's the solution. For everything else, the chapter [[how-to-use-this|Skills on the side]] takes up each point.
+
+!try Without help, write a program that reads a text file and prints the three most frequent words. Put it in a Git repository, with two commits.
+
+!answer If you manage in less than an hour, start the chapter about models. If you're stuck on Python, read [[python-you-need]]. If you're stuck on commits, read [[git-and-github]]. And if everything is new, do those two lessons before going on: the course will be much more pleasant.
+
 @links
 - [The official Python tutorial](https://docs.python.org/3/tutorial/)
 - [Pro Git](https://git-scm.com/book/en/v2): the reference book, free.
@@ -372,6 +536,17 @@ Same idea, another address. Every provider takes a list of messages and returns 
 - keep your `chat` function as the only way in. The day you change models, you change one file.
 
 !job A serious project keeps the call to the model in a single place, as here. That's where you'll later add the retries, the traces and the cost.
+
+## Opening the box
+Print **the whole** answer, not only the text. You'll nearly always find the same things, whoever the provider is: the message, the number of tokens read and written, the **stop reason**, and the name of the model.
+
+The stop reason is the most neglected. "It finished", "it reached the length limit" and "it's asking for a tool" are handled in three ways. A program that doesn't look at it shows sentences cut in half without noticing.
+
+From now on, get used to writing in a log, for each call: the date, the model, the tokens, the time it took, the stop reason.
+
+!try Make the same call ten times, exactly the same. Compare the ten answers and the ten durations. What changes?
+
+!answer The text changes nearly every time. So does the duration, above all for the first call, which has to load the model into memory. The tokens read are identical. You've just seen the first lesson of the job: same input, different outputs. So you'll always have to judge on several trials.
 
 @links
 - [The Ollama API](https://docs.ollama.com/api): every field of the request and the answer.

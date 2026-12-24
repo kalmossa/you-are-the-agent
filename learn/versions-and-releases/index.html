@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Changing without breaking | Become an AI agent engineer</title>
     <meta name="description" content="A prompt is code: a version, a test, a gradual release, and a way to go back." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/versions-and-releases/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/versions-and-releases/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/versions-and-releases/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/versions-and-releases/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/versions-and-releases/","@type":"LearningResource","name":"Changing without breaking","description":"A prompt is code: a version, a test, a gradual release, and a way to go back.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/versions-and-releases/","@type":"LearningResource","name":"Changing without breaking","description":"A prompt is code: a version, a test, a gradual release, and a way to go back.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/versions-and-releases/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 12</span> In production</summary><ol><li data-lesson="traces" ><a href="../../learn/traces/" >Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="agent-api" ><a href="../../learn/agent-api/" >Putting your agent behind an API</a></li><li data-lesson="deployment" ><a href="../../learn/deployment/" >Going live</a></li><li data-lesson="containers-and-ci" ><a href="../../learn/containers-and-ci/" >Containers and CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../learn/cloud-platforms/" >AWS, Azure, Google: the agent platforms</a></li><li data-lesson="versions-and-releases" class="here"><a href="../../learn/versions-and-releases/" aria-current="page">Changing without breaking</a></li><li data-lesson="incidents" ><a href="../../learn/incidents/" >When it breaks</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 13</span> In production</summary><ol><li data-lesson="traces" ><a href="../../learn/traces/" >Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="agent-api" ><a href="../../learn/agent-api/" >Putting your agent behind an API</a></li><li data-lesson="deployment" ><a href="../../learn/deployment/" >Going live</a></li><li data-lesson="containers-and-ci" ><a href="../../learn/containers-and-ci/" >Containers and CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../learn/cloud-platforms/" >AWS, Azure, Google: the agent platforms</a></li><li data-lesson="versions-and-releases" class="here"><a href="../../learn/versions-and-releases/" aria-current="page">Changing without breaking</a></li><li data-lesson="incidents" ><a href="../../learn/incidents/" >When it breaks</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#production">Chapter 12</a>, lesson 9 of 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../learn/#production">Chapter 13</a>, lesson 9 of 10 <span>6 min</span></p>
         <h1>Changing without breaking</h1>
         <p class="short">A prompt is code: a version, a test, a gradual release, and a way to go back.</p>
         <article class="prose">
@@ -90,6 +90,12 @@ go back</code></pre></figure>
 <h2>When the model changes</h2>
 <p>Providers retire old models, on a given date. Subscribe to the announcements. A newer model isn't necessarily better <em>with your prompt</em>, which probably holds crutches for the old one. Run your evaluations again, remove the crutches, start again. With a good test set, it's a day. Without one, it's a month of worry.</p>
 <aside class="note trap"><strong>The trap</strong><p>Conversations in progress. If you change the tools while a guest is chatting, the history talks about tools that no longer exist. Let old conversations finish with the old version.</p></aside>
+<h2>How many people for a trial?</h2>
+<p>Giving the new version to 5% of people is careful, provided you know <strong>what you expect</strong>. Write it beforehand: &quot;I stop if handovers to a person go over 12%, or if the cost doubles&quot;.</p>
+<p>Then count. If 100 people a day try it and the problem affects one in a hundred, you'll see one a day: one morning proves nothing. For major damage, a few hours are enough; for a small drop in quality, it takes days.</p>
+<p>Keep each person in the <strong>same</strong> version. A customer who changes version in the middle of a conversation sees an agent that contradicts itself.</p>
+<aside class="note try"><strong>Your turn</strong><p>The new version gets better marks, but people ask more questions afterwards. Good news or bad?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>You can't tell without reading. Perhaps they trust it and ask for more: very good. Perhaps the answer is pleasant but incomplete, and they have to insist: bad. Read thirty conversations on each side. And before the trial, choose a measure close to the real aim: &quot;problem solved without coming back within 24 hours&quot;.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://langfuse.com/docs/prompt-management/overview">Managing prompts, Langfuse docs</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Models soon to be retired, at Claude</a></li><li><a href="https://openfeature.dev/docs/reference/intro/">OpenFeature</a>: one common way to plug in feature flags, whatever the tool.</li></ul>
         </article>

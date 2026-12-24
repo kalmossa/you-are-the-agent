@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Asking a database in plain English | Become an AI agent engineer</title>
     <meta name="description" content="The model writes SQL easily. The danger isn't the error on the screen, it's the query that works and gives a wrong figure." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/ask-a-database/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/ask-a-database/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/ask-a-database/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/ask-a-database/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/ask-a-database/","@type":"LearningResource","name":"Asking a database in plain English","description":"The model writes SQL easily. The danger isn't the error on the screen, it's the query that works and gives a wrong figure.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/ask-a-database/","@type":"LearningResource","name":"Asking a database in plain English","description":"The model writes SQL easily. The danger isn't the error on the screen, it's the query that works and gives a wrong figure.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/ask-a-database/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 6</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" class="here"><a href="../../learn/ask-a-database/" aria-current="page">Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 7</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" ><a href="../../learn/rag/" >RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" class="here"><a href="../../learn/ask-a-database/" aria-current="page">Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#knowledge">Chapter 6</a>, lesson 8 of 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../learn/#knowledge">Chapter 7</a>, lesson 8 of 10 <span>6 min</span></p>
         <h1>Asking a database in plain English</h1>
         <p class="short">The model writes SQL easily. The danger isn't the error on the screen, it's the query that works and gives a wrong figure.</p>
         <article class="prose">
@@ -99,6 +99,12 @@
 <h2>Being honest about the answer</h2>
 <p>Show the query, or a sentence that sums it up: &quot;I added up the unpaid stays, without the cancelled ones.&quot; That's often when the person says &quot;oh no, count those too&quot;.</p>
 <aside class="note trap"><strong>The trap</strong><p>Your test shouldn't compare queries, because two different ones can both be right. It compares the <strong>results</strong>, on a small database whose answers you know by heart.</p></aside>
+<h2>A dictionary for the words of the house</h2>
+<p>&quot;How many active customers this month?&quot; Does active mean signed in? Who paid? And when does the month begin? In a company, three people give three figures, and each is right by their own definition.</p>
+<p>Write these definitions <strong>only once</strong>, with the people concerned, as views in the database: <code>active_customers</code>, <code>monthly_revenue</code>. The agent reads the views, not the raw tables. It's called a <strong>semantic layer</strong>.</p>
+<p>The benefit goes beyond AI: dashboards and people finally use the same definition. And you can test: the view is fixed SQL, reviewed once and for all.</p>
+<aside class="note try"><strong>Your turn</strong><p>The agent answers &quot;€1,284 of revenue in March&quot;. What should it add so that people can trust it?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>The definition used (&quot;paid bookings, without refunds&quot;), the exact period, the time the data was read, and the query, folded but visible. With that, an accountant spots in ten seconds that taxes are included. Without it, they have to take your word for it, and they'd be right not to.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.sqlite.org/c3ref/set_authorizer.html">Authorization in SQLite</a>: refusing an action in the database itself.</li><li><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">Row security, PostgreSQL</a>: everyone sees only their own rows.</li><li><a href="https://bird-bench.github.io">BIRD</a>: a well-known text-to-SQL benchmark, to see where models stand.</li></ul>
         </article>

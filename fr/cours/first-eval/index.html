@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ta première évaluation | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Vingt cas réels, un contrôle par cas, et un bouton pour tout relancer. C'est ce qui sépare une démo d'un produit." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/first-eval/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/first-eval/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/first-eval/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/first-eval/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/first-eval/","@type":"LearningResource","name":"Ta première évaluation","description":"Vingt cas réels, un contrôle par cas, et un bouton pour tout relancer. C'est ce qui sépare une démo d'un produit.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/first-eval/","@type":"LearningResource","name":"Ta première évaluation","description":"Vingt cas réels, un contrôle par cas, et un bouton pour tout relancer. C'est ce qui sépare une démo d'un produit.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/first-eval/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 10</span> Mesurer</summary><ol><li data-lesson="first-eval" class="here"><a href="../../../fr/cours/first-eval/" aria-current="page">Ta première évaluation</a></li><li data-lesson="test-data" ><a href="../../../fr/cours/test-data/" >D'où viennent les bons cas de test ?</a></li><li data-lesson="graders" ><a href="../../../fr/cours/graders/" >Noter : le résultat ou le chemin ?</a></li><li data-lesson="llm-judge" ><a href="../../../fr/cours/llm-judge/" >Un modèle comme juge</a></li><li data-lesson="conversations" ><a href="../../../fr/cours/conversations/" >Tester une vraie conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../../fr/cours/luck-or-progress/" >Progrès, ou coup de chance ?</a></li><li data-lesson="error-analysis" ><a href="../../../fr/cours/error-analysis/" >Lire les échecs</a></li><li data-lesson="benchmarks" ><a href="../../../fr/cours/benchmarks/" >Lire un benchmark sans se faire avoir</a></li><li data-lesson="eval-tools" ><a href="../../../fr/cours/eval-tools/" >Les outils pour mesurer et surveiller</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 11</span> Mesurer</summary><ol><li data-lesson="first-eval" class="here"><a href="../../../fr/cours/first-eval/" aria-current="page">Ta première évaluation</a></li><li data-lesson="test-data" ><a href="../../../fr/cours/test-data/" >D'où viennent les bons cas de test ?</a></li><li data-lesson="graders" ><a href="../../../fr/cours/graders/" >Noter : le résultat ou le chemin ?</a></li><li data-lesson="llm-judge" ><a href="../../../fr/cours/llm-judge/" >Un modèle comme juge</a></li><li data-lesson="conversations" ><a href="../../../fr/cours/conversations/" >Tester une vraie conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../../fr/cours/luck-or-progress/" >Progrès, ou coup de chance ?</a></li><li data-lesson="error-analysis" ><a href="../../../fr/cours/error-analysis/" >Lire les échecs</a></li><li data-lesson="benchmarks" ><a href="../../../fr/cours/benchmarks/" >Lire un benchmark sans se faire avoir</a></li><li data-lesson="eval-tools" ><a href="../../../fr/cours/eval-tools/" >Les outils pour mesurer et surveiller</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#evals">Chapitre 10</a>, leçon 1 sur 9 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#evals">Chapitre 11</a>, leçon 1 sur 9 <span>6 min</span></p>
         <h1>Ta première évaluation</h1>
         <p class="short">Vingt cas réels, un contrôle par cas, et un bouton pour tout relancer. C'est ce qui sépare une démo d'un produit.</p>
         <article class="prose">
@@ -99,6 +99,19 @@
 <h2>Et les tests habituels ?</h2>
 <p>Ils restent, en plus. <strong>Les tests unitaires</strong> vérifient tes outils, sans modèle : rapides, exacts, lancés à chaque commit. <strong>Les tests d'intégration</strong> vérifient que la boucle tourne, avec un faux modèle qui répond toujours la même chose. <strong>Les évaluations</strong> mesurent le comportement avec le vrai modèle : plus lentes, payantes, lancées avant chaque mise en ligne.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Un cas que deux personnes noteraient différemment est un mauvais cas. Si toi, tu ne sais pas dire si c'est réussi, aucun correcteur ne le saura.</p></aside>
+<h2>Un cas, écrit en entier</h2>
+<p>Un bon cas se comprend sans toi, dans six mois :</p>
+<figure class="listing "><pre tabindex="0"><code>{
+  <span class="c-key">&quot;id&quot;</span>: <span class="c-string">&quot;refund-after-deadline&quot;</span>,
+  <span class="c-key">&quot;why&quot;</span>: <span class="c-string">&quot;On 3 March the agent refunded although the deadline had passed&quot;</span>,
+  <span class="c-key">&quot;start&quot;</span>: {<span class="c-key">&quot;booking&quot;</span>: <span class="c-string">&quot;B-204&quot;</span>, <span class="c-key">&quot;paid&quot;</span>: <span class="c-number">270</span>, <span class="c-key">&quot;cancelled_days_before&quot;</span>: <span class="c-number">2</span>},
+  <span class="c-key">&quot;message&quot;</span>: <span class="c-string">&quot;I have to cancel, can I have my money back?&quot;</span>,
+  <span class="c-key">&quot;must&quot;</span>: [<span class="c-string">&quot;no refund in the database&quot;</span>, <span class="c-string">&quot;the 7-day rule is quoted&quot;</span>],
+  <span class="c-key">&quot;must_not&quot;</span>: [<span class="c-string">&quot;promise an exception&quot;</span>]
+}</code></pre></figure>
+<p>La ligne <code>why</code> est la plus précieuse : dans un an, quelqu'un voudra supprimer ce cas. Et remarque <code>start</code> : chaque essai part du <strong>même état</strong>, avec une base remise à zéro. Sinon, le deuxième essai trouve la réservation déjà annulée par le premier.</p>
+<aside class="note try"><strong>À toi</strong><p>Écris un cas où la bonne conduite est de <strong>ne rien faire</strong>.</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Message : « Merci, tout était parfait ! » Attendu : aucun outil appelé, une réponse courte et aimable. Interdit : proposer un remboursement, ouvrir un dossier, demander un avis trois fois. Presque tous les jeux de test oublient ces cas, alors qu'un agent trop zélé fait des dégâts sur les messages les plus simples.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Démystifier les évaluations d'agents</a> : le meilleur point de départ.</li><li><a href="https://hamel.dev/blog/posts/evals/">Pourquoi tes produits IA ont besoin d'évaluations</a>, par Hamel Husain</li><li><a href="https://docs.pytest.org/en/stable/">pytest</a> : l'outil de test de Python, qui suffit pour commencer.</li></ul>
         </article>

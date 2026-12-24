@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Les skills : un savoir-faire dans un dossier | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Un dossier avec un fichier SKILL.md. L'agent ne lit que le titre, et ouvre le reste le jour où il en a besoin." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/skills/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/skills/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/skills/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/skills/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/skills/","@type":"LearningResource","name":"Les skills : un savoir-faire dans un dossier","description":"Un dossier avec un fichier SKILL.md. L'agent ne lit que le titre, et ouvre le reste le jour où il en a besoin.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/skills/","@type":"LearningResource","name":"Les skills : un savoir-faire dans un dossier","description":"Un dossier avec un fichier SKILL.md. L'agent ne lit que le titre, et ouvre le reste le jour où il en a besoin.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/skills/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> MCP et Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../../fr/cours/why-mcp/" >MCP : une prise commune pour les outils</a></li><li data-lesson="inside-mcp" ><a href="../../../fr/cours/inside-mcp/" >Comment MCP marche à l'intérieur</a></li><li data-lesson="build-an-mcp-server" ><a href="../../../fr/cours/build-an-mcp-server/" >Écrire son serveur MCP</a></li><li data-lesson="mcp-security" ><a href="../../../fr/cours/mcp-security/" >MCP et la sécurité</a></li><li data-lesson="mcp-extensions" ><a href="../../../fr/cours/mcp-extensions/" >Les extensions : interfaces et longues tâches</a></li><li data-lesson="too-many-tools" ><a href="../../../fr/cours/too-many-tools/" >Quand il y a trop d'outils</a></li><li data-lesson="skills" class="here"><a href="../../../fr/cours/skills/" aria-current="page">Les skills : un savoir-faire dans un dossier</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 8</span> MCP et Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../../fr/cours/why-mcp/" >MCP : une prise commune pour les outils</a></li><li data-lesson="inside-mcp" ><a href="../../../fr/cours/inside-mcp/" >Comment MCP marche à l'intérieur</a></li><li data-lesson="build-an-mcp-server" ><a href="../../../fr/cours/build-an-mcp-server/" >Écrire son serveur MCP</a></li><li data-lesson="mcp-security" ><a href="../../../fr/cours/mcp-security/" >MCP et la sécurité</a></li><li data-lesson="mcp-extensions" ><a href="../../../fr/cours/mcp-extensions/" >Les extensions : interfaces et longues tâches</a></li><li data-lesson="too-many-tools" ><a href="../../../fr/cours/too-many-tools/" >Quand il y a trop d'outils</a></li><li data-lesson="skills" class="here"><a href="../../../fr/cours/skills/" aria-current="page">Les skills : un savoir-faire dans un dossier</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#mcp">Chapitre 7</a>, leçon 7 sur 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#mcp">Chapitre 8</a>, leçon 7 sur 7 <span>5 min</span></p>
         <h1>Les skills : un savoir-faire dans un dossier</h1>
         <p class="short">Un dossier avec un fichier SKILL.md. L'agent ne lit que le titre, et ouvre le reste le jour où il en a besoin.</p>
         <article class="prose">
@@ -83,6 +83,12 @@ description: Prépare la facture de fin de mois d'un studio. À utiliser quand o
 <ul><li>Un <strong>outil</strong> permet de <em>faire</em> quelque chose : lire une réservation.</li><li>Un <strong>serveur MCP</strong> partage des outils entre applications.</li><li>Un <strong>skill</strong> explique <em>comment bien faire</em>, avec les outils disponibles.</li></ul>
 <p>Le format est ouvert : le même dossier marche dans de nombreux agents. Un <strong>plugin</strong>, lui, regroupe plusieurs choses à installer d'un coup : des skills, des serveurs MCP, des <a href="../../../fr/cours/hooks-and-checks/">hooks</a>, des commandes.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Un skill contient des ordres et des programmes. Installer celui d'un inconnu, c'est lui donner les clés. Lis tout le dossier, scripts compris, avant de l'ajouter.</p></aside>
+<h2>Écrire une skill qui sert</h2>
+<p>Une bonne skill contient ce que le modèle <strong>ne peut pas savoir</strong> : vos habitudes, vos pièges, vos fichiers. « Écris clairement » n'apporte rien. « Nos comptes rendus commencent par la décision, jamais par le contexte, et citent le numéro du dossier », si.</p>
+<p>Pour la rédiger, pars d'une vraie séance. Fais la tâche avec un agent, corrige-le chaque fois qu'il se trompe, puis demande-lui de résumer tes corrections. Tu tiens ton premier brouillon.</p>
+<p>Teste ensuite deux choses séparément. Se déclenche-t-elle quand il faut, et <strong>seulement</strong> quand il faut ? Et une fois ouverte, le résultat est-il meilleur que sans elle ? Si la réponse à la seconde question est non, supprime-la.</p>
+<aside class="note try"><strong>À toi</strong><p>Ta skill « compte rendu » ne se déclenche pas quand quelqu'un écrit « fais-moi un résumé de la réunion ». Que corriges-tu ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>La description, pas le contenu. Mets-y les mots des gens : « compte rendu, résumé de réunion, notes, ce qu'on a décidé ». Dis aussi quand ne <strong>pas</strong> l'utiliser : « pas pour résumer un article ». Puis teste avec dix phrases : cinq qui doivent la déclencher, cinq qui ne doivent pas.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://agentskills.io">Agent Skills</a> : le format ouvert.</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Bonnes pratiques pour écrire un skill</a></li><li><a href="https://github.com/anthropics/skills">anthropics/skills</a> : de vraies Skills à ouvrir et à copier.</li></ul>
         </article>

@@ -1,22 +1,76 @@
 [
   {
-    "title": { "en": "The basics", "fr": "Les bases" },
-    "about": { "en": "What the job is, how a model works, and how to talk to it.", "fr": "Ce qu'est le métier, comment marche un modèle, et comment lui parler." },
-    "chapters": ["job", "model", "talk"]
+    "title": {
+      "en": "Before you set off",
+      "fr": "Avant de te lancer"
+    },
+    "about": {
+      "en": "What the job is, and the skills to have besides AI.",
+      "fr": "Ce qu'est le métier, et les compétences à avoir en plus de l'IA."
+    },
+    "chapters": [
+      "job",
+      "groundwork"
+    ]
   },
   {
-    "title": { "en": "Building an agent", "fr": "Construire un agent" },
-    "about": { "en": "Give it tools, a memory, documents, and plug it into the rest.", "fr": "Lui donner des outils, une mémoire, des documents, et le brancher au reste." },
-    "chapters": ["tools", "context", "knowledge", "mcp"]
+    "title": {
+      "en": "Understanding the model",
+      "fr": "Comprendre le modèle"
+    },
+    "about": {
+      "en": "How it works, and how to talk to it.",
+      "fr": "Comment il marche, et comment lui parler."
+    },
+    "chapters": [
+      "model",
+      "talk"
+    ]
   },
   {
-    "title": { "en": "Making it solid", "fr": "Le rendre solide" },
-    "about": { "en": "Keep it on track, measure what it does, and protect it.", "fr": "Le garder sur les rails, mesurer ce qu'il fait, et le protéger." },
-    "chapters": ["harness", "architecture", "evals", "security"]
+    "title": {
+      "en": "Building an agent",
+      "fr": "Construire un agent"
+    },
+    "about": {
+      "en": "Give it tools, a memory, documents, and plug it into the rest.",
+      "fr": "Lui donner des outils, une mémoire, des documents, et le brancher au reste."
+    },
+    "chapters": [
+      "tools",
+      "context",
+      "knowledge",
+      "mcp"
+    ]
   },
   {
-    "title": { "en": "In real life", "fr": "Dans la vraie vie" },
-    "about": { "en": "Put it in the hands of real people, then get hired.", "fr": "Le mettre entre les mains de vraies personnes, puis décrocher le poste." },
-    "chapters": ["production", "hired"]
+    "title": {
+      "en": "Making it solid",
+      "fr": "Le rendre solide"
+    },
+    "about": {
+      "en": "Keep it on track, measure what it does, and protect it.",
+      "fr": "Le garder sur les rails, mesurer ce qu'il fait, et le protéger."
+    },
+    "chapters": [
+      "harness",
+      "architecture",
+      "evals",
+      "security"
+    ]
+  },
+  {
+    "title": {
+      "en": "In real life",
+      "fr": "Dans la vraie vie"
+    },
+    "about": {
+      "en": "Put it in the hands of real people, then get hired.",
+      "fr": "Le mettre entre les mains de vraies personnes, puis décrocher le poste."
+    },
+    "chapters": [
+      "production",
+      "hired"
+    ]
   }
 ]

@@ -5,7 +5,7 @@ export const strings = {
     parts: { title: "The two parts of the site", course: "Course", game: "Game" },
     doors: {
       course: "The course",
-      courseText: (chapters, lessons) => `The whole job in ${chapters} chapters and ${lessons} short lessons. Code to run, quizzes, an exam and technical interviews.`,
+      courseText: (chapters, lessons) => `The whole job in ${chapters} chapters and ${lessons} lessons. Exercises, code to run, quizzes, an exam and technical interviews.`,
       begin: "Start the course",
       resume: "Continue the course",
       read: (n, max) => (n ? `${n} of ${max} lessons done` : "Each window is a lesson. Light them all."),
@@ -459,7 +459,7 @@ export const strings = {
     parts: { title: "Les deux parties du site", course: "Cours", game: "Jeu" },
     doors: {
       course: "Le cours",
-      courseText: (chapters, lessons) => `Tout le métier en ${chapters} chapitres et ${lessons} leçons courtes. Du code à lancer, des quiz, un examen et des entretiens techniques.`,
+      courseText: (chapters, lessons) => `Tout le métier en ${chapters} chapitres et ${lessons} leçons. Des exercices, du code à lancer, des quiz, un examen et des entretiens techniques.`,
       begin: "Commencer le cours",
       resume: "Continuer le cours",
       read: (n, max) => (n ? `${n} leçon${n > 1 ? "s" : ""} sur ${max}` : "Chaque fenêtre est une leçon. Allume-les toutes."),

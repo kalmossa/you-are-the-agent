@@ -8,7 +8,7 @@
 
 **A free site to become an agentic AI engineer, in two parts.**
 
-- **[The course](#the-course)**, to understand: 13 chapters, 96 short lessons, code to run, quizzes, an exam, practice for
+- **[The course](#the-course)**, to understand: 14 chapters, 111 lessons, exercises, code to run, quizzes, an exam, practice for
   the technical interview, and the best links to go further.
 - **[The game](#the-game)**, to live it: you take the place of the agent. You see nothing but the text in its window and a
   few tools. Then you change sides, and you build it yourself.
@@ -21,45 +21,49 @@ English and in French.
 
 ## The course
 
-![The map of the course: thirteen chapters, and one block that lights up for each lesson you pass](docs/map.png)
+![The map of the course: fourteen chapters, and one block that lights up for each lesson you pass](docs/map.png)
 
 The whole job of an agentic AI engineer, from the first call to a model to the job interview. You need to be able to code a
-little, in Python if possible. Nothing else: no maths, no degree, no credit card.
+little, in Python if possible. If you lack some of the basics, chapter 2 says what to learn, how far to go, and where. No degree, no
+credit card.
 
 | Chapter | Lessons | What it's about |
 |---|---|---|
 | [1. The job](https://kalmossa.github.io/you-are-the-agent/learn/the-job/) | 6 | What people pay you for, and what you need before you start. |
-| [2. How a model works](https://kalmossa.github.io/you-are-the-agent/learn/tokens/) | 8 | Just enough theory to stop being surprised. |
-| [3. Talking to the model](https://kalmossa.github.io/you-are-the-agent/learn/messages/) | 7 | Instructions that hold, answers your code can read. |
-| [4. The loop and the tools](https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/) | 8 | The heart of the job: a model that acts, and code that keeps hold of it. |
-| [5. Context and memory](https://kalmossa.github.io/you-are-the-agent/learn/context-engineering/) | 6 | Deciding what the model sees at every step, and what survives. |
-| [6. Giving it knowledge](https://kalmossa.github.io/you-are-the-agent/learn/embeddings/) | 10 | Finding the right page among a million, then answering with proof. |
-| [7. MCP and Skills](https://kalmossa.github.io/you-are-the-agent/learn/why-mcp/) | 7 | Plugging any tool into any agent, without opening the door to everyone. |
-| [8. The harness](https://kalmossa.github.io/you-are-the-agent/learn/what-is-a-harness/) | 7 | Everything around the model: that is the part you write. |
-| [9. Architectures](https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/) | 5 | From one call to a whole team, and why to stay small for as long as you can. |
-| [10. Measuring](https://kalmossa.github.io/you-are-the-agent/learn/first-eval/) | 9 | Knowing whether it works. It is what sets professionals apart. |
-| [11. Security](https://kalmossa.github.io/you-are-the-agent/learn/prompt-injection/) | 8 | Your agent will read text written by people who wish you harm. |
-| [12. In production](https://kalmossa.github.io/you-are-the-agent/learn/traces/) | 10 | When real people use it, on a Monday morning, and you are asleep. |
-| [13. Getting hired](https://kalmossa.github.io/you-are-the-agent/learn/projects/) | 5 | Turning what you know into something others can see. |
+| [2. Skills on the side](https://kalmossa.github.io/you-are-the-agent/learn/how-to-use-this/) | 15 | Python, Git, APIs, databases, tests, maths: what you need to know besides AI. |
+| [3. How a model works](https://kalmossa.github.io/you-are-the-agent/learn/tokens/) | 8 | Just enough theory to stop being surprised. |
+| [4. Talking to the model](https://kalmossa.github.io/you-are-the-agent/learn/messages/) | 7 | Instructions that hold, answers your code can read. |
+| [5. The loop and the tools](https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/) | 8 | The heart of the job: a model that acts, and code that keeps hold of it. |
+| [6. Context and memory](https://kalmossa.github.io/you-are-the-agent/learn/context-engineering/) | 6 | Deciding what the model sees at every step, and what survives. |
+| [7. Giving it knowledge](https://kalmossa.github.io/you-are-the-agent/learn/embeddings/) | 10 | Finding the right page among a million, then answering with proof. |
+| [8. MCP and Skills](https://kalmossa.github.io/you-are-the-agent/learn/why-mcp/) | 7 | Plugging any tool into any agent, without opening the door to everyone. |
+| [9. The harness](https://kalmossa.github.io/you-are-the-agent/learn/what-is-a-harness/) | 7 | Everything around the model: that is the part you write. |
+| [10. Architectures](https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/) | 5 | From one call to a whole team, and why to stay small for as long as you can. |
+| [11. Measuring](https://kalmossa.github.io/you-are-the-agent/learn/first-eval/) | 9 | Knowing whether it works. It is what sets professionals apart. |
+| [12. Security](https://kalmossa.github.io/you-are-the-agent/learn/prompt-injection/) | 8 | Your agent will read text written by people who wish you harm. |
+| [13. In production](https://kalmossa.github.io/you-are-the-agent/learn/traces/) | 10 | When real people use it, on a Monday morning, and you are asleep. |
+| [14. Getting hired](https://kalmossa.github.io/you-are-the-agent/learn/projects/) | 5 | Turning what you know into something others can see. |
 
-**A lesson takes three to six minutes to read.** One idea, a concrete example, a diagram or some code, the classic trap,
-then three questions. Each answer comes with its reason, even the wrong ones. When you pass the questions, the lesson
+**A lesson takes three to twelve minutes to read.** One idea, a concrete example, a diagram or some code, the classic trap, a point
+taken further, an exercise with its answer, then three questions. Each answer comes with its reason, even the wrong ones. When you pass the questions, the lesson
 lights up on the map.
 
 ![A lesson: the loop of an agent, played again message by message with the answers of a real model](docs/lesson.png)
 
+- **An exercise in every lesson**, with an answer to unfold: a cost to work out, an attack to stop, a choice to defend.
 - **Eleven demos to play with**: the loop of an agent message by message, temperature with the real chances given by a
   model, a document to cut up, the memory a model needs at home, the second of silence on the phone, what an agent really
   saves…
 - **30 Python files to run**, in [`course/code/`](course/code): the loop, a complete search, a memory, a judge, traces, a
   database you ask in plain English, an API. They run with a free model on your own computer, and without any library,
   except for the API (FastAPI) and the MCP server.
-- **[Tests](https://kalmossa.github.io/you-are-the-agent/learn/quiz/)**: 288 questions, by chapter or as an exam of 40
+- **[Tests](https://kalmossa.github.io/you-are-the-agent/learn/quiz/)**: 333 questions, by chapter or as an exam of 40
   questions in 45 minutes. The ones you miss come back after a day, then three, then a week.
 - **[Practice for the technical interview](https://kalmossa.github.io/you-are-the-agent/learn/interview/)**: 70 questions
   from junior to senior. You write your answer, or say it, then compare it with what they hope to hear. Then 5 design cases
   from start to finish, and 6 programs where you have to find the fault.
-- **[A glossary](https://kalmossa.github.io/you-are-the-agent/learn/glossary/)** of 171 words, each one linked to its lesson.
+- **Dark or light**: the site opens in the dark, and a button turns the lights on.
+- **[A glossary](https://kalmossa.github.io/you-are-the-agent/learn/glossary/)** of 238 words, each one linked to its lesson.
 - **[The links worth your time](https://kalmossa.github.io/you-are-the-agent/learn/resources/)**: 59 sites to learn, look
   something up, practise or ask. And the links of every lesson, chapter by chapter.
 - **Bridges to the game**: after the lesson on prompt injection, a mission puts you in the place of the agent being fooled.

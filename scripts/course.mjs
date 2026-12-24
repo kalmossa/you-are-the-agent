@@ -7,6 +7,7 @@ import { words } from "../src/course-words.js";
 import { mark } from "../src/logo.js";
 import { mascot } from "../src/mascot.js";
 import { face } from "../src/pixels.js";
+import { themeButton } from "../src/theme.js";
 import { scene } from "../src/scenes.js";
 import { codeHtml, esc as escape, inline, nbsp, render } from "./markdown.mjs";
 
@@ -152,7 +153,7 @@ export function build() {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(about)}" />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="${address}" />
     ${languages.map((code) => `<link rel="alternate" hreflang="${code}" href="${alternates[code]}" />`).join("\n    ")}
     <meta property="og:title" content="${esc(title)}" />
@@ -169,7 +170,7 @@ export function build() {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="${up}style.css" />
     <link rel="stylesheet" href="${up}course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">${esc(t.skip)}</a>
@@ -178,7 +179,7 @@ export function build() {
       <nav class="two-parts" aria-label="${esc(t.site)}"><a href="${course}" aria-current="true">${esc(t.course)}</a><a href="${up}${home}#/">${esc(t.game)}</a></nav>
       <nav class="course-nav">${link(t.quiz, t.tests, kind === "quiz")}${link(t.interview, t.interviews, kind === "interview")}${link(t.glossary, t.terms, kind === "glossary")}${link(t.resources, t.links, kind === "resources")}</nav>
       <p class="course-tools"><a class="other-lang" href="${up}${there}" hreflang="${other}" lang="${other}" data-lang="${other}">${other === "fr" ? "Français" : "English"}</a>
-        <button class="lamp" type="button" aria-label="${esc(t.lamp)}" title="${esc(t.lamp)}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        ${themeButton(t)}</p>
     </div></header>
 ${body(up, course)}
     <footer class="course-foot"><p>${esc(t.foot)} ${esc(t.updated(t.date))} <a href="${source ? `${repo}/blob/main/${source}` : repo}">${esc(source ? t.source : "GitHub")}</a></p></footer>
@@ -201,7 +202,9 @@ ${body(up, course)}
       callout: (kind, html) =>
         kind === "nadia"
           ? `<aside class="talk course-talk"><figure>${face("Nadia", "happy")}<figcaption>Nadia</figcaption></figure><div class="talk-says"><p>${html}</p></div></aside>`
-          : `<aside class="note ${kind}"><strong>${esc(t[kind])}</strong><p>${html}</p></aside>`,
+          : kind === "answer"
+            ? `<details class="solution"><summary>${esc(t.solution)}</summary><p>${html}</p></details>`
+            : `<aside class="note ${kind}"><strong>${esc(t[kind])}</strong><p>${html}</p></aside>`,
     });
 
     const minutesOf = ({ text: source, quiz }) => {

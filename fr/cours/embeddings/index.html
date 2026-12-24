@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Les embeddings : chercher par le sens | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Un embedding transforme un texte en une liste de nombres, de sorte que deux textes au sens proche donnent des listes proches." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/embeddings/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/embeddings/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/embeddings/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/embeddings/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/embeddings/","@type":"LearningResource","name":"Les embeddings : chercher par le sens","description":"Un embedding transforme un texte en une liste de nombres, de sorte que deux textes au sens proche donnent des listes proches.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/embeddings/","@type":"LearningResource","name":"Les embeddings : chercher par le sens","description":"Un embedding transforme un texte en une liste de nombres, de sorte que deux textes au sens proche donnent des listes proches.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/embeddings/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" class="here"><a href="../../../fr/cours/embeddings/" aria-current="page">Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" class="here"><a href="../../../fr/cours/embeddings/" aria-current="page">Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 6</a>, leçon 1 sur 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 7</a>, leçon 1 sur 10 <span>6 min</span></p>
         <h1>Les embeddings : chercher par le sens</h1>
         <p class="short">Un embedding transforme un texte en une liste de nombres, de sorte que deux textes au sens proche donnent des listes proches.</p>
         <article class="prose">
@@ -85,6 +85,12 @@ question = [<span class="c-number">0.8</span>, <span class="c-number">0.0</span>
 <aside class="note trap"><strong>Le piège</strong><p>Les codes, les références et les noms propres ont peu de « sens ». Une recherche par vecteurs sur <code>E-4012</code> ramènera volontiers <code>E-4021</code>. Pour ça, on garde aussi la <a href="../../../fr/cours/hybrid-search/">recherche par mots</a>.</p></aside>
 <h2>À quoi ça sert encore</h2>
 <p>Trouver des doublons, regrouper mille avis clients par thème, repérer un message qui ne ressemble à aucun autre. Et c'est très peu cher : des centaines de fois moins qu'un appel à un grand modèle.</p>
+<h2>Une matinée pour choisir le sien</h2>
+<p>Les classements publics mesurent des textes qui ne sont pas les tiens. Fais plutôt ceci : 50 questions réelles, le bon passage pour chacune, trois modèles d'embedding. Pour chaque question, le bon passage est-il dans les cinq premiers ? Un seul chiffre par modèle, sur tes textes.</p>
+<p>Quatre détails changent parfois plus que le choix du modèle :</p>
+<ul><li>certains veulent un mot devant (« query: », « passage: »). L'oublier fait chuter les résultats ;</li><li>un texte plus long que la limite est coupé, <strong>sans prévenir</strong> ;</li><li>des vecteurs plus courts prennent moins de place, pour une perte souvent faible ;</li><li>changer de modèle oblige à <strong>tout</strong> recalculer : deux modèles ne parlent pas la même langue.</li></ul>
+<aside class="note try"><strong>À toi</strong><p>Pour la recherche, « L'appartement accepte les chiens » et « L'appartement n'accepte pas les chiens » sont presque identiques. Pourquoi, et que faire ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Un embedding capte surtout le <strong>sujet</strong>, et les deux parlent de chiens et d'appartement. La négation pèse peu. Il ne faut donc pas lui demander de trancher : la recherche ramène les deux passages, et c'est le modèle, en les lisant, qui répond. Pour un oui ou non important, garde un vrai champ <code>pets_allowed</code> et filtre dessus.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://huggingface.co/spaces/mteb/leaderboard">MTEB</a> : le classement des modèles d'embeddings, par langue et par tâche.</li><li><a href="https://sbert.net">Sentence Transformers</a> : la bibliothèque Python pour en faire tourner chez toi.</li><li><a href="https://aistudio.google.com/docs/embeddings">Embeddings, doc Gemini</a> : un modèle d'embeddings par API, avec ses réglages.</li></ul>
         </article>

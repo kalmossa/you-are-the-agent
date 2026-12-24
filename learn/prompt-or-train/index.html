@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Prompt, documents or training? | Become an AI agent engineer</title>
     <meta name="description" content="Three ways to adapt a model. In this order: the prompt, then the documents, then training, only if the first two aren't enough." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/prompt-or-train/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/prompt-or-train/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/prompt-or-train/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/prompt-or-train/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/prompt-or-train/","@type":"LearningResource","name":"Prompt, documents or training?","description":"Three ways to adapt a model. In this order: the prompt, then the documents, then training, only if the first two aren't enough.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/prompt-or-train/","@type":"LearningResource","name":"Prompt, documents or training?","description":"Three ways to adapt a model. In this order: the prompt, then the documents, then training, only if the first two aren't enough.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/prompt-or-train/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 2</span> How a model works</summary><ol><li data-lesson="tokens" ><a href="../../learn/tokens/" >Tokens: what the model really reads</a></li><li data-lesson="next-token" ><a href="../../learn/next-token/" >It guesses what comes next, one piece at a time</a></li><li data-lesson="context-window" ><a href="../../learn/context-window/" >The context window</a></li><li data-lesson="reasoning-models" ><a href="../../learn/reasoning-models/" >Models that think first</a></li><li data-lesson="choose-a-model" ><a href="../../learn/choose-a-model/" >Choosing a model</a></li><li data-lesson="run-an-open-model" ><a href="../../learn/run-an-open-model/" >Run an open model</a></li><li data-lesson="prompt-or-train" class="here"><a href="../../learn/prompt-or-train/" aria-current="page">Prompt, documents or training?</a></li><li data-lesson="fine-tuning" ><a href="../../learn/fine-tuning/" >Training a little: LoRA, DPO, distillation</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 3</span> How a model works</summary><ol><li data-lesson="tokens" ><a href="../../learn/tokens/" >Tokens: what the model really reads</a></li><li data-lesson="next-token" ><a href="../../learn/next-token/" >It guesses what comes next, one piece at a time</a></li><li data-lesson="context-window" ><a href="../../learn/context-window/" >The context window</a></li><li data-lesson="reasoning-models" ><a href="../../learn/reasoning-models/" >Models that think first</a></li><li data-lesson="choose-a-model" ><a href="../../learn/choose-a-model/" >Choosing a model</a></li><li data-lesson="run-an-open-model" ><a href="../../learn/run-an-open-model/" >Run an open model</a></li><li data-lesson="prompt-or-train" class="here"><a href="../../learn/prompt-or-train/" aria-current="page">Prompt, documents or training?</a></li><li data-lesson="fine-tuning" ><a href="../../learn/fine-tuning/" >Training a little: LoRA, DPO, distillation</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#model">Chapter 2</a>, lesson 7 of 8 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#model">Chapter 3</a>, lesson 7 of 8 <span>4 min</span></p>
         <h1>Prompt, documents or training?</h1>
         <p class="short">Three ways to adapt a model. In this order: the prompt, then the documents, then training, only if the first two aren't enough.</p>
         <article class="prose">
@@ -64,6 +64,12 @@
 <ul><li>A narrow task, repeated millions of times, where a small trained model replaces a large one and cuts the bill.</li><li>A style or a way of sorting that you can't explain, but have a thousand good examples of.</li><li>A model that must run on a small device.</li></ul>
 <p>Two words you'll come across: <strong>LoRA</strong>, a light way of training that only adds a few small settings to the model; and <strong>distillation</strong>, when a small model learns to imitate the answers of a large one. Check that the provider's terms allow it.</p>
 <aside class="note job"><strong>At work</strong><p>When someone asks for training, answer with a question: &quot;What did we measure with a good prompt and the right documents?&quot; If there's no number, that's your first task.</p></aside>
+<h2>The right diagnosis</h2>
+<p>Before you choose a lever, read twenty failures and put each one in one of these three boxes:</p>
+<ul><li><strong>it didn't know</strong>: the information wasn't in the context. It needs documents;</li><li><strong>it didn't understand</strong>: the instruction was vague or contradicted itself. It needs a better prompt;</li><li><strong>it knew and understood, but does it badly</strong>: the tone, a rare format, a very particular gesture. There, training can help.</li></ul>
+<p>The third box is nearly always the smallest. Many teams train a model to correct failures of the first kind, and discover that it now invents with more confidence.</p>
+<aside class="note try"><strong>Your turn</strong><p>A legal assistant quotes a law that was repealed. A medical assistant writes reports that are too long despite the instruction. A support robot ignores the new price. Which lever for each?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Repealed law: documents, with a date of validity. New price: documents too, it can't guess. Reports too long: first the prompt, with two examples of the right length; if it resists over hundreds of cases, train it on good reports.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://huggingface.co/learn/llm-course">The Hugging Face course</a>: for the day you want to train.</li><li><a href="https://developers.openai.com/api/docs/guides/model-optimization">Model optimization, OpenAI docs</a>: in which order to go about it.</li><li><a href="https://huggingface.co/blog/peft">PEFT, Hugging Face</a>: training a small part of a model instead of all of it.</li></ul>
         </article>

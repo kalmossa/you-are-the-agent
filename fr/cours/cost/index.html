@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ce que ça coûte | Devenir ingénieur IA agentique</title>
     <meta name="description" content="L'agent relit tout à chaque étape. Le prix grimpe donc bien plus vite que le nombre d'étapes. Le cache et les limites changent tout." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/cost/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/cost/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/cost/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/cost/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/cost/","@type":"LearningResource","name":"Ce que ça coûte","description":"L'agent relit tout à chaque étape. Le prix grimpe donc bien plus vite que le nombre d'étapes. Le cache et les limites changent tout.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/cost/","@type":"LearningResource","name":"Ce que ça coûte","description":"L'agent relit tout à chaque étape. Le prix grimpe donc bien plus vite que le nombre d'étapes. Le cache et les limites changent tout.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/cost/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 12</span> En production</summary><ol><li data-lesson="traces" ><a href="../../../fr/cours/traces/" >Voir ce que l'agent a fait</a></li><li data-lesson="cost" class="here"><a href="../../../fr/cours/cost/" aria-current="page">Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" ><a href="../../../fr/cours/routing-and-gateways/" >Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" ><a href="../../../fr/cours/agent-api/" >Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" ><a href="../../../fr/cours/incidents/" >Quand ça casse</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 13</span> En production</summary><ol><li data-lesson="traces" ><a href="../../../fr/cours/traces/" >Voir ce que l'agent a fait</a></li><li data-lesson="cost" class="here"><a href="../../../fr/cours/cost/" aria-current="page">Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" ><a href="../../../fr/cours/routing-and-gateways/" >Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" ><a href="../../../fr/cours/agent-api/" >Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" ><a href="../../../fr/cours/incidents/" >Quand ça casse</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 12</a>, leçon 2 sur 10 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 13</a>, leçon 2 sur 10 <span>5 min</span></p>
         <h1>Ce que ça coûte</h1>
         <p class="short">L'agent relit tout à chaque étape. Le prix grimpe donc bien plus vite que le nombre d'étapes. Le cache et les limites changent tout.</p>
         <article class="prose">
@@ -87,6 +87,12 @@
 <h2>Est-ce que ça vaut le coup ?</h2>
 <p>Compare avec ce que ça remplace. Une réponse à 8 centimes qui évite cinq minutes à Nadia est une très bonne affaire. La même réponse sur un site gratuit avec un million de visiteurs ne l'est pas. <strong>L'économie du produit</strong> fait partie du métier.</p>
 <aside class="note job"><strong>Au travail</strong><p>Sache faire ce calcul de tête, à voix haute : « 5 000 demandes par jour, 6 étapes, 5 000 tokens lus en moyenne par étape, donc 150 millions de tokens par jour… » On te le demandera dans les entretiens de conception.</p></aside>
+<h2>Le calcul sur une serviette</h2>
+<p>Avant de construire, estime. 2 000 conversations par jour, 6 étapes chacune, 5 000 tokens lus par étape, 300 écrits. Prix d'exemple : 1 € le million lu, 5 € le million écrit.</p>
+<ul><li>lu : 2 000 × 6 × 5 000 = 60 millions, soit 60 € ;</li><li>écrit : 2 000 × 6 × 300 = 3,6 millions, soit 18 € ;</li><li><strong>78 € par jour</strong>, environ 2 300 € par mois.</li></ul>
+<p>Ce calcul prend trois minutes et change des projets. Il montre aussi où agir : la lecture pèse les trois quarts. Un cache qui divise par dix 4 000 des 5 000 tokens lus ramène ces 60 € à 17.</p>
+<aside class="note try"><strong>À toi</strong><p>Dans cet exemple, ton chef propose d'imposer des réponses deux fois plus courtes. Combien gagne-t-on ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>9 € par jour sur 78, soit 12 %, au risque de réponses moins utiles. Passer de 6 à 5 étapes économise 13 €, et accélère tout. Mettre en cache rapporte 43 €. Toujours calculer avant de choisir : l'idée la plus évidente est rarement la plus rentable. Et compte par demande <strong>réussie</strong> : un client qui doit revenir coûte deux fois.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Le cache de prompt, doc Claude</a></li><li><a href="https://docs.litellm.ai/docs/proxy/users">LiteLLM, les budgets</a></li><li><a href="https://openrouter.ai/models">Les modèles d'OpenRouter</a> : les prix de centaines de modèles au même endroit.</li></ul>
         </article>

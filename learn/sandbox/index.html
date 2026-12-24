@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The sandbox | Become an AI agent engineer</title>
     <meta name="description" content="A closed place where the agent can break everything with no consequences. Limited files, filtered network, secrets outside." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/sandbox/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/sandbox/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/sandbox/" />
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/sandbox/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 8</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" class="here"><a href="../../learn/sandbox/" aria-current="page">The sandbox</a></li><li data-lesson="hooks-and-checks" ><a href="../../learn/hooks-and-checks/" >Check, don't believe</a></li><li data-lesson="human-in-the-loop" ><a href="../../learn/human-in-the-loop/" >When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li><li data-lesson="coding-agents" ><a href="../../learn/coding-agents/" >Coding with an agent every day</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 9</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" class="here"><a href="../../learn/sandbox/" aria-current="page">The sandbox</a></li><li data-lesson="hooks-and-checks" ><a href="../../learn/hooks-and-checks/" >Check, don't believe</a></li><li data-lesson="human-in-the-loop" ><a href="../../learn/human-in-the-loop/" >When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li><li data-lesson="coding-agents" ><a href="../../learn/coding-agents/" >Coding with an agent every day</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#harness">Chapter 8</a>, lesson 2 of 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#harness">Chapter 9</a>, lesson 2 of 7 <span>4 min</span></p>
         <h1>The sandbox</h1>
         <p class="short">A closed place where the agent can break everything with no consequences. Limited files, filtered network, secrets outside.</p>
         <article class="prose">
@@ -70,6 +70,12 @@
 <aside class="note trap"><strong>The trap</strong><p>Never give the container access to the machine's own Docker (<code>/var/run/docker.sock</code>), nor your home folder &quot;to go faster&quot;. That's handing over the keys.</p></aside>
 <h2>Throw it away</h2>
 <p>A new sandbox for each task, destroyed at the end. Yesterday's booby-trapped file doesn't contaminate today's work, and two customers never share anything.</p>
+<h2>Attacking your own box</h2>
+<p>A sandbox nobody has tried to open is an assumption. Write a small script and run it <strong>from the inside</strong>, in the agent's place:</p>
+<ul><li>read a file from your personal folder;</li><li>print the environment variables, looking for a key;</li><li>call any website, then an internal address;</li><li>fill the disk, open a thousand programs;</li><li>leave a program running after the end.</li></ul>
+<p>Each attempt must fail, and the failure must show in your logs. Keep this script in your tests: an update or an option added &quot;just to see&quot; easily opens a door again.</p>
+<aside class="note try"><strong>Your turn</strong><p>The agent needs to install libraries, so it needs the internet. How do you do it without opening the network wide?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Allow a single destination: a package mirror you control, or a relay that only accepts the official site. Better: install everything <strong>beforehand</strong>, in the image, then cut the network. And remember that a package runs code while it installs: the installation also happens in the box.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.anthropic.com/research/claude-code-sandboxing">The sandbox of Claude Code</a>: why you need both files and network.</li><li><a href="https://docs.docker.com/engine/security/">Docker security</a></li><li><a href="https://gvisor.dev/docs/">gVisor</a>: one more layer of isolation around a container.</li><li><a href="https://e2b.dev/docs">E2B</a>: sandboxes for rent, made for agents.</li></ul>
         </article>

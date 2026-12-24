@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Savoir s'arrêter | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Une boucle sans limite finit par coûter cher ou par tourner en rond. Pose des plafonds dans le code, et prévois une fin propre." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/loop-limits/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/loop-limits/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/loop-limits/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/loop-limits/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/loop-limits/","@type":"LearningResource","name":"Savoir s'arrêter","description":"Une boucle sans limite finit par coûter cher ou par tourner en rond. Pose des plafonds dans le code, et prévois une fin propre.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/loop-limits/","@type":"LearningResource","name":"Savoir s'arrêter","description":"Une boucle sans limite finit par coûter cher ou par tourner en rond. Pose des plafonds dans le code, et prévois une fin propre.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/loop-limits/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" class="here"><a href="../../../fr/cours/loop-limits/" aria-current="page">Savoir s'arrêter</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 5</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" class="here"><a href="../../../fr/cours/loop-limits/" aria-current="page">Savoir s'arrêter</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 8 sur 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 5</a>, leçon 8 sur 8 <span>5 min</span></p>
         <h1>Savoir s'arrêter</h1>
         <p class="short">Une boucle sans limite finit par coûter cher ou par tourner en rond. Pose des plafonds dans le code, et prévois une fin propre.</p>
         <article class="prose">
@@ -75,6 +75,12 @@ seen = Counter()
 <h2>Trop serré, c'est mauvais aussi</h2>
 <p>Dans notre expérience, on a donné des règles de prudence à qwen, comme « vérifie avant d'agir ». Il a causé moins d'accidents (22 au lieu de 30), mais il a manqué d'étapes 19 fois au lieu de 9. Vérifier coûte des étapes. Si tu demandes de la prudence, laisse la place de la faire.</p>
 <aside class="note job"><strong>Au travail</strong><p>Pour choisir ta limite, regarde tes parties réussies. Si elles prennent 12 étapes en général et 20 au pire, mets 30. Puis surveille combien de tâches touchent le plafond : c'est un très bon signal d'alarme.</p></aside>
+<h2>Voir qu'il tourne en rond</h2>
+<p>Un plafond arrête l'agent trop tard : il a déjà brûlé ses trente étapes. On peut s'en apercevoir avant, avec des signes simples :</p>
+<ul><li>la même demande, trois fois ;</li><li>deux actions qui s'annulent : ouvrir, fermer, ouvrir ;</li><li>la même erreur, deux fois de suite ;</li><li>cinq étapes sans rien de nouveau : aucun fichier changé, aucune information en plus.</li></ul>
+<p>Au premier signe, ajoute un message : « Tu as essayé ça deux fois, avec le même résultat. Change d'approche, ou dis ce qui te bloque. » Souvent, ça suffit. Au deuxième signe, on arrête et on passe la main, avec un résumé de ce qui a été tenté.</p>
+<aside class="note try"><strong>À toi</strong><p>D'où viennent les bons plafonds ? Tu as les traces de 500 demandes réussies : 95 % se terminent en moins de 9 étapes, la plus longue en a pris 22.</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Un plafond vers 25 laisse passer toutes les réussites connues. Mais dès la dixième étape, c'est inhabituel : écris-le dans le journal, et ajoute un rappel (« termine ou demande de l'aide »). Deux seuils valent mieux qu'un : le premier prévient, le second coupe. Et refais le calcul quand tu changes de modèle.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Construire des agents efficaces</a> : les conditions d'arrêt.</li><li><a href="https://github.com/kalmossa/you-are-the-agent#how-a-real-ai-did">Notre expérience complète</a> : 60 parties, avec et sans les règles.</li><li><a href="https://github.com/humanlayer/12-factor-agents">12-factor agents</a> : des principes pour garder le contrôle de la boucle dans ton code.</li></ul>
         </article>

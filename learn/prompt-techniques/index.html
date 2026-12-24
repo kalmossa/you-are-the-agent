@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The techniques that still help | Become an AI agent engineer</title>
     <meta name="description" content="Examples, smaller jobs, the proof before the answer, and tags. You can forget the rest of the folklore." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/prompt-techniques/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/prompt-techniques/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/prompt-techniques/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/prompt-techniques/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/prompt-techniques/","@type":"LearningResource","name":"The techniques that still help","description":"Examples, smaller jobs, the proof before the answer, and tags. You can forget the rest of the folklore.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/prompt-techniques/","@type":"LearningResource","name":"The techniques that still help","description":"Examples, smaller jobs, the proof before the answer, and tags. You can forget the rest of the folklore.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/prompt-techniques/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 3</span> Talking to the model</summary><ol><li data-lesson="messages" ><a href="../../learn/messages/" >A conversation is a list of messages</a></li><li data-lesson="system-prompt" ><a href="../../learn/system-prompt/" >Writing a good system prompt</a></li><li data-lesson="prompt-techniques" class="here"><a href="../../learn/prompt-techniques/" aria-current="page">The techniques that still help</a></li><li data-lesson="structured-outputs" ><a href="../../learn/structured-outputs/" >Answers your code can read</a></li><li data-lesson="failed-calls" ><a href="../../learn/failed-calls/" >When the call fails</a></li><li data-lesson="images-and-voice" ><a href="../../learn/images-and-voice/" >Images, documents and voice</a></li><li data-lesson="voice-agents" ><a href="../../learn/voice-agents/" >An agent on the phone</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 4</span> Talking to the model</summary><ol><li data-lesson="messages" ><a href="../../learn/messages/" >A conversation is a list of messages</a></li><li data-lesson="system-prompt" ><a href="../../learn/system-prompt/" >Writing a good system prompt</a></li><li data-lesson="prompt-techniques" class="here"><a href="../../learn/prompt-techniques/" aria-current="page">The techniques that still help</a></li><li data-lesson="structured-outputs" ><a href="../../learn/structured-outputs/" >Answers your code can read</a></li><li data-lesson="failed-calls" ><a href="../../learn/failed-calls/" >When the call fails</a></li><li data-lesson="images-and-voice" ><a href="../../learn/images-and-voice/" >Images, documents and voice</a></li><li data-lesson="voice-agents" ><a href="../../learn/voice-agents/" >An agent on the phone</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#talk">Chapter 3</a>, lesson 3 of 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#talk">Chapter 4</a>, lesson 3 of 7 <span>5 min</span></p>
         <h1>The techniques that still help</h1>
         <p class="short">Examples, smaller jobs, the proof before the answer, and tags. You can forget the rest of the folklore.</p>
         <article class="prose">
@@ -83,6 +83,12 @@ Answer: question
 <h2>What you can forget</h2>
 <ul><li>&quot;You are a world-class expert with 30 years of experience&quot;: naming the job and the audience helps, superlatives don't.</li><li>Promising the model a tip, or threatening it.</li><li>Magic prompts copied from the internet: they were written for another model and another problem.</li></ul>
 <aside class="note job"><strong>At work</strong><p>A technique is only worth something if <em>your</em> tests go up. Change one thing at a time, run the cases again, keep it or drop it. Otherwise, you're collecting superstitions.</p></aside>
+<h2>Working on a prompt with method</h2>
+<p>The trap is to correct for the last case you saw. The method takes five moves: a list of cases, a starting measurement, <strong>one single</strong> change, a new measurement, and you keep it or throw it away. Note each try: the sentence you changed, the score, what broke.</p>
+<p>When a case resists, ask the model: &quot;here is the instruction, here is your answer, here is what I expected. What in the instruction led you there?&quot; Its explanation isn't proof, but it often shows an ambiguous sentence you no longer noticed.</p>
+<p>Tools such as DSPy automate this search. They are no use without the list of cases: the list does the work.</p>
+<aside class="note try"><strong>Your turn</strong><p>A model has to sort reviews into positive, negative, mixed. It puts nearly everything in &quot;mixed&quot;. Suggest two corrections to test separately.</p></aside>
+<details class="solution"><summary>See an answer</summary><p>1. Define: &quot;mixed: at least one precise good point <strong>and</strong> one precise bad point&quot;. 2. Show three borderline examples, such as &quot;Very good, just a bit noisy&quot;, with the answer you want. Test each one alone, or you won't know which one helped. And check that the truly mixed ones haven't moved elsewhere.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.promptingguide.ai">Prompting Guide</a>: the full catalogue.</li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Showing examples, Claude docs</a></li><li><a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting</a>: the research paper behind &quot;reason step by step&quot;.</li></ul>
         </article>

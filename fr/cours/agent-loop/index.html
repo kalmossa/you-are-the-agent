@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Construis la boucle toi-même | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Vingt lignes de Python, sans framework. Quand tu les as écrites une fois, plus aucun outil du métier ne te paraît magique." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/","@type":"LearningResource","name":"Construis la boucle toi-même","description":"Vingt lignes de Python, sans framework. Quand tu les as écrites une fois, plus aucun outil du métier ne te paraît magique.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/","@type":"LearningResource","name":"Construis la boucle toi-même","description":"Vingt lignes de Python, sans framework. Quand tu les as écrites une fois, plus aucun outil du métier ne te paraît magique.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/agent-loop/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" class="here"><a href="../../../fr/cours/agent-loop/" aria-current="page">Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 5</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" class="here"><a href="../../../fr/cours/agent-loop/" aria-current="page">Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 1 sur 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 5</a>, leçon 1 sur 8 <span>5 min</span></p>
         <h1>Construis la boucle toi-même</h1>
         <p class="short">Vingt lignes de Python, sans framework. Quand tu les as écrites une fois, plus aucun outil du métier ne te paraît magique.</p>
         <article class="prose">
@@ -86,6 +86,12 @@
 <ul><li><strong>On garde la réponse du modèle telle quelle</strong>, avec ses demandes d'outils, avant d'ajouter les résultats. Sinon, il voit des résultats sans savoir qui les a demandés.</li><li><strong>Une erreur ne fait pas planter la boucle.</strong> Elle devient un résultat, que le modèle lit et corrige.</li><li><strong>La limite d'étapes est dans le code</strong>, pas dans le prompt.</li></ul>
 <p>Le fichier entier fait 70 lignes : <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/agent.py">agent.py</a>. Lance-le, puis casse-le : retire un outil, mets <code>max_steps=2</code>, écris une mauvaise description. Tu apprendras plus en dix minutes qu'avec trois tutoriels.</p>
 <aside class="note job"><strong>Au travail</strong><p>« Écris-moi une boucle d'agent au tableau, sans bibliothèque » est une vraie question d'entretien. Entraîne-toi à la réécrire de mémoire.</p></aside>
+<h2>Les pannes de la première boucle</h2>
+<p>Tout le monde les rencontre, dans cet ordre :</p>
+<ul><li><strong>Il appelle un outil qui n'existe pas.</strong> Réponds-lui avec la liste des vrais noms, au lieu de planter.</li><li><strong>Il rend des arguments incomplets.</strong> Dis quel champ manque. Il corrige presque toujours au tour suivant.</li><li><strong>Il répète le même appel.</strong> Garde les appels déjà faits. Au deuxième identique, rappelle le résultat ; au troisième, arrête.</li><li><strong>Il dit « c'est fait » sans avoir rien fait.</strong> Ne crois pas la phrase, regarde l'état : la réservation existe, ou pas.</li></ul>
+<p>La dernière est la plus dangereuse, car tout a l'air normal.</p>
+<aside class="note try"><strong>À toi</strong><p>Ajoute à la boucle un arrêt quand le même outil est appelé trois fois avec les mêmes arguments. Comment comparer deux appels ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Fabrique une clé : <code>key = name + json.dumps(args, sort_keys=True)</code>. Le tri des clés compte, car <code>{&quot;a&quot;:1,&quot;b&quot;:2}</code> et <code>{&quot;b&quot;:2,&quot;a&quot;:1}</code> sont la même demande. Compte les clés dans un dictionnaire. Attention à une exception honnête : un outil comme « où en est la livraison ? » peut être rappelé exprès. Pour lui, permets plus d'essais, avec une attente entre deux.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://arxiv.org/abs/2210.03629">ReAct</a> : l'article d'origine.</li><li><a href="https://docs.ollama.com/capabilities/tool-calling">L'appel d'outils avec Ollama</a></li></ul>
         </article>

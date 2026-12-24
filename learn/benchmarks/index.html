@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Reading a benchmark without being fooled | Become an AI agent engineer</title>
     <meta name="description" content="A ranking says who is good at a given exam. It helps you choose candidates, not predict your result." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/benchmarks/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/benchmarks/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/benchmarks/" />
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/benchmarks/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 10</span> Measuring</summary><ol><li data-lesson="first-eval" ><a href="../../learn/first-eval/" >Your first evaluation</a></li><li data-lesson="test-data" ><a href="../../learn/test-data/" >Where do good test cases come from?</a></li><li data-lesson="graders" ><a href="../../learn/graders/" >Marking: the result or the path?</a></li><li data-lesson="llm-judge" ><a href="../../learn/llm-judge/" >A model as a judge</a></li><li data-lesson="conversations" ><a href="../../learn/conversations/" >Testing a real conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../learn/luck-or-progress/" >Progress, or a lucky day?</a></li><li data-lesson="error-analysis" ><a href="../../learn/error-analysis/" >Reading the failures</a></li><li data-lesson="benchmarks" class="here"><a href="../../learn/benchmarks/" aria-current="page">Reading a benchmark without being fooled</a></li><li data-lesson="eval-tools" ><a href="../../learn/eval-tools/" >Tools for measuring and watching</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 11</span> Measuring</summary><ol><li data-lesson="first-eval" ><a href="../../learn/first-eval/" >Your first evaluation</a></li><li data-lesson="test-data" ><a href="../../learn/test-data/" >Where do good test cases come from?</a></li><li data-lesson="graders" ><a href="../../learn/graders/" >Marking: the result or the path?</a></li><li data-lesson="llm-judge" ><a href="../../learn/llm-judge/" >A model as a judge</a></li><li data-lesson="conversations" ><a href="../../learn/conversations/" >Testing a real conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../learn/luck-or-progress/" >Progress, or a lucky day?</a></li><li data-lesson="error-analysis" ><a href="../../learn/error-analysis/" >Reading the failures</a></li><li data-lesson="benchmarks" class="here"><a href="../../learn/benchmarks/" aria-current="page">Reading a benchmark without being fooled</a></li><li data-lesson="eval-tools" ><a href="../../learn/eval-tools/" >Tools for measuring and watching</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#evals">Chapter 10</a>, lesson 8 of 9 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#evals">Chapter 11</a>, lesson 8 of 9 <span>3 min</span></p>
         <h1>Reading a benchmark without being fooled</h1>
         <p class="short">A ranking says who is good at a given exam. It helps you choose candidates, not predict your result.</p>
         <article class="prose">
@@ -62,6 +62,11 @@
 <h2>What it's really good for</h2>
 <p>Going from fifty models to three. After that, <a href="../../learn/first-eval/">your twenty cases</a> decide. And if you publish your own figures, give everything: the model, the harness, the number of trials, the failures. It's rare, so people notice.</p>
 <aside class="note trap"><strong>The trap</strong><p>When a measure becomes a target, it stops being a good measure. That goes for your own test set too: refresh it, with new cases.</p></aside>
+<h2>Three ways a score lies</h2>
+<ul><li><strong>The leak.</strong> The questions circulate on the internet, so in the training texts. The model recognises the exam. That's why some exams are secret or renewed every month.</li><li><strong>The harness.</strong> For an agent, the mark measures the model <strong>and</strong> everything around it. Two teams get ten points of difference out of the same model.</li><li><strong>The settings.</strong> A single try or the best of ten? A minute or an hour of thinking? At what price?</li></ul>
+<p>So before you quote a score, find: the date, the number of cases, the number of trials, the cost, and who measured it. If it's the seller, wait for an independent measurement.</p>
+<aside class="note try"><strong>Your turn</strong><p>Model X has 71% on a coding test of 500 tasks, model Y 73%. Which one is better?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>We don't know. With 500 tasks, the uncertainty of each score is about 4 points on either side: a gap of 2 points proves nothing. And even if it were real, the gap is about open Python projects, not your application. Both go through to the next round: your thirty cases, with their cost and time.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.swebench.com">SWE-bench</a>, <a href="https://www.tbench.ai">Terminal-Bench</a>, <a href="https://github.com/sierra-research/tau2-bench">τ-bench</a>, <a href="https://gorilla.cs.berkeley.edu/leaderboard.html">BFCL</a></li></ul>
         </article>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Images, documents et voix | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Beaucoup de modèles voient et entendent. C'est très utile, à condition de savoir ce que ça coûte et où ça se trompe." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/images-and-voice/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/images-and-voice/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/images-and-voice/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/images-and-voice/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/images-and-voice/","@type":"LearningResource","name":"Images, documents et voix","description":"Beaucoup de modèles voient et entendent. C'est très utile, à condition de savoir ce que ça coûte et où ça se trompe.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/images-and-voice/","@type":"LearningResource","name":"Images, documents et voix","description":"Beaucoup de modèles voient et entendent. C'est très utile, à condition de savoir ce que ça coûte et où ça se trompe.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/images-and-voice/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 3</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" ><a href="../../../fr/cours/system-prompt/" >Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" ><a href="../../../fr/cours/prompt-techniques/" >Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" ><a href="../../../fr/cours/structured-outputs/" >Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" ><a href="../../../fr/cours/failed-calls/" >Quand l'appel échoue</a></li><li data-lesson="images-and-voice" class="here"><a href="../../../fr/cours/images-and-voice/" aria-current="page">Images, documents et voix</a></li><li data-lesson="voice-agents" ><a href="../../../fr/cours/voice-agents/" >Un agent au téléphone</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" ><a href="../../../fr/cours/system-prompt/" >Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" ><a href="../../../fr/cours/prompt-techniques/" >Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" ><a href="../../../fr/cours/structured-outputs/" >Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" ><a href="../../../fr/cours/failed-calls/" >Quand l'appel échoue</a></li><li data-lesson="images-and-voice" class="here"><a href="../../../fr/cours/images-and-voice/" aria-current="page">Images, documents et voix</a></li><li data-lesson="voice-agents" ><a href="../../../fr/cours/voice-agents/" >Un agent au téléphone</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 3</a>, leçon 6 sur 7 <span>3 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 4</a>, leçon 6 sur 7 <span>4 min</span></p>
         <h1>Images, documents et voix</h1>
         <p class="short">Beaucoup de modèles voient et entendent. C'est très utile, à condition de savoir ce que ça coûte et où ça se trompe.</p>
         <article class="prose">
@@ -66,6 +66,12 @@
 <p>C'est la <strong>chaîne</strong> : trois étapes, chacune remplaçable, et tu gardes le texte pour tes tests. L'autre façon est un modèle <strong>voix à voix</strong>, qui entend et parle directement. Il répond plus vite et saisit le ton, mais il est plus difficile à contrôler et à vérifier.</p>
 <p>Au téléphone, tout se joue sur le délai : au-delà d'une seconde, la conversation devient pénible. Il faut aussi savoir s'arrêter quand la personne coupe la parole, et relire à voix haute ce qui compte : « Donc samedi 14 mars, c'est bien ça ? »</p>
 <aside class="note trap"><strong>Le piège</strong><p>Une image peut contenir des ordres. Un texte blanc sur fond blanc, un panneau dans une capture d'écran : pour le modèle, c'est du texte comme un autre. Tout ce qu'on dit sur <a href="../../../fr/cours/prompt-injection/">les textes piégés</a> vaut aussi pour les photos.</p></aside>
+<h2>Extraire d'un document sans se faire avoir</h2>
+<p>Un modèle lit très bien une facture propre. Il lit aussi, avec la même assurance, une facture floue. Le problème n'est pas l'erreur, c'est qu'elle ne se voit pas.</p>
+<p>Une chaîne solide : d'abord le texte déjà présent dans le PDF, s'il existe, car il est exact et gratuit. Sinon, l'image, assez grande pour que tu lises toi-même. Ensuite, des contrôles de bon sens : la somme des lignes fait le total, la date n'est pas dans le futur, le numéro a la bonne forme. Enfin, ce qui échoue part vers une personne, avec l'image à côté des champs.</p>
+<p>Mesure <strong>par champ</strong>, pas par document. « 97 % » peut cacher un montant faux une fois sur dix, au milieu de vingt champs faciles.</p>
+<aside class="note try"><strong>À toi</strong><p>Sur 1 000 factures, 40 échouent au contrôle du total. Que fais-tu de ces 40, et que peux-tu en apprendre ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Une personne les corrige, et chaque correction est enregistrée : image, réponse du modèle, bonne réponse. Tu as gratuitement 40 cas de test, tous difficiles. Regroupe-les : souvent, la moitié vient d'un même fournisseur ou d'un même défaut, comme les remises en négatif, et une phrase dans la consigne en règle vingt d'un coup.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/vision">Vision, doc Claude</a></li><li><a href="https://developers.openai.com/api/docs/guides/realtime">API Realtime, doc OpenAI</a> : la voix en direct.</li><li><a href="https://github.com/openai/whisper">Whisper</a> : la transcription, en open source.</li></ul>
         </article>

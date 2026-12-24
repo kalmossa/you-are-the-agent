@@ -30,6 +30,20 @@ Three dimensions written by hand are enough to understand. A real model has hund
 
 Finding duplicates, grouping a thousand reviews by theme, spotting a message unlike any other. And it's very cheap: hundreds of times less than a call to a large model.
 
+## A morning to choose yours
+Public rankings measure texts that aren't yours. Do this instead: 50 real questions, the right passage for each, three embedding models. For each question, is the right passage in the first five? A single figure per model, on your texts.
+
+Four details sometimes change more than the choice of the model:
+
+- some want a word in front ("query:", "passage:"). Forgetting it makes the results drop;
+- a text longer than the limit is cut, **without warning**;
+- shorter vectors take less room, often for a small loss;
+- changing models forces you to calculate **everything** again: two models don't speak the same language.
+
+!try For a search, "The flat accepts dogs" and "The flat doesn't accept dogs" are nearly identical. Why, and what do you do?
+
+!answer An embedding mostly captures the **subject**, and both talk about dogs and a flat. The negation weighs little. So don't ask it to decide: the search brings back both passages, and the model answers by reading them. For an important yes or no, keep a real `pets_allowed` field and filter on it.
+
 @links
 - [MTEB](https://huggingface.co/spaces/mteb/leaderboard): the leaderboard of embedding models, by language and by task.
 - [Sentence Transformers](https://sbert.net): the Python library to run some at home.
@@ -91,6 +105,17 @@ A document changes: its old vector is wrong. A document disappears: its vector m
 
 !trap "Which vector database?" is the question everybody asks, and the one that changes the result least. Chunking, the search by words and the final sorting matter much more.
 
+## Tuning an approximate index
+An approximate index is fast because it doesn't look at everything. One of the most common, **HNSW**, looks like a road network: motorways between large areas, then roads, then streets. You start on the motorway and get closer.
+
+It mostly has one knob: how many neighbours to explore during the search. Higher, it finds better, and you wait longer. To tune it, take 200 questions, calculate the **true** answer with an exact search, and compare. "The index finds 97% of the true neighbours in 8 ms" is an engineer's sentence.
+
+And below about a hundred thousand vectors, an exact search is often fast enough. No index, no tuning, nothing missed.
+
+!try You filter on "flat B-204", then ask for the ten nearest. The index returns two results, while thirty exist. Why?
+
+!answer The index first looked for the nearest ones **among all** the flats, then removed those that don't fit. Only two were left. Solutions: a database that filters during the search, an index per customer when they are big, or an exact search on the small group already filtered. Thirty rows can be compared in the blink of an eye.
+
 @links
 - [pgvector](https://github.com/pgvector/pgvector)
 - [Qdrant, filters](https://qdrant.tech/documentation/search/filtering/)
@@ -150,6 +175,17 @@ Each piece starts with its address: *Guide of the flat > Leaving*. It's a small 
 A PDF with its repeated headers, a table turned to mush, a website menu on every page: no setting makes up for that. Open ten pieces at random and read them. If **you** don't understand them, neither will the model.
 
 !trap Never cut a table in the middle. Rows without their header are numbers without names. Keep it whole, or repeat the header in each piece.
+
+## Looking at your pieces
+Nobody does it, and half the problems hide there. Print thirty pieces at random and read each one **alone**, as if you knew nothing about the document. Does it mean anything?
+
+You'll see pieces that begin with "It is therefore forbidden to…" without saying what. A table cut in two, with figures and no column titles. A page footer repeated a hundred times. A table of contents, champion of every search because it contains all the words.
+
+For each one, a simple remedy: add the title of the section in front, keep a table whole, delete what repeats itself.
+
+!try A 40-page contract has numbered articles that refer to each other ("subject to article 12"). How do you cut it?
+
+!answer One article per piece, whatever the length, with the title of the contract and of the chapter in front. Note the references in a field on the side: `refers_to: [12]`. When you find article 5, you add article 12 to the context. Cutting every 500 tokens would separate the rule from its exception, which is the worst possible mistake with a contract.
 
 @links
 - [Contextual retrieval](https://www.anthropic.com/research/contextual-retrieval): the method and its figures.
@@ -229,6 +265,17 @@ Four figures: how many documents, the age of the oldest, how many failed last ni
 
 !trap Changing the vector model means computing **everything** again: old and new vectors can't be compared. Prepare the new index next to the old one, test it, then switch.
 
+## Keeping the path of each sentence
+A customer disputes an answer. You have to be able to go back up: this sentence comes from this piece, from this page, from this **version** of the file, read on this day. Without that thread, each complaint becomes an investigation.
+
+So store with each piece: the address of the source, its version, the date it was read, the version of your cutting program, and **who is allowed to read it**. That last point is often forgotten: a confidential document, once cut up, ends up in everyone's answers.
+
+And when you improve your cutting, build the new index **next to** the old one. Compare them on your questions, switch, keep the old one for a week.
+
+!try Last night, the import read 0 documents, with no error. This morning, the program concluded that all of them had been deleted, and emptied the index. How do you avoid it?
+
+!answer A rule of plain sense before any deletion: if more than 10% of the documents disappear at once, you erase nothing and warn someone. An empty folder is far more often a broken connection than a real clean-up. And mark as deleted instead of deleting: going back then takes a minute.
+
 @links
 - [Docling](https://docling-project.github.io/docling/): turns PDFs, Word files and pictures into tidy text. Free software.
 - [Unstructured](https://docs.unstructured.io): the same idea, with many connectors.
@@ -282,6 +329,26 @@ The search is fast but rough. A **reranker** is a slower model that reads the qu
 "And what about the dog?" can't be searched as it is. Before searching, have it rewritten with the history: "Are dogs allowed in the flat?". For a question with several parts, make several searches.
 
 !job The order that works: first BM25 (an hour's work), measure; then vectors, measure; then reranking, measure. Stop when the gain is no longer worth the complexity. Sometimes, that's after the first step.
+
+## Why merge ranks, not scores
+The search by words gives a score like 14.2. The one by meaning, 0.83. Adding them makes no sense: they aren't in the same units. Merging by **rank** gets round the problem: first here, third there.
+
+```py
+def fuse(*rankings, k=60):
+    scores = {}
+    for ranking in rankings:
+        for place, item in enumerate(ranking, 1):
+            scores[item] = scores.get(item, 0) + 1 / (k + place)
+    return sorted(scores, key=scores.get, reverse=True)
+
+print(fuse(["a", "b", "c"], ["c", "a", "d"]))  # ['a', 'c', 'b', 'd']
+```
+
+`a` wins: well placed on both sides. The number 60 softens the gap between first and second, so that a single list doesn't decide everything.
+
+!try Your hybrid search is worse than the search by meaning alone. How is that possible?
+
+!answer The search by words may be bringing back noise: a text whose plurals or accents aren't handled, or words that are too common. The merge gives it half of the votes. Measure each one on its own, then repair the weaker, or give it less weight. Adding a method improves nothing by itself.
 
 @links
 - [The original paper on rank fusion](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
@@ -350,6 +417,21 @@ Always look **first at what the search returned**. Most of the time, the model d
 
 !trap The pages you find are text written by others. If anyone can add one, anyone can give orders to your agent. Mark them as data, and grant them no rights.
 
+## When the answer is wrong, where do you look?
+Follow the question like a parcel, and stop at the first place where it breaks:
+
+1. **Is the answer in the documents?** If not, no setting will help.
+2. **Is it in a readable piece?** Look at the cutting.
+3. **Is that piece found?** Look at the search.
+4. **Is it in the context, and well placed?** Look at the sorting and the number.
+5. **Did the model use it?** Only then, look at the prompt.
+
+Most people start with step 5, because it's the easiest to change. Count your failures per step over thirty questions: you'll know where to spend your week.
+
+!try The question is "Can we arrive at midnight?". The guide says "Arrival from 3 pm to 10 pm". The agent answers "I couldn't find it". Which step?
+
+!answer First check step 3: "midnight" and "3 pm to 10 pm" don't necessarily look alike to the search. If the piece is found, it's step 5: the instruction "only answer if it's written" is taken too literally. Be more precise: "you may deduce what follows directly from the text". Then check again that it doesn't invent elsewhere.
+
 @links
 - [The original RAG paper](https://arxiv.org/abs/2005.11401)
 - [Citations, Claude docs](https://platform.claude.com/docs/en/build-with-claude/citations)
@@ -402,6 +484,17 @@ For questions about *relations* ("which suppliers depend on this factory?"), som
 - A limit on searches, and the instruction to **answer with what it has** while saying what is missing.
 
 !job Many products combine the two: a simple search first, and if nothing convincing comes out, the question goes to the agent. Most questions stay fast.
+
+## Knowing when to stop searching
+An agent that searches has two opposite faults. It stops at the first page, which was wrong. Or it keeps searching when it already has the answer.
+
+Have it keep a small notebook during the search: what I have to find, what I've found and **where**, what is missing, what contradicts itself. At each turn, the question becomes simple: is the missing box worth one more search?
+
+For important facts, ask for two **independent** sources. Careful: ten articles that copy the same press release count as a single source. Going back to the origin, the study, the law, the official announcement, is better than piling up.
+
+!try Two serious sources contradict each other on a figure. What should the agent do?
+
+!answer Not the average, and no silent choice. First see whether they talk about the same thing: same year, same country, same definition? That's the most common explanation. Otherwise give both, with their date and origin, and say which one seems closest to the first source. "I can't settle it" is a real answer.
 
 @links
 - [A multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
@@ -477,6 +570,17 @@ Out of five questions, this small model got **one** right with the table, and **
 Show the query, or a sentence that sums it up: "I added up the unpaid stays, without the cancelled ones." That's often when the person says "oh no, count those too".
 
 !trap Your test shouldn't compare queries, because two different ones can both be right. It compares the **results**, on a small database whose answers you know by heart.
+
+## A dictionary for the words of the house
+"How many active customers this month?" Does active mean signed in? Who paid? And when does the month begin? In a company, three people give three figures, and each is right by their own definition.
+
+Write these definitions **only once**, with the people concerned, as views in the database: `active_customers`, `monthly_revenue`. The agent reads the views, not the raw tables. It's called a **semantic layer**.
+
+The benefit goes beyond AI: dashboards and people finally use the same definition. And you can test: the view is fixed SQL, reviewed once and for all.
+
+!try The agent answers "€1,284 of revenue in March". What should it add so that people can trust it?
+
+!answer The definition used ("paid bookings, without refunds"), the exact period, the time the data was read, and the query, folded but visible. With that, an accountant spots in ten seconds that taxes are included. Without it, they have to take your word for it, and they'd be right not to.
 
 @links
 - [Authorization in SQLite](https://www.sqlite.org/c3ref/set_authorizer.html): refusing an action in the database itself.
@@ -560,6 +664,17 @@ Take thirty real questions. Count the ones that need two or more documents to be
 
 !job "Why not a graph?" is a common question. A good answer starts with the number of questions that need one.
 
+## Agreeing on names
+In your documents, there is "N. Martin", "Nora Martin", "Mrs Martin" and "Nora". One person, or three? Until that is settled, your graph is wrong: the links start from different points.
+
+This work is called **entity resolution**. In order: first compare what truly identifies someone, an email, a number; then bring similar names together; then ask a model, with the context; and have a person decide the doubtful cases.
+
+Always keep a trace of **why** two points were joined. A wrong merge is worse than a duplicate: it gives someone another person's history, and you have to be able to undo it.
+
+!try Two customers are called "Paul Durand", in Lille. Different emails, same phone. One person or two?
+
+!answer You can't know, and that's the right answer. It may be one person with two emails, or a father and his son on the same line. Don't merge: add a link "perhaps the same person", with the reason. The agent can then ask, instead of reading the father's bill to the son.
+
 @links
 - [GraphRAG](https://microsoft.github.io/graphrag/): the method, the code and its search modes.
 - [Neo4j](https://neo4j.com/docs/): the best-known graph database.
@@ -630,6 +745,17 @@ Three questions, preferably with a [[llm-judge|model as a judge]] checked by a p
 | Bad | Good | Beware: the model is answering from memory |
 
 The last line always comes as a surprise. A right answer without the right page is a stroke of luck that won't last.
+
+## Making the set of questions in an afternoon
+No real questions? Start like this: take 50 pieces at random, and ask a model to write, for each one, a question whose answer is in it. Read them all. Throw away those that copy the words of the text: they're too easy, and nobody talks like that.
+
+Then add by hand what a model never thinks of writing: spelling mistakes, questions of three words, two requests in one, and ten questions with **no answer** in your documents. Those last ones measure whether the agent knows how to keep quiet.
+
+As soon as real people use it, replace these questions little by little with theirs.
+
+!try The right passage is found 92 times out of 100 in the first five, but only 55 times in first place. Is it serious?
+
+!answer It depends on what follows. If you give five passages to the model, 92% is what counts, and the rest is only a little noise. If you show a single result to a person, it's bad. The right answer: add a reranking step, which puts the five back in order. That's exactly its job, and the gain can be measured at once.
 
 @links
 - [Ragas](https://docs.ragas.io): these measures, ready to use.

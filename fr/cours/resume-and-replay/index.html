@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Reprendre après une panne | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Le programme s'arrêtera au pire moment. Note chaque étape finie, pour ne jamais refaire ce qui a déjà eu lieu." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/resume-and-replay/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/resume-and-replay/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/resume-and-replay/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/resume-and-replay/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/resume-and-replay/","@type":"LearningResource","name":"Reprendre après une panne","description":"Le programme s'arrêtera au pire moment. Note chaque étape finie, pour ne jamais refaire ce qui a déjà eu lieu.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/resume-and-replay/","@type":"LearningResource","name":"Reprendre après une panne","description":"Le programme s'arrêtera au pire moment. Note chaque étape finie, pour ne jamais refaire ce qui a déjà eu lieu.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/resume-and-replay/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 8</span> Le harnais</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../../fr/cours/what-is-a-harness/" >Le harnais : tout sauf le modèle</a></li><li data-lesson="sandbox" ><a href="../../../fr/cours/sandbox/" >Le bac à sable</a></li><li data-lesson="hooks-and-checks" ><a href="../../../fr/cours/hooks-and-checks/" >Vérifier au lieu de croire</a></li><li data-lesson="human-in-the-loop" ><a href="../../../fr/cours/human-in-the-loop/" >Quand demander à une personne</a></li><li data-lesson="long-tasks" ><a href="../../../fr/cours/long-tasks/" >Les travaux de plusieurs heures</a></li><li data-lesson="resume-and-replay" class="here"><a href="../../../fr/cours/resume-and-replay/" aria-current="page">Reprendre après une panne</a></li><li data-lesson="coding-agents" ><a href="../../../fr/cours/coding-agents/" >Coder tous les jours avec un agent</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 9</span> Le harnais</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../../fr/cours/what-is-a-harness/" >Le harnais : tout sauf le modèle</a></li><li data-lesson="sandbox" ><a href="../../../fr/cours/sandbox/" >Le bac à sable</a></li><li data-lesson="hooks-and-checks" ><a href="../../../fr/cours/hooks-and-checks/" >Vérifier au lieu de croire</a></li><li data-lesson="human-in-the-loop" ><a href="../../../fr/cours/human-in-the-loop/" >Quand demander à une personne</a></li><li data-lesson="long-tasks" ><a href="../../../fr/cours/long-tasks/" >Les travaux de plusieurs heures</a></li><li data-lesson="resume-and-replay" class="here"><a href="../../../fr/cours/resume-and-replay/" aria-current="page">Reprendre après une panne</a></li><li data-lesson="coding-agents" ><a href="../../../fr/cours/coding-agents/" >Coder tous les jours avec un agent</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#harness">Chapitre 8</a>, leçon 6 sur 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#harness">Chapitre 9</a>, leçon 6 sur 7 <span>5 min</span></p>
         <h1>Reprendre après une panne</h1>
         <p class="short">Le programme s'arrêtera au pire moment. Note chaque étape finie, pour ne jamais refaire ce qui a déjà eu lieu.</p>
         <article class="prose">
@@ -105,6 +105,12 @@ paid | payments made: 1</code></pre></figure>
 <h2>Avec des outils tout faits</h2>
 <p>On parle d'<strong>exécution durable</strong>. LangGraph enregistre un <em>checkpoint</em> à chaque étape. Temporal, Restate, DBOS ou Inngest le font pour n'importe quel programme. Pour un petit projet, le fichier ci-dessus suffit.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Attention à ce qui change entre deux exécutions : l'heure, un tirage au hasard, la réponse du modèle. Si tu les recalcules à la reprise, l'histoire n'est plus la même. Enregistre-les dans le journal, comme le reste.</p></aside>
+<h2>Choisir la clé qui évite le doublon</h2>
+<p>Une clé d'idempotence dit : « c'est la même demande, pas une nouvelle ». Tout dépend de ce que tu mets dedans.</p>
+<ul><li><strong>Au hasard à chaque essai</strong> : inutile, chaque essai semble nouveau.</li><li><strong>Seulement le client et le montant</strong> : dangereux, son second achat identique sera refusé.</li><li><strong>Le numéro de la tâche et de l'étape</strong> : bien. <code>run-812:step-7:refund</code>.</li></ul>
+<p>Crée la clé <strong>avant</strong> l'action, et enregistre-la. Si le programme meurt juste après, il la retrouvera au redémarrage et redemandera avec la même. Le service en face répond alors : « déjà fait, voici le résultat ».</p>
+<aside class="note try"><strong>À toi</strong><p>Le service de mail que tu utilises n'accepte pas de clé. Comment éviter le double envoi ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>On ne peut pas l'exclure complètement, on peut le rendre très rare et le voir. Écris « envoi en cours » avant, « envoyé » après. Au redémarrage, si tu trouves « en cours », regarde dans la boîte d'envoi si le mail y est. S'il n'y a aucun moyen de le savoir, choisis selon le dégât : un rappel en double est gênant, un ordre de paiement en double est grave et demande une personne.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://docs.langchain.com/oss/python/langgraph/persistence">Exécution durable, doc LangGraph</a></li><li><a href="https://docs.temporal.io/ai/cookbook">Temporal pour les agents</a></li><li><a href="https://docs.stripe.com/api/idempotent_requests">Requêtes idempotentes, par Stripe</a></li></ul>
         </article>

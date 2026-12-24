@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Extensions: interfaces and long tasks | Become an AI agent engineer</title>
     <meta name="description" content="Beyond simple tools: showing a real interface in the conversation, or starting a one-hour job and coming back for it." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/mcp-extensions/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/mcp-extensions/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/mcp-extensions/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/mcp-extensions/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/mcp-extensions/","@type":"LearningResource","name":"Extensions: interfaces and long tasks","description":"Beyond simple tools: showing a real interface in the conversation, or starting a one-hour job and coming back for it.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/mcp-extensions/","@type":"LearningResource","name":"Extensions: interfaces and long tasks","description":"Beyond simple tools: showing a real interface in the conversation, or starting a one-hour job and coming back for it.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/mcp-extensions/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 7</span> MCP and Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../learn/why-mcp/" >MCP: a common socket for tools</a></li><li data-lesson="inside-mcp" ><a href="../../learn/inside-mcp/" >How MCP works inside</a></li><li data-lesson="build-an-mcp-server" ><a href="../../learn/build-an-mcp-server/" >Writing your own MCP server</a></li><li data-lesson="mcp-security" ><a href="../../learn/mcp-security/" >MCP and security</a></li><li data-lesson="mcp-extensions" class="here"><a href="../../learn/mcp-extensions/" aria-current="page">Extensions: interfaces and long tasks</a></li><li data-lesson="too-many-tools" ><a href="../../learn/too-many-tools/" >When there are too many tools</a></li><li data-lesson="skills" ><a href="../../learn/skills/" >Skills: know-how in a folder</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 8</span> MCP and Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../learn/why-mcp/" >MCP: a common socket for tools</a></li><li data-lesson="inside-mcp" ><a href="../../learn/inside-mcp/" >How MCP works inside</a></li><li data-lesson="build-an-mcp-server" ><a href="../../learn/build-an-mcp-server/" >Writing your own MCP server</a></li><li data-lesson="mcp-security" ><a href="../../learn/mcp-security/" >MCP and security</a></li><li data-lesson="mcp-extensions" class="here"><a href="../../learn/mcp-extensions/" aria-current="page">Extensions: interfaces and long tasks</a></li><li data-lesson="too-many-tools" ><a href="../../learn/too-many-tools/" >When there are too many tools</a></li><li data-lesson="skills" ><a href="../../learn/skills/" >Skills: know-how in a folder</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#mcp">Chapter 7</a>, lesson 5 of 7 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#mcp">Chapter 8</a>, lesson 5 of 7 <span>4 min</span></p>
         <h1>Extensions: interfaces and long tasks</h1>
         <p class="short">Beyond simple tools: showing a real interface in the conversation, or starting a one-hour job and coming back for it.</p>
         <article class="prose">
@@ -66,6 +66,12 @@
 <h2>And the others</h2>
 <p>There are also extensions to publish <a href="../../learn/skills/">skills</a> from a server, to receive events, or to log in on behalf of a company rather than a person. They have three levels of maturity: experimental, beta, stable. Look at that level before you build a product on one.</p>
 <aside class="note job"><strong>At work</strong><p>An extension is only useful if your users' applications know it. Check the list of compatible clients before you start, and always plan a text version.</p></aside>
+<h2>Using an extension without getting trapped</h2>
+<p>An extension isn't understood everywhere. If your tool <strong>only</strong> works in a graphical interface, it's useless in a terminal. So build in two layers: an answer in text, complete and right, then the interface <strong>on top</strong> for those who can show it.</p>
+<p>When they connect, client and server tell each other what they can do. Read that list and adapt, instead of guessing from the name of the application.</p>
+<p>Be just as careful with long tasks: if the client doesn't know about them, return a tracking number quickly and offer a second tool, <code>job_status(id)</code>. It's less elegant, and it works everywhere.</p>
+<aside class="note try"><strong>Your turn</strong><p>Your tool shows a seating plan where people choose their seat. What does it return to a client with no interface?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>The same information, in text: &quot;12 free seats. By the window: 4A, 7A, 9F. Near the exit: 1C.&quot; And a <code>book_seat(&quot;4A&quot;)</code> tool. Look closely: that version is also the only one that works with a screen reader. So making the text layer first pays twice.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://modelcontextprotocol.io/extensions/overview">MCP extensions</a></li><li><a href="https://modelcontextprotocol.io/extensions/apps/overview">MCP Apps</a></li><li><a href="https://modelcontextprotocol.io/extensions/tasks/overview">MCP Tasks</a></li></ul>
         </article>

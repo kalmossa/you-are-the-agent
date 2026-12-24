@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Il devine la suite, un morceau à la fois | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Un modèle calcule la probabilité de chaque suite possible, en choisit une, et recommence. Ça explique ses talents et ses inventions." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/next-token/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/next-token/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/next-token/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/next-token/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/next-token/","@type":"LearningResource","name":"Il devine la suite, un morceau à la fois","description":"Un modèle calcule la probabilité de chaque suite possible, en choisit une, et recommence. Ça explique ses talents et ses inventions.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/next-token/","@type":"LearningResource","name":"Il devine la suite, un morceau à la fois","description":"Un modèle calcule la probabilité de chaque suite possible, en choisit une, et recommence. Ça explique ses talents et ses inventions.","learningResourceType":"lesson","timeRequired":"PT7M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/next-token/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 2</span> Comment marche un modèle</summary><ol><li data-lesson="tokens" ><a href="../../../fr/cours/tokens/" >Les tokens : ce que le modèle lit vraiment</a></li><li data-lesson="next-token" class="here"><a href="../../../fr/cours/next-token/" aria-current="page">Il devine la suite, un morceau à la fois</a></li><li data-lesson="context-window" ><a href="../../../fr/cours/context-window/" >La fenêtre de contexte</a></li><li data-lesson="reasoning-models" ><a href="../../../fr/cours/reasoning-models/" >Les modèles qui réfléchissent</a></li><li data-lesson="choose-a-model" ><a href="../../../fr/cours/choose-a-model/" >Choisir un modèle</a></li><li data-lesson="run-an-open-model" ><a href="../../../fr/cours/run-an-open-model/" >Faire tourner un modèle ouvert</a></li><li data-lesson="prompt-or-train" ><a href="../../../fr/cours/prompt-or-train/" >Prompt, documents ou entraînement ?</a></li><li data-lesson="fine-tuning" ><a href="../../../fr/cours/fine-tuning/" >Entraîner un peu : LoRA, DPO, distillation</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 3</span> Comment marche un modèle</summary><ol><li data-lesson="tokens" ><a href="../../../fr/cours/tokens/" >Les tokens : ce que le modèle lit vraiment</a></li><li data-lesson="next-token" class="here"><a href="../../../fr/cours/next-token/" aria-current="page">Il devine la suite, un morceau à la fois</a></li><li data-lesson="context-window" ><a href="../../../fr/cours/context-window/" >La fenêtre de contexte</a></li><li data-lesson="reasoning-models" ><a href="../../../fr/cours/reasoning-models/" >Les modèles qui réfléchissent</a></li><li data-lesson="choose-a-model" ><a href="../../../fr/cours/choose-a-model/" >Choisir un modèle</a></li><li data-lesson="run-an-open-model" ><a href="../../../fr/cours/run-an-open-model/" >Faire tourner un modèle ouvert</a></li><li data-lesson="prompt-or-train" ><a href="../../../fr/cours/prompt-or-train/" >Prompt, documents ou entraînement ?</a></li><li data-lesson="fine-tuning" ><a href="../../../fr/cours/fine-tuning/" >Entraîner un peu : LoRA, DPO, distillation</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#model">Chapitre 2</a>, leçon 2 sur 8 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#model">Chapitre 3</a>, leçon 2 sur 8 <span>7 min</span></p>
         <h1>Il devine la suite, un morceau à la fois</h1>
         <p class="short">Un modèle calcule la probabilité de chaque suite possible, en choisit une, et recommence. Ça explique ses talents et ses inventions.</p>
         <article class="prose">
@@ -71,6 +71,23 @@
 <p>C'est le nom de l'architecture qui fait ce calcul. L'idée à retenir : l'<strong>attention</strong>. Pour chaque token, le modèle regarde tous ceux d'avant et décide lesquels comptent. Dans « Nora a perdu sa clé, elle appelle l'hôte », c'est l'attention qui relie « elle » à Nora. Deux conséquences pour toi :</p>
 <ul><li>le modèle peut utiliser n'importe quelle partie du texte, même très loin en arrière ;</li><li>plus il y a de texte, plus il y a de choses entre lesquelles partager cette attention. On y revient avec le <a href="../../../fr/cours/context-rot/">contexte qui se dégrade</a>.</li></ul>
 <p>Le modèle a appris à faire ça sur une énorme quantité de textes, jusqu'à une date donnée. Ce qui s'est passé après, il ne le connaît pas, sauf si tu le lui donnes à lire.</p>
+<h2>La même chose, en tout petit</h2>
+<p>Voici un modèle de langage complet, en quelques lignes. Il compte quel mot suit quel mot, puis tire au sort.</p>
+<figure class="listing "><pre tabindex="0"><code><span class="c-keyword">import</span> random
+<span class="c-keyword">from</span> collections <span class="c-keyword">import</span> defaultdict
+
+text = <span class="c-string">&quot;le chat dort . le chien dort . le chat mange .&quot;</span>.split()
+after = defaultdict(list)
+<span class="c-keyword">for</span> word, following <span class="c-keyword">in</span> zip(text, text[<span class="c-number">1</span>:]):
+    after[word].append(following)
+
+word = <span class="c-string">&quot;le&quot;</span>
+<span class="c-keyword">for</span> _ <span class="c-keyword">in</span> range(<span class="c-number">6</span>):
+    print(word, end=<span class="c-string">&quot; &quot;</span>)
+    word = random.choice(after[word])</code></pre></figure>
+<p>Il écrit « le chien dort . le chat ». Un grand modèle fait la même chose, avec deux différences énormes : il regarde <strong>tout</strong> le texte d'avant au lieu d'un mot, et il a appris sur une bonne partie de ce que l'humanité a écrit. Mais il choisit toujours la suite, un morceau à la fois, et ne peut pas effacer ce qu'il vient d'écrire.</p>
+<aside class="note try"><strong>À toi</strong><p>Dans ce petit modèle, quelle est la probabilité de « chat » après « le » ? Et que donnerait une température très basse ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Deux fois sur trois : <code>after[&quot;le&quot;]</code> contient chat, chien, chat. Une température très basse choisirait toujours le plus probable, donc « chat », à chaque fois : un texte sans surprise, qui peut tourner en rond. Une température haute rapprocherait les chances de chat et de chien.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://jalammar.github.io/illustrated-transformer/">Le transformer illustré</a> : l'explication en dessins que tout le monde cite.</li><li><a href="https://www.3blue1brown.com/topics/neural-networks">Réseaux de neurones, par 3Blue1Brown</a> : si tu veux voir les maths bouger.</li><li><a href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer</a> : un petit modèle qui tourne dans ton navigateur, à regarder calculer.</li><li><a href="https://bbycroft.net/llm">LLM Visualization</a> : le même genre de modèle, en 3D, opération par opération.</li></ul>
         </article>

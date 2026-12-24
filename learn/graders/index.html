@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Marking: the result or the path? | Become an AI agent engineer</title>
     <meta name="description" content="First mark what changed in the world. Look at the path to understand, or when it really matters." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/graders/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/graders/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/graders/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/graders/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/graders/","@type":"LearningResource","name":"Marking: the result or the path?","description":"First mark what changed in the world. Look at the path to understand, or when it really matters.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/graders/","@type":"LearningResource","name":"Marking: the result or the path?","description":"First mark what changed in the world. Look at the path to understand, or when it really matters.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/graders/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 10</span> Measuring</summary><ol><li data-lesson="first-eval" ><a href="../../learn/first-eval/" >Your first evaluation</a></li><li data-lesson="test-data" ><a href="../../learn/test-data/" >Where do good test cases come from?</a></li><li data-lesson="graders" class="here"><a href="../../learn/graders/" aria-current="page">Marking: the result or the path?</a></li><li data-lesson="llm-judge" ><a href="../../learn/llm-judge/" >A model as a judge</a></li><li data-lesson="conversations" ><a href="../../learn/conversations/" >Testing a real conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../learn/luck-or-progress/" >Progress, or a lucky day?</a></li><li data-lesson="error-analysis" ><a href="../../learn/error-analysis/" >Reading the failures</a></li><li data-lesson="benchmarks" ><a href="../../learn/benchmarks/" >Reading a benchmark without being fooled</a></li><li data-lesson="eval-tools" ><a href="../../learn/eval-tools/" >Tools for measuring and watching</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 11</span> Measuring</summary><ol><li data-lesson="first-eval" ><a href="../../learn/first-eval/" >Your first evaluation</a></li><li data-lesson="test-data" ><a href="../../learn/test-data/" >Where do good test cases come from?</a></li><li data-lesson="graders" class="here"><a href="../../learn/graders/" aria-current="page">Marking: the result or the path?</a></li><li data-lesson="llm-judge" ><a href="../../learn/llm-judge/" >A model as a judge</a></li><li data-lesson="conversations" ><a href="../../learn/conversations/" >Testing a real conversation</a></li><li data-lesson="luck-or-progress" ><a href="../../learn/luck-or-progress/" >Progress, or a lucky day?</a></li><li data-lesson="error-analysis" ><a href="../../learn/error-analysis/" >Reading the failures</a></li><li data-lesson="benchmarks" ><a href="../../learn/benchmarks/" >Reading a benchmark without being fooled</a></li><li data-lesson="eval-tools" ><a href="../../learn/eval-tools/" >Tools for measuring and watching</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#evals">Chapter 10</a>, lesson 3 of 9 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#evals">Chapter 11</a>, lesson 3 of 9 <span>4 min</span></p>
         <h1>Marking: the result or the path?</h1>
         <p class="short">First mark what changed in the world. Look at the path to understand, or when it really matters.</p>
         <article class="prose">
@@ -73,6 +73,12 @@
 <h2>Partial marks</h2>
 <p>A bare &quot;fail&quot; doesn't help you improve. Split it up: did it find the right mail? understand the new time? move the right appointment? You'll see at once where it gets stuck.</p>
 <aside class="note trap"><strong>The trap</strong><p>When a case fails every time, read the case again before the agent. The wording is vague, or the grader refuses a good answer, far more often than you'd think.</p></aside>
+<h2>Testing the grader</h2>
+<p>A grader is a program, so it has bugs. And its bugs are vicious: they make you repair an agent that works.</p>
+<p>Before you trust it, give it four papers that <strong>you</strong> wrote: a perfect one, a wrong one, a right one worded differently, an empty one. It must say yes, no, yes, no. The third case is the one that breaks most often: &quot;€1,200&quot;, &quot;1200 euros&quot; and &quot;twelve hundred&quot; are the same answer.</p>
+<p>Another signal: if a case fails <strong>on every trial, with every model</strong>, first suspect the case or the grader. Read it. Half the time, it's the question that is impossible.</p>
+<aside class="note try"><strong>Your turn</strong><p>The grader looks for the word &quot;refunded&quot; in the answer. Give a good answer it refuses, and a bad one it accepts.</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Wrongly refused: &quot;The €180 will be in your account on Friday.&quot; Wrongly accepted: &quot;I can't tell you whether you'll be refunded.&quot; The remedy: don't mark the text, look in the database to see whether a refund of €180 exists. Keep the text for a judge, with a precise question: &quot;does the answer announce the right amount?&quot;</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a></li><li><a href="https://docs.langchain.com/langsmith/trajectory-evals">Evaluating a trajectory, LangSmith docs</a></li><li><a href="https://github.com/openai/evals">openai/evals</a>: open evaluations, to see how they mark.</li></ul>
         </article>

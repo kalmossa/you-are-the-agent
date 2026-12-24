@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Un agent au téléphone | Devenir ingénieur IA agentique</title>
     <meta name="description" content="À l'oral, le temps est une matière première. Il faut savoir quand la personne a fini, répondre en une seconde, et se taire quand elle reprend la parole." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/voice-agents/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/voice-agents/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/voice-agents/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/voice-agents/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/voice-agents/","@type":"LearningResource","name":"Un agent au téléphone","description":"À l'oral, le temps est une matière première. Il faut savoir quand la personne a fini, répondre en une seconde, et se taire quand elle reprend la parole.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/voice-agents/","@type":"LearningResource","name":"Un agent au téléphone","description":"À l'oral, le temps est une matière première. Il faut savoir quand la personne a fini, répondre en une seconde, et se taire quand elle reprend la parole.","learningResourceType":"lesson","timeRequired":"PT7M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/voice-agents/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 3</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" ><a href="../../../fr/cours/system-prompt/" >Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" ><a href="../../../fr/cours/prompt-techniques/" >Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" ><a href="../../../fr/cours/structured-outputs/" >Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" ><a href="../../../fr/cours/failed-calls/" >Quand l'appel échoue</a></li><li data-lesson="images-and-voice" ><a href="../../../fr/cours/images-and-voice/" >Images, documents et voix</a></li><li data-lesson="voice-agents" class="here"><a href="../../../fr/cours/voice-agents/" aria-current="page">Un agent au téléphone</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" ><a href="../../../fr/cours/system-prompt/" >Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" ><a href="../../../fr/cours/prompt-techniques/" >Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" ><a href="../../../fr/cours/structured-outputs/" >Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" ><a href="../../../fr/cours/failed-calls/" >Quand l'appel échoue</a></li><li data-lesson="images-and-voice" ><a href="../../../fr/cours/images-and-voice/" >Images, documents et voix</a></li><li data-lesson="voice-agents" class="here"><a href="../../../fr/cours/voice-agents/" aria-current="page">Un agent au téléphone</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 3</a>, leçon 7 sur 7 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 4</a>, leçon 7 sur 7 <span>7 min</span></p>
         <h1>Un agent au téléphone</h1>
         <p class="short">À l'oral, le temps est une matière première. Il faut savoir quand la personne a fini, répondre en une seconde, et se taire quand elle reprend la parole.</p>
         <article class="prose">
@@ -74,6 +74,12 @@ Si tu n'as pas compris deux fois de suite, passe à une personne.</code></pre></
 <h2>Tester avec de vraies oreilles</h2>
 <p>Rejoue des enregistrements avec du bruit de rue, des accents, des gens âgés, un enfant qui crie derrière. Mesure le délai au 95e centile, les coupures de parole, les passages à une personne, et surtout : <strong>est-ce que le rendez-vous est bon ?</strong></p>
 <aside class="note trap"><strong>Le piège</strong><p>Dis dès le début que c'est une IA, et que l'appel est enregistré s'il l'est. En Europe, la première phrase est une obligation, et la seconde demande une vraie raison. Une voix clonée sans accord écrit, c'est non.</p></aside>
+<h2>Quand il faut être sûr</h2>
+<p>Au téléphone, « B comme Bernard » et « D comme Denis » se ressemblent. Tout ce qui compte se <strong>confirme</strong>, mais pas tout, sinon l'appel devient un interrogatoire.</p>
+<ul><li><strong>À répéter</strong> : nom, date, montant, numéro. « Le quinze mars, pour deux nuits, c'est bien ça ? »</li><li><strong>À confirmer sans demander</strong> : « Très bien, je regarde pour mars. » La personne corrige si besoin.</li><li><strong>À ne pas faire à la voix</strong> : un numéro de carte. Envoie un lien.</li></ul>
+<p>Prévois aussi la sortie. Après deux incompréhensions de suite, on ne demande pas une troisième fois : on passe à une personne, avec un résumé pour qu'elle ne reparte pas de zéro. Et dis au début que c'est une IA. Dans l'Union européenne, c'est une obligation.</p>
+<aside class="note try"><strong>À toi</strong><p>Écris la réponse de l'agent quand il n'a pas entendu, la première fois, puis la deuxième.</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Première fois, change la question au lieu de la répéter : « Je n'ai pas bien entendu la date. C'est quel jour du mois ? » On passe d'une question ouverte à une question courte. Deuxième fois : « La ligne n'est pas très bonne. Je peux t'envoyer un message pour finir par écrit, ou te passer quelqu'un. Tu préfères quoi ? » Jamais « Je n'ai pas compris » deux fois de suite.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://docs.livekit.io/agents/">LiveKit Agents</a> : tour de parole, interruptions, téléphone, en open source.</li><li><a href="https://docs.pipecat.ai/">Pipecat</a> : assembler sa chaîne vocale en Python.</li><li><a href="https://developers.openai.com/api/docs/guides/voice-agents">Agents vocaux, doc OpenAI</a> : les deux architectures comparées.</li></ul>
         </article>

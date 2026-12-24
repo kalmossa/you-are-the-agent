@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Coding with an agent every day | Become an AI agent engineer</title>
     <meta name="description" content="Claude Code, Codex, Cursor, Copilot: one ad in three asks you to know how to use them. The secret isn't asking well, it's giving a way to check." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/coding-agents/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/coding-agents/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/coding-agents/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/coding-agents/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/coding-agents/","@type":"LearningResource","name":"Coding with an agent every day","description":"Claude Code, Codex, Cursor, Copilot: one ad in three asks you to know how to use them. The secret isn't asking well, it's giving a way to check.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/coding-agents/","@type":"LearningResource","name":"Coding with an agent every day","description":"Claude Code, Codex, Cursor, Copilot: one ad in three asks you to know how to use them. The secret isn't asking well, it's giving a way to check.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/coding-agents/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 8</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" ><a href="../../learn/sandbox/" >The sandbox</a></li><li data-lesson="hooks-and-checks" ><a href="../../learn/hooks-and-checks/" >Check, don't believe</a></li><li data-lesson="human-in-the-loop" ><a href="../../learn/human-in-the-loop/" >When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li><li data-lesson="coding-agents" class="here"><a href="../../learn/coding-agents/" aria-current="page">Coding with an agent every day</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 9</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" ><a href="../../learn/sandbox/" >The sandbox</a></li><li data-lesson="hooks-and-checks" ><a href="../../learn/hooks-and-checks/" >Check, don't believe</a></li><li data-lesson="human-in-the-loop" ><a href="../../learn/human-in-the-loop/" >When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li><li data-lesson="coding-agents" class="here"><a href="../../learn/coding-agents/" aria-current="page">Coding with an agent every day</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#harness">Chapter 8</a>, lesson 7 of 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#harness">Chapter 9</a>, lesson 7 of 7 <span>5 min</span></p>
         <h1>Coding with an agent every day</h1>
         <p class="short">Claude Code, Codex, Cursor, Copilot: one ad in three asks you to know how to use them. The secret isn't asking well, it's giving a way to check.</p>
         <article class="prose">
@@ -76,6 +76,12 @@ Don't touch legacy/: it goes away in March.</code></pre></figure>
 <h2>The limits</h2>
 <p>No production keys in its environment. No <code>--force</code> without a person. A separate branch, and a <a href="../../learn/sandbox/">sandbox</a> as soon as it works unwatched. And keep some time without it: you can only review well what you could have written.</p>
 <aside class="note job"><strong>At work</strong><p>&quot;How do you work with AI?&quot; comes up in almost every interview. Tell about a time it was wrong, how you saw it, and the check you added afterwards.</p></aside>
+<h2>Reviewing code you didn't write</h2>
+<p>It's the skill on the rise. Read in this order, from what tells you most to what tells you least:</p>
+<ol><li><strong>the list of changed files</strong>: an unexpected file already raises a question;</li><li><strong>the tests</strong>: what do they really prove? a test checking that the function returns what it returns proves nothing;</li><li><strong>the edges</strong>: the network failure, the empty list, two people at once;</li><li><strong>what was added for no reason</strong>: a library, an option, a layer;</li><li><strong>security</strong>: inputs, permissions, secrets.</li></ol>
+<p>If you can't explain a part, don't accept it. Ask the agent to explain or simplify it. Your name is on the commit.</p>
+<aside class="note try"><strong>Your turn</strong><p>The agent fixed a bug in 340 lines. You expected 10. What do you do?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>You don't read the 340. Ask: &quot;What is the cause, in one sentence? What is the smallest change that fixes it?&quot; Often, it rewrote things around it. Go back, give the cause and a limit: &quot;only this file&quot;. If it really takes 340, have them cut into steps you can review one by one.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://agents.md">AGENTS.md</a>: the format, and examples from real projects.</li><li><a href="https://code.claude.com/docs/en/best-practices">Claude Code best practices</a></li><li><a href="https://developers.openai.com/codex">Codex</a>, <a href="https://cursor.com/docs">Cursor</a> and <a href="https://docs.github.com/en/copilot">GitHub Copilot</a>: the other common tools.</li><li><a href="https://llmstxt.org">llms.txt</a> and <a href="https://github.com/upstash/context7">Context7</a>: up-to-date documentation for models.</li></ul>
         </article>

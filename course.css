@@ -1,7 +1,6 @@
-/* The course: the same house, by daylight. The lamp turns it off. */
+/* The course. Its colours, dark or light, start in style.css. */
 .course { --code: #17201e; --soft: #e2eae6; --amber: #8f5700; overflow-wrap: break-word; }
-html[data-lamp="off"] .course { color-scheme: dark; --paper: #17201e; --card: #22302c; --ink: #e4ece8; --ink-soft: #a3b4ad; --line: #3b4c47; --code: #0f1614; --soft: #22302c; --tool: #9dbcf7; --ok: #7fd3aa; --bad: #ff9d8a; --amber: #f0a92b; }
-html[data-lamp="off"] .course .brand .amber { color: var(--person); }
+html:not([data-theme="light"]) .course { --code: #16181b; --soft: #2f333a; --amber: #f0a92b; }
 html { scroll-padding-top: 1.5rem; }
 .course a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .course a:hover { text-decoration-thickness: 2px; }
@@ -16,10 +15,6 @@ html { scroll-padding-top: 1.5rem; }
 .course-nav a, .course-tools a { padding: 0.5rem 0; text-decoration: none; }
 .course-nav a:hover, .course-tools a:hover, .course-nav [aria-current] { text-decoration: underline; }
 .course-tools { margin-left: auto; display: flex; align-items: center; gap: 1.1rem; }
-.lamp { background: none; border: 0; padding: 0.4rem; line-height: 0; color: var(--person); }
-html[data-lamp="off"] .lamp { color: var(--on-night-soft); }
-html[data-lamp="off"] .lamp .beam { display: none; }
-
 /* A lesson */
 .lesson-page { display: grid; grid-template-columns: 15rem minmax(0, 44rem); gap: clamp(2rem, 6vw, 5.5rem); max-width: 76rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
 .rail { position: sticky; top: 1.5rem; align-self: start; }
@@ -78,7 +73,7 @@ html[data-lamp="off"] .lamp .beam { display: none; }
 .box small { font-size: 0.95rem; }
 .box.person { background: var(--person); border-color: var(--person); color: #17201e; }
 .box.model { background: #17201e; border-color: #17201e; color: #e4ece8; }
-html[data-lamp="off"] .box.model { background: #e4ece8; border-color: #e4ece8; color: #17201e; }
+html:not([data-theme="light"]) .box.model { background: #e4ece8; border-color: #e4ece8; color: #17201e; }
 .box.tool { background: #3a6fd8; border-color: #3a6fd8; color: #fff; }
 .box.data { background: var(--soft); border-style: dashed; border-color: var(--ink-soft); }
 .box.stop { background: #b93a26; border-color: #b93a26; color: #fff; }
@@ -90,10 +85,15 @@ html[data-lamp="off"] .box.model { background: #e4ece8; border-color: #e4ece8; c
 .note > strong { display: block; font: 400 1.5rem/1.15 var(--pixel); }
 .note.trap { background: #f9dcd4; color: #4b160c; }
 .note.job { background: #dbe6fb; color: #14294f; }
-html[data-lamp="off"] .note.trap { background: #4b231b; color: #ffe3dc; }
-html[data-lamp="off"] .note.job { background: #22375f; color: #e3ecff; }
+html:not([data-theme="light"]) .note.trap { background: #4b231b; color: #ffe3dc; }
+html:not([data-theme="light"]) .note.job { background: #22375f; color: #e3ecff; }
+.note.try { background: #dcefd9; color: #17391a; }
+html:not([data-theme="light"]) .note.try { background: #23402a; color: #dff5e0; }
+.prose .solution { border: 1px solid var(--line); border-radius: 0.5rem; }
+.solution summary { cursor: pointer; padding: 0.7rem 1.2rem; font-weight: 600; }
+.solution p { padding: 0 1.2rem 1rem; }
 .course .note code { background: #ffffff70; }
-html[data-lamp="off"] .course .note code { background: #00000040; }
+html:not([data-theme="light"]) .course .note code { background: #00000040; }
 .course-talk { grid-template-columns: 5rem minmax(0, 1fr); font-size: 1.0625rem; margin: 1.6rem 0; }
 .course-talk p { font-size: 1.0625rem; }
 
@@ -156,7 +156,7 @@ html[data-lamp="off"] .course .note code { background: #00000040; }
 .messages b { display: block; font-size: 0.95rem; }
 .messages .user { background: var(--person); color: #17201e; }
 .messages .assistant { background: #17201e; color: #e4ece8; }
-html[data-lamp="off"] .messages .assistant { background: #e4ece8; color: #17201e; }
+html:not([data-theme="light"]) .messages .assistant { background: #e4ece8; color: #17201e; }
 .messages .tool { background: #3a6fd8; color: #fff; }
 .prose .messages code { font-size: 0.92em; background: none; padding: 0; }
 
@@ -299,6 +299,7 @@ html:not(.js) .fold { display: none; }
   .course-nav { order: 3; flex-basis: 100%; gap: 1.4rem; }
 }
 @media (max-width: 34rem) {
+  .theme-switch span { display: none; }
   .course-top .mark-words { display: none; }
   .course-top > div { gap: 0.1rem 0.9rem; }
   .two-parts a { padding: 0.3rem 0.7rem; }

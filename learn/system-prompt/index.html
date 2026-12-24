@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Writing a good system prompt | Become an AI agent engineer</title>
     <meta name="description" content="Write it like a note to a stand-in: their role, what they have, what to do, what they may not do, and when to ask." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/system-prompt/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/system-prompt/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/system-prompt/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/system-prompt/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/system-prompt/","@type":"LearningResource","name":"Writing a good system prompt","description":"Write it like a note to a stand-in: their role, what they have, what to do, what they may not do, and when to ask.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/system-prompt/","@type":"LearningResource","name":"Writing a good system prompt","description":"Write it like a note to a stand-in: their role, what they have, what to do, what they may not do, and when to ask.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/system-prompt/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 3</span> Talking to the model</summary><ol><li data-lesson="messages" ><a href="../../learn/messages/" >A conversation is a list of messages</a></li><li data-lesson="system-prompt" class="here"><a href="../../learn/system-prompt/" aria-current="page">Writing a good system prompt</a></li><li data-lesson="prompt-techniques" ><a href="../../learn/prompt-techniques/" >The techniques that still help</a></li><li data-lesson="structured-outputs" ><a href="../../learn/structured-outputs/" >Answers your code can read</a></li><li data-lesson="failed-calls" ><a href="../../learn/failed-calls/" >When the call fails</a></li><li data-lesson="images-and-voice" ><a href="../../learn/images-and-voice/" >Images, documents and voice</a></li><li data-lesson="voice-agents" ><a href="../../learn/voice-agents/" >An agent on the phone</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 4</span> Talking to the model</summary><ol><li data-lesson="messages" ><a href="../../learn/messages/" >A conversation is a list of messages</a></li><li data-lesson="system-prompt" class="here"><a href="../../learn/system-prompt/" aria-current="page">Writing a good system prompt</a></li><li data-lesson="prompt-techniques" ><a href="../../learn/prompt-techniques/" >The techniques that still help</a></li><li data-lesson="structured-outputs" ><a href="../../learn/structured-outputs/" >Answers your code can read</a></li><li data-lesson="failed-calls" ><a href="../../learn/failed-calls/" >When the call fails</a></li><li data-lesson="images-and-voice" ><a href="../../learn/images-and-voice/" >Images, documents and voice</a></li><li data-lesson="voice-agents" ><a href="../../learn/voice-agents/" >An agent on the phone</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#talk">Chapter 3</a>, lesson 2 of 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#talk">Chapter 4</a>, lesson 2 of 7 <span>5 min</span></p>
         <h1>Writing a good system prompt</h1>
         <p class="short">Write it like a note to a stand-in: their role, what they have, what to do, what they may not do, and when to ask.</p>
         <article class="prose">
@@ -78,6 +78,14 @@ Two sentences, in the guest's language. No long apologies.
 <p>Put what never changes first, and what changes last: the date, the guest's name, their booking. It's clearer, and it's what lets the <a href="../../learn/prompt-caching/">cache</a> work.</p>
 <aside class="note trap"><strong>The trap</strong><p>Writing &quot;IMPORTANT&quot; and &quot;NEVER&quot; everywhere strengthens nothing. When everything is in capitals, nothing is. Keep the strong tone for a single rule, the one that really counts. And what must <strong>really</strong> never happen isn't settled in a prompt: it's blocked in the code.</p></aside>
 <aside class="note job"><strong>At work</strong><p>Treat your prompt like code: in Git, reviewed by someone, with tests. Every rule should match a real failure. If you no longer know why a line is there, take it out and run the tests again.</p></aside>
+<h2>An example, before and after</h2>
+<p>Before:</p>
+<blockquote><p>You are a helpful and professional assistant. Be precise. Don't make mistakes. Always answer politely.</p></blockquote>
+<p>It's all true, and none of it is useful: the model would have done the same without it. After:</p>
+<blockquote><p>You answer the guests of Nadia's flat, by message. They are often travelling, on their phone: three sentences at most. Your only sources are the guide and the booking. If the answer isn't there, say so and offer to ask Nadia. Never promise a refund: only Nadia decides.</p></blockquote>
+<p>The second version says <strong>who reads, in what situation, with which sources, and what to do when it gets stuck</strong>. And it gives the reasons. A model that knows why it has to be short handles better the cases you haven't planned for.</p>
+<aside class="note try"><strong>Your turn</strong><p>Take each sentence of your prompt and ask: &quot;if I remove it, what changes?&quot; Really test it, on ten cases.</p></aside>
+<details class="solution"><summary>See an answer</summary><p>You'll probably delete a third of them. Some change nothing: out. Others contradict each other (&quot;be complete&quot; and &quot;be brief&quot;): choose. A few correct an old problem of an old model. A prompt lives like code: things get removed from it too.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Prompt best practices, Claude docs</a></li><li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering">Prompt guide, OpenAI docs</a></li><li><a href="https://aistudio.google.com/docs/prompting-strategies">Prompting strategies, Gemini docs</a>: the advice of Google, to compare with the other two.</li></ul>
         </article>

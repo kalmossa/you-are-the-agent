@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Résultats et erreurs : ce que l'outil répond | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Une bonne erreur dit ce qui s'est passé et quoi faire ensuite. Une réponse floue fait prendre une mauvaise décision." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/tool-results/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/tool-results/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/tool-results/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/tool-results/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/tool-results/","@type":"LearningResource","name":"Résultats et erreurs : ce que l'outil répond","description":"Une bonne erreur dit ce qui s'est passé et quoi faire ensuite. Une réponse floue fait prendre une mauvaise décision.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/tool-results/","@type":"LearningResource","name":"Résultats et erreurs : ce que l'outil répond","description":"Une bonne erreur dit ce qui s'est passé et quoi faire ensuite. Une réponse floue fait prendre une mauvaise décision.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/tool-results/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" class="here"><a href="../../../fr/cours/tool-results/" aria-current="page">Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 5</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" class="here"><a href="../../../fr/cours/tool-results/" aria-current="page">Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 4 sur 8 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 5</a>, leçon 4 sur 8 <span>6 min</span></p>
         <h1>Résultats et erreurs : ce que l'outil répond</h1>
         <p class="short">Une bonne erreur dit ce qui s'est passé et quoi faire ensuite. Une réponse floue fait prendre une mauvaise décision.</p>
         <article class="prose">
@@ -71,6 +71,14 @@
 <h2>Ne cache pas ce que tu ne sais pas</h2>
 <p>« Aucun résultat » peut vouloir dire que ça n'existe pas, ou que la recherche a échoué. Écris lequel. Même chose pour une liste coupée : si tu ne le dis pas, l'agent croira qu'il a tout vu.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Une liste vide rendue à la place d'une erreur est la source de beaucoup de « l'agent invente ». Il n'a pas inventé : on lui a dit qu'il n'y avait rien.</p></aside>
+<h2>Dire la suite, pas seulement l'échec</h2>
+<p>Un résultat est aussi une occasion de guider. Compare :</p>
+<figure class="listing "><pre tabindex="0"><code>{<span class="c-key">&quot;found&quot;</span>: <span class="c-number">0</span>}
+{<span class="c-key">&quot;found&quot;</span>: <span class="c-number">0</span>, <span class="c-key">&quot;searched&quot;</span>: <span class="c-string">&quot;guests named 'Dupond'&quot;</span>, <span class="c-key">&quot;hint&quot;</span>: <span class="c-string">&quot;No exact match. 2 close names: Dupont, Dupon. Ask which one.&quot;</span>}</code></pre></figure>
+<p>Avec la première, l'agent annonce « ce client n'existe pas ». Avec la seconde, il pose la bonne question. Le conseil arrive <strong>au moment</strong> où il est utile, ce qui vaut mieux qu'une règle de plus dans un prompt de trois pages.</p>
+<p>Autres petits plus qui changent tout : l'heure à laquelle la donnée a été lue, le nombre total quand tu n'en montres qu'une partie, et l'unité de chaque nombre. « 12 » ne veut rien dire. « 12 nuits », si.</p>
+<aside class="note try"><strong>À toi</strong><p>Un outil de recherche rend 847 résultats. Qu'est-ce que tu renvoies à l'agent ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Les dix premiers, courts, avec de quoi ouvrir chacun (un numéro). Puis <code>&quot;total&quot;: 847</code> et un conseil : « trop de résultats, ajoute une ville ou une date ». S'il en a vraiment besoin de tous, écris-les dans un fichier et rends le chemin. Ne coupe jamais en silence : l'agent conclurait qu'il n'y en a que dix.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.anthropic.com/research/writing-tools-for-agents">Écrire des outils efficaces pour des agents</a> : la partie sur les réponses et les erreurs.</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Gérer les appels d'outils, doc Claude</a></li><li><a href="https://modelcontextprotocol.io/specification/latest/server/tools">Tools, spécification MCP</a> : comment MCP rend un résultat, et comment il signale une erreur.</li></ul>
         </article>

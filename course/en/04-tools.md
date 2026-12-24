@@ -32,6 +32,20 @@ The whole file is 70 lines long: [agent.py](https://github.com/kalmossa/you-are-
 
 !job "Write me an agent loop on the board, without a library" is a real interview question. Practise writing it again from memory.
 
+## The breakdowns of a first loop
+Everyone meets them, in this order:
+
+- **It calls a tool that doesn't exist.** Answer with the list of the real names, instead of crashing.
+- **It gives incomplete arguments.** Say which field is missing. It nearly always corrects it on the next turn.
+- **It repeats the same call.** Keep the calls already made. At the second identical one, remind it of the result; at the third, stop.
+- **It says "done" without having done anything.** Don't believe the sentence, look at the state: the booking exists, or it doesn't.
+
+The last one is the most dangerous, because everything looks normal.
+
+!try Add a stop to the loop when the same tool is called three times with the same arguments. How do you compare two calls?
+
+!answer Make a key: `key = name + json.dumps(args, sort_keys=True)`. Sorting the keys matters, because `{"a":1,"b":2}` and `{"b":2,"a":1}` are the same request. Count the keys in a dictionary. Beware of one honest exception: a tool such as "where is the delivery?" may be called again on purpose. For that one, allow more tries, with a wait in between.
+
 @links
 - [ReAct](https://arxiv.org/abs/2210.03629): the original paper.
 - [Tool calling with Ollama](https://docs.ollama.com/capabilities/tool-calling)
@@ -101,6 +115,20 @@ A setting, often called `tool_choice`, tells the model what it may do:
 
 !trap The arguments come from a model, so treat them like a form filled in by a stranger. Is the amount positive? Is this file really in the allowed folder? Does this booking belong to the person who is talking? The answer to the last question must **never** come from the model: take the identity from the session, not from the arguments.
 
+## Reading a tool call with suspicion
+A tool call is a **proposal**, written by a model that may have read a trapped text. Between the proposal and the action, your code goes through four gates, always the same:
+
+1. the tool exists, and this agent is allowed to use it;
+2. the arguments have the right shape;
+3. the **person** has the right to do this, on this very object;
+4. the action is reasonable: amount, frequency, time of day.
+
+Put these gates in **one** function, which every tool goes through. If each tool does them in its own way, one of them will forget a gate. And what comes from the sign-in, such as the identity of the customer, is never an argument of the tool.
+
+!try The model calls `cancel_booking(number="B-204")`. The booking exists. What else has to be checked?
+
+!answer That it belongs to the person signed in; that it isn't already cancelled or under way; that the deadline to cancel hasn't passed; that the person really **asked** to cancel, and not only for the price of it. The last point is settled by a clear confirmation in the conversation, saved with the action.
+
 @links
 - [Using tools, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 - [Function calling, OpenAI docs](https://developers.openai.com/api/docs/guides/function-calling)
@@ -159,6 +187,17 @@ The second says **what it does, when to use it, when not to, what it returns**, 
 !trap When you can't say in one sentence which of two tools to use, the model won't know either. Merge them, or rewrite both descriptions together.
 
 !job To improve a tool, read ten runs where it was badly used, then ask the model itself: "here are the description and the mistakes, what is confusing?" It's surprisingly good at this. Then keep the version that raises your tests.
+
+## Testing a tool without an agent
+A tool has a reader, the model. Before you plug it in, have it read. Give the description alone to a model and ask it five questions: when do you use it? when don't you? what do you put in this field? what happens if it fails? how is it different from this other tool?
+
+Each wrong answer shows a hole in your description. It's faster than waiting for an agent to go wrong.
+
+Then, once it's in use, count three things per tool: how often it's called, how often it fails, how often it's called **instead of** another. A tool that is never called gets removed. Two tools that get confused are merged, or renamed.
+
+!try Two tools exist: `search_docs` and `find_article`. The agent mixes them up one time in three. Three solutions?
+
+!answer From best to worst. Merge them into one, with a `source` parameter. Rename them after what they hold: `search_house_guide` and `search_legal_texts`. Write in each one: "for X, use the other one instead". Adding a rule to the system prompt comes last: it's far from the place where the model chooses.
 
 @links
 - [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents)
@@ -228,6 +267,22 @@ A tool that returns 20,000 lines drowns the agent. Plan for:
 
 !trap An empty list returned instead of an error is behind many "the agent made it up" stories. It didn't make anything up: it was told there was nothing.
 
+## Say what comes next, not only what failed
+A result is also a chance to guide. Compare:
+
+```json
+{"found": 0}
+{"found": 0, "searched": "guests named 'Dupond'", "hint": "No exact match. 2 close names: Dupont, Dupon. Ask which one."}
+```
+
+With the first, the agent announces "this guest doesn't exist". With the second, it asks the right question. The advice arrives **at the moment** it's useful, which is better than one more rule in a three-page prompt.
+
+Other small extras that change everything: the time at which the data was read, the total number when you only show a part, and the unit of each number. "12" means nothing. "12 nights" does.
+
+!try A search tool returns 847 results. What do you send back to the agent?
+
+!answer The first ten, short, with a way to open each one (a number). Then `"total": 847` and a piece of advice: "too many results, add a city or a date". If it really needs them all, write them to a file and return the path. Never cut in silence: the agent would conclude that there are only ten.
+
 @links
 - [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents): the part about answers and errors.
 - [Handling tool calls, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
@@ -279,6 +334,17 @@ Reading ten files at once is no problem. But two actions that change the same th
 ## Helping the model do it
 
 One sentence in the prompt is often enough: "when several reads are independent, ask for them in the same answer". And if a tool is nearly always called three times in a row, let it take a list: `weather(cities)`.
+
+## When one of the three fails
+Three searches leave at the same time. Two answer, one crashes. What do you do? Don't throw the two good ones away. Return **three** results, one of which tells its error, each with the number of its request. The model decides: try again, or carry on without it.
+
+Set a shared time limit too. Otherwise the slowest one decides for all. And think of those you call: ten reads in parallel, times a hundred customers, make a thousand connections at once on your database.
+
+To know whether it's worth it, look at a trace. Short, independent calls, one behind the other, are free time to win back. If each one needs the one before, there's nothing to gain.
+
+!try Can these four calls leave together? Read the weather, read the booking, send the code to the person on the booking, read the train times.
+
+!answer The three reads, yes: they depend on nothing and change nothing. The sending, no: it needs the booking, and it can't be taken back. So it leaves afterwards, alone. The result: two moves instead of four, with no extra risk.
 
 @links
 - [Parallel calls, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use)
@@ -372,6 +438,22 @@ The agent looks at a screenshot, then clicks and types. It's slow, and less reli
 
 !job In order of preference: an API, then a command-line tool, then the browser, then the screen. The further down you go, the slower and more fragile it gets.
 
+## A narrow tool or a wide one?
+A **narrow** tool does a single thing: `send_door_code(booking)`. A **wide** tool allows nearly anything: a terminal, free SQL, a browser.
+
+| | Narrow | Wide |
+|---|---|---|
+| Unplanned cases | Stuck | Manages |
+| Easy to watch | Yes | No |
+| Possible damage | Known | Unknown |
+| Who for | Customers | A team, in a sandbox |
+
+The right method: start wide **for yourself**, somewhere safe, and read what the agent does with it. The three or four moves that keep coming back become narrow tools. Those go into production.
+
+!try Your analysis agent has a terminal. In its traces, it keeps doing the same series: download the file of the day, remove duplicates, calculate a total. What do you do?
+
+!answer A `daily_total(date)` tool that does all three in one call. You save steps, tokens, and above all you get the same method of calculation every time. Keep the terminal for new questions. If it's hardly used after a month, remove it: that's one risk less.
+
 @links
 - [Computer use, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp): a browser for agents, which reads the structure of pages.
@@ -444,6 +526,17 @@ And respect the sites: read their terms, don't try to get around a CAPTCHA, don'
 
 !trap The demo works nine times out of ten, and everyone claps. With forty requests a week, that's four rooms booked wrong. Ask yourself who will notice, and how.
 
+## Proving that the click worked
+An API answers "done". A screen doesn't. The agent clicks, and assumes. That's where the worst mistakes are born: the form filled in but never sent, the purchase made twice.
+
+So for each step, write **what must be seen afterwards**: "the address contains `/confirmation`", "the order number is shown". If it isn't there, the step has failed, even with no error message. And before repeating an action that matters, the agent first checks whether it hasn't already happened, in the list of orders for example.
+
+Keep the screenshots of each step. When a site moves its button, they are what will tell you.
+
+!try The agent has to download 12 invoices from a site, one per month. At the sixth, the site signs it out. What should happen?
+
+!answer It recognises the sign-in page, which isn't what it expected, and stops: typing a password isn't its job. It asks a person to sign in again. When it resumes, it looks at what is already in the folder, with a clear name such as `2026-06.pdf`, and starts again at the sixth. No list in its memory: the folder **is** the memory.
+
 @links
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp): a browser for your agent, through the structure of the page.
 - [Computer use, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool): the whole screen, and the precautions.
@@ -511,6 +604,20 @@ Cutting off halfway leaves a half-finished job and a user with no news. Better:
 In our experiment, we gave qwen careful rules such as "check before you act". It caused fewer accidents (22 instead of 30), but ran out of steps 19 times instead of 9. Checking costs steps. If you ask for care, leave room for it.
 
 !job To choose your limit, look at your successful runs. If they usually take 12 steps and 20 at worst, set 30. Then watch how many tasks hit the ceiling: it's a very good alarm signal.
+
+## Seeing that it's going round in circles
+A ceiling stops the agent too late: it has already burned its thirty steps. You can notice earlier, with simple signs:
+
+- the same request, three times;
+- two actions that undo each other: open, close, open;
+- the same error, twice in a row;
+- five steps with nothing new: no file changed, no more information.
+
+At the first sign, add a message: "You've tried this twice, with the same result. Change your approach, or say what is blocking you." Often, it's enough. At the second sign, you stop and hand over, with a summary of what was tried.
+
+!try Where do good ceilings come from? You have the traces of 500 successful requests: 95% end in fewer than 9 steps, the longest took 22.
+
+!answer A ceiling around 25 lets every known success through. But from the tenth step on, it's unusual: write it in the log, and add a reminder ("finish or ask for help"). Two limits are better than one: the first warns, the second cuts. And do the calculation again when you change models.
 
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): stopping conditions.

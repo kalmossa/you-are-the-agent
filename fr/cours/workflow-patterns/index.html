@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Les cinq schémas de workflow | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Enchaîner, aiguiller, paralléliser, répartir, corriger. Avec ces cinq-là, beaucoup de produits n'ont pas besoin d'un agent." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/","@type":"LearningResource","name":"Les cinq schémas de workflow","description":"Enchaîner, aiguiller, paralléliser, répartir, corriger. Avec ces cinq-là, beaucoup de produits n'ont pas besoin d'un agent.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/","@type":"LearningResource","name":"Les cinq schémas de workflow","description":"Enchaîner, aiguiller, paralléliser, répartir, corriger. Avec ces cinq-là, beaucoup de produits n'ont pas besoin d'un agent.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/workflow-patterns/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 9</span> Architectures</summary><ol><li data-lesson="workflow-patterns" class="here"><a href="../../../fr/cours/workflow-patterns/" aria-current="page">Les cinq schémas de workflow</a></li><li data-lesson="agent-patterns" ><a href="../../../fr/cours/agent-patterns/" >Les façons de faire raisonner un agent</a></li><li data-lesson="multi-agent" ><a href="../../../fr/cours/multi-agent/" >Plusieurs agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../../fr/cours/handoffs-and-a2a/" >Se passer la main</a></li><li data-lesson="frameworks" ><a href="../../../fr/cours/frameworks/" >Quel framework choisir ?</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 10</span> Architectures</summary><ol><li data-lesson="workflow-patterns" class="here"><a href="../../../fr/cours/workflow-patterns/" aria-current="page">Les cinq schémas de workflow</a></li><li data-lesson="agent-patterns" ><a href="../../../fr/cours/agent-patterns/" >Les façons de faire raisonner un agent</a></li><li data-lesson="multi-agent" ><a href="../../../fr/cours/multi-agent/" >Plusieurs agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../../fr/cours/handoffs-and-a2a/" >Se passer la main</a></li><li data-lesson="frameworks" ><a href="../../../fr/cours/frameworks/" >Quel framework choisir ?</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#architecture">Chapitre 9</a>, leçon 1 sur 5 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#architecture">Chapitre 10</a>, leçon 1 sur 5 <span>5 min</span></p>
         <h1>Les cinq schémas de workflow</h1>
         <p class="short">Enchaîner, aiguiller, paralléliser, répartir, corriger. Avec ces cinq-là, beaucoup de produits n'ont pas besoin d'un agent.</p>
         <article class="prose">
@@ -95,6 +95,12 @@
     <span class="c-keyword">return</span> text</code></pre></figure>
 <p>Rien de magique : des fonctions Python qui en appellent d'autres. Et on peut les combiner : aiguiller d'abord, puis enchaîner.</p>
 <aside class="note trap"><strong>Le piège</strong><p>N'empile pas les schémas parce qu'ils sont élégants. Chaque étape ajoute du délai, un prix et une façon de rater. Ajoute-en une quand tes mesures montrent qu'elle rapporte.</p></aside>
+<h2>Placer des contrôles entre les étapes</h2>
+<p>Une chaîne de cinq étapes justes à 95 % n'est juste qu'à 77 %. Mais si un contrôle arrête l'erreur après la deuxième étape, elle ne coûte presque rien. Chaque jonction est donc une occasion de vérifier.</p>
+<p>Le contrôle le moins cher vient en premier : du code (« le plan a entre 3 et 7 points », « chaque prix existe dans la base »). Puis, si besoin, un modèle qui répond à <strong>une</strong> question précise.</p>
+<p>Quand un contrôle échoue, trois issues : refaire l'étape avec la raison de l'échec, une seule fois ; passer par un autre chemin ; donner à une personne. Jamais continuer en espérant.</p>
+<aside class="note try"><strong>À toi</strong><p>Dessine l'enchaînement pour traduire une notice de 50 pages, avec les mêmes mots techniques partout.</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Extraire les termes techniques et fixer leur traduction, qu'une personne valide (15 minutes bien placées). Traduire les sections en <strong>parallèle</strong>, chacune avec ce lexique. Contrôler avec du code : tous les termes sont-ils respectés, les nombres sont-ils identiques, rien n'est-il vide ? Refaire seulement les sections en échec. Relire les jonctions. Aucun agent là-dedans : le chemin est connu d'avance.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Construire des agents efficaces</a> : la source de ces cinq noms.</li><li><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">Workflows et agents, doc LangGraph</a> : les mêmes schémas, en code.</li><li><a href="https://github.com/humanlayer/12-factor-agents">12-factor agents</a> : pourquoi beaucoup de bons produits restent surtout du code.</li></ul>
         </article>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mettre ton agent derrière une API | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Le site, l'application et le téléphone parleront tous à ton agent par une adresse web. Voici une petite API qui tient debout, et les pièges qu'on y trouve." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-api/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-api/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-api/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-api/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-api/","@type":"LearningResource","name":"Mettre ton agent derrière une API","description":"Le site, l'application et le téléphone parleront tous à ton agent par une adresse web. Voici une petite API qui tient debout, et les pièges qu'on y trouve.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-api/","@type":"LearningResource","name":"Mettre ton agent derrière une API","description":"Le site, l'application et le téléphone parleront tous à ton agent par une adresse web. Voici une petite API qui tient debout, et les pièges qu'on y trouve.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/agent-api/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 12</span> En production</summary><ol><li data-lesson="traces" ><a href="../../../fr/cours/traces/" >Voir ce que l'agent a fait</a></li><li data-lesson="cost" ><a href="../../../fr/cours/cost/" >Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" ><a href="../../../fr/cours/routing-and-gateways/" >Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" class="here"><a href="../../../fr/cours/agent-api/" aria-current="page">Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" ><a href="../../../fr/cours/incidents/" >Quand ça casse</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 13</span> En production</summary><ol><li data-lesson="traces" ><a href="../../../fr/cours/traces/" >Voir ce que l'agent a fait</a></li><li data-lesson="cost" ><a href="../../../fr/cours/cost/" >Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" ><a href="../../../fr/cours/routing-and-gateways/" >Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" class="here"><a href="../../../fr/cours/agent-api/" aria-current="page">Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" ><a href="../../../fr/cours/incidents/" >Quand ça casse</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 12</a>, leçon 5 sur 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 13</a>, leçon 5 sur 10 <span>6 min</span></p>
         <h1>Mettre ton agent derrière une API</h1>
         <p class="short">Le site, l'application et le téléphone parleront tous à ton agent par une adresse web. Voici une petite API qui tient debout, et les pièges qu'on y trouve.</p>
         <article class="prose">
@@ -113,6 +113,12 @@ data: &quot;ok&quot;</code></pre></figure>
 <h2>Attendre sans bloquer</h2>
 <p>Un agent passe son temps à attendre. En Python, <code>async</code> permet à un même programme d'attendre cent réponses à la fois. Une seule condition : ne jamais y glisser un appel qui bloque, comme <code>requests.get</code> ou un gros calcul. Il fige <em>tout le monde</em>, et rien ne te l'indique, sauf les plaintes.</p>
 <aside class="note trap"><strong>Le piège</strong><p>En écrivant cette page, on a demandé un numéro qui n'existe pas. L'API a répondu 200, puis s'est arrêtée net. Une fois le premier octet parti, il est trop tard pour dire 404. Vérifie tout <strong>avant</strong> d'ouvrir le flux : c'est le rôle de <code>Depends(find)</code>.</p></aside>
+<h2>Penser à la déconnexion</h2>
+<p>Le téléphone entre dans un tunnel au milieu de la réponse. Que se passe-t-il ? Trois mauvaises réponses courantes : tout est perdu ; tout recommence et l'action est faite deux fois ; l'agent continue dans le vide et personne ne voit le résultat.</p>
+<p>La bonne : le travail appartient au <strong>serveur</strong>, pas à la connexion. Chaque événement a un numéro et s'écrit en base. Quand le téléphone revient, il dit « j'en étais au 41 », et reçoit la suite. Le protocole SSE prévoit exactement ça, avec l'en-tête <code>Last-Event-ID</code>.</p>
+<p>Même chose pour le bouton « stop » : c'est une vraie demande envoyée au serveur, pas juste une fenêtre fermée. L'agent la regarde entre deux étapes et s'arrête proprement.</p>
+<aside class="note try"><strong>À toi</strong><p>L'utilisateur double-clique sur « Envoyer ». Comment éviter deux agents ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Désactiver le bouton aide, mais ne suffit pas : le réseau aussi peut répéter une demande. Le navigateur crée un identifiant unique <strong>avant</strong> d'envoyer, et l'ajoute à la demande. Le serveur a une contrainte d'unicité dessus : la seconde demande reçoit le numéro du travail déjà lancé, au lieu d'en créer un autre. Les deux clics suivent alors le même agent.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://fastapi.tiangolo.com/fr/">FastAPI</a> : le tutoriel, en français, est excellent.</li><li><a href="https://fastapi.tiangolo.com/tutorial/server-sent-events/">Le flux SSE dans FastAPI</a></li><li><a href="https://docs.python.org/fr/3/library/asyncio.html">asyncio</a> : l'attente en Python.</li><li><a href="https://www.standardwebhooks.com">Standard Webhooks</a> : signer et vérifier un webhook.</li></ul>
         </article>

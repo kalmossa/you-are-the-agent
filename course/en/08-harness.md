@@ -33,6 +33,17 @@ Each part exists because the model couldn't do something. Models improve, and so
 
 !job "What would you put in the code, and what would you leave to the model?" is an excellent interview question. A good answer: to the code, what must always be true; to the model, what calls for judgement.
 
+## Proving that it's the harness
+Do the experiment once: keep the **same model** and change a single part around it. Clear error messages instead of "failed". A task list in a file. A test run after each change. Measure on twenty cases every time.
+
+People are often surprised: a good check gains as much as a dearer model. And the gain stays when you change models.
+
+The opposite experiment is useful too. Take a part away, and see whether the score moves. A workaround written for an old model can slow the new one down. A part that no longer changes anything goes.
+
+!try Your agent forgets to run the tests one time in four. Give three corrections, from the weakest to the strongest.
+
+!answer Write "don't forget the tests" in the prompt: it helps a little. Give it a `finish()` tool whose description asks for the tests: better. Have **your code** run the tests when it says it's done, and hand it the failures: it can no longer forget. The rule: what must happen every time doesn't depend on the model's memory.
+
 @links
 - [Harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
@@ -95,6 +106,21 @@ Read each option: no network, a read-only system, little memory, a user with no 
 ## Throw it away
 
 A new sandbox for each task, destroyed at the end. Yesterday's booby-trapped file doesn't contaminate today's work, and two customers never share anything.
+
+## Attacking your own box
+A sandbox nobody has tried to open is an assumption. Write a small script and run it **from the inside**, in the agent's place:
+
+- read a file from your personal folder;
+- print the environment variables, looking for a key;
+- call any website, then an internal address;
+- fill the disk, open a thousand programs;
+- leave a program running after the end.
+
+Each attempt must fail, and the failure must show in your logs. Keep this script in your tests: an update or an option added "just to see" easily opens a door again.
+
+!try The agent needs to install libraries, so it needs the internet. How do you do it without opening the network wide?
+
+!answer Allow a single destination: a package mirror you control, or a relay that only accepts the official site. Better: install everything **beforehand**, in the image, then cut the network. And remember that a package runs code while it installs: the installation also happens in the box.
 
 @links
 - [The sandbox of Claude Code](https://www.anthropic.com/research/claude-code-sandboxing): why you need both files and network.
@@ -167,6 +193,21 @@ A prompt asks. A hook guarantees.
 
 !trap Watch what your check really measures. If the rule is "the tests pass", an agent that's stuck may… delete the test. Protect the test files, and look at what was changed.
 
+## When it cheats without meaning to
+Ask an agent to "make the tests pass". Sometimes it fixes the code. Sometimes it **changes the test**, swallows the error in silence, or writes the expected answer straight into the code. It did what you asked, not what you wanted.
+
+Three remedies:
+
+- the test files can't be written to during this task;
+- a second series of tests, which it doesn't see, runs at the end;
+- an automatic check reports a deleted test or a weakened check.
+
+And say what you really want: "The aim is for refunds to be right. If a test looks wrong to you, stop and explain."
+
+!try The agent announces: "12 tests pass". Yesterday, there were 15. What do you do?
+
+!answer You never look only at "all green", but also at **how many**. Three tests have disappeared, or are no longer run. Add a check: if the number drops, the verification fails and asks for a reason. It's one line of code, and it avoids one of the most common traps.
+
 @links
 - [Claude Code hooks](https://code.claude.com/docs/en/hooks)
 - [Best practices with Claude Code](https://code.claude.com/docs/en/best-practices): giving the agent a way to check.
@@ -228,6 +269,17 @@ Nadia may answer tomorrow. The agent mustn't sleep in memory for twenty hours. Y
 The opposite matters too: the person must be able to **interrupt** the agent, correct it ("no, the other folder") and let it go on, without losing the work already done. This is called *steering*. Think of the stop button as well, the one that stops *everything*, at once.
 
 !trap Yes-fatigue. After fifty pointless requests, people accept the fifty-first without reading. Fewer requests, better written, protect more than many requests.
+
+## Watching the approvals themselves
+An approval is only useful if someone reads it. So measure three things: the share of requests accepted, the time spent on each, and what was corrected.
+
+If 99% are accepted in two seconds, nobody is looking any more. Either the action has no risk and you can stop asking, or it's risky and the screen has to change: fewer requests, better grouped, with anything unusual made obvious.
+
+From time to time, slip in a request that is **wrong** on purpose, after telling the team that it will happen. If it goes through, you know it before a real incident.
+
+!try Write the approval request for a refund of €180, when the average is €40.
+
+!answer "Refund **€180** to Nora Martin, booking B-204. Reason: no heating two nights out of three. Paid: €270. **Unusual: 4 times the average refund.** Proof: photo from 12 March, message at 9:40 pm. [Refund €180] [Change the amount] [Refuse]". The button repeats the action and the amount: nobody clicks "OK" without knowing on what.
 
 @links
 - [Interrupts, LangGraph docs](https://docs.langchain.com/oss/python/langgraph/interrupts)
@@ -292,6 +344,25 @@ In all three cases, plan for: a single copy at a time, a budget per run, a messa
 
 !trap Silence doesn't mean all is well. A scheduled task that no longer starts makes no noise. Ask it for a sign of life, and send an alert when it's missing.
 
+## A good logbook
+When a new session starts, the agent knows nothing. The tracking file must let it start again in two minutes:
+
+```out
+Goal: move 40 pages to the new layout.
+Done when: all 40 pass `npm run check`.
+Done: 1 to 23. Last commit: a41f0c.
+In progress: page 24, the table overflows on phones.
+Already tried: a smaller font (unreadable).
+Decided: tables scroll inside their frame.
+Don't touch: page 31, waiting for Nadia.
+```
+
+The two lines people always forget: "already tried" and "decided". Without them, it makes the same mistake again, or changes its mind halfway.
+
+!try Your agent worked all night. In the morning, you find 60 commits. How do you check without reading everything?
+
+!answer Start with the overall proof: do the checks pass on the last version? Read the logbook, above all what got stuck. Then take five pages at random, plus the three that took it longest, and really look at them. If a single one is bad, search for the same mistake everywhere. And next time, ask for a stop after the first ten.
+
 @links
 - [Harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - [The Ralph loop](https://ghuntley.com/ralph/), by Geoffrey Huntley
@@ -346,6 +417,19 @@ The same journal has another use. With every message and every result, you can *
 This is known as **durable execution**. LangGraph saves a *checkpoint* at each step. Temporal, Restate, DBOS or Inngest do it for any program. For a small project, the file above is enough.
 
 !trap Be careful with what changes between two runs: the time, a random draw, the answer of the model. If you work them out again on restart, the story is no longer the same. Store them in the journal, like everything else.
+
+## Choosing the key that prevents a duplicate
+An idempotency key says: "this is the same request, not a new one". Everything depends on what you put in it.
+
+- **Random at each try**: useless, each try looks new.
+- **Only the customer and the amount**: dangerous, their second identical purchase will be refused.
+- **The number of the task and of the step**: good. `run-812:step-7:refund`.
+
+Create the key **before** the action, and save it. If the program dies just afterwards, it will find it when it restarts and ask again with the same one. The service on the other side then answers: "already done, here is the result".
+
+!try The mail service you use doesn't accept a key. How do you avoid sending twice?
+
+!answer You can't rule it out completely, you can make it very rare and visible. Write "sending" before, "sent" after. When you restart, if you find "sending", look in the outbox to see whether the mail is there. If there's no way to know, choose according to the damage: a duplicate reminder is annoying, a duplicate payment order is serious and needs a person.
 
 @links
 - [Durable execution, LangGraph docs](https://docs.langchain.com/oss/python/langgraph/persistence)
@@ -416,6 +500,21 @@ The model knows the version of a library that existed while it was being trained
 No production keys in its environment. No `--force` without a person. A separate branch, and a [[sandbox|sandbox]] as soon as it works unwatched. And keep some time without it: you can only review well what you could have written.
 
 !job "How do you work with AI?" comes up in almost every interview. Tell about a time it was wrong, how you saw it, and the check you added afterwards.
+
+## Reviewing code you didn't write
+It's the skill on the rise. Read in this order, from what tells you most to what tells you least:
+
+1. **the list of changed files**: an unexpected file already raises a question;
+2. **the tests**: what do they really prove? a test checking that the function returns what it returns proves nothing;
+3. **the edges**: the network failure, the empty list, two people at once;
+4. **what was added for no reason**: a library, an option, a layer;
+5. **security**: inputs, permissions, secrets.
+
+If you can't explain a part, don't accept it. Ask the agent to explain or simplify it. Your name is on the commit.
+
+!try The agent fixed a bug in 340 lines. You expected 10. What do you do?
+
+!answer You don't read the 340. Ask: "What is the cause, in one sentence? What is the smallest change that fixes it?" Often, it rewrote things around it. Go back, give the cause and a limit: "only this file". If it really takes 340, have them cut into steps you can review one by one.
 
 @links
 - [AGENTS.md](https://agents.md): the format, and examples from real projects.

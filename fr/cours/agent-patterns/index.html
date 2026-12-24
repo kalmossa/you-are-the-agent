@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Les façons de faire raisonner un agent | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Avancer pas à pas, faire un plan d'abord, se relire. Trois styles, à choisir selon la tâche." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-patterns/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-patterns/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-patterns/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-patterns/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-patterns/","@type":"LearningResource","name":"Les façons de faire raisonner un agent","description":"Avancer pas à pas, faire un plan d'abord, se relire. Trois styles, à choisir selon la tâche.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-patterns/","@type":"LearningResource","name":"Les façons de faire raisonner un agent","description":"Avancer pas à pas, faire un plan d'abord, se relire. Trois styles, à choisir selon la tâche.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/agent-patterns/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 9</span> Architectures</summary><ol><li data-lesson="workflow-patterns" ><a href="../../../fr/cours/workflow-patterns/" >Les cinq schémas de workflow</a></li><li data-lesson="agent-patterns" class="here"><a href="../../../fr/cours/agent-patterns/" aria-current="page">Les façons de faire raisonner un agent</a></li><li data-lesson="multi-agent" ><a href="../../../fr/cours/multi-agent/" >Plusieurs agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../../fr/cours/handoffs-and-a2a/" >Se passer la main</a></li><li data-lesson="frameworks" ><a href="../../../fr/cours/frameworks/" >Quel framework choisir ?</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 10</span> Architectures</summary><ol><li data-lesson="workflow-patterns" ><a href="../../../fr/cours/workflow-patterns/" >Les cinq schémas de workflow</a></li><li data-lesson="agent-patterns" class="here"><a href="../../../fr/cours/agent-patterns/" aria-current="page">Les façons de faire raisonner un agent</a></li><li data-lesson="multi-agent" ><a href="../../../fr/cours/multi-agent/" >Plusieurs agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../../fr/cours/handoffs-and-a2a/" >Se passer la main</a></li><li data-lesson="frameworks" ><a href="../../../fr/cours/frameworks/" >Quel framework choisir ?</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#architecture">Chapitre 9</a>, leçon 2 sur 5 <span>3 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#architecture">Chapitre 10</a>, leçon 2 sur 5 <span>4 min</span></p>
         <h1>Les façons de faire raisonner un agent</h1>
         <p class="short">Avancer pas à pas, faire un plan d'abord, se relire. Trois styles, à choisir selon la tâche.</p>
         <article class="prose">
@@ -66,6 +66,12 @@
 <p>Tu croiseras <em>arbre de pensées</em> (explorer plusieurs pistes et garder la meilleure), <em>autocohérence</em> (plusieurs réponses, puis la majorité). Les <a href="../../../fr/cours/reasoning-models/">modèles qui réfléchissent</a> font déjà une partie de tout ça en interne. Ne les ajoute que si tes tests y gagnent.</p>
 <div class="table"><table><thead><tr><th scope="col">Tâche</th><th scope="col">Bon point de départ</th></tr></thead><tbody><tr><th scope="row">Répondre à un client avec quelques outils</th><td>ReAct</td></tr><tr><th scope="row">Migrer trente fichiers</th><td>Plan, puis exécution, avec une liste de tâches</td></tr><tr><th scope="row">Écrire du code testé</th><td>ReAct et un retour des tests</td></tr><tr><th scope="row">Un texte au ton délicat</th><td>Écrire, critiquer, réécrire</td></tr></tbody></table></div>
 <aside class="note job"><strong>Au travail</strong><p>Un simple outil « liste de tâches », que l'agent remplit et coche, donne souvent l'essentiel du bénéfice de la planification, sans changer d'architecture. Essaie ça avant tout le reste.</p></aside>
+<h2>Choisir en regardant l'échec</h2>
+<p>Commence par la boucle simple, puis laisse les traces décider :</p>
+<div class="table"><table><thead><tr><th scope="col">Ce que tu vois</th><th scope="col">Ce qui aide</th></tr></thead><tbody><tr><th scope="row">Il part vite dans une mauvaise direction</th><td>Un plan d'abord</td></tr><tr><th scope="row">Il oublie des morceaux de la demande</th><td>Une liste à cocher</td></tr><tr><th scope="row">Il suit un plan devenu faux</th><td>Replanifier à chaque surprise</td></tr><tr><th scope="row">Le résultat est presque bon</th><td>Une relecture, avec des critères</td></tr><tr><th scope="row">Il tourne en rond</th><td>Des limites, pas un nouveau style</td></tr></tbody></table></div>
+<p>Et mesure ce que ça coûte : une relecture double à peu près le prix. Elle vaut la peine si elle corrige plus d'erreurs qu'elle n'en crée, car un modèle à qui on demande « es-tu sûr ? » change parfois une bonne réponse.</p>
+<aside class="note try"><strong>À toi</strong><p>Ton agent se relit et change sa réponse 30 fois sur 100. Est-ce bien ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Il faut croiser. Sur ces 30 : combien de faux devenus justes, combien de justes devenus faux ? 25 contre 5, on garde. 16 contre 14, on paie le double pour presque rien. Pour améliorer, donne à la relecture quelque chose de <strong>nouveau</strong> : le résultat d'un test, le texte source, une liste de critères. Se relire sans information de plus, c'est douter au hasard.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://arxiv.org/abs/2210.03629">ReAct</a>, <a href="https://arxiv.org/abs/2305.04091">Plan-and-Solve</a>, <a href="https://arxiv.org/abs/2303.11366">Reflexion</a> : les trois articles.</li></ul>
         </article>

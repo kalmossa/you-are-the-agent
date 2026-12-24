@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Do you really need an agent? | Become an AI agent engineer</title>
     <meta name="description" content="Often, no. A single call or a path written in advance is faster, cheaper and easier to fix." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-or-not/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agent-or-not/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-or-not/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/agent-or-not/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/agent-or-not/","@type":"LearningResource","name":"Do you really need an agent?","description":"Often, no. A single call or a path written in advance is faster, cheaper and easier to fix.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/agent-or-not/","@type":"LearningResource","name":"Do you really need an agent?","description":"Often, no. A single call or a path written in advance is faster, cheaper and easier to fix.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/agent-or-not/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
       <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 1</span> The job</summary><ol><li data-lesson="the-job" ><a href="../../learn/the-job/" >AI agent engineer: what is this job?</a></li><li data-lesson="what-ads-ask" ><a href="../../learn/what-ads-ask/" >What job ads really ask for</a></li><li data-lesson="what-is-an-agent" ><a href="../../learn/what-is-an-agent/" >What exactly is an agent?</a></li><li data-lesson="agent-or-not" class="here"><a href="../../learn/agent-or-not/" aria-current="page">Do you really need an agent?</a></li><li data-lesson="before-you-start" ><a href="../../learn/before-you-start/" >What to know before you start</a></li><li data-lesson="first-call" ><a href="../../learn/first-call/" >Your first call to a model</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#job">Chapter 1</a>, lesson 4 of 6 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#job">Chapter 1</a>, lesson 4 of 6 <span>5 min</span></p>
         <h1>Do you really need an agent?</h1>
         <p class="short">Often, no. A single call or a path written in advance is faster, cheaper and easier to fix.</p>
         <article class="prose">
@@ -66,6 +66,12 @@
 <div class="demo" data-demo="reliability"><noscript><p>This demo needs JavaScript.</p></noscript></div>
 <p>That's why we shorten the paths, add checks along the way, and leave to the code everything the code can already do.</p>
 <aside class="note job"><strong>At work</strong><p>In an interview or in a meeting, start by defending the simplest solution. Saying &quot;we don't need an agent here, and this is why&quot; is far more reassuring than a diagram with six agents.</p></aside>
+<h2>Start low, climb with proof</h2>
+<p>A good way forward: first build the version <strong>without AI</strong>, even a poor one. It gives you three things: a mark to beat, a fallback, and a real understanding of the problem.</p>
+<p>Then add a single call to the model, at the place where rules fail. Measure. If there are still cases where you have to search, try, go back, then an agent is justified, <strong>for those cases</strong>. The rest keeps using the short path.</p>
+<p>It's sometimes called a funnel: rules handle 60%, a simple call 30%, the agent 10%. The bill and the breakdowns follow the same proportions.</p>
+<aside class="note try"><strong>Your turn</strong><p>A town hall receives 500 requests a day. Many ask for the opening hours. Draw the funnel.</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Floor 1: the opening hours clearly shown on the site, and an automatic answer if the message says &quot;opening hours&quot;. Floor 2: a call that sorts the rest by department. Floor 3: an agent that can read an open file, for &quot;where is my request?&quot;. Floor 4: a person. You build in that order, and stop when it's enough.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>: start with the simplest solution, and the five workflow patterns.</li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI's practical guide</a>: another way to decide when an agent is justified.</li><li><a href="https://huggingface.co/learn/agents-course">Agents Course, Hugging Face</a>: the first unit goes through these questions step by step.</li></ul>
         </article>

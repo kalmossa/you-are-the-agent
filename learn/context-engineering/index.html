@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Choosing what the model sees | Become an AI agent engineer</title>
     <meta name="description" content="At each step, you decide what goes into the window. That's the real work, and it has a name: context engineering." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/context-engineering/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/context-engineering/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/context-engineering/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/context-engineering/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/context-engineering/","@type":"LearningResource","name":"Choosing what the model sees","description":"At each step, you decide what goes into the window. That's the real work, and it has a name: context engineering.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/context-engineering/","@type":"LearningResource","name":"Choosing what the model sees","description":"At each step, you decide what goes into the window. That's the real work, and it has a name: context engineering.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/context-engineering/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 5</span> Context and memory</summary><ol><li data-lesson="context-engineering" class="here"><a href="../../learn/context-engineering/" aria-current="page">Choosing what the model sees</a></li><li data-lesson="context-rot" ><a href="../../learn/context-rot/" >Why a long context spoils the answers</a></li><li data-lesson="compaction" ><a href="../../learn/compaction/" >Summarising without losing what matters</a></li><li data-lesson="prompt-caching" ><a href="../../learn/prompt-caching/" >The prompt cache</a></li><li data-lesson="kinds-of-memory" ><a href="../../learn/kinds-of-memory/" >What does an agent remember?</a></li><li data-lesson="keeping-memory" ><a href="../../learn/keeping-memory/" >Keeping a clean memory</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 6</span> Context and memory</summary><ol><li data-lesson="context-engineering" class="here"><a href="../../learn/context-engineering/" aria-current="page">Choosing what the model sees</a></li><li data-lesson="context-rot" ><a href="../../learn/context-rot/" >Why a long context spoils the answers</a></li><li data-lesson="compaction" ><a href="../../learn/compaction/" >Summarising without losing what matters</a></li><li data-lesson="prompt-caching" ><a href="../../learn/prompt-caching/" >The prompt cache</a></li><li data-lesson="kinds-of-memory" ><a href="../../learn/kinds-of-memory/" >What does an agent remember?</a></li><li data-lesson="keeping-memory" ><a href="../../learn/keeping-memory/" >Keeping a clean memory</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#context">Chapter 5</a>, lesson 1 of 6 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#context">Chapter 6</a>, lesson 1 of 6 <span>5 min</span></p>
         <h1>Choosing what the model sees</h1>
         <p class="short">At each step, you decide what goes into the window. That's the real work, and it has a name: context engineering.</p>
         <article class="prose">
@@ -71,6 +71,12 @@
 - Don't touch the `legacy/` folder: accounting still uses it.</code></pre></figure>
 <p>It's read again at <strong>every</strong> step, so keep it short. An 800-line file is expensive and drowns the three rules that matter.</p>
 <aside class="note trap"><strong>The trap</strong><p>The &quot;I'll add a line to the prompt&quot; reflex, after each mistake, ends in 400 lines nobody dares to touch. When you add one, ask yourself which one to remove, and whether the fix wouldn't be better inside a tool.</p></aside>
+<h2>Taking stock</h2>
+<p>Take a real trace, at the moment the agent goes wrong. Print everything the model received. Then highlight it in three colours: what was used at this step, what could have been, what had no business being there.</p>
+<p>The first time, it's a shock. You find the same rule in three places, the complete result of a search made twenty minutes earlier, twelve tools that have nothing to do with it. And sometimes the missing information simply <strong>isn't there</strong>: you were blaming the model, it couldn't have known.</p>
+<p>Then ask one set of questions per piece: who put it there? for how long? what happens if I remove it? A piece with no owner always ends up staying.</p>
+<aside class="note try"><strong>Your turn</strong><p>A new person replaces the agent. They receive exactly the same text, nothing else. Can they do the work?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>It's the best test there is. Really give that text to a colleague. If they ask &quot;who is B-204?&quot; or &quot;what day is it?&quot;, the model was asking itself the same question, without saying so. Add the date, the full name, the aim. And if they say &quot;why are you telling me all this?&quot;, you know what to remove.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Context engineering for agents</a></li><li><a href="https://agents.md">AGENTS.md</a>: the format shared by many tools.</li><li><a href="https://docs.langchain.com/oss/python/langchain/context-engineering">Context engineering, LangChain docs</a>: the same idea, with code.</li></ul>
         </article>

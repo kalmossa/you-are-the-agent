@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>RAG: answering with proof | Become an AI agent engineer</title>
     <meta name="description" content="Find the right pages, give them to the model, ask it to answer with them and to quote. Above all: let it say it doesn't know." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/rag/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/rag/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/rag/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/rag/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/rag/","@type":"LearningResource","name":"RAG: answering with proof","description":"Find the right pages, give them to the model, ask it to answer with them and to quote. Above all: let it say it doesn't know.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/rag/","@type":"LearningResource","name":"RAG: answering with proof","description":"Find the right pages, give them to the model, ask it to answer with them and to quote. Above all: let it say it doesn't know.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/rag/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 6</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" class="here"><a href="../../learn/rag/" aria-current="page">RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 7</span> Giving it knowledge</summary><ol><li data-lesson="embeddings" ><a href="../../learn/embeddings/" >Embeddings: searching by meaning</a></li><li data-lesson="vector-search" ><a href="../../learn/vector-search/" >Vector databases</a></li><li data-lesson="chunking" ><a href="../../learn/chunking/" >Cutting up the documents</a></li><li data-lesson="data-pipeline" ><a href="../../learn/data-pipeline/" >Feeding the search, and keeping it up to date</a></li><li data-lesson="hybrid-search" ><a href="../../learn/hybrid-search/" >Words and meaning: hybrid search</a></li><li data-lesson="rag" class="here"><a href="../../learn/rag/" aria-current="page">RAG: answering with proof</a></li><li data-lesson="agentic-search" ><a href="../../learn/agentic-search/" >Letting the agent search</a></li><li data-lesson="ask-a-database" ><a href="../../learn/ask-a-database/" >Asking a database in plain English</a></li><li data-lesson="knowledge-graphs" ><a href="../../learn/knowledge-graphs/" >Following links: graphs</a></li><li data-lesson="measure-search" ><a href="../../learn/measure-search/" >Measuring your search</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#knowledge">Chapter 6</a>, lesson 6 of 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../learn/#knowledge">Chapter 7</a>, lesson 6 of 10 <span>6 min</span></p>
         <h1>RAG: answering with proof</h1>
         <p class="short">Find the right pages, give them to the model, ask it to answer with them and to quote. Above all: let it say it doesn't know.</p>
         <article class="prose">
@@ -110,6 +110,12 @@ Question: {question}&quot;&quot;&quot;</span>
 <div class="table"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Most common cause</th></tr></thead><tbody><tr><th scope="row">&quot;I don't know&quot;, though the page exists</th><td>The search didn't find it</td></tr><tr><th scope="row">A half-right answer</th><td>The passage was cut in two</td></tr><tr><th scope="row">A wrong answer, with the right page in front of it</th><td>Vague instructions, or too many pages</td></tr><tr><th scope="row">An old price</th><td>The index isn't up to date</td></tr><tr><th scope="row">An answer about another customer</th><td>The filter is missing</td></tr></tbody></table></div>
 <p>Always look <strong>first at what the search returned</strong>. Most of the time, the model did what it could with the wrong pages.</p>
 <aside class="note trap"><strong>The trap</strong><p>The pages you find are text written by others. If anyone can add one, anyone can give orders to your agent. Mark them as data, and grant them no rights.</p></aside>
+<h2>When the answer is wrong, where do you look?</h2>
+<p>Follow the question like a parcel, and stop at the first place where it breaks:</p>
+<ol><li><strong>Is the answer in the documents?</strong> If not, no setting will help.</li><li><strong>Is it in a readable piece?</strong> Look at the cutting.</li><li><strong>Is that piece found?</strong> Look at the search.</li><li><strong>Is it in the context, and well placed?</strong> Look at the sorting and the number.</li><li><strong>Did the model use it?</strong> Only then, look at the prompt.</li></ol>
+<p>Most people start with step 5, because it's the easiest to change. Count your failures per step over thirty questions: you'll know where to spend your week.</p>
+<aside class="note try"><strong>Your turn</strong><p>The question is &quot;Can we arrive at midnight?&quot;. The guide says &quot;Arrival from 3 pm to 10 pm&quot;. The agent answers &quot;I couldn't find it&quot;. Which step?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>First check step 3: &quot;midnight&quot; and &quot;3 pm to 10 pm&quot; don't necessarily look alike to the search. If the piece is found, it's step 5: the instruction &quot;only answer if it's written&quot; is taken too literally. Be more precise: &quot;you may deduce what follows directly from the text&quot;. Then check again that it doesn't invent elsewhere.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://arxiv.org/abs/2005.11401">The original RAG paper</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/citations">Citations, Claude docs</a></li><li><a href="https://huggingface.co/learn/cookbook/en/advanced_rag">Advanced RAG, Hugging Face</a>: a complete RAG in Python, step by step.</li></ul>
         </article>

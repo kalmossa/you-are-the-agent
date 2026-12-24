@@ -36,6 +36,20 @@ With a streamed answer, plan for three things:
 - **The connection can drop halfway.** Keep what has arrived, and don't store half a sentence as if it were the answer.
 - **You can no longer check before you display.** If an answer has to pass a check, show the progress instead ("looking up your booking…") and display the text once it's approved.
 
+## Keeping the conversation on your side
+In a database, a conversation fits in two tables: `conversations` (whose, when, which model) and `messages` (the order, the role, the content as JSON, the tokens). A few choices will save you trouble:
+
+- **don't erase** a corrected message, add the new version: you'll want to understand what happened;
+- keep the content **complete**, tool calls included, or you won't be able to resume;
+- note the version of the prompt with each answer;
+- decide at once how long you keep things.
+
+Two tabs open on the same conversation can write at the same time. A unique order number per conversation forces the second one to wait or to reload.
+
+!try A customer changes their third message, while the conversation has ten. What becomes of the seven that follow?
+
+!answer They were answering a sentence that no longer exists. You create a **branch**: the first two messages are shared, the new third one opens another path, the old one can still be read. In the database, each message only needs to know its **parent**. The history sent to the model is the climb from parent to parent.
+
 @links
 - [Streaming, Claude docs](https://platform.claude.com/docs/en/build-with-claude/streaming)
 - [Streaming, Ollama docs](https://docs.ollama.com/capabilities/streaming)
@@ -98,6 +112,21 @@ Put what never changes first, and what changes last: the date, the guest's name,
 !trap Writing "IMPORTANT" and "NEVER" everywhere strengthens nothing. When everything is in capitals, nothing is. Keep the strong tone for a single rule, the one that really counts. And what must **really** never happen isn't settled in a prompt: it's blocked in the code.
 
 !job Treat your prompt like code: in Git, reviewed by someone, with tests. Every rule should match a real failure. If you no longer know why a line is there, take it out and run the tests again.
+
+## An example, before and after
+Before:
+
+> You are a helpful and professional assistant. Be precise. Don't make mistakes. Always answer politely.
+
+It's all true, and none of it is useful: the model would have done the same without it. After:
+
+> You answer the guests of Nadia's flat, by message. They are often travelling, on their phone: three sentences at most. Your only sources are the guide and the booking. If the answer isn't there, say so and offer to ask Nadia. Never promise a refund: only Nadia decides.
+
+The second version says **who reads, in what situation, with which sources, and what to do when it gets stuck**. And it gives the reasons. A model that knows why it has to be short handles better the cases you haven't planned for.
+
+!try Take each sentence of your prompt and ask: "if I remove it, what changes?" Really test it, on ten cases.
+
+!answer You'll probably delete a third of them. Some change nothing: out. Others contradict each other ("be complete" and "be brief"): choose. A few correct an old problem of an old model. A prompt lives like code: things get removed from it too.
 
 @links
 - [Prompt best practices, Claude docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
@@ -174,6 +203,17 @@ It's clearer, and it's a first barrier against booby-trapped texts. Only a first
 
 !job A technique is only worth something if *your* tests go up. Change one thing at a time, run the cases again, keep it or drop it. Otherwise, you're collecting superstitions.
 
+## Working on a prompt with method
+The trap is to correct for the last case you saw. The method takes five moves: a list of cases, a starting measurement, **one single** change, a new measurement, and you keep it or throw it away. Note each try: the sentence you changed, the score, what broke.
+
+When a case resists, ask the model: "here is the instruction, here is your answer, here is what I expected. What in the instruction led you there?" Its explanation isn't proof, but it often shows an ambiguous sentence you no longer noticed.
+
+Tools such as DSPy automate this search. They are no use without the list of cases: the list does the work.
+
+!try A model has to sort reviews into positive, negative, mixed. It puts nearly everything in "mixed". Suggest two corrections to test separately.
+
+!answer 1. Define: "mixed: at least one precise good point **and** one precise bad point". 2. Show three borderline examples, such as "Very good, just a bit noisy", with the answer you want. Test each one alone, or you won't know which one helped. And check that the truly mixed ones haven't moved elsewhere.
+
 @links
 - [Prompting Guide](https://www.promptingguide.ai): the full catalogue.
 - [Showing examples, Claude docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
@@ -238,6 +278,21 @@ Invoice.model_validate_json(reply)  # raises an error if something is off
 
 `format` with Ollama, `response_format` or `text.format` with OpenAI, `output_config.format` with Claude. The arguments of tools follow the same idea, with a *strict* mode. And if an answer is refused, or cut by the output limit, the JSON may be incomplete: read the stop reason.
 
+## When the shape is right and the content is wrong
+A schema guarantees a number in `amount`. It doesn't guarantee that it's **the right one**. Worse, it can push the model to invent: if `phone` is required and missing from the text, the model will make up a very believable one.
+
+Three protections:
+
+- make **optional** everything that can be missing, and say what to put in that case;
+- ask for the **proof**: a `quote` field with the exact words of the text. Your code checks that the quote really exists, it's a simple search;
+- check the links between fields: the end after the start, the total equal to the sum of the lines.
+
+The second pays best. A quote that can't be found signals an invention, with no extra call.
+
+!try Design the schema to extract from a mail: the main request, the dates, the urgency. How do you handle "next week"?
+
+!answer `request`: a choice from a list, with `other`. `urgency`: three defined values. `dates`: a list, possibly empty, where each item has `text` ("next week") and `iso_start`, `iso_end`. The model needs the date of the mail to calculate, so give it. Safer still: it only returns the text, and your code calculates.
+
 @links
 - [Structured outputs, Claude docs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 - [Structured outputs, Ollama docs](https://docs.ollama.com/capabilities/structured-outputs)
@@ -298,6 +353,17 @@ We come back to this with [[resume-and-replay|starting again after a crash]].
 
 !trap Always give each call a maximum time. Without one, a dead connection blocks your agent for ever, with no error and no alert. It's the quietest failure there is.
 
+## The circuit breaker
+Trying again helps when the breakdown lasts two seconds. When it lasts an hour, a thousand customers who each try five times stop the service from getting back up.
+
+The **circuit breaker** counts the failures. Beyond a limit, it "opens": you no longer call at all, you answer at once with the fallback. After a minute, it lets one try through. If it succeeds, everything resumes.
+
+The fallback is prepared calmly, in advance: another provider, a smaller model, an answer kept in memory, or an honest "I've noted your request and I'll get back to you". And only one layer tries again. If the browser, your server and the library each try three times, one click makes 27 calls.
+
+!try A call takes 10 seconds before it fails, and you try again 3 times, waiting 1, 2 then 4 seconds. How long does the customer wait before the error message? Is that acceptable?
+
+!answer Four tries of 10 seconds, plus 7 seconds of waiting: 47 seconds. Nobody stays. Set a **total time budget** instead, 15 seconds for example, shared by all the tries. When it runs out, you move to the fallback, however many tries are left.
+
 @links
 - [Backoff and jitter, by AWS](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/): the reference article, with the curves.
 - [Errors, Claude docs](https://platform.claude.com/docs/en/api/errors)
@@ -353,6 +419,17 @@ This is the **chain**: three steps, each of them replaceable, and you keep the t
 On the phone, it's all about delay: beyond a second, the conversation gets painful. You also need to stop when the person cuts in, and read back what matters: "So Saturday 14 March, is that right?"
 
 !trap An image can contain orders. White text on a white background, a sign in a screenshot: to the model, it's text like any other. Everything we say about [[prompt-injection|booby-trapped texts]] applies to photos too.
+
+## Extracting from a document without being fooled
+A model reads a clean invoice very well. It also reads a blurred one, with the same confidence. The problem isn't the mistake, it's that you can't see it.
+
+A solid chain: first the text already present in the PDF, if there is some, because it's exact and free. Otherwise the image, large enough for you to read it yourself. Then checks of plain sense: the lines add up to the total, the date isn't in the future, the number has the right form. Finally, what fails goes to a person, with the image next to the fields.
+
+Measure **per field**, not per document. "97%" can hide an amount that is wrong one time in ten, among twenty easy fields.
+
+!try Out of 1,000 invoices, 40 fail the check on the total. What do you do with those 40, and what can you learn from them?
+
+!answer A person corrects them, and each correction is saved: image, answer of the model, right answer. You get 40 test cases for free, all of them hard. Group them: often, half come from the same supplier or the same fault, such as discounts written as negatives, and one sentence in the instruction settles twenty at once.
 
 @links
 - [Vision, Claude docs](https://platform.claude.com/docs/en/build-with-claude/vision)
@@ -417,6 +494,19 @@ The **chain** (transcription, model, speech) lets you see the text at every step
 Play recordings again with street noise, accents, older people, a child shouting in the background. Measure the delay at the 95th percentile, how often people get cut off, how many calls go to a person, and above all: **is the appointment right?**
 
 !trap Say from the start that it's an AI, and that the call is recorded if it is. In Europe, the first sentence is an obligation, and the second needs a real reason. A cloned voice without written consent: no.
+
+## When you have to be sure
+On the phone, "B for Bernard" and "D for Dennis" sound alike. Everything that matters is **confirmed**, but not everything, or the call becomes an interrogation.
+
+- **To repeat**: name, date, amount, number. "The fifteenth of March, for two nights, is that right?"
+- **To confirm without asking**: "Very well, I'm looking at March." The person corrects you if needed.
+- **Never by voice**: a card number. Send a link.
+
+Plan the way out too. After two misunderstandings in a row, you don't ask a third time: you hand over to a person, with a summary so that they don't start from scratch. And say at the start that it's an AI. In the European Union, it's an obligation.
+
+!try Write the agent's answer when it hasn't heard, the first time, then the second.
+
+!answer The first time, change the question instead of repeating it: "I didn't catch the date. Which day of the month is it?" You move from an open question to a short one. The second time: "The line isn't very good. I can send you a message to finish in writing, or put you through to someone. Which do you prefer?" Never "I didn't understand" twice in a row.
 
 @links
 - [LiveKit Agents](https://docs.livekit.io/agents/): turn taking, interruptions, telephone, open source.

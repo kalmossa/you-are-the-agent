@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Comment MCP marche à l'intérieur | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Des messages JSON entre un client et un serveur, trois choses à proposer, deux façons de transporter. Depuis juillet 2026, sans session." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/inside-mcp/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/inside-mcp/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/inside-mcp/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/inside-mcp/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/inside-mcp/","@type":"LearningResource","name":"Comment MCP marche à l'intérieur","description":"Des messages JSON entre un client et un serveur, trois choses à proposer, deux façons de transporter. Depuis juillet 2026, sans session.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/inside-mcp/","@type":"LearningResource","name":"Comment MCP marche à l'intérieur","description":"Des messages JSON entre un client et un serveur, trois choses à proposer, deux façons de transporter. Depuis juillet 2026, sans session.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/inside-mcp/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> MCP et Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../../fr/cours/why-mcp/" >MCP : une prise commune pour les outils</a></li><li data-lesson="inside-mcp" class="here"><a href="../../../fr/cours/inside-mcp/" aria-current="page">Comment MCP marche à l'intérieur</a></li><li data-lesson="build-an-mcp-server" ><a href="../../../fr/cours/build-an-mcp-server/" >Écrire son serveur MCP</a></li><li data-lesson="mcp-security" ><a href="../../../fr/cours/mcp-security/" >MCP et la sécurité</a></li><li data-lesson="mcp-extensions" ><a href="../../../fr/cours/mcp-extensions/" >Les extensions : interfaces et longues tâches</a></li><li data-lesson="too-many-tools" ><a href="../../../fr/cours/too-many-tools/" >Quand il y a trop d'outils</a></li><li data-lesson="skills" ><a href="../../../fr/cours/skills/" >Les skills : un savoir-faire dans un dossier</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 8</span> MCP et Skills</summary><ol><li data-lesson="why-mcp" ><a href="../../../fr/cours/why-mcp/" >MCP : une prise commune pour les outils</a></li><li data-lesson="inside-mcp" class="here"><a href="../../../fr/cours/inside-mcp/" aria-current="page">Comment MCP marche à l'intérieur</a></li><li data-lesson="build-an-mcp-server" ><a href="../../../fr/cours/build-an-mcp-server/" >Écrire son serveur MCP</a></li><li data-lesson="mcp-security" ><a href="../../../fr/cours/mcp-security/" >MCP et la sécurité</a></li><li data-lesson="mcp-extensions" ><a href="../../../fr/cours/mcp-extensions/" >Les extensions : interfaces et longues tâches</a></li><li data-lesson="too-many-tools" ><a href="../../../fr/cours/too-many-tools/" >Quand il y a trop d'outils</a></li><li data-lesson="skills" ><a href="../../../fr/cours/skills/" >Les skills : un savoir-faire dans un dossier</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#mcp">Chapitre 7</a>, leçon 2 sur 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#mcp">Chapitre 8</a>, leçon 2 sur 7 <span>5 min</span></p>
         <h1>Comment MCP marche à l'intérieur</h1>
         <p class="short">Des messages JSON entre un client et un serveur, trois choses à proposer, deux façons de transporter. Depuis juillet 2026, sans session.</p>
         <article class="prose">
@@ -71,6 +71,12 @@
 <p>La version <code>2026-07-28</code> a simplifié beaucoup de choses. Si un tutoriel parle d'<code>initialize</code>, de <code>Mcp-Session-Id</code> ou du transport SSE, il décrit l'ancienne version.</p>
 <ul><li><strong>Plus de session.</strong> Chaque demande porte tout ce qu'il faut, y compris la version du protocole et ce que le client sait faire. N'importe quelle copie du serveur peut répondre.</li><li><strong>Une demande en plusieurs tours.</strong> Quand il manque quelque chose, le serveur rend <code>input_required</code> avec sa question, et le client renvoie la même demande avec la réponse.</li><li><strong>Des listes qui se gardent.</strong> Le serveur dit combien de temps sa liste d'outils reste valable, et la rend toujours dans le même ordre. Ton <a href="../../../fr/cours/prompt-caching/">cache de prompt</a> te remercie.</li></ul>
 <aside class="note job"><strong>Au travail</strong><p>Quand un serveur « ne marche pas », ouvre l'<strong>Inspector</strong> officiel, branche-le, et appelle l'outil à la main. Tu sauras en une minute si le problème vient du serveur ou de ton agent.</p></aside>
+<h2>Déboguer un serveur muet</h2>
+<p>« Mon serveur ne marche pas dans l'application. » Ne regarde pas l'application en premier, elle montre rarement l'erreur. Descends étage par étage :</p>
+<ol><li>le programme démarre-t-il <strong>tout seul</strong>, dans un terminal, avec la même commande ?</li><li>l'<strong>Inspector</strong> voit-il la liste des outils ?</li><li>un appel à la main rend-il le bon résultat ?</li><li>seulement ensuite : le fichier de configuration de l'application, ses chemins, ses variables ;</li><li>enfin, ses journaux, où se trouve souvent la réponse.</li></ol>
+<p>L'erreur la plus courante en local reste un <code>print</code> de débogage : la sortie standard est réservée aux messages, une seule ligne en trop et l'application ne comprend plus rien.</p>
+<aside class="note try"><strong>À toi</strong><p>L'outil marche dans l'Inspector, mais l'agent ne l'appelle jamais. Où est le problème ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Pas dans le protocole : dans la <strong>description</strong>. L'agent voit l'outil, mais ne comprend pas quand s'en servir. Vérifie qu'elle dit dans quel cas l'utiliser, avec les mots qu'emploient les gens. Regarde aussi s'il est noyé parmi soixante autres, ou si un outil de l'application fait déjà la même chose.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://modelcontextprotocol.io/docs/learn/architecture">L'architecture de MCP</a></li><li><a href="https://modelcontextprotocol.io/specification/latest">La spécification</a></li><li><a href="https://github.com/modelcontextprotocol/inspector">MCP Inspector</a></li></ul>
         </article>

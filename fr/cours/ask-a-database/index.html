@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Interroger une base en français | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Le modèle écrit du SQL sans effort. Le danger n'est pas l'erreur affichée, c'est la requête qui marche et qui donne un chiffre faux." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/ask-a-database/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/ask-a-database/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/ask-a-database/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/ask-a-database/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/ask-a-database/","@type":"LearningResource","name":"Interroger une base en français","description":"Le modèle écrit du SQL sans effort. Le danger n'est pas l'erreur affichée, c'est la requête qui marche et qui donne un chiffre faux.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/ask-a-database/","@type":"LearningResource","name":"Interroger une base en français","description":"Le modèle écrit du SQL sans effort. Le danger n'est pas l'erreur affichée, c'est la requête qui marche et qui donne un chiffre faux.","learningResourceType":"lesson","timeRequired":"PT7M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/ask-a-database/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" class="here"><a href="../../../fr/cours/ask-a-database/" aria-current="page">Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 7</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" ><a href="../../../fr/cours/hybrid-search/" >Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" class="here"><a href="../../../fr/cours/ask-a-database/" aria-current="page">Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 6</a>, leçon 8 sur 10 <span>6 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 7</a>, leçon 8 sur 10 <span>7 min</span></p>
         <h1>Interroger une base en français</h1>
         <p class="short">Le modèle écrit du SQL sans effort. Le danger n'est pas l'erreur affichée, c'est la requête qui marche et qui donne un chiffre faux.</p>
         <article class="prose">
@@ -99,6 +99,12 @@
 <h2>Dire la vérité sur la réponse</h2>
 <p>Affiche la requête, ou une phrase qui la résume : « J'ai additionné les séjours non payés, annulations exclues. » C'est souvent là que la personne dit « ah non, compte-les aussi ».</p>
 <aside class="note trap"><strong>Le piège</strong><p>Ton test ne doit pas comparer les requêtes, car deux écritures différentes peuvent être justes. Il compare les <strong>résultats</strong>, sur une petite base dont tu connais les réponses par cœur.</p></aside>
+<h2>Un dictionnaire pour les mots de la maison</h2>
+<p>« Combien de clients actifs ce mois-ci ? » Actif, c'est connecté ? Qui a payé ? Et le mois, à quelle heure commence-t-il ? Dans une entreprise, trois personnes donnent trois chiffres, et chacune a raison selon sa définition.</p>
+<p>Écris ces définitions <strong>une seule fois</strong>, avec les gens concernés, sous forme de vues dans la base : <code>active_customers</code>, <code>monthly_revenue</code>. L'agent lit les vues, pas les tables brutes. On appelle ça une <strong>couche sémantique</strong>.</p>
+<p>Le bénéfice dépasse l'IA : les tableaux de bord et les humains utilisent enfin la même définition. Et tu peux tester : la vue est du SQL fixe, relu une fois pour toutes.</p>
+<aside class="note try"><strong>À toi</strong><p>L'agent répond « 1 284 € de revenus en mars ». Que doit-il ajouter pour qu'on puisse lui faire confiance ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>La définition utilisée (« réservations payées, sans les remboursements »), la période exacte, l'heure de lecture des données, et la requête, repliée mais visible. Avec ça, une comptable repère en dix secondes que les taxes sont comprises. Sans ça, elle doit te croire, et elle aura raison de ne pas le faire.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.sqlite.org/c3ref/set_authorizer.html">L'autorisation dans SQLite</a> : refuser une action dans la base elle-même.</li><li><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">La sécurité par ligne, PostgreSQL</a> : chacun ne voit que ses lignes.</li><li><a href="https://bird-bench.github.io">BIRD</a> : un banc d'essai connu du text-to-SQL, pour mesurer où en sont les modèles.</li></ul>
         </article>

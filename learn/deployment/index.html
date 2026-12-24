@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Going live | Become an AI agent engineer</title>
     <meta name="description" content="A simple function, a server, a queue or a ready-made service: the choice depends mostly on how long a request lasts." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/learn/deployment/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/deployment/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/deployment/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/deployment/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/deployment/","@type":"LearningResource","name":"Going live","description":"A simple function, a server, a queue or a ready-made service: the choice depends mostly on how long a request lasts.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/deployment/","@type":"LearningResource","name":"Going live","description":"A simple function, a server, a queue or a ready-made service: the choice depends mostly on how long a request lasts.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../style.css" />
     <link rel="stylesheet" href="../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Go to the lesson</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
       <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/deployment/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
-        <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Topic" title="Topic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Light</span><span class="to-dark">Dark</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 12</span> In production</summary><ol><li data-lesson="traces" ><a href="../../learn/traces/" >Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="agent-api" ><a href="../../learn/agent-api/" >Putting your agent behind an API</a></li><li data-lesson="deployment" class="here"><a href="../../learn/deployment/" aria-current="page">Going live</a></li><li data-lesson="containers-and-ci" ><a href="../../learn/containers-and-ci/" >Containers and CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../learn/cloud-platforms/" >AWS, Azure, Google: the agent platforms</a></li><li data-lesson="versions-and-releases" ><a href="../../learn/versions-and-releases/" >Changing without breaking</a></li><li data-lesson="incidents" ><a href="../../learn/incidents/" >When it breaks</a></li></ol></details>
+      <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 13</span> In production</summary><ol><li data-lesson="traces" ><a href="../../learn/traces/" >Seeing what the agent did</a></li><li data-lesson="cost" ><a href="../../learn/cost/" >What it costs</a></li><li data-lesson="latency" ><a href="../../learn/latency/" >Waiting time</a></li><li data-lesson="routing-and-gateways" ><a href="../../learn/routing-and-gateways/" >The right model, through the right door</a></li><li data-lesson="agent-api" ><a href="../../learn/agent-api/" >Putting your agent behind an API</a></li><li data-lesson="deployment" class="here"><a href="../../learn/deployment/" aria-current="page">Going live</a></li><li data-lesson="containers-and-ci" ><a href="../../learn/containers-and-ci/" >Containers and CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../learn/cloud-platforms/" >AWS, Azure, Google: the agent platforms</a></li><li data-lesson="versions-and-releases" ><a href="../../learn/versions-and-releases/" >Changing without breaking</a></li><li data-lesson="incidents" ><a href="../../learn/incidents/" >When it breaks</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#production">Chapter 12</a>, lesson 6 of 10 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#production">Chapter 13</a>, lesson 6 of 10 <span>4 min</span></p>
         <h1>Going live</h1>
         <p class="short">A simple function, a server, a queue or a ready-made service: the choice depends mostly on how long a request lasts.</p>
         <article class="prose">
@@ -67,6 +67,12 @@
 <h2>A model at home?</h2>
 <p><a href="../../learn/run-an-open-model/">Running an open model</a> on your own machines, with vLLM for example, makes sense for data that mustn't leave or a very large, steady volume. Otherwise, an API almost always works out cheaper, once you count the graphics cards that sit waiting and the team's time.</p>
 <aside class="note job"><strong>At work</strong><p>Know how to tell the story of a deployment from start to finish, even a small one: the address, the traffic, the price per day, the last failure and what you changed afterwards. It's what separates &quot;I followed a tutorial&quot; from &quot;I ran it&quot;.</p></aside>
+<h2>Dying cleanly</h2>
+<p>A server is restarted all the time: update, breakdown, savings. If an agent is working at that moment, its step is lost.</p>
+<p>The system warns first, with a signal, and leaves some time, often 30 seconds. Your program then has to: take no new work, finish the current step or give it back to the queue, write down where it is, then switch off. It's called a <strong>graceful shutdown</strong>.</p>
+<p>Add two addresses for checks. &quot;Am I alive?&quot; is used to restart a stuck program. &quot;Am I ready?&quot; is used not to send it customers while it's loading. Don't put the model provider in the first: if it goes down, all your servers would restart in a loop, for nothing.</p>
+<aside class="note try"><strong>Your turn</strong><p>You update while an agent has been waiting two days for a person's approval. What becomes of it?</p></aside>
+<details class="solution"><summary>See an answer</summary><p>Nothing should be running while it waits: its state is in the database, with the version of the program that created it. When the answer arrives, a new server takes over. The trap is the <strong>format</strong>: if the new version reads the state differently, the old one can't be read. Keep reading the old form for a while, and test resuming from one version to the next.</p></details>
 <h2 class="sources">To go further</h2>
 <ul><li><a href="https://github.com/humanlayer/12-factor-agents">12-Factor Agents</a>: principles for reliable agents in production.</li><li><a href="https://docs.vllm.ai">vLLM</a>: serving an open model.</li><li><a href="https://platform.claude.com/docs/en/managed-agents/overview">Managed Agents, at Claude</a>: one example of a managed platform.</li></ul>
         </article>

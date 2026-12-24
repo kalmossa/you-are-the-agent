@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Voir ce que l'agent a fait | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Une ligne par appel, par outil, par décision. Sans traces, tu devines. Avec elles, tu lis." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/traces/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/","@type":"LearningResource","name":"Voir ce que l'agent a fait","description":"Une ligne par appel, par outil, par décision. Sans traces, tu devines. Avec elles, tu lis.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/","@type":"LearningResource","name":"Voir ce que l'agent a fait","description":"Une ligne par appel, par outil, par décision. Sans traces, tu devines. Avec elles, tu lis.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/traces/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 12</span> En production</summary><ol><li data-lesson="traces" class="here"><a href="../../../fr/cours/traces/" aria-current="page">Voir ce que l'agent a fait</a></li><li data-lesson="cost" ><a href="../../../fr/cours/cost/" >Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" ><a href="../../../fr/cours/routing-and-gateways/" >Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" ><a href="../../../fr/cours/agent-api/" >Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" ><a href="../../../fr/cours/incidents/" >Quand ça casse</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 13</span> En production</summary><ol><li data-lesson="traces" class="here"><a href="../../../fr/cours/traces/" aria-current="page">Voir ce que l'agent a fait</a></li><li data-lesson="cost" ><a href="../../../fr/cours/cost/" >Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" ><a href="../../../fr/cours/routing-and-gateways/" >Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" ><a href="../../../fr/cours/agent-api/" >Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" ><a href="../../../fr/cours/incidents/" >Quand ça casse</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 12</a>, leçon 1 sur 10 <span>5 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 13</a>, leçon 1 sur 10 <span>6 min</span></p>
         <h1>Voir ce que l'agent a fait</h1>
         <p class="short">Une ligne par appel, par outil, par décision. Sans traces, tu devines. Avec elles, tu lis.</p>
         <article class="prose">
@@ -104,6 +104,12 @@ spans, stack = [], []
 <ul><li><strong>La qualité</strong> : demandes résolues, passages à une personne, note du juge sur un échantillon.</li><li><strong>Le coût</strong> : par demande <em>résolue</em>, pas par appel.</li><li><strong>La vitesse</strong> : le cas courant (p50) et les 5 % les plus lents (p95).</li><li><strong>La santé</strong> : erreurs d'outils, boucles arrêtées par la limite, étapes par demande.</li></ul>
 <p>Un chiffre vaut par sa <strong>variation</strong>. Alerte sur ce qui change d'un coup : trois fois plus d'étapes depuis ce matin, c'est souvent une API qui a changé ses réponses.</p>
 <aside class="note trap"><strong>Le piège</strong><p>« Aucune erreur » ne veut pas dire « tout va bien ». Un agent qui invente une réponse polie rend un beau code 200. Note chaque jour un échantillon de <em>vraies</em> réponses.</p></aside>
+<h2>Lire une trace en trois minutes</h2>
+<p>Ne lis pas du début à la fin. D'abord la <strong>demande</strong> et la <strong>dernière réponse</strong> : qu'est-ce qui cloche ? Ensuite, remonte et cherche <strong>la première chose fausse</strong>. Tout ce qui vient après n'est qu'une conséquence.</p>
+<p>À cet endroit, une seule question : avait-il ce qu'il fallait pour bien faire ? Si non, le problème est avant : recherche, outil, contexte. Si oui, c'est la consigne ou le modèle.</p>
+<p>Regarde enfin la forme. Une étape beaucoup plus longue que les autres. Une série d'appels identiques. Un résultat énorme. Un trou de quarante secondes. On apprend vite à les voir d'un coup d'œil.</p>
+<aside class="note try"><strong>À toi</strong><p>Tu as 100 000 traces par jour. Lesquelles garder ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Toutes celles qui ont une erreur, un avis négatif, un passage à une personne, un coût ou une durée anormale. Plus un petit échantillon <strong>au hasard</strong>, 1 % par exemple : sans lui, tu ne verrais que les problèmes que tu sais déjà chercher. La décision se prend à la fin de la demande, quand on sait comment elle s'est terminée. Et tout s'efface après un délai écrit.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry pour l'IA générative</a></li><li><a href="https://langfuse.com/docs">Langfuse</a>, <a href="https://arize.com/docs/phoenix">Phoenix</a>, <a href="https://docs.langchain.com/langsmith/home">LangSmith</a>, <a href="https://deepeval.com">DeepEval</a></li><li><a href="https://opentelemetry.io/docs/concepts/observability-primer/">Observability primer, OpenTelemetry</a> : traces, métriques et journaux, expliqués simplement.</li></ul>
         </article>

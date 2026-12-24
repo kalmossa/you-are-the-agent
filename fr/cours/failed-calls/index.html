@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quand l'appel échoue | Devenir ingénieur IA agentique</title>
     <meta name="description" content="Limites, pannes, lenteurs : ça arrivera tous les jours. Réessaie ce qui peut marcher plus tard, de plus en plus lentement, et sache t'arrêter." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/failed-calls/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/failed-calls/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/failed-calls/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/failed-calls/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/failed-calls/","@type":"LearningResource","name":"Quand l'appel échoue","description":"Limites, pannes, lenteurs : ça arrivera tous les jours. Réessaie ce qui peut marcher plus tard, de plus en plus lentement, et sache t'arrêter.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/failed-calls/","@type":"LearningResource","name":"Quand l'appel échoue","description":"Limites, pannes, lenteurs : ça arrivera tous les jours. Réessaie ce qui peut marcher plus tard, de plus en plus lentement, et sache t'arrêter.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/failed-calls/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 3</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" ><a href="../../../fr/cours/system-prompt/" >Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" ><a href="../../../fr/cours/prompt-techniques/" >Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" ><a href="../../../fr/cours/structured-outputs/" >Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" class="here"><a href="../../../fr/cours/failed-calls/" aria-current="page">Quand l'appel échoue</a></li><li data-lesson="images-and-voice" ><a href="../../../fr/cours/images-and-voice/" >Images, documents et voix</a></li><li data-lesson="voice-agents" ><a href="../../../fr/cours/voice-agents/" >Un agent au téléphone</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" ><a href="../../../fr/cours/system-prompt/" >Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" ><a href="../../../fr/cours/prompt-techniques/" >Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" ><a href="../../../fr/cours/structured-outputs/" >Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" class="here"><a href="../../../fr/cours/failed-calls/" aria-current="page">Quand l'appel échoue</a></li><li data-lesson="images-and-voice" ><a href="../../../fr/cours/images-and-voice/" >Images, documents et voix</a></li><li data-lesson="voice-agents" ><a href="../../../fr/cours/voice-agents/" >Un agent au téléphone</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 3</a>, leçon 5 sur 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 4</a>, leçon 5 sur 7 <span>5 min</span></p>
         <h1>Quand l'appel échoue</h1>
         <p class="short">Limites, pannes, lenteurs : ça arrivera tous les jours. Réessaie ce qui peut marcher plus tard, de plus en plus lentement, et sache t'arrêter.</p>
         <article class="prose">
@@ -97,6 +97,12 @@
 <ul><li>envoie une <strong>clé d'idempotence</strong>, un identifiant unique de l'action : le service ignore la deuxième demande ;</li><li>ou vérifie d'abord si l'action a eu lieu.</li></ul>
 <p>On y revient avec <a href="../../../fr/cours/resume-and-replay/">la reprise après une panne</a>.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Donne toujours un délai maximum à chaque appel. Sans lui, une connexion morte bloque ton agent pour toujours, sans erreur et sans alerte. C'est la panne la plus discrète.</p></aside>
+<h2>Le disjoncteur</h2>
+<p>Réessayer aide quand la panne dure deux secondes. Quand elle dure une heure, mille clients qui réessaient chacun cinq fois empêchent le service de se relever.</p>
+<p>Le <strong>disjoncteur</strong> (<em>circuit breaker</em>) compte les échecs. Au-delà d'un seuil, il « s'ouvre » : on n'appelle plus du tout, on répond tout de suite par la solution de secours. Après une minute, il laisse passer un essai. S'il réussit, tout reprend.</p>
+<p>La solution de secours se prépare à froid : un autre fournisseur, un modèle plus petit, une réponse gardée en mémoire, ou un honnête « je note ta demande et je reviens vers toi ». Et une seule couche réessaie. Si le navigateur, ton serveur et la bibliothèque essaient chacun trois fois, un clic fait 27 appels.</p>
+<aside class="note try"><strong>À toi</strong><p>Un appel coûte 10 secondes avant d'échouer, et tu réessaies 3 fois en attendant 1, 2 puis 4 secondes. Combien de temps attend le client avant le message d'erreur ? Est-ce acceptable ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Quatre essais de 10 secondes, plus 7 secondes d'attente : 47 secondes. Personne ne reste. Fixe plutôt un <strong>budget de temps total</strong>, par exemple 15 secondes, partagé entre tous les essais. Quand il est épuisé, on passe à la solution de secours, quel que soit le nombre d'essais restants.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Backoff et jitter, par AWS</a> : l'article de référence, avec les courbes.</li><li><a href="https://platform.claude.com/docs/en/api/errors">Erreurs, doc Claude</a></li><li><a href="https://tenacity.readthedocs.io/en/latest/">Tenacity</a> : une bibliothèque Python qui fait les nouvelles tentatives pour toi.</li><li><a href="https://platform.claude.com/docs/en/api/rate-limits">Rate limits, doc Claude</a> : comment un fournisseur compte tes requêtes et tes tokens.</li></ul>
         </article>

@@ -39,6 +39,15 @@ price(40_000, 500, 1.0, 5.0)  # 0.0425 : la lecture fait 94 % de la note
 
 !trap « Réponds en moins de mots » fait baisser la petite moitié de la facture. Si ton agent coûte cher, regarde d'abord ce qu'il relit : règles interminables, descriptions d'outils, vieux résultats jamais retirés.
 
+## Comment on fabrique un découpage
+On part des caractères, ou même des octets. On cherche la paire la plus fréquente dans une montagne de textes, et on la colle : `t` + `h` devient `th`. Puis on recommence, des dizaines de milliers de fois. À la fin, on a un **vocabulaire** : les mots courants entiers, et des morceaux pour tout le reste. Cette méthode s'appelle **BPE** (*byte pair encoding*).
+
+Ça explique plusieurs bizarreries. L'espace fait partie du mot suivant. Une majuscule change le découpage. Une faute de frappe coûte plus de tokens que le mot juste. Et une langue peu présente dans les textes de départ se retrouve hachée en petits bouts.
+
+!try Un agent garde un tableau de 200 clients en JSON, où chaque ligne répète `"customer_name"`, `"customer_email"` et `"customer_city"`. Comment réduire sans perdre d'information ?
+
+!answer Passe au CSV : les noms de colonnes sont écrits une fois au lieu de 200. On gagne souvent autour de la moitié. Encore mieux, demande-toi si le modèle a besoin des 200 lignes : un outil `find_customer(name)` qui en rend une seule coûte presque rien. Compresser vient après supprimer.
+
 @links
 - [Tokenizer d'OpenAI](https://platform.openai.com/tokenizer) : colle un texte, vois les morceaux.
 - [Le cours de Hugging Face sur les tokenizers](https://huggingface.co/learn/llm-course/fr/chapter6/1) : comment on les fabrique, en français.
@@ -106,6 +115,30 @@ C'est le nom de l'architecture qui fait ce calcul. L'idée à retenir : l'**atte
 
 Le modèle a appris à faire ça sur une énorme quantité de textes, jusqu'à une date donnée. Ce qui s'est passé après, il ne le connaît pas, sauf si tu le lui donnes à lire.
 
+## La même chose, en tout petit
+Voici un modèle de langage complet, en quelques lignes. Il compte quel mot suit quel mot, puis tire au sort.
+
+```py
+import random
+from collections import defaultdict
+
+text = "le chat dort . le chien dort . le chat mange .".split()
+after = defaultdict(list)
+for word, following in zip(text, text[1:]):
+    after[word].append(following)
+
+word = "le"
+for _ in range(6):
+    print(word, end=" ")
+    word = random.choice(after[word])
+```
+
+Il écrit « le chien dort . le chat ». Un grand modèle fait la même chose, avec deux différences énormes : il regarde **tout** le texte d'avant au lieu d'un mot, et il a appris sur une bonne partie de ce que l'humanité a écrit. Mais il choisit toujours la suite, un morceau à la fois, et ne peut pas effacer ce qu'il vient d'écrire.
+
+!try Dans ce petit modèle, quelle est la probabilité de « chat » après « le » ? Et que donnerait une température très basse ?
+
+!answer Deux fois sur trois : `after["le"]` contient chat, chien, chat. Une température très basse choisirait toujours le plus probable, donc « chat », à chaque fois : un texte sans surprise, qui peut tourner en rond. Une température haute rapprocherait les chances de chat et de chien.
+
 @links
 - [Le transformer illustré](https://jalammar.github.io/illustrated-transformer/) : l'explication en dessins que tout le monde cite.
 - [Réseaux de neurones, par 3Blue1Brown](https://www.3blue1brown.com/topics/neural-networks) : si tu veux voir les maths bouger.
@@ -164,6 +197,25 @@ Lis toujours cette raison d'arrêt avant d'utiliser la réponse. C'est une ligne
 
 Une fenêtre d'un million de tokens ne veut pas dire qu'il faut la remplir. Plus tu mets de texte, plus c'est cher, plus c'est lent, et plus le modèle risque de passer à côté de l'essentiel. Le bon réflexe : mettre **ce qu'il faut pour l'étape en cours**, et rien d'autre. Tout le [[context-engineering|chapitre 5]] est là-dessus.
 
+## Faire son budget
+Traite la fenêtre comme une valise. Avant de coder, écris ce que tu y mets :
+
+| Morceau | Tokens |
+|---|---|
+| Règles | 1 500 |
+| Descriptions d'outils | 4 000 |
+| Documents trouvés | 6 000 |
+| Historique | 10 000 |
+| Réserve pour la réponse | 4 000 |
+
+Deux choses sautent aux yeux. Les outils pèsent souvent plus que les règles. Et il faut garder une **réserve** : si la fenêtre est pleine au moment d'écrire, la réponse est coupée.
+
+Fixe un plafond à chaque ligne, et mesure-le dans le code. Un débordement se voit alors tout de suite, au lieu d'arriver au quarantième échange d'un client.
+
+!try Ton agent fait 30 étapes, et chaque résultat d'outil ajoute 2 000 tokens. Il part de 5 000. Combien lit-il en tout, sans cache ?
+
+!answer À l'étape n, il relit 5 000 + 2 000 × (n − 1). En additionnant les 30 étapes : 150 000 + 2 000 × 435 = 1 020 000 tokens. Un million, pour une conversation qui n'en contient « que » 63 000 à la fin. Le coût grandit avec le **carré** du nombre d'étapes. Voilà pourquoi raccourcir les résultats rapporte autant.
+
 @links
 - [Fenêtres de contexte, doc Claude](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [L'état d'une conversation, doc OpenAI](https://developers.openai.com/api/docs/guides/conversation-state) : la même idée chez un autre fournisseur.
@@ -218,6 +270,19 @@ Le modèle réfléchit, demande un outil, lit le résultat, réfléchit encore. 
 ## Et « réfléchis étape par étape » ?
 
 C'était l'astuce la plus connue de 2023. Avec un modèle de raisonnement, elle ne sert presque plus : il le fait déjà. Avec un petit modèle qui ne raisonne pas, demander d'écrire d'abord les étapes ou la preuve aide encore, et c'est ce qu'on fera pour les [[structured-outputs|réponses structurées]].
+
+## Que faire de ce qu'il pense ?
+Le texte de réflexion est tentant à lire, et à croire. Prudence : il ne raconte pas toujours la vraie raison de la réponse. Des chercheurs ont montré qu'un modèle peut utiliser un indice sans jamais le mentionner. Sers-t'en pour **chercher** une erreur, pas comme une preuve.
+
+Trois règles pratiques :
+
+- ne le montre pas tel quel à un client : il contient des essais, des doutes, parfois des données ;
+- garde-le dans la trace, avec les mêmes protections que le reste ;
+- pendant une suite d'appels d'outils, renvoie-le au fournisseur si la documentation le demande. Sinon, le modèle perd le fil entre deux étapes.
+
+!try Tu as 4 tâches : traduire une phrase, planifier un voyage avec six contraintes, extraire une date, trouver pourquoi un test échoue. Lesquelles méritent de la réflexion ?
+
+!answer Le voyage et le test : il y a plusieurs pistes, et on peut se tromper en route. Traduire et extraire se font d'un coup ; réfléchir y ajoute surtout de l'attente. La bonne question : « est-ce qu'une personne prendrait un brouillon ? »
 
 @links
 - [Effort, doc Claude](https://platform.claude.com/docs/en/build-with-claude/effort)
@@ -274,6 +339,20 @@ Qualité, prix, vitesse. On en obtient deux facilement. Les fournisseurs vendent
 Le même modèle réussit bien mieux dans un bon harnais. Et deux modèles qui ont le même score ne se trompent pas aux mêmes endroits. On a fait jouer les missions de notre jeu à deux petits modèles : 17 réussites sur 60 pour l'un, 19 pour l'autre. Mais le premier paie la même facture deux fois, et le second invente presque une fois sur deux quand il n'a pas la réponse. Les chiffres sont sur la [page du projet](https://github.com/kalmossa/you-are-the-agent). Si tu changes de modèle, relance tes tests. Et avant de payer plus cher, améliore tes outils et ton contexte.
 
 !job Garde une trace de ta décision : les candidats, les cas testés, les scores, le prix. Dans six mois, un nouveau modèle sortira, et tu pourras refaire la comparaison en une heure.
+
+## Le test d'une heure
+Les classements te donnent trois candidats. Pour choisir, fais ton propre test :
+
+1. prends 30 vraies demandes, dont 10 difficiles ;
+2. lance-les sur les trois modèles, avec le **même** prompt ;
+3. mélange les réponses et note-les **sans savoir** de qui elles viennent ;
+4. calcule le coût et la durée par demande réussie.
+
+L'étape 3 change tout. Quand on connaît la marque, on note la marque. Et refais ce test à chaque sortie d'un modèle : avec les cas déjà prêts, il prend vraiment une heure. Cette petite collection vaut plus cher que n'importe quel abonnement.
+
+!try Modèle A : 90 % de réussite, 1 centime par essai. Modèle B : 98 %, 5 centimes. Un échec coûte 2 € de travail humain. Lequel choisis-tu ?
+
+!answer Pour 100 demandes. A : 1 € d'appels et 10 échecs, soit 21 €. B : 5 € d'appels et 2 échecs, soit 9 €. Le modèle « cinq fois plus cher » revient deux fois moins cher. Si un échec ne coûtait que 10 centimes, A gagnerait : 2 € contre 5,20 €. Le prix d'une erreur décide, pas le prix du token.
 
 @links
 - [Artificial Analysis](https://artificialanalysis.ai) : qualité, prix et vitesse côte à côte.
@@ -343,6 +422,17 @@ Oui, si les données n'ont pas le droit de sortir, si le volume est énorme et r
 
 !trap Un petit modèle qui répond bien aux questions peut être mauvais pour appeler des outils. Teste-le sur *ton* travail, avec tes outils, avant de compter les économies.
 
+## Un utilisateur, ou cent ?
+Sur ton ordinateur, tu mesures la vitesse d'**une** réponse. Sur un serveur, c'est le **débit** qui compte : combien de tokens par seconde pour tout le monde.
+
+Un bon serveur ne traite pas les demandes une par une. Il les met en **lot** et fait avancer tout le monde d'un token à la fois. Quand une réponse se termine, une nouvelle prend sa place aussitôt : c'est le *continuous batching*. Cent utilisateurs vont alors presque aussi vite que dix.
+
+Ce qui remplit la mémoire, à ce moment-là, ce n'est plus le modèle mais le **cache KV** : les notes que le modèle garde sur chaque conversation. Longues conversations, moins d'utilisateurs à la fois.
+
+!try Une carte graphique louée coûte 2 € de l'heure et sort 1 000 tokens par seconde quand elle est pleine. Quel est le prix du million de tokens ? Et si elle n'est utilisée que 5 % du temps ?
+
+!answer Une heure donne 3,6 millions de tokens, donc environ 0,56 € le million. À 5 % d'utilisation, le même million coûte 11 €. C'est tout le secret : un modèle chez soi n'est économique que s'il travaille presque sans arrêt.
+
 @links
 - [Ollama](https://ollama.com) : le plus court chemin vers un modèle chez toi.
 - [vLLM](https://docs.vllm.ai) : servir beaucoup de monde.
@@ -393,6 +483,19 @@ Il faut aussi des centaines d'exemples propres, un jeu de test, et quelqu'un pou
 Deux mots que tu croiseras : **LoRA**, une façon légère d'entraîner qui n'ajoute que quelques petits réglages au modèle ; et **distillation**, quand un petit modèle apprend à imiter les réponses d'un grand. Vérifie que les conditions du fournisseur l'autorisent.
 
 !job Quand on te demande un entraînement, réponds par une question : « Qu'est-ce qu'on a mesuré avec un bon prompt et les bons documents ? » S'il n'y a pas de chiffre, voilà ta première tâche.
+
+## Le bon diagnostic
+Avant de choisir un levier, lis vingt échecs et range chacun dans une de ces trois cases :
+
+- **il ne savait pas** : l'information n'était pas dans le contexte. Il faut des documents ;
+- **il n'a pas compris** : la consigne était floue ou se contredisait. Il faut un meilleur prompt ;
+- **il savait et avait compris, mais le fait mal** : le ton, un format rare, un geste très particulier. Là, l'entraînement peut aider.
+
+La troisième case est presque toujours la plus petite. Beaucoup d'équipes entraînent un modèle pour corriger des échecs de la première, et découvrent qu'il invente avec plus d'aplomb.
+
+!try Un assistant juridique cite une loi abrogée. Un assistant médical écrit des comptes rendus trop longs malgré la consigne. Un robot de support ignore le nouveau tarif. Quel levier pour chacun ?
+
+!answer Loi abrogée : documents, avec une date de validité. Nouveau tarif : documents aussi, il ne peut pas deviner. Comptes rendus trop longs : d'abord le prompt, avec deux exemples de la bonne longueur ; si ça résiste sur des centaines de cas, entraîne-le sur de bons comptes rendus.
 
 @links
 - [Le cours de Hugging Face](https://huggingface.co/learn/llm-course/fr) : pour le jour où tu voudras entraîner.
@@ -467,6 +570,17 @@ La deuxième case prend 80 % du temps. Quelques centaines d'exemples impeccables
 - **Le modèle de base est remplacé.** L'adaptateur ne marche qu'avec le sien. Garde tes données et ton script : ce sont eux, ton trésor.
 
 !job En entretien, raconte la décision plus que la technique : « Le prompt plafonnait à 88 %, l'entraînement donnait 93 % pour un dixième du prix, et on gardait le grand modèle pour les cas incertains. »
+
+## Préparer les exemples, 80 % du travail
+Quelques centaines d'exemples **excellents** battent des milliers de moyens. Le modèle imite tout, y compris les défauts : si un exemple sur dix contient une formule vide, il en écrira une fois sur dix.
+
+Contrôle quatre points avant de lancer quoi que ce soit : aucun doublon ; aucun exemple de test dans l'entraînement ; des cas où la bonne réponse est « je ne sais pas » ; aucune donnée personnelle, car un modèle peut réciter ce qu'il a vu.
+
+Et regarde les deux courbes pendant l'entraînement. L'erreur sur les exemples appris baisse toujours. Quand l'erreur sur les **autres** remonte, arrête : il apprend par cœur.
+
+!try Tu as 2 000 conversations de support. Avant d'entraîner, tu en lis 50 et tu en trouves 15 où l'employé se trompe. Que fais-tu ?
+
+!answer Surtout pas lancer l'entraînement : 30 % d'erreurs enseignées, c'est un modèle qui se trompe avec assurance. Trie d'abord, avec un modèle juge puis une vérification humaine, et garde peut-être 500 bonnes conversations. Et profites-en : ces 15 erreurs montrent un problème de formation des employés, plus urgent que le modèle.
 
 @links
 - [TRL](https://huggingface.co/docs/trl/index) : la bibliothèque la plus utilisée pour SFT et DPO.

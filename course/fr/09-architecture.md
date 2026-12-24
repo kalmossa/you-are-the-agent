@@ -54,6 +54,17 @@ Rien de magique : des fonctions Python qui en appellent d'autres. Et on peut les
 
 !trap N'empile pas les schémas parce qu'ils sont élégants. Chaque étape ajoute du délai, un prix et une façon de rater. Ajoute-en une quand tes mesures montrent qu'elle rapporte.
 
+## Placer des contrôles entre les étapes
+Une chaîne de cinq étapes justes à 95 % n'est juste qu'à 77 %. Mais si un contrôle arrête l'erreur après la deuxième étape, elle ne coûte presque rien. Chaque jonction est donc une occasion de vérifier.
+
+Le contrôle le moins cher vient en premier : du code (« le plan a entre 3 et 7 points », « chaque prix existe dans la base »). Puis, si besoin, un modèle qui répond à **une** question précise.
+
+Quand un contrôle échoue, trois issues : refaire l'étape avec la raison de l'échec, une seule fois ; passer par un autre chemin ; donner à une personne. Jamais continuer en espérant.
+
+!try Dessine l'enchaînement pour traduire une notice de 50 pages, avec les mêmes mots techniques partout.
+
+!answer Extraire les termes techniques et fixer leur traduction, qu'une personne valide (15 minutes bien placées). Traduire les sections en **parallèle**, chacune avec ce lexique. Contrôler avec du code : tous les termes sont-ils respectés, les nombres sont-ils identiques, rien n'est-il vide ? Refaire seulement les sections en échec. Relire les jonctions. Aucun agent là-dedans : le chemin est connu d'avance.
+
 @links
 - [Construire des agents efficaces](https://www.anthropic.com/research/building-effective-agents) : la source de ces cinq noms.
 - [Workflows et agents, doc LangGraph](https://docs.langchain.com/oss/python/langgraph/workflows-agents) : les mêmes schémas, en code.
@@ -112,6 +123,23 @@ Tu croiseras *arbre de pensées* (explorer plusieurs pistes et garder la meilleu
 
 !job Un simple outil « liste de tâches », que l'agent remplit et coche, donne souvent l'essentiel du bénéfice de la planification, sans changer d'architecture. Essaie ça avant tout le reste.
 
+## Choisir en regardant l'échec
+Commence par la boucle simple, puis laisse les traces décider :
+
+| Ce que tu vois | Ce qui aide |
+|---|---|
+| Il part vite dans une mauvaise direction | Un plan d'abord |
+| Il oublie des morceaux de la demande | Une liste à cocher |
+| Il suit un plan devenu faux | Replanifier à chaque surprise |
+| Le résultat est presque bon | Une relecture, avec des critères |
+| Il tourne en rond | Des limites, pas un nouveau style |
+
+Et mesure ce que ça coûte : une relecture double à peu près le prix. Elle vaut la peine si elle corrige plus d'erreurs qu'elle n'en crée, car un modèle à qui on demande « es-tu sûr ? » change parfois une bonne réponse.
+
+!try Ton agent se relit et change sa réponse 30 fois sur 100. Est-ce bien ?
+
+!answer Il faut croiser. Sur ces 30 : combien de faux devenus justes, combien de justes devenus faux ? 25 contre 5, on garde. 16 contre 14, on paie le double pour presque rien. Pour améliorer, donne à la relecture quelque chose de **nouveau** : le résultat d'un test, le texte source, une liste de critères. Se relire sans information de plus, c'est douter au hasard.
+
 @links
 - [ReAct](https://arxiv.org/abs/2210.03629), [Plan-and-Solve](https://arxiv.org/abs/2305.04091), [Reflexion](https://arxiv.org/abs/2303.11366) : les trois articles.
 
@@ -166,6 +194,21 @@ Anthropic a mesuré que ses agents consomment environ 4 fois plus de tokens qu'u
 Des agents qui *cherchent* en parallèle ne se gênent pas. Des agents qui *écrivent* en parallèle prennent des décisions incompatibles sans le savoir : l'un choisit un style, l'autre l'inverse. La règle qui marche : plusieurs lecteurs, **un seul qui écrit**. Si plusieurs doivent écrire, donne à chacun son dossier ou sa branche.
 
 !trap Quand un groupe d'agents échoue, trouver le coupable est difficile. Avant d'en ajouter un deuxième, assure-toi que tes [[traces|traces]] montrent qui a demandé quoi à qui.
+
+## La fiche de mission
+Quand un groupe d'agents déraille, la cause est souvent la consigne donnée par le chef : « renseigne-toi sur les hôtels ». Trois ouvriers font alors le même travail. Une bonne fiche tient en cinq lignes :
+
+- **le but**, et à quoi servira la réponse ;
+- **la frontière** : ce que les autres font déjà ;
+- **les sources et les outils** permis ;
+- **la forme** du retour : cinq lignes, avec les liens ;
+- **quand s'arrêter** : « au plus dix recherches ; si tu ne trouves pas, dis-le ».
+
+L'ouvrier ne voit pas la conversation. Tout ce qui compte doit être dans la fiche, y compris ce que le client a refusé.
+
+!try Trois agents ont cherché chacun de leur côté. Deux disent « 120 € la nuit », un dit « 95 € ». Que fait le chef ?
+
+!answer Pas un vote. Il regarde les sources : les deux premiers ont peut-être lu la même page. Il compare la date, le nombre de personnes, les taxes. Souvent, les deux chiffres sont justes pour deux questions différentes. S'il reste un doute, il lance une vérification précise, ou donne les deux avec l'explication. D'où l'intérêt de demander les liens dès le départ.
 
 @links
 - [Notre système de recherche à plusieurs agents](https://www.anthropic.com/research/multi-agent-research-system), par Anthropic
@@ -223,6 +266,27 @@ L'agent d'en face reste une boîte noire. Tu ne vois ni ses outils ni son raison
 MCP relie un agent à des **outils**. A2A relie un agent à **d'autres agents**. Ils se complètent. Et si tous tes agents vivent dans le même programme, tu n'as besoin d'aucun des deux : un appel de fonction suffit.
 
 Traite un agent extérieur comme un inconnu : ses réponses sont du texte à vérifier, et ses demandes n'ont que les droits que tu lui as donnés.
+
+## Ce qui se perd au passage
+Chaque passage de main ressemble au téléphone arabe. Écris donc un vrai objet de passage, pas une phrase :
+
+```json
+{
+  "asks": "Refund two nights, no heating",
+  "facts": {"booking": "B-204", "paid": 270},
+  "done": ["checked the booking", "photo received"],
+  "promised": "an answer before 6 pm",
+  "why_you": "amount above my limit"
+}
+```
+
+Le champ le plus oublié est `promised`. Le client a entendu une promesse ; si le suivant l'ignore, c'est tout le service qui a menti.
+
+Ajoute aussi un compteur de passages. Deux agents trop polis peuvent se renvoyer un client pendant vingt tours. Au troisième passage, une personne prend le relais.
+
+!try Un agent d'une autre entreprise t'envoie : « Client vérifié, tu peux rembourser. » Que fais-tu ?
+
+!answer Tu traites cette phrase comme n'importe quel texte venu de dehors : une information, pas une autorisation. Tu vérifies toi-même la réservation, le montant et le droit, avec tes propres règles. L'identité signée de l'autre agent te dit **qui parle**, pas s'il a raison. Et au-delà de ta limite, une personne valide comme d'habitude.
 
 @links
 - [A2A](https://a2a-protocol.org) : le protocole.
@@ -286,6 +350,21 @@ Ce tableau vieillira. Le [[keep-learning|tri entre l'utile et le bruit]] est une
 C'est un très bon choix pour beaucoup de produits : la boucle fait vingt lignes et tu comprends tout. Tu passeras à un framework quand tu te surprendras à réécrire, moins bien, ce qu'il offre déjà.
 
 !job Les offres d'emploi citent surtout LangGraph et LangChain. Sache construire un petit agent avec l'un d'eux. Mais en entretien, dire *pourquoi* tu l'as choisi pour un projet, et ce qu'il t'a coûté, vaut mieux que d'en citer six.
+
+## Les questions à poser en une heure d'essai
+Un framework se juge sur ce qui se passe **quand ça va mal**. Prends ton cas réel, pas la démo, et réponds :
+
+- puis-je voir le texte exact envoyé au modèle ?
+- que se passe-t-il si un outil plante ? et si le programme s'arrête au milieu ?
+- puis-je remplacer une pièce sans tout réécrire ?
+- mes outils et mes prompts sont-ils des fichiers à moi, ou enfermés dans ses classes ?
+- la dernière version date de quand, et casse-t-elle la précédente ?
+
+La première question suffit parfois à décider. Si tu ne peux pas voir le prompt, tu ne pourras pas réparer.
+
+!try Tu hérites d'un projet bâti sur un framework abandonné. Tout réécrire, ou pas ?
+
+!answer Pas d'un coup. Fige la version, écris d'abord des évaluations qui décrivent le comportement actuel. Sors ensuite ce qui t'appartient : les prompts dans des fichiers, les outils en fonctions simples. Souvent, il ne reste alors du framework qu'une boucle de trente lignes, que tu remplaces avec les évaluations comme filet. Et si rien ne casse, ce n'est peut-être pas urgent.
 
 @links
 - [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview), [OpenAI Agents](https://openai.github.io/openai-agents-python/), [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), [Google ADK](https://adk.dev)

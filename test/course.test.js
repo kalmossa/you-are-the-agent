@@ -73,7 +73,7 @@ test("every question has three answers, one of them right, and a reason for each
 test("the right answer doesn't stand out by its place", () => {
   const places = [0, 0, 0];
   for (const { questions } of [read("learn/questions.json"), read("fr/cours/questions.json")]) for (const { answers } of questions) places[answers.findIndex(({ right }) => right)]++;
-  for (const n of places) assert.ok(n > 150 && n < 235, places.join());
+  for (const n of places) assert.ok(n > 180 && n < 265, places.join());
 });
 
 test("what the course points to exists", () => {
@@ -114,7 +114,7 @@ test("every lesson sends to other sites, and the page of links has them all", ()
 test("the READMEs give the real figures", () => {
   const python = readdirSync(file("course/code")).filter((name) => name.endsWith(".py")).length;
   const asked = readInterview("en").flatMap(({ questions }) => questions).length;
-  for (const [path, page, name] of [["README.md", "index.html", ["short lessons", "Python files", "questions, by chapter", "questions\\s+from junior", "words, each", "topics"]], ["README.fr.md", "fr/index.html", ["leçons courtes", "fichiers Python", "questions, par chapitre", "questions de débutant", "mots, chacun", "sujets"]]]) {
+  for (const [path, page, name] of [["README.md", "index.html", ["lessons", "Python files", "questions, by chapter", "questions\\s+from junior", "words, each", "topics"]], ["README.fr.md", "fr/index.html", ["leçons", "fichiers Python", "questions, par chapitre", "questions de débutant", "mots, chacun", "sujets"]]]) {
     const figures = [allLessons.length, python, 3 * allLessons.length, asked, read("course/glossary.json").length, read("course/roadmap.json").topics.length];
     figures.forEach((n, i) => assert.match(text(path), new RegExp(`\\b${n} ${name[i]}`), `${path}: ${n} ${name[i]}`));
     chapters.forEach((chapter, i) => assert.match(text(path), new RegExp(`^\\| \\[${i + 1}\\. .*\\| ${chapter.lessons.length} \\|`, "m"), `${path}: ${chapter.id}`));
@@ -131,7 +131,7 @@ test("each page has its own title, a description and one main heading", () => {
     assert.ok(page.match(/<meta name="description" content="(.*?)"/)[1].length > 40, path);
     assert.equal(page.match(/<h1/g).length, 1, path);
   }
-  assert.equal(chapters.length, 13);
+  assert.equal(chapters.length, 14);
 });
 
 test("the examples in Python can at least be read by Python", (t) => {

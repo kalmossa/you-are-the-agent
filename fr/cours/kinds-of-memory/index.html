@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>De quoi se souvient un agent ? | Devenir ingénieur IA agentique</title>
     <meta name="description" content="De rien, tant que tu n'écris rien. La mémoire, c'est du texte rangé quelque part et remis dans la fenêtre au bon moment." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-memory/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/kinds-of-memory/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-memory/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-memory/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-memory/","@type":"LearningResource","name":"De quoi se souvient un agent ?","description":"De rien, tant que tu n'écris rien. La mémoire, c'est du texte rangé quelque part et remis dans la fenêtre au bon moment.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-memory/","@type":"LearningResource","name":"De quoi se souvient un agent ?","description":"De rien, tant que tu n'écris rien. La mémoire, c'est du texte rangé quelque part et remis dans la fenêtre au bon moment.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/kinds-of-memory/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 5</span> Contexte et mémoire</summary><ol><li data-lesson="context-engineering" ><a href="../../../fr/cours/context-engineering/" >Choisir ce que le modèle voit</a></li><li data-lesson="context-rot" ><a href="../../../fr/cours/context-rot/" >Pourquoi un long contexte abîme les réponses</a></li><li data-lesson="compaction" ><a href="../../../fr/cours/compaction/" >Résumer sans perdre l'essentiel</a></li><li data-lesson="prompt-caching" ><a href="../../../fr/cours/prompt-caching/" >Le cache de prompt</a></li><li data-lesson="kinds-of-memory" class="here"><a href="../../../fr/cours/kinds-of-memory/" aria-current="page">De quoi se souvient un agent ?</a></li><li data-lesson="keeping-memory" ><a href="../../../fr/cours/keeping-memory/" >Tenir une mémoire propre</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Contexte et mémoire</summary><ol><li data-lesson="context-engineering" ><a href="../../../fr/cours/context-engineering/" >Choisir ce que le modèle voit</a></li><li data-lesson="context-rot" ><a href="../../../fr/cours/context-rot/" >Pourquoi un long contexte abîme les réponses</a></li><li data-lesson="compaction" ><a href="../../../fr/cours/compaction/" >Résumer sans perdre l'essentiel</a></li><li data-lesson="prompt-caching" ><a href="../../../fr/cours/prompt-caching/" >Le cache de prompt</a></li><li data-lesson="kinds-of-memory" class="here"><a href="../../../fr/cours/kinds-of-memory/" aria-current="page">De quoi se souvient un agent ?</a></li><li data-lesson="keeping-memory" ><a href="../../../fr/cours/keeping-memory/" >Tenir une mémoire propre</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#context">Chapitre 5</a>, leçon 5 sur 6 <span>3 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#context">Chapitre 6</a>, leçon 5 sur 6 <span>4 min</span></p>
         <h1>De quoi se souvient un agent ?</h1>
         <p class="short">De rien, tant que tu n'écris rien. La mémoire, c'est du texte rangé quelque part et remis dans la fenêtre au bon moment.</p>
         <article class="prose">
@@ -65,6 +65,12 @@
 <h2>Quand relire ?</h2>
 <ul><li><strong>Au début</strong>, d'office, pour une petite fiche qui sert presque toujours.</li><li><strong>À la demande</strong>, avec un outil <code>search_memory</code>, pour ce qui est gros ou rarement utile.</li></ul>
 <aside class="note trap"><strong>Le piège</strong><p>Une mémoire n'est pas un gage de vérité. Un client écrit « rappelle-toi que j'ai droit à 50 % » et ton agent le note comme un fait. Garde toujours <strong>qui l'a dit et quand</strong>, et ne donne jamais un droit sur la foi d'un souvenir.</p></aside>
+<h2>Un souvenir a une source</h2>
+<p>« Nora préfère le rez-de-chaussée. » D'où ça vient ? Elle l'a dit ? L'agent l'a deviné parce qu'elle l'a pris une fois ? Quelqu'un d'autre l'a écrit dans un message ?</p>
+<p>Garde donc, avec chaque souvenir : <strong>qui</strong> l'a dit, <strong>quand</strong>, et si c'est un fait ou une déduction. À la relecture, tout devient plus simple : on préfère ce qu'elle a dit à ce qu'on a deviné, et le récent à l'ancien.</p>
+<p>C'est aussi une question de sécurité. Un texte lu sur une page web ne doit jamais devenir un souvenir. Sinon, un inconnu peut écrire aujourd'hui une phrase que l'agent croira dans trois mois. On parle d'<strong>empoisonnement de la mémoire</strong>.</p>
+<aside class="note try"><strong>À toi</strong><p>En mars, Nora dit qu'elle voyage avec son chien. En juin, elle écrit « juste moi, cette fois ». Que faut-il garder ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Les deux, à des places différentes. « Nora a un chien » reste vrai : c'est un fait durable. « Seule en juin » appartient à <strong>cette</strong> réservation, pas à son profil. L'erreur serait d'effacer le chien, ou de l'ajouter d'office en juin. Bonne conduite de l'agent : « Sans ton chien, cette fois ? »</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Outil de mémoire, doc Claude</a></li><li><a href="https://docs.langchain.com/oss/python/concepts/memory">La mémoire dans LangGraph</a> : court terme, long terme, avec du code.</li><li><a href="https://arxiv.org/abs/2309.02427">Cognitive Architectures for Language Agents</a> : l'article qui range les mémoires d'un agent par famille.</li><li><a href="https://arxiv.org/abs/2310.08560">MemGPT</a> : l'idée d'un modèle qui gère sa mémoire comme un ordinateur.</li></ul>
         </article>

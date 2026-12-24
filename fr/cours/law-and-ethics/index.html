@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>La loi, les biais, et ce qu'on doit aux gens | Devenir ingénieur IA agentique</title>
     <meta name="description" content="RGPD, AI Act, ISO 42001 : la moitié des annonces en parle. Tu n'as pas à être juriste, mais tu dois savoir quand en appeler un, et quoi lui apporter." />
-    <meta name="theme-color" content="#17201e" />
+    <meta name="theme-color" content="#1a1c1f" />
     <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/law-and-ethics/" />
     <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/law-and-ethics/" />
     <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/law-and-ethics/" />
@@ -16,14 +16,14 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/law-and-ethics/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/law-and-ethics/","@type":"LearningResource","name":"La loi, les biais, et ce qu'on doit aux gens","description":"RGPD, AI Act, ISO 42001 : la moitié des annonces en parle. Tu n'as pas à être juriste, mais tu dois savoir quand en appeler un, et quoi lui apporter.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/law-and-ethics/","@type":"LearningResource","name":"La loi, les biais, et ce qu'on doit aux gens","description":"RGPD, AI Act, ISO 42001 : la moitié des annonces en parle. Tu n'as pas à être juriste, mais tu dois savoir quand en appeler un, et quoi lui apporter.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
     <link rel="stylesheet" href="../../../style.css" />
     <link rel="stylesheet" href="../../../course.css" />
-    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+    <script>try{if(localStorage.getItem("you-are-the-agent:theme")==='"light"')document.documentElement.dataset.theme="light"}catch{}</script>
   </head>
   <body class="lights-on course">
     <a class="skip" href="#main">Aller à la leçon</a>
@@ -44,13 +44,13 @@
       <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
       <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../../learn/law-and-ethics/" hreflang="en" lang="en" data-lang="en">English</a>
-        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+        <button class="theme-switch" type="button" data-theme-button aria-label="Sujet" title="Sujet"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="to-light">Clair</span><span class="to-dark">Sombre</span></button></p>
     </div></header>
     <div class="lesson-page">
-      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 11</span> Sécurité</summary><ol><li data-lesson="prompt-injection" ><a href="../../../fr/cours/prompt-injection/" >L'injection de prompt</a></li><li data-lesson="lethal-trifecta" ><a href="../../../fr/cours/lethal-trifecta/" >La triade dangereuse</a></li><li data-lesson="guardrails" ><a href="../../../fr/cours/guardrails/" >Les garde-fous</a></li><li data-lesson="private-data" ><a href="../../../fr/cours/private-data/" >Les données privées</a></li><li data-lesson="law-and-ethics" class="here"><a href="../../../fr/cours/law-and-ethics/" aria-current="page">La loi, les biais, et ce qu'on doit aux gens</a></li><li data-lesson="agent-identity" ><a href="../../../fr/cours/agent-identity/" >Au nom de qui agit-il ?</a></li><li data-lesson="agents-that-pay" ><a href="../../../fr/cours/agents-that-pay/" >Quand un agent paie</a></li><li data-lesson="red-team" ><a href="../../../fr/cours/red-team/" >Attaquer son propre agent</a></li></ol></details>
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 12</span> Sécurité</summary><ol><li data-lesson="prompt-injection" ><a href="../../../fr/cours/prompt-injection/" >L'injection de prompt</a></li><li data-lesson="lethal-trifecta" ><a href="../../../fr/cours/lethal-trifecta/" >La triade dangereuse</a></li><li data-lesson="guardrails" ><a href="../../../fr/cours/guardrails/" >Les garde-fous</a></li><li data-lesson="private-data" ><a href="../../../fr/cours/private-data/" >Les données privées</a></li><li data-lesson="law-and-ethics" class="here"><a href="../../../fr/cours/law-and-ethics/" aria-current="page">La loi, les biais, et ce qu'on doit aux gens</a></li><li data-lesson="agent-identity" ><a href="../../../fr/cours/agent-identity/" >Au nom de qui agit-il ?</a></li><li data-lesson="agents-that-pay" ><a href="../../../fr/cours/agents-that-pay/" >Quand un agent paie</a></li><li data-lesson="red-team" ><a href="../../../fr/cours/red-team/" >Attaquer son propre agent</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#security">Chapitre 11</a>, leçon 5 sur 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#security">Chapitre 12</a>, leçon 5 sur 8 <span>5 min</span></p>
         <h1>La loi, les biais, et ce qu'on doit aux gens</h1>
         <p class="short">RGPD, AI Act, ISO 42001 : la moitié des annonces en parle. Tu n'as pas à être juriste, mais tu dois savoir quand en appeler un, et quoi lui apporter.</p>
         <article class="prose">
@@ -68,6 +68,12 @@
 <h2>La fiche d'une page</h2>
 <p>Le jour où un juriste ou un client demande des comptes, tu auras déjà ceci : à quoi sert l'agent, ce qu'il n'a pas le droit de faire, les données qu'il lit et combien de temps on les garde, le modèle, les résultats des tests, le nom de la personne responsable, et comment l'arrêter.</p>
 <aside class="note trap"><strong>Le piège</strong><p>« C'est le modèle qui a décidé » n'est pas une réponse. Pour la loi comme pour les gens, c'est l'entreprise qui a décidé d'utiliser le modèle.</p></aside>
+<h2>Quand quelqu'un demande « pourquoi ? »</h2>
+<p>Un client est refusé, un candidat écarté. Il demande pourquoi. « L'IA l'a décidé » n'est une réponse ni pour lui, ni pour un juge.</p>
+<p>Prévois donc dès le début de pouvoir retrouver : ce que l'agent a lu, la règle appliquée, la version, la personne qui a validé. Et une voie de <strong>recours</strong> simple, lue par quelqu'un qui a le pouvoir de changer la décision.</p>
+<p>Ne demande pas au modèle « pourquoi as-tu fait ça ? » après coup. Il fabriquera une explication plausible. La vraie raison est dans la trace, ou elle n'existe pas. C'est un bon argument pour confier la décision à une règle écrite, et au modèle seulement la lecture des documents.</p>
+<aside class="note try"><strong>À toi</strong><p>On te demande un agent qui repère, à la caméra, les vendeurs « démotivés ». Que réponds-tu ?</p></aside>
+<details class="solution"><summary>Voir une réponse</summary><p>Non, et tu expliques. Dans l'Union européenne, reconnaître les émotions au travail est interdit, sauf raisons médicales ou de sécurité. Même ailleurs, un visage ne dit pas la motivation : l'outil se tromperait, sur le dos de quelqu'un. Cherche le vrai besoin. Si c'est « les clients attendent trop », on peut mesurer la file, sans juger aucun visage.</p></details>
 <h2 class="sources">Pour aller plus loin</h2>
 <ul><li><a href="https://www.cnil.fr/fr/intelligence-artificielle">L'IA, vue par la CNIL</a> : des fiches pratiques, en français.</li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">L'AI Act, page de la Commission</a> et <a href="https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act">les règles de transparence</a></li><li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF</a> et <a href="https://www.iso.org/standard/42001">ISO 42001</a></li><li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG</a> : rendre un site utilisable par tous.</li></ul>
         </article>
