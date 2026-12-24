@@ -1,6 +1,6 @@
 // Every page except the game itself: the building, the notebook, the experiment and the licence.
 import { mascot } from "./mascot.js";
-import { average, best, compared, dailyResult, finished, isFinished, levels, myStars, resultOf, resultInAll, recordingOf, roomOf, seenEndings, streak, today, total, warmup } from "./progress.js";
+import { average, best, compared, dailyResult, done, exercises, finished, isDone, isFinished, levels, myStars, resultOf, resultInAll, recordingOf, roomOf, seenEndings, streak, today, total, warmup, work, workStars } from "./progress.js";
 import { experiment, library, scene } from "./scenes.js";
 import { esc, lang, number, starsHtml, storage, t, text } from "./ui.js";
 
@@ -57,6 +57,23 @@ function roomHtml(level, i, isNext) {
   </a></li>`;
 }
 
+function deskHtml(exercise, i, isNext) {
+  const result = work()[exercise.id];
+  return `<li><a class="${isNext ? "next" : ""}" href="#/${exercise.id}">
+    <span class="pane">${result ? litRoom(exercise.id, result.scene) : scene(exercise.id)}</span>
+    <strong>${i + 1}. ${text(exercise.title)}</strong>
+    <span>${text(exercise.teaser)}</span>
+    <span class="concept">${text(exercise.concept)}</span>
+    <span class="score">${result ? starsHtml(result.stars) : `<em>${esc(isNext ? t().playNow : t().office.notDone)}</em>`}</span>
+  </a></li>`;
+}
+
+function officeHtml(missionsLeft) {
+  const next = missionsLeft ? null : exercises.find((exercise) => !(work()[exercise.id]?.stars >= 2));
+  return `<div class="floor"><div class="landing"><h2 id="office">${esc(t().office.title)}</h2><p>${esc(t().office.intro)}</p></div>
+    <ol class="rooms">${exercises.map((exercise, i) => deskHtml(exercise, i, exercise === next)).join("")}</ol></div>`;
+}
+
 function shopsHtml() {
   const day = today();
   const result = dailyResult(day);
@@ -73,7 +90,7 @@ function shopsHtml() {
       <span class="pane">${library(levels.map(isFinished))}</span>
       <strong>${esc(t().notebook)}</strong>
       <span>${esc(t().notebookTeaser)}</span>
-      <span class="score"><small>${esc(t().pages(finished().length, levels.length))}</small></span>
+      <span class="score"><small>${esc(t().pages(finished().length + done().length, levels.length + exercises.length))}</small></span>
     </a></li>
     <li><a class="shop" href="#/experiment">
       <span class="pane">${experiment(plain.passed / plain.games, rules.passed / rules.games)}</span>
@@ -88,13 +105,15 @@ export function homeHtml() {
   const next = levels.find((level) => !(best()[level.id] >= 2));
   const played = finished();
   const all = played.length === levels.length;
-  const main = next ? `<a class="button main" href="#/${next.id}">${esc(played.length ? t().resume : t().start)}</a>` : `<a class="button main" href="#/licence">${esc(t().getLicence)}</a>`;
+  const nextWork = exercises.find((exercise) => !(work()[exercise.id]?.stars >= 2));
+  const main = next ? `<a class="button main" href="#/${next.id}">${esc(played.length ? t().resume : t().start)}</a>` : `<a class="button main" href="#/${nextWork ? nextWork.id : "licence"}">${esc(nextWork ? t().office.go : t().getLicence)}</a>`;
   return `<main class="home">
     <section class="hero">
       <div>
         <h1>${esc(t().title)}</h1>
         <p class="pitch">${esc(t().pitch)}</p>
-        ${main}
+        <div class="row">${main}<a class="button" href="#/office">${esc(t().office.see)}</a></div>
+        <p class="watch"><a href="film.html">${esc(t().film)}</a></p>
       </div>
       <div class="stage">${mascot("idle")}${warmupHtml()}</div>
     </section>
@@ -106,6 +125,7 @@ export function homeHtml() {
         <div class="landing"><h2 id="missions">${esc(t().missions)}</h2>
           <p>${esc(t().roomsLit(played.length, levels.length))} ${all ? `<a href="#/licence">${esc(t().getLicence)}</a>` : ""}</p></div>
         <ol class="rooms">${levels.map((level, i) => roomHtml(level, i, level === next)).join("")}</ol>
+        ${officeHtml(Boolean(next))}
         <h2 class="sr-only">${esc(t().groundFloor)}</h2>
         ${shopsHtml()}
       </div>
@@ -115,6 +135,13 @@ export function homeHtml() {
 }
 
 /* Notebook */
+
+export const courseHtml = (exercise) => `<h3>${text(exercise.lesson.title)}</h3>
+  <p>${text(exercise.lesson.text)}</p>
+  <h4>${esc(t().tips)}</h4>
+  <ul class="tips">${exercise.lesson.tips.map((tip) => `<li>${text(tip)}</li>`).join("")}</ul>
+  <h4>${esc(t().office.words)}</h4>
+  <dl class="words">${exercise.words.map(([word, meaning]) => `<dt>${text(word)}</dt><dd>${text(meaning)}</dd>`).join("")}</dl>`;
 
 export const lessonHtml = (level) => `<h3>${text(level.lesson.title)}</h3>
   <p>${text(level.lesson.text)}</p>
@@ -145,6 +172,13 @@ export const notebookHtml = () => `<main class="end notebook">
         (level, i) => `<section class="page ${isFinished(level) ? "" : "locked"}"><h2>${i + 1}. ${text(level.concept)}</h2>
           ${isFinished(level) ? lessonHtml(level) : `<p>${esc(t().locked)} <a href="#/${level.id}">${esc(t().playIt)}</a></p>`}
           ${endingsHtml(level)}</section>`,
+      )
+      .join("")}
+    <section class="page"><h2>${esc(t().office.title)}</h2><p>${esc(t().office.notebook)}</p></section>
+    ${exercises
+      .map(
+        (exercise, i) => `<section class="page ${isDone(exercise) ? "" : "locked"}"><h2>${i + 1}. ${text(exercise.concept)}</h2>
+          ${isDone(exercise) ? courseHtml(exercise) : `<p>${esc(t().office.locked)} <a href="#/${exercise.id}">${esc(t().office.doIt)}</a></p>`}</section>`,
       )
       .join("")}
   </main>`;

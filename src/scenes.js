@@ -91,8 +91,27 @@ const cast = {
   olga: { skin: "#f0c4a4", hair: "long", hairColor: "#dfe5e2", top: "#7a4a63" },
   kenza: { skin: "#d9a57c", hair: "short", hairColor: "#241c1a", top: "#2f5d7c", extra: shape("M-22 -152q2-16 22-16t22 16z", amber) + box(8, -154, 22, 5, amber, 2) },
   iris: { skin: "#8a5a3c", hair: "curly", hairColor: "#241c1a", top: red },
+  ines: { skin: "#d9a57c", hair: "long", hairColor: "#2b2220", top: "#7a4a63" },
+  hugo: { skin: "#f0c4a4", hair: "grey", hairColor: "#a65a2e", top: green },
+  tom: { skin: "#8a5a3c", hair: "short", hairColor: "#241c1a", top: amber, extra: line("M-13 -144a6 6 0 1 0 12 0a6 6 0 1 0-12 0M1 -144a6 6 0 1 0 12 0a6 6 0 1 0-12 0", ink, 2) },
+  salma: { skin: "#c98d63", hair: "bun", hairColor: "#241c1a", top: red },
+  zoe: { skin: "#f0c4a4", hair: "curly", hairColor: "#d8a13a", top: "#2f5d7c" },
 };
 const who = (name, x, y, more = {}) => person(x, y, { ...cast[name], ...more });
+
+/** Head and shoulders, for the messages of the office. */
+export const portrait = (name) => `<svg class="portrait" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><clipPath id="face"><circle cx="32" cy="32" r="32"/></clipPath><g clip-path="url(#face)">${box(0, 0, 64, 64, "#8fb0a6")}${who(name.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase(), 32, 168, { scale: 0.98 })}</g></svg>`;
+
+const letter = (x, y, color = paper, turn = 0, scale = 1) => at(x, y, box(-17, -11, 34, 22, color, 2) + line("M-15 -9l15 11l15-11", "#00000055", 2.5), scale, turn);
+const tray = (x, y, color) => box(x, y, 70, 9, color, 2) + box(x, y - 16, 6, 18, color, 2) + box(x + 64, y - 16, 6, 18, color, 2);
+const bike = (x, y, color, scale = 1) =>
+  at(x, y, [-26, 26].map((cx) => `<circle cx="${cx}" cy="-17" r="16" fill="none" stroke="${ink}" stroke-width="4"/>` + dot(cx, -17, 3, ink)).join("") + line("M-26 -17l14-24h26l12 24M-12 -41l12 24h-26M0 -17l14-24M14 -41l-3-10h11", color, 4.5) + line("M-12 -41l-3-8M-22 -50h14", ink, 4.5), scale);
+const book = (x, y, w, h, color) => box(x, y - h, w, h, color, 2) + box(x + 3, y - h + 6, w - 6, 4, "#ffffff66", 1);
+const key = (x, y, color, scale = 1, turn = 0) => at(x, y, `<circle cx="0" cy="0" r="8" fill="none" stroke="${color}" stroke-width="5"/>` + line("M0 9v24M0 32h8M0 24h6", color, 5), scale, turn);
+const calendar = (x, y, marks, scale = 1) =>
+  at(x, y, box(0, 0, 118, 92, paper, 4) + box(0, 0, 118, 18, red, 4) + [0, 1, 2].map((r) => [0, 1, 2, 3, 4].map((c) => box(8 + c * 21, 25 + r * 21, 17, 17, marks[r * 5 + c] ?? "#dbe4df", 2)).join("")).join(""), scale);
+const chart = (x, y, points, color) => box(x, y, 132, 86, "#22302c", 4) + line("M" + points.map((p, i) => `${x + 12 + i * 21.6} ${y + 76 - p}`).join("L"), color, 5);
+const bubble = (x, y, w, content, color = paper) => box(x, y, w, 30, color, 8) + shape(`M${x + 14} ${y + 28}l-4 12l16-12z`, color) + content;
 
 const mug = (x, y, color, scale = 1) => at(x, y, line("M9 -14q10 0 8 7t-9 6", color, 3.5) + shape("M-10 -20h20v16q0 4-4 4h-12q-4 0-4-4z", color) + box(-10, -20, 20, 4, "#ffffff55"), scale);
 const parcel = (x, y, w, h) => box(x, y, w, h, "#c99763", 2) + box(x + w / 2 - 5, y, 10, h, "#e8cfa4") + box(x, y, w, 4, "#00000018");
@@ -209,6 +228,63 @@ const rooms = {
     bad:
       frame(36, 44, 62, 56) + frame(118, 56, 46, 42) + frame(278, 40, 54, 48) + [[67, 72], [141, 77], [305, 64]].map(([x, y]) => line(`M${x - 8} ${y - 8}l16 16M${x + 8} ${y - 8}l-16 16`, "#b8c6c0", 3)).join("") +
       who("iris", 108, 278, { pose: "cheeks", mood: "shocked" }),
+  },
+  inbox: {
+    wall: "#a98bb5",
+    floor: "#5f4a6b",
+    screen: [392, 176],
+    base: lamp(214, 24, amber) + box(30, 96, 236, 7, bark, 2) + [red, green, blue].map((c, i) => tray(36 + i * 78, 87, c)).join("") + desk(318, 176, 146) + mug(334, 176, red, 0.8),
+    good: [71, 149, 227].map((x) => letter(x, 74) + letter(x + 3, 66, paper, 5)).join("") + who("ines", 196, 278, { pose: "wave" }) + mug(228, 208, paper, 1.1) + tick(258, 176),
+    waiting: [0, 1, 2, 3, 4, 5].map((i) => letter(92 + (i % 2) * 8, 262 - i * 13, i % 3 ? paper : light, (i % 3) * 5 - 4, 1.3)).join("") + who("ines", 210, 278, { mood: "sad" }),
+    bad: [[62, 252, 14], [104, 262, -9], [250, 264, 8], [292, 256, -16], [84, 226, 30]].map(([x, y, turn]) => letter(x, y, paper, turn, 1.15)).join("") + at(150, 196, box(-26, -17, 52, 34, paper, 2) + line("M-23 -14l23 17l23-17", "#00000055", 2.5) + box(12, -14, 12, 12, "#b93a26", 1), 1, -8) + who("ines", 212, 278, { pose: "cheeks", mood: "shocked" }),
+  },
+  handbook: {
+    wall: "#d3a56b",
+    floor: "#7d5636",
+    screen: [98, 176],
+    base:
+      box(270, 34, 190, 236, bark, 4) + [96, 162, 228].map((y) => box(278, y, 174, 6, wood, 1)).join("") +
+      [[284, 96, 20, 46, blue], [306, 96, 16, 52, paper], [324, 96, 22, 40, red], [350, 96, 16, 48, green], [420, 96, 24, 44, amber], [284, 162, 26, 40, green], [314, 162, 16, 50, amber], [400, 162, 18, 46, paper], [422, 162, 22, 50, blue], [286, 228, 18, 48, red], [308, 228, 26, 42, paper], [338, 228, 16, 50, blue], [420, 228, 24, 44, green]].map((b) => book(...b)).join("") +
+      desk(24, 176, 150),
+    good: at(148, 158, box(-2, -28, 34, 44, red, 3) + box(3, -24, 24, 34, paper, 1) + box(7, -18, 16, 3, ink, 1) + box(7, -11, 12, 3, steel, 1), 1, 5) + tick(190, 142) + who("hugo", 226, 278, { pose: "wave" }),
+    waiting: who("hugo", 226, 278, { mood: "sad" }) + bubble(196, 84, 60, label(226, 106, "?", 22)),
+    bad: at(206, 60, box(-40, -26, 80, 52, paper, 3) + label(0, 10, "2023", 28, "#b93a26"), 1, -6) + shape("M30 268l10-44h62l10 44z", blue) + box(58, 214, 26, 12, ink, 5) + at(72, 246, box(-14, -9, 28, 18, light, 2), 1, 10) + who("hugo", 226, 278, { pose: "cheeks", mood: "shocked" }),
+  },
+  toolcard: {
+    wall: "#6fa3a0",
+    floor: "#3d5f5d",
+    screen: [392, 176],
+    base: box(34, 44, 126, 100, bark, 4) + desk(318, 176, 146) + at(262, 84, line("M0 -14v34", "#cfdcd8", 8) + shape("M-13 -34q-6 18 13 24q19-6 13-24l-7 0v12h-12v-12z", "#cfdcd8"), 1, -12) + at(294, 82, line("M0 -20v18", "#cfdcd8", 5) + box(-6, -2, 12, 26, red, 4), 1, 8),
+    good: calendar(38, 48, { 1: green, 3: green, 6: green, 9: green, 12: green }) + bike(108, 268, red, 1.15) + who("tom", 226, 278, { pose: "wave" }) + tick(152, 52),
+    waiting: calendar(38, 48, { 1: green, 3: amber, 7: amber, 12: amber }) + bike(108, 268, red, 1.15) + who("tom", 226, 278, { mood: "sad" }),
+    bad: calendar(38, 48, { 0: red, 1: red, 2: green, 4: red, 6: red, 7: red, 8: red, 11: red, 13: red, 14: red }) + [[64, 268, blue], [106, 262, red], [146, 270, green], [276, 268, amber]].map(([x, y, c]) => bike(x, y, c, 0.95)).join("") + who("tom", 212, 278, { pose: "cheeks", mood: "shocked" }),
+  },
+  keys: {
+    wall: "#c98a6b",
+    floor: "#7a4a38",
+    screen: [98, 176],
+    base: desk(24, 176, 150) + box(232, 48, 116, 78, bark, 4) + [250, 276, 302, 328].map((x) => dot(x, 62, 3, light)).join("") + box(382, 126, 76, 104, "#4b5a55", 6) + box(382, 230, 76, 8, ink, 2),
+    good: [250, 276, 302, 328].map((x, i) => key(x, 72, [amber, light, amber, light][i])).join("") + `<circle cx="420" cy="176" r="17" fill="none" stroke="${light}" stroke-width="5"/>` + dot(420, 176, 5, light) + tick(450, 132) + who("salma", 270, 278, { pose: "hold" }) + mug(270, 218, paper, 1.1),
+    waiting: [250, 276, 302, 328].map((x, i) => key(x, 72, [amber, light, amber, light][i])).join("") + `<circle cx="420" cy="176" r="17" fill="none" stroke="${light}" stroke-width="5"/>` + dot(420, 176, 5, light) + [0, 1, 2, 3].map((i) => sheet(330 + i * 4, 246 - i * 9, "", i * 3 - 4, 0.8)).join("") + who("salma", 258, 278, { mood: "sad" }),
+    bad: key(250, 72, amber) + box(390, 136, 60, 86, "#17201e", 3) + shape("M382 126l-26 16v88l26 8z", "#5f726b") + coin(408, 214) + coin(364, 262) + coin(388, 268, 7) + who("victor", 322, 278, { pose: "wave", mood: "sly" }) + at(288, 236, shape("M-18 8q-6-26 12-34h12q18 8 12 34q-18 9-36 0z", "#c9a15f") + label(0, 0, "€", 20)) + who("salma", 222, 278, { pose: "up", mood: "shocked" }),
+  },
+  bill: {
+    wall: "#7d9ec0",
+    floor: "#46607c",
+    screen: [392, 176],
+    base: desk(318, 176, 146) + box(196, 232, 76, 38, "#5f7893", 4) + box(190, 224, 88, 10, "#3f556d", 3),
+    good: chart(34, 48, [62, 58, 40, 22, 14, 10], "#6fcf9f") + at(234, 212, shape("M-26 10q-4-26 20-28q26 0 28 18l8 2v8l-9 2q-3 8-10 9v5h-8v-4h-14v4h-8v-6q-6-4-7-10z", pink) + dot(14, -4, 2.4, ink) + box(-8, -16, 14, 3.5, ink, 1)) + coin(230, 184) + who("zoe", 150, 278, { pose: "wave" }) + tick(158, 56),
+    waiting: chart(34, 48, [30, 34, 38, 42, 50, 58], amber) + at(234, 212, shape("M-26 10q-4-26 20-28q26 0 28 18l8 2v8l-9 2q-3 8-10 9v5h-8v-4h-14v4h-8v-6q-6-4-7-10z", pink) + dot(14, -4, 2.4, ink)) + who("zoe", 150, 278, { mood: "sad" }),
+    bad: chart(34, 48, [8, 10, 10, 14, 40, 68], "#ef6a4e") + shape("M212 224v-150q22 8 44 0v150q-22-8-44 0z", paper) + [92, 108, 124, 140, 156, 172, 188].map((y) => box(220, y, 20, 3.5, steel, 1) + box(244, y, 6, 3.5, ink, 1)).join("") + shape("M212 268q40-22 88-6l-4 10h-84z", paper) + label(234, 212, "€€€", 16, "#b93a26") + who("zoe", 150, 278, { pose: "cheeks", mood: "shocked" }),
+  },
+  alarm: {
+    wall: "#8a4a4a",
+    floor: "#4d2b2e",
+    screen: [98, 176],
+    base: desk(24, 176, 150) + box(256, 40, 200, 88, "#22302c", 5) + box(420, 12, 26, 12, ink, 3) + shape("M422 14q0-14 11-14t11 14z", "#ef6a4e"),
+    good: line("M268 96h40l10-22l14 38l12-24l8 8h92", "#6fcf9f", 5) + bike(408, 268, blue, 1.2) + at(408, 188, box(-34, -16, 68, 32, light, 5) + label(0, 7, "801 €", 20)) + who("ines", 262, 278, { pose: "wave" }) + tick(446, 52),
+    waiting: line("M268 96h40l10-22l14 38l12-24l8 8h92", amber, 5) + bike(408, 268, blue, 1.2) + who("ines", 262, 278, { mood: "sad" }),
+    bad: line("M268 104h30l12-44l14 56l14-60l14 58l14-52l14 44l14-26h40", "#ef6a4e", 5) + halo(433, 8, 90) + at(228, 74, box(-32, -16, 64, 32, light, 5) + label(0, 7, "89 €", 20), 1, -8) + who("leo", 440, 280, { scale: 0.74 }) + who("kenza", 396, 280, { scale: 0.74, pose: "wave" }) + who("sam", 350, 280, { scale: 0.74 }) + who("ines", 236, 278, { pose: "up", mood: "shocked" }),
   },
   daily: {
     wall: "#c88a94",

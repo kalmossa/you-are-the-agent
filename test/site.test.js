@@ -80,3 +80,20 @@ test("the AI has played the challenges of the coming days", () => {
     assert.match(trace, /^[🟦🟨]+[🟥🟧🟨🟩]$/u);
   }
 });
+
+test("the film exists in both languages, and the README opens with it", () => {
+  for (const [page, readme, name, url] of [["film.html", "README.md", "film", "film.html"], ["fr/film.html", "README.fr.md", "film.fr", "fr/film.html"]]) {
+    for (const kind of ["mp4", "jpg"]) {
+      assert.ok(existsSync(file(`docs/${name}.${kind}`)), `docs/${name}.${kind}`);
+      assert.ok(text(page).includes(`docs/${name}.${kind}"`), page);
+    }
+    const [first] = text(readme).split("\n");
+    assert.ok(first.includes(`docs/${name}.jpg`) && first.includes(`you-are-the-agent/${url}`), readme);
+  }
+});
+
+test("every picture of the README exists", () => {
+  for (const readme of ["README.md", "README.fr.md"]) {
+    for (const [, path] of text(readme).matchAll(/["(]((?:docs|exercises|levels|recordings|src)\/?[^\s")]*)[")]/g)) assert.ok(existsSync(file(path)), `${readme}: ${path}`);
+  }
+});

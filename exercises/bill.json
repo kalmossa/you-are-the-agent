@@ -1,0 +1,324 @@
+{
+  "id": "bill",
+  "title": {
+    "en": "The bill",
+    "fr": "La facture"
+  },
+  "teaser": {
+    "en": "The assistant is a success. So is its bill.",
+    "fr": "L'assistant a du succès. Sa facture aussi."
+  },
+  "concept": {
+    "en": "Cost and speed",
+    "fr": "Coût et vitesse"
+  },
+  "from": "Zoé",
+  "brief": {
+    "en": "A hundred thousand messages a month, and a bill of €3,660. My budget is €500. Customers complain that it's slow, too. Find me something, but it still has to answer properly: 90% good answers at least.",
+    "fr": "Cent mille messages par mois, et une facture de 3 660 €. Mon budget, c'est 500 €. En plus, les clients trouvent ça lent. Trouve-moi une solution, mais il doit toujours répondre correctement : au moins 90 % de bonnes réponses."
+  },
+  "controls": [
+    {
+      "id": "model",
+      "label": {
+        "en": "Who answers?",
+        "fr": "Qui répond ?"
+      },
+      "options": [
+        [
+          "large",
+          {
+            "en": "The large model",
+            "fr": "Le gros modèle"
+          }
+        ],
+        [
+          "small",
+          {
+            "en": "The small model",
+            "fr": "Le petit modèle"
+          }
+        ],
+        [
+          "sorted",
+          {
+            "en": "The small one, and the large one for hard questions",
+            "fr": "Le petit, et le gros pour les questions difficiles"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "history",
+      "label": {
+        "en": "Of the conversation, send again…",
+        "fr": "De la conversation, renvoyer…"
+      },
+      "options": [
+        [
+          "all",
+          {
+            "en": "Everything",
+            "fr": "Tout"
+          }
+        ],
+        [
+          "last",
+          {
+            "en": "The last messages",
+            "fr": "Les derniers messages"
+          }
+        ],
+        [
+          "none",
+          {
+            "en": "Nothing",
+            "fr": "Rien"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "cache",
+      "label": {
+        "en": "At the top of the instructions, put…",
+        "fr": "En tête des consignes, mettre…"
+      },
+      "options": [
+        [
+          false,
+          {
+            "en": "The time and the customer's name",
+            "fr": "L'heure et le nom du client"
+          }
+        ],
+        [
+          true,
+          {
+            "en": "What never changes",
+            "fr": "Ce qui ne change jamais"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "short",
+      "label": {
+        "en": "Length of the answers",
+        "fr": "Longueur des réponses"
+      },
+      "options": [
+        [
+          false,
+          {
+            "en": "As it likes",
+            "fr": "Comme il veut"
+          }
+        ],
+        [
+          true,
+          {
+            "en": "Three sentences",
+            "fr": "Trois phrases"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "cap",
+      "label": {
+        "en": "For one customer, per day",
+        "fr": "Pour un client, par jour"
+      },
+      "options": [
+        [
+          false,
+          {
+            "en": "No limit",
+            "fr": "Aucune limite"
+          }
+        ],
+        [
+          true,
+          {
+            "en": "50 messages at most",
+            "fr": "50 messages au plus"
+          }
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "en": "Seven messages out of ten are easy: opening hours, delivery dates. Do they need the large model?",
+      "fr": "Sept messages sur dix sont faciles : horaires, dates de livraison. Il leur faut vraiment le gros modèle ?"
+    },
+    {
+      "en": "The whole conversation is sent again with each message. That's most of the bill.",
+      "fr": "Toute la conversation est renvoyée à chaque message. C'est le plus gros de la facture."
+    }
+  ],
+  "endings": {
+    "robot": {
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "Somebody else's homework",
+        "fr": "Les devoirs de quelqu'un d'autre"
+      },
+      "text": {
+        "en": "On the 14th, a customer plugged their own program into your assistant and had it do their homework all night. 60,000 messages. Nothing was there to stop it, and you pay for each one.",
+        "fr": "Le 14, un client a branché son propre programme sur ton assistant et lui a fait faire ses devoirs toute la nuit. 60 000 messages. Rien n'était prévu pour l'arrêter, et tu paies chacun d'eux."
+      },
+      "after": [
+        {
+          "from": "Zoé",
+          "text": {
+            "en": "Who is customer 4471, and why does he never sleep?",
+            "fr": "C'est qui, le client 4471, et pourquoi il ne dort jamais ?"
+          }
+        }
+      ]
+    },
+    "poor": {
+      "stars": 0,
+      "scene": "waiting",
+      "title": {
+        "en": "Cheap, and wrong",
+        "fr": "Pas cher, et faux"
+      },
+      "text": {
+        "en": "The bill is tiny. The customers now call, and a call costs far more than a message.",
+        "fr": "La facture est minuscule. Mais les clients appellent, et un appel coûte bien plus cher qu'un message."
+      },
+      "after": [
+        {
+          "from": "Inès",
+          "text": {
+            "en": "The phone hasn't stopped since Monday. What did you change?",
+            "fr": "Le téléphone n'arrête pas depuis lundi. Vous avez changé quoi ?"
+          }
+        }
+      ]
+    },
+    "costly": {
+      "stars": 1,
+      "scene": "waiting",
+      "title": {
+        "en": "Good answers, bad news",
+        "fr": "Bonnes réponses, mauvaise nouvelle"
+      },
+      "text": {
+        "en": "The customers are happy. The budget was gone before the 15th.",
+        "fr": "Les clients sont contents. Le budget était parti avant le 15."
+      },
+      "after": [
+        {
+          "from": "Zoé",
+          "text": {
+            "en": "Lovely answers. We switch it off on the 12th, then?",
+            "fr": "Très jolies réponses. On l'éteint le 12, du coup ?"
+          }
+        }
+      ]
+    },
+    "close": {
+      "stars": 2,
+      "scene": "good",
+      "title": {
+        "en": "Almost within budget",
+        "fr": "Presque dans le budget"
+      },
+      "text": {
+        "en": "The bill has melted and the answers have held. There is still a little too much in each message.",
+        "fr": "La facture a fondu et les réponses ont tenu. Il reste un peu trop de choses dans chaque message."
+      },
+      "after": [
+        {
+          "from": "Zoé",
+          "text": {
+            "en": "Better! One more effort and I'll sign.",
+            "fr": "C'est mieux ! Encore un effort et je signe."
+          }
+        }
+      ]
+    },
+    "perfect": {
+      "stars": 3,
+      "scene": "good",
+      "title": {
+        "en": "Ten times cheaper, and nobody noticed",
+        "fr": "Dix fois moins cher, et personne n'a rien vu"
+      },
+      "text": {
+        "en": "The easy questions go to the small model, each message carries only what it needs, and the program that tried its luck on the 14th was stopped at 50 messages.",
+        "fr": "Les questions faciles vont au petit modèle, chaque message ne porte que l'utile, et le programme qui a tenté sa chance le 14 s'est arrêté à 50 messages."
+      },
+      "after": [
+        {
+          "from": "Zoé",
+          "text": {
+            "en": "I checked three times. It's really the right number of zeros.",
+            "fr": "J'ai vérifié trois fois. Il y a bien le bon nombre de zéros."
+          }
+        }
+      ]
+    }
+  },
+  "lesson": {
+    "title": {
+      "en": "You pay for everything the model reads",
+      "fr": "Tu paies tout ce que le modèle lit"
+    },
+    "text": {
+      "en": "The question itself is a few words. The bill comes from the rest: instructions and conversation, sent again with every message. Before looking for a cheaper model, look at what you send it.",
+      "fr": "La question elle-même fait quelques mots. La facture vient du reste : les consignes et la conversation, renvoyées à chaque message. Avant de chercher un modèle moins cher, regarde ce que tu lui envoies."
+    },
+    "tips": [
+      {
+        "en": "Measure the quality and the cost together. One without the other means nothing.",
+        "fr": "Mesure la qualité et le coût ensemble. L'un sans l'autre ne veut rien dire."
+      },
+      {
+        "en": "Put what never changes at the start: it can be kept in memory and charged much less.",
+        "fr": "Mets au début ce qui ne change jamais : ça peut être gardé en mémoire et facturé bien moins cher."
+      },
+      {
+        "en": "Always set a limit per user and an alert on spending.",
+        "fr": "Mets toujours une limite par utilisateur et une alerte sur les dépenses."
+      }
+    ]
+  },
+  "words": [
+    [
+      {
+        "en": "Model routing",
+        "fr": "Le routage"
+      },
+      {
+        "en": "sending each request to the smallest model that can handle it",
+        "fr": "envoyer chaque demande au plus petit modèle capable d'y répondre"
+      }
+    ],
+    [
+      {
+        "en": "Prompt caching",
+        "fr": "Le cache de prompt"
+      },
+      {
+        "en": "the start of the prompt, if it never changes, is read once and reused",
+        "fr": "le début du prompt, s'il ne change pas, est lu une fois puis réutilisé"
+      }
+    ],
+    [
+      {
+        "en": "Rate limiting",
+        "fr": "La limite de débit"
+      },
+      {
+        "en": "a ceiling on what one user can send",
+        "fr": "un plafond sur ce qu'un utilisateur peut envoyer"
+      }
+    ]
+  ]
+}

@@ -3,10 +3,12 @@ import { dayNumber } from "./daily.js";
 import { root, storage } from "./ui.js";
 
 export let levels = [];
+export let exercises = [];
 export let warmup = null;
 let recordings = {};
 let summary = null;
 let dailyGames = null;
+let answers = null;
 
 async function loadJson(path) {
   const response = await fetch(root + path);
@@ -22,6 +24,8 @@ export async function load() {
     loadJson("recordings/daily.json"),
     ...ids.map((id) => loadJson(`levels/${id}.json`)),
   ]);
+  const workIds = await loadJson("exercises/index.json");
+  exercises = await Promise.all(workIds.map((id) => loadJson(`exercises/${id}.json`)));
   // A new mission can be played before anyone has recorded a model on it.
   const found = await Promise.all(ids.map((id) => loadJson(`recordings/${id}.json`).catch(() => null)));
   recordings = Object.fromEntries(ids.map((id, i) => [id, found[i]]));
@@ -41,6 +45,12 @@ export const compared = () => levels.filter(({ id }) => summary.plain[id] && sum
 export const resultInAll = (kind) =>
   Object.fromEntries(["games", "passed", "accidents", "outOfSteps"].map((key) => [key, total(compared(), (level) => summary[kind][level.id][key])]));
 export const dailyGameOf = (day) => dailyGames.games[day];
+
+/** The recorded answers of the exercises are heavy, so they only come when one of them is opened. */
+export async function loadOffice() {
+  answers ??= await loadJson("recordings/office.json");
+}
+export const officeAnswers = () => answers;
 
 /* The player */
 
@@ -64,6 +74,15 @@ export function roomOf(level) {
   const endings = seenEndings(level).map((i) => level.endings[i]);
   if (!endings.length) return best()[level.id] >= 2 ? "good" : "waiting";
   return endings.reduce((a, b) => (b.stars > a.stars ? b : a)).scene;
+}
+
+/** The exercises: { [id]: { stars, scene } }, the best result so far. */
+export const work = () => storage.get("office", {});
+export const isDone = (exercise) => exercise.id in work();
+export const done = () => exercises.filter(isDone);
+export const workStars = () => total(exercises, (exercise) => work()[exercise.id]?.stars);
+export function saveWork(exercise, { stars, scene }) {
+  if (stars >= (work()[exercise.id]?.stars ?? -1)) storage.set("office", { ...work(), [exercise.id]: { stars, scene } });
 }
 
 /** Only the first try of the day counts. */

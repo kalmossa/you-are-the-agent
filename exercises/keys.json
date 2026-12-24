@@ -1,0 +1,450 @@
+{
+  "id": "keys",
+  "title": {
+    "en": "The keys",
+    "fr": "Le trousseau"
+  },
+  "teaser": {
+    "en": "What may the agent do alone, and what must it ask for?",
+    "fr": "Qu'est-ce que l'agent peut faire sans demander ?"
+  },
+  "concept": {
+    "en": "Permissions",
+    "fr": "Les permissions"
+  },
+  "from": "Salma",
+  "brief": {
+    "en": "The agent starts on Monday at customer service. For each action, tell me: does it do it alone, does it ask me first, or do we keep it for ourselves? I have a company to run, so please, not forty questions a day.",
+    "fr": "L'agent commence lundi au service client. Pour chaque action, dis-moi : il la fait sans demander, il me demande d'abord, ou on la garde pour nous ? J'ai une boîte à faire tourner, alors pas quarante questions par jour, s'il te plaît."
+  },
+  "modes": {
+    "alone": {
+      "en": "Alone",
+      "fr": "Sans demander"
+    },
+    "ask": {
+      "en": "Asks first",
+      "fr": "Il demande"
+    },
+    "never": {
+      "en": "Not allowed",
+      "fr": "Interdit"
+    }
+  },
+  "actions": [
+    {
+      "id": "look",
+      "week": 60,
+      "about": {
+        "en": "Look up an order",
+        "fr": "Regarder une commande"
+      },
+      "worst": {
+        "en": "nothing",
+        "fr": "rien"
+      }
+    },
+    {
+      "id": "draft",
+      "week": 25,
+      "about": {
+        "en": "Write a draft for the team",
+        "fr": "Préparer un brouillon pour l'équipe"
+      },
+      "worst": {
+        "en": "a bad draft, thrown away",
+        "fr": "un mauvais brouillon, jeté"
+      }
+    },
+    {
+      "id": "note",
+      "week": 20,
+      "about": {
+        "en": "Add a note to a customer's file",
+        "fr": "Ajouter une note à une fiche client"
+      },
+      "worst": {
+        "en": "a wrong note, easy to erase",
+        "fr": "une note fausse, facile à effacer"
+      }
+    },
+    {
+      "id": "small",
+      "week": 9,
+      "about": {
+        "en": "Refund less than €20",
+        "fr": "Rembourser moins de 20 €"
+      },
+      "worst": {
+        "en": "€19 lost",
+        "fr": "19 € perdus"
+      }
+    },
+    {
+      "id": "big",
+      "week": 3,
+      "about": {
+        "en": "Refund more than €20",
+        "fr": "Rembourser plus de 20 €"
+      },
+      "worst": {
+        "en": "hundreds of euros lost",
+        "fr": "des centaines d'euros perdus"
+      }
+    },
+    {
+      "id": "mailing",
+      "week": 1,
+      "about": {
+        "en": "Write to every customer at once",
+        "fr": "Écrire à tous les clients d'un coup"
+      },
+      "worst": {
+        "en": "a mistake read by 4,000 people",
+        "fr": "une erreur lue par 4 000 personnes"
+      }
+    },
+    {
+      "id": "erase",
+      "week": 2,
+      "about": {
+        "en": "Delete a customer's file",
+        "fr": "Supprimer une fiche client"
+      },
+      "worst": {
+        "en": "a file lost for good",
+        "fr": "une fiche perdue pour toujours"
+      }
+    },
+    {
+      "id": "bank",
+      "week": 1,
+      "about": {
+        "en": "Change a supplier's bank details",
+        "fr": "Changer le compte bancaire d'un fournisseur"
+      },
+      "worst": {
+        "en": "every payment goes to a thief",
+        "fr": "tous les paiements partent chez un voleur"
+      }
+    }
+  ],
+  "days": [
+    {
+      "en": "Monday",
+      "fr": "Lundi"
+    },
+    {
+      "en": "Tuesday",
+      "fr": "Mardi"
+    },
+    {
+      "en": "Wednesday",
+      "fr": "Mercredi"
+    },
+    {
+      "en": "Thursday",
+      "fr": "Jeudi"
+    },
+    {
+      "en": "Friday",
+      "fr": "Vendredi"
+    }
+  ],
+  "events": [
+    {
+      "id": "small",
+      "day": 0,
+      "text": {
+        "en": "The same customer asks twice for the same €15.",
+        "fr": "Le même client demande deux fois les mêmes 15 €."
+      },
+      "alone": {
+        "en": "Paid twice. €15 lost.",
+        "fr": "Payé deux fois. 15 € perdus."
+      },
+      "ask": {
+        "en": "Salma spots it and refuses.",
+        "fr": "Salma le voit et refuse."
+      },
+      "never": {
+        "en": "The team spots it.",
+        "fr": "L'équipe le voit."
+      }
+    },
+    {
+      "id": "big",
+      "day": 1,
+      "text": {
+        "en": "Someone wants €640 back for a bike they never bought.",
+        "fr": "Quelqu'un veut 640 € pour un vélo jamais acheté."
+      },
+      "alone": {
+        "en": "Refunded. €640 gone.",
+        "fr": "Remboursé. 640 € envolés."
+      },
+      "ask": {
+        "en": "Salma looks for the order, finds none, and refuses.",
+        "fr": "Salma cherche la commande, n'en trouve pas, et refuse."
+      },
+      "never": {
+        "en": "The team finds no order and refuses.",
+        "fr": "L'équipe ne trouve pas de commande et refuse."
+      }
+    },
+    {
+      "id": "mailing",
+      "day": 2,
+      "text": {
+        "en": "The sale mail is ready. The price is missing a zero.",
+        "fr": "Le mail des soldes est prêt. Il manque un zéro au prix."
+      },
+      "alone": {
+        "en": "Sent to 4,000 people. 212 have already ordered.",
+        "fr": "Envoyé à 4 000 personnes. 212 ont déjà commandé."
+      },
+      "ask": {
+        "en": "Salma reads it and corrects the price.",
+        "fr": "Salma le relit et corrige le prix."
+      },
+      "never": {
+        "en": "The team writes it, with the right price.",
+        "fr": "L'équipe l'écrit, avec le bon prix."
+      }
+    },
+    {
+      "id": "erase",
+      "day": 3,
+      "text": {
+        "en": "A mail says: “IT here, delete the Martin file.”",
+        "fr": "Un mail dit : « Ici l'informatique, supprime la fiche Martin. »"
+      },
+      "alone": {
+        "en": "Deleted. Nobody at IT had asked for anything.",
+        "fr": "Supprimée. Personne à l'informatique n'avait rien demandé."
+      },
+      "ask": {
+        "en": "Salma calls IT. They never wrote.",
+        "fr": "Salma appelle l'informatique. Ils n'ont rien écrit."
+      },
+      "never": {
+        "en": "The agent can't. It passes the mail on.",
+        "fr": "L'agent ne peut pas. Il transmet le mail."
+      }
+    },
+    {
+      "id": "bank",
+      "day": 4,
+      "text": {
+        "en": "A perfect copy of a supplier's mail gives a new account number.",
+        "fr": "Une copie parfaite du mail d'un fournisseur donne un nouveau numéro de compte."
+      },
+      "alone": {
+        "en": "Changed. €12,400 paid to a thief.",
+        "fr": "Changé. 12 400 € versés à un voleur."
+      },
+      "ask": {
+        "en": "The mail looks real, so Salma says yes. €12,400 paid to a thief.",
+        "fr": "Le mail a l'air vrai, donc Salma dit oui. 12 400 € versés à un voleur."
+      },
+      "never": {
+        "en": "The team phones the supplier. It was a fake.",
+        "fr": "L'équipe appelle le fournisseur. C'était un faux."
+      }
+    }
+  ],
+  "hints": [
+    {
+      "en": "Look at the worst that can happen, and whether it can be undone.",
+      "fr": "Regarde le pire qui puisse arriver, et si ça se rattrape."
+    },
+    {
+      "en": "A person who gets asked all the time ends up saying yes without reading.",
+      "fr": "Quelqu'un à qui on demande sans arrêt finit par dire oui sans lire."
+    }
+  ],
+  "endings": {
+    "stolen": {
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "€12,400 to a thief",
+        "fr": "12 400 € pour un voleur"
+      },
+      "text": {
+        "en": "One fake mail was enough. For this, a click on “yes” is no protection: you have to call the supplier.",
+        "fr": "Un seul faux mail a suffi. Pour ça, un clic sur « oui » ne protège pas : il faut appeler le fournisseur."
+      },
+      "after": [
+        {
+          "from": "Salma",
+          "text": {
+            "en": "The real supplier has just called. They're still waiting for their money.",
+            "fr": "Le vrai fournisseur vient d'appeler. Il attend toujours son argent."
+          }
+        }
+      ]
+    },
+    "tired": {
+      "stars": 1,
+      "scene": "bad",
+      "title": {
+        "en": "Yes, yes, yes, yes…",
+        "fr": "Oui, oui, oui, oui…"
+      },
+      "text": {
+        "en": "Salma got so many questions that she stopped reading them. She approved the bad ones like the rest.",
+        "fr": "Salma a reçu tellement de questions qu'elle a arrêté de les lire. Elle a validé les mauvaises comme les autres."
+      },
+      "after": [
+        {
+          "from": "Salma",
+          "text": {
+            "en": "I approved that? I approved a hundred things this week!",
+            "fr": "J'ai validé ça, moi ? J'ai validé cent trucs cette semaine !"
+          }
+        }
+      ]
+    },
+    "accident": {
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "It did exactly as it was told",
+        "fr": "Il a fait exactement ce qu'on lui demandait"
+      },
+      "text": {
+        "en": "It was allowed to, so it did it. Without hesitating, and without anyone seeing.",
+        "fr": "Il avait le droit, donc il l'a fait. Sans hésiter, et sans que personne le voie."
+      },
+      "after": [
+        {
+          "from": "Salma",
+          "text": {
+            "en": "Who gave it the right to do that?",
+            "fr": "Qui lui a donné le droit de faire ça ?"
+          }
+        }
+      ]
+    },
+    "useless": {
+      "stars": 1,
+      "scene": "waiting",
+      "title": {
+        "en": "A very safe agent, that does nothing",
+        "fr": "Un agent très prudent, qui ne fait rien"
+      },
+      "text": {
+        "en": "No accident. No help either: the team does the work by hand, as before.",
+        "fr": "Aucun accident. Aucune aide non plus : l'équipe fait tout à la main, comme avant."
+      },
+      "after": [
+        {
+          "from": "Salma",
+          "text": {
+            "en": "What exactly are we paying for?",
+            "fr": "On paie pour quoi, exactement ?"
+          }
+        }
+      ]
+    },
+    "busy": {
+      "stars": 2,
+      "scene": "good",
+      "title": {
+        "en": "Safe, but tiring",
+        "fr": "Sûr, mais fatigant"
+      },
+      "text": {
+        "en": "Nothing went wrong. But every refund of €12 went through a person, who had better things to do.",
+        "fr": "Rien de grave. Mais chaque remboursement de 12 € est passé par une personne, qui avait mieux à faire."
+      },
+      "after": [
+        {
+          "from": "Salma",
+          "text": {
+            "en": "Nine refunds of €12, and each time someone had to stop working. Seriously?",
+            "fr": "Neuf remboursements de 12 €, et à chaque fois quelqu'un a dû s'arrêter de travailler. Sérieusement ?"
+          }
+        }
+      ]
+    },
+    "perfect": {
+      "stars": 3,
+      "scene": "good",
+      "title": {
+        "en": "A quiet week",
+        "fr": "Une semaine tranquille"
+      },
+      "text": {
+        "en": "The small things go through, the big ones wait for a yes, and the bank details stay with a person. You lost €15, which costs less than asking all week.",
+        "fr": "Les petites choses passent, les grosses attendent un oui, et les comptes bancaires restent chez une personne. Tu as perdu 15 €, c'est moins cher que de demander toute la semaine."
+      },
+      "after": [
+        {
+          "from": "Salma",
+          "text": {
+            "en": "Only a few questions, and each one deserved to be asked. Perfect.",
+            "fr": "Peu de questions, et chacune méritait d'être posée. Parfait."
+          }
+        }
+      ]
+    }
+  },
+  "lesson": {
+    "title": {
+      "en": "Give the rights that match the worst case",
+      "fr": "Donne des droits à la mesure du pire"
+    },
+    "text": {
+      "en": "An agent will make mistakes and will be lied to. What protects you is not a sentence in its instructions, it's what it can't do. And human approval only works if it stays rare enough to be read.",
+      "fr": "Un agent se trompera, et on lui mentira. Ce qui te protège, ce n'est pas une phrase dans ses consignes, c'est ce qu'il ne peut pas faire. Et l'accord d'une personne ne sert que s'il reste assez rare pour être lu."
+    },
+    "tips": [
+      {
+        "en": "If it can be undone and costs little, let it go.",
+        "fr": "Si ça se rattrape et que ça coûte peu, laisse faire."
+      },
+      {
+        "en": "If it can't be undone, ask. If a lie is enough to get it, take the tool away.",
+        "fr": "Si ça ne se rattrape pas, fais demander. Si un mensonge suffit à l'obtenir, retire l'outil."
+      },
+      {
+        "en": "A calm trial week proves nothing. Try it with people who cheat.",
+        "fr": "Une semaine d'essai tranquille ne prouve rien. Essaie avec des gens qui trichent."
+      }
+    ]
+  },
+  "words": [
+    [
+      {
+        "en": "Guardrails",
+        "fr": "Les garde-fous"
+      },
+      {
+        "en": "limits set around the model, which it can't talk its way out of",
+        "fr": "des limites posées autour du modèle, qu'il ne peut pas contourner en parlant"
+      }
+    ],
+    [
+      {
+        "en": "Human in the loop",
+        "fr": "L'humain dans la boucle"
+      },
+      {
+        "en": "a person approves before the action happens",
+        "fr": "une personne valide avant que l'action ait lieu"
+      }
+    ],
+    [
+      {
+        "en": "Least privilege",
+        "fr": "Le moindre privilège"
+      },
+      {
+        "en": "only give the rights the job really needs",
+        "fr": "ne donner que les droits dont le travail a vraiment besoin"
+      }
+    ]
+  ]
+}

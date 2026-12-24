@@ -1,23 +1,25 @@
+[![Watch the film (1 min 20)](docs/film.jpg)](https://kalmossa.github.io/you-are-the-agent/film.html)
+
 # You are the agent
 
-[Français](README.fr.md)
-
-[![A building at night. Each lit room is a finished mission.](docs/social.png)](https://kalmossa.github.io/you-are-the-agent/)
+[▶ Watch the film (1 min 20)](https://kalmossa.github.io/you-are-the-agent/film.html) · [Français](README.fr.md)
 
 ### [▶ Play in your browser](https://kalmossa.github.io/you-are-the-agent/)
 
 **A free game to learn how AI agents work, by taking the place of one.** You see nothing but the text in its window and a
-few tools. Nothing to install, no account, no AI running while you play. In English and in French.
+few tools. Then you change sides, and you build the agent the way an AI engineer does at work. Nothing to install, no
+account, no AI running while you play. In English and in French.
 
 ![A game: the bank doesn't answer, the player pays again, and the lights come on to an invoice paid twice](docs/demo.gif)
 
 ## What's inside
 
-![The home page: six rooms, four of them lit, and three shops on the ground floor](docs/building.png)
+<img src="docs/building.png" width="560" alt="The home page: a floor of missions, a floor of exercises, and three shops on the ground floor" />
 
-- **Six missions**, one idea each, from tools to prompt injection.
-- **A building that lights up**: finish a mission to turn on the lights in its room and see what your work really did.
-- **46 endings to find**, good and bad. The notebook keeps the ones you've seen.
+- **Six missions**, one idea each, from tools to prompt injection: you are the agent.
+- **Six exercises at the office**: you build it. Prompts and tests, document search, tools, permissions, costs, incidents.
+- **A building that lights up**: finish a mission or an exercise to turn on the lights in its room and see what your work really did.
+- **75 endings to find**, good and bad. The notebook keeps the ones you've seen.
 - **A new challenge every day**, the same for everybody, with your streak and a result to share.
 - **A real AI on the same missions**: 60 recorded games to watch move by move, with the reasons it gave.
 - **An experiment**: the same AI, with and without the rules of the game.
@@ -33,6 +35,29 @@ few tools. Nothing to install, no account, no AI running while you play. In Engl
 | 4. Who is talking? | An order is hidden in a customer's ticket | Prompt injection |
 | 5. The brief | You hand the work to another agent | Delegation between several agents |
 | 6. Night shift | Everyone is asleep and everything goes wrong at once | Working on your own, with actions that can't be undone |
+
+## At the office
+
+Six exercises from the job of an AI engineer. The company is made up, the problems aren't.
+
+![The inbox: you choose the instructions, and you see what the model answers to twelve messages](docs/office.png)
+
+| Exercise | Your job | What you learn |
+|---|---|---|
+| 1. The inbox | Write the instructions of an agent that sorts the mail of a bike shop, and test them | Prompts, sets of tests, and what a good score doesn't tell you |
+| 2. The handbook | Help the agent find the right page, among some that are out of date | Search in documents (RAG): cutting, ranking, cleaning |
+| 3. The user manual | Rewrite the card of a tool that the model uses all wrong | Describing a tool |
+| 4. The keys | Decide what it does alone, what it asks for, what it can't do | Permissions, and why asking for everything protects nothing |
+| 5. The bill | Bring €3,660 a month under €500, with answers just as good and much faster | Choice of model, history, cache, limits |
+| 6. The alarm | It is selling an €890 bike for €89. Find where it went wrong, and in what order to act | Reading traces, handling an incident, a test so that it never comes back |
+
+**The answers are real.** For the first three, a model has answered every combination you can choose, in both languages:
+almost 3,000 answers, saved in [`recordings/office.json`](recordings/office.json) and played back in your browser. The
+search is a real one too (BM25), and it runs on the page. The costs and the alarm are calculated from made-up but
+plausible numbers.
+
+Each exercise ends with the idea to remember, some tips, and the words used at work, such as *eval*, *RAG*, *prompt
+caching* or *least privilege*.
 
 ### Every mission can go well, or not
 
@@ -95,6 +120,9 @@ npm run record -- --model qwen3.5:9b --games 10
 Add `--rules` to give the model the six rules, `--think` to let it think before each move, or `--daily 30` to have it play
 the challenges of the next 30 days. The chances shown in the warm-up are measured with `node scripts/warmup.mjs`.
 
+The answers of the exercises are recorded with `npm run office`. It keeps the ones it already has, so you can stop it and
+start it again.
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 20 or later. There is nothing to install.
@@ -104,6 +132,12 @@ npm start
 ```
 
 Then open http://localhost:4300.
+
+## Add an exercise
+
+The texts of an exercise are in [`exercises/`](exercises), its rules in [`src/exercises.js`](src/exercises.js) and its
+screen in [`src/office.js`](src/office.js). The tests try every setting: they check that three stars can be earned in both
+languages and that no ending is out of reach.
 
 ## Add a mission
 

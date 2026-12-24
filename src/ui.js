@@ -35,7 +35,8 @@ export function useLang(next) {
 }
 
 export const t = () => strings[lang];
-export const esc = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// French puts a space before some signs: it must not end up alone at the start of a line.
+export const esc = (text) => String(text).replace(/ (?=[:;?!»€%](\s|$|[.,)]))/g, "\u00a0").replace(/(\d) (?=\d{3}(\D|$))/g, "$1\u00a0").replace(/« /g, "«\u00a0").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const text = (value) => esc(say(value, lang));
 export const number = (value) => value.toLocaleString(lang, { maximumFractionDigits: 1 });
 

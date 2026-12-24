@@ -3,7 +3,8 @@ import { choices, legal, matches, memoryOf, missing, play, say, start, used } fr
 import { drawLicence } from "./licence.js";
 import { followPointer, mascot } from "./mascot.js";
 import { endingsHtml, experimentHtml, homeHtml, lessonHtml, licenceHtml, moodOf, notebookHtml, rank, round, warmupHtml } from "./pages.js";
-import { average, best, dailyGameOf, dailyResult, finished, isPassed, levels, load, myStars, recordingOf, saveDaily, saveEnding, streak, today, warmup } from "./progress.js";
+import { decide, labEndHtml, labHtml, nextStage, shipLab, startLab, tryLab } from "./office.js";
+import { average, best, dailyGameOf, dailyResult, done, exercises, finished, isPassed, levels, load, loadOffice, myStars, recordingOf, saveDaily, saveEnding, saveWork, streak, today, warmup, workStars } from "./progress.js";
 import { scene } from "./scenes.js";
 import { setSound, sounds } from "./sound.js";
 import { addressOf, esc, lang, number, starsHtml, storage, t, text, useLang } from "./ui.js";
@@ -13,8 +14,9 @@ const live = document.querySelector("#live");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 let soundOn = storage.get("sound", true);
-let page = "home"; // a key of `pages`, or "mission"
+let page = "home"; // a key of `pages`, "mission" or "lab"
 let state = null; // the current game
+let lab = null; // the current exercise of the office
 let picked = {}; // half-filled calls, for tools with several arguments
 let seenChoices = new Set(); // choices already on screen, to point out the new ones
 let writing = null; // id of the block being written, for the animation
@@ -39,7 +41,7 @@ function headerHtml(middle = "") {
     <a class="brand" href="#/">${esc(t().title)}</a>
     ${middle}
     <nav>
-      <a href="#/notebook">${esc(t().notebook)} <small>${finished().length}/${levels.length}</small></a>
+      <a href="#/notebook">${esc(t().notebook)} <small>${finished().length + done().length}/${levels.length + exercises.length}</small></a>
       <span class="langs">${language("en", "English")}${language("fr", "Français")}</span>
       <button class="link" data-do="sound" aria-pressed="${soundOn}" aria-label="${esc(t().sound)}" title="${esc(soundOn ? t().soundOn : t().soundOff)}">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -262,10 +264,11 @@ function dailyHtml(level) {
 function endHtml() {
   const { level, ending } = state;
   const next = isDaily(level) ? null : levels[levels.indexOf(level) + 1];
+  const toOffice = !next && !isDaily(level) && done().length < exercises.length;
   // After a failure, playing again is the better next step.
   const [retryStyle, goOnStyle] = isPassed(ending) ? ["", "main"] : ["main", ""];
   const [target, label] = next ? [`#/${next.id}`, t().next] : isDaily(level) ? ["#/", t().backHome] : ["#/licence", t().getLicence];
-  const goOn = `<a class="button ${goOnStyle}" href="${target}">${esc(label)}</a>`;
+  const goOn = `<a class="button ${goOnStyle}" href="${target}">${esc(label)}</a>${toOffice ? `<a class="button" href="#/${exercises[0].id}">${esc(t().office.go)}</a>` : ""}`;
   return `${headerHtml()}
   <main class="end">
     <section class="verdict">
@@ -319,17 +322,21 @@ function celebrate() {
 /* Wiring */
 
 const pages = { home: homeHtml, notebook: notebookHtml, experiment: experimentHtml, licence: licenceHtml };
-const isPlaying = () => page === "mission" && Boolean(watching || !state.ending);
+const isPlaying = () => (page === "lab" ? !lab.ending : page === "mission" && Boolean(watching || !state.ending));
+const nameOf = () => (page === "mission" ? say(state.level.title, lang) : page === "lab" ? say(lab.exercise.title, lang) : { home: "", notebook: t().notebook, experiment: t().experiment, licence: t().licence }[page]);
+const contentHtml = () => {
+  if (page === "mission") return isPlaying() ? gameHtml() : endHtml();
+  return headerHtml() + (page === "lab" ? (lab.ending ? labEndHtml(lab, lightsOff) : labHtml(lab, hintsShown)) : pages[page]());
+};
 
 function render() {
-  const name = page === "mission" ? say(state.level.title, lang) : { home: "", notebook: t().notebook, experiment: t().experiment, licence: t().licence }[page];
+  const name = nameOf();
   document.title = name ? `${name} · ${t().title}` : t().title;
   document.body.className = page === "home" || isPlaying() ? "" : "lights-on";
   // Keep the window where the player left it.
-  const scroll = document.querySelector(".inside")?.scrollTop ?? 0;
-  app.innerHTML = page === "mission" ? (isPlaying() ? gameHtml() : endHtml()) : headerHtml() + pages[page]();
-  const inside = document.querySelector(".inside");
-  if (inside) inside.scrollTop = scroll;
+  const scrolls = [".inside", ".bench"].map((name) => [name, document.querySelector(name)?.scrollTop ?? 0]);
+  app.innerHTML = contentHtml();
+  for (const [name, top] of scrolls) document.querySelector(name)?.scrollTo(0, top);
   if (page === "licence") paintLicence();
 }
 
@@ -342,6 +349,7 @@ function paintLicence() {
     name: storage.get("name", "") || t().anonymous,
     rank: rank(),
     score: t().points(myStars(), 3 * levels.length),
+    office: done().length ? t().office.score(workStars(), 3 * exercises.length) : "",
     you: t().you,
     ai: t().theAi,
     mood: myStars() >= 7 ? "happy" : "idle",
@@ -432,6 +440,11 @@ function showEnding() {
   const { level, ending } = state;
   if (isDaily(level)) saveDaily(level.number, { stars: ending.stars, trace: trace(state) });
   else saveEnding(level, ending);
+  turnOnLights(ending);
+}
+
+/** The result page: the room lights up, then the stars come one by one. */
+function turnOnLights(ending) {
   lightsOff = true;
   render();
   lightsOff = false;
@@ -447,9 +460,12 @@ function showEnding() {
   if (ending.stars === 0) sounds.fail(start);
 }
 
-function open(target) {
+async function open(target) {
+  const exercise = exercises.find(({ id }) => id === target);
+  if (exercise) await loadOffice();
+  lab = exercise ? startLab(exercise) : null;
   const level = target === "daily" ? dailyLevel(today()) : levels.find(({ id }) => id === target);
-  page = level ? "mission" : target in pages ? target : "home";
+  page = lab ? "lab" : level ? "mission" : target in pages ? target : "home";
   state = level ? start(level) : null;
   picked = {};
   quip = null;
@@ -460,6 +476,14 @@ function open(target) {
   Object.assign(round, { index: 0, word: null });
   render();
   window.scrollTo(0, 0);
+  if (target === "office") document.querySelector("#office").scrollIntoView();
+}
+
+/** An exercise has ended: keep the result, then light the room. */
+function finishLab() {
+  const ending = lab.exercise.endings[lab.ending];
+  saveWork(lab.exercise, ending);
+  turnOnLights(ending);
 }
 
 function renderWarmup(mood) {
@@ -520,7 +544,45 @@ const actions = {
   forget: ({ id }) => act({ type: "forget", id: Number(id) }),
   summarise: ({ id }) => act({ type: "summarise", id: Number(id) }),
   discard: () => act({ type: "discard" }),
-  retry: () => open(state.level.id),
+  retry: () => open(lab ? lab.exercise.id : state.level.id),
+  set({ id, value }) {
+    lab.settings[id] = JSON.parse(value);
+    sounds.click();
+    render();
+    document.querySelector(`[data-do=set][data-id="${id}"]${lab.exercise.id === "inbox" ? "" : `[data-value="${CSS.escape(value)}"]`}`).focus({ preventScroll: true });
+  },
+  try() {
+    tryLab(lab);
+    sounds.summarise();
+    render();
+    document.querySelector("[data-do=try]").focus({ preventScroll: true });
+    // On a phone, the results are below the choices.
+    if (innerWidth < 832) document.querySelector(".report").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+    else document.querySelector(".report .inside").scrollTo(0, 0);
+  },
+  ship() {
+    shipLab(lab);
+    finishLab();
+  },
+  decide({ id }) {
+    decide(lab, id);
+    if (lab.reply.right) sounds.star(1, 0);
+    else sounds.full();
+    render();
+    document.querySelector("#reply").focus({ preventScroll: true });
+    document.querySelector("#reply").scrollIntoView({ block: "nearest" });
+  },
+  nextStage() {
+    nextStage(lab);
+    sounds.click();
+    if (lab.ending) return finishLab();
+    hintsShown = 0;
+    render();
+    window.scrollTo(0, 0);
+  },
+  shareLab(_, button) {
+    copy(t().office.shareText(say(lab.exercise.title, lang), lab.exercise.endings[lab.ending].stars, `${addressOf(lang)}#/${lab.exercise.id}`), button);
+  },
   hint() {
     hintsShown++;
     quip = null;

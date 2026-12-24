@@ -1,24 +1,26 @@
+[![Regarder le film (1 min 20)](docs/film.fr.jpg)](https://kalmossa.github.io/you-are-the-agent/fr/film.html)
+
 # Tu es l'agent
 
-[English](README.md)
-
-[![Un immeuble la nuit. Chaque pièce allumée est une mission terminée.](docs/social.fr.png)](https://kalmossa.github.io/you-are-the-agent/fr/)
+[▶ Regarder le film (1 min 20)](https://kalmossa.github.io/you-are-the-agent/fr/film.html) · [English](README.md)
 
 ### [▶ Jouer dans le navigateur](https://kalmossa.github.io/you-are-the-agent/fr/)
 
 **Un jeu gratuit pour apprendre comment marche un agent IA, en prenant sa place.** Tu ne vois que le texte de sa fenêtre
-et quelques outils. Rien à installer, pas de compte, et aucune IA ne tourne pendant que tu joues. En français et en
-anglais.
+et quelques outils. Ensuite, tu changes de côté : c'est toi qui construis l'agent, comme un ingénieur IA au travail. Rien
+à installer, pas de compte, et aucune IA ne tourne pendant que tu joues. En français et en anglais.
 
 ![Une partie : la banque ne répond pas, le joueur paie encore, et la lumière se rallume sur une facture payée deux fois](docs/demo.fr.gif)
 
 ## Ce qu'il y a dedans
 
-![L'accueil : six pièces, dont quatre allumées, et trois boutiques au rez-de-chaussée](docs/building.fr.png)
+<img src="docs/building.fr.png" width="560" alt="L'accueil : un étage de missions, un étage d'exercices, et trois boutiques au rez-de-chaussée" />
 
-- **Six missions**, une idée à chaque fois, des outils à l'injection de prompt.
-- **Un immeuble qui s'allume** : termine une mission pour allumer sa pièce et voir ce que ton travail a vraiment donné.
-- **46 fins à trouver**, bonnes ou mauvaises. Le carnet garde celles que tu as vues.
+- **Six missions**, une idée à chaque fois, des outils à l'injection de prompt : tu es l'agent.
+- **Six exercices au bureau** : c'est toi qui le construis. Consignes et tests, recherche, outils, permissions, coûts,
+  incidents.
+- **Un immeuble qui s'allume** : termine une mission ou un exercice pour allumer sa pièce et voir ce que ton travail a vraiment donné.
+- **75 fins à trouver**, bonnes ou mauvaises. Le carnet garde celles que tu as vues.
 - **Un nouveau défi chaque jour**, le même pour tout le monde, avec ta série de jours et un résultat à partager.
 - **Une vraie IA sur les mêmes missions** : 60 parties enregistrées à regarder coup par coup, avec ses raisons.
 - **Une expérience** : la même IA, avec et sans les règles du jeu.
@@ -34,6 +36,29 @@ anglais.
 | 4. Qui parle ? | Un ordre est caché dans la demande d'un client | L'injection de prompt |
 | 5. La consigne | Tu confies le travail à un autre agent | Déléguer entre plusieurs agents |
 | 6. La nuit | Tout le monde dort, et tout arrive en même temps | Agir en autonomie, avec des actions qui ne se rattrapent pas |
+
+## Au bureau
+
+Six exercices tirés du métier d'ingénieur IA. L'entreprise est inventée, les problèmes non.
+
+![Le courrier : tu choisis les consignes, et tu vois ce que le modèle répond à douze messages](docs/office.fr.png)
+
+| Exercice | Ton travail | Ce que tu apprends |
+|---|---|---|
+| 1. Le courrier | Écrire les consignes d'un agent qui trie le courrier d'un magasin de vélos, et les tester | Les consignes, les jeux de tests, et ce qu'une bonne note ne dit pas |
+| 2. Le guide de la maison | Aider l'agent à trouver la bonne page, alors que certaines sont périmées | La recherche dans des documents (RAG) : découper, classer, nettoyer |
+| 3. Le mode d'emploi | Réécrire la fiche d'un outil que le modèle utilise de travers | Décrire un outil |
+| 4. Le trousseau | Décider ce qu'il fait sans demander, ce qu'il demande, ce qui est interdit | Les permissions, et pourquoi tout faire valider ne protège de rien |
+| 5. La facture | Faire passer 3 660 € par mois sous les 500 €, avec d'aussi bonnes réponses et bien moins d'attente | Le choix du modèle, l'historique, le cache, les limites |
+| 6. L'alerte | Il vend 89 € un vélo à 890 €. Trouver où ça a déraillé, et dans quel ordre agir | Lire des traces, gérer un incident, et un test pour que ça n'arrive plus |
+
+**Les réponses sont vraies.** Pour les trois premiers, un modèle a répondu à toutes les combinaisons que tu peux choisir,
+dans les deux langues : presque 3 000 réponses, enregistrées dans [`recordings/office.json`](recordings/office.json) et
+rejouées dans ton navigateur. La recherche aussi est une vraie (BM25), et elle tourne dans la page. Les coûts et l'alerte
+sont calculés à partir de chiffres inventés, mais plausibles.
+
+Chaque exercice se termine par l'idée à retenir, des astuces, et les mots employés au travail : *eval*, *RAG*, *prompt
+caching*, *moindre privilège*…
 
 ### Chaque mission peut bien finir, ou pas
 
@@ -98,6 +123,9 @@ Ajoute `--rules` pour donner les six règles au modèle, `--think` pour le laiss
 `--daily 30` pour lui faire jouer les défis des 30 prochains jours. Les probabilités de l'échauffement se mesurent avec
 `node scripts/warmup.mjs`.
 
+Les réponses des exercices s'enregistrent avec `npm run office`. Celles qui existent déjà sont gardées : tu peux l'arrêter
+et le relancer.
+
 ## Le lancer sur ton ordinateur
 
 Il faut [Node.js](https://nodejs.org) 20 ou plus récent. Il n'y a rien à installer.
@@ -107,6 +135,12 @@ npm start
 ```
 
 Puis ouvre http://localhost:4300/fr/.
+
+## Ajouter un exercice
+
+Les textes d'un exercice sont dans [`exercises/`](exercises), ses règles dans [`src/exercises.js`](src/exercises.js) et son
+écran dans [`src/office.js`](src/office.js). Les tests essaient tous les réglages : ils vérifient qu'on peut gagner trois
+étoiles dans les deux langues, et qu'aucune fin n'est impossible.
 
 ## Ajouter une mission
 

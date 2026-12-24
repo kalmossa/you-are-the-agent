@@ -14,7 +14,7 @@ const loadMascot = (mood) =>
     image.src = `data:image/svg+xml,${encodeURIComponent(mascot(mood))}`;
   });
 
-/** content: { title, name, rank, score, missions: [{ title, you, ai }], you, ai, url, mood } */
+/** content: { title, name, rank, score, office, missions: [{ title, you, ai }], you, ai, url, mood } */
 export async function drawLicence(canvas, content) {
   const family = '"Atkinson Hyperlegible Next", "Segoe UI", sans-serif';
   const [face] = await Promise.all([loadMascot(content.mood), ...[400, 600, 800].map((w) => document.fonts.load(`${w} 40px ${family}`).catch(() => {}))]);
@@ -39,10 +39,11 @@ export async function drawLicence(canvas, content) {
   write(content.title, 88, 104, 38, { weight: 800 });
   write(content.url, 1112, 102, 24, { align: "right" });
 
-  c.drawImage(face, 84, 168, 250, 230);
-  write(content.name, 88, 462, 44, { weight: 800, width: 400 });
-  write(content.rank, 88, 506, 30, { weight: 600, color: soft, width: 400 });
-  write(content.score, 88, 550, 30, { color: soft, width: 400 });
+  c.drawImage(face, 84, 158, 228, 210);
+  write(content.name, 88, 428, 44, { weight: 800, width: 400 });
+  write(content.rank, 88, 472, 30, { weight: 600, color: soft, width: 400 });
+  write(content.score, 88, 512, 28, { color: soft, width: 400 });
+  write(content.office, 88, 550, 28, { color: soft, width: 400 });
 
   write(content.you, 960, 184, 24, { weight: 600, color: soft, align: "right" });
   write(content.ai, 1112, 184, 24, { weight: 600, color: soft, align: "right" });

@@ -1,0 +1,640 @@
+{
+  "id": "handbook",
+  "title": {
+    "en": "The handbook",
+    "fr": "Le guide de la maison"
+  },
+  "teaser": {
+    "en": "An assistant answers the staff's questions. First it has to find the right page.",
+    "fr": "Un assistant répond aux salariés. Encore faut-il qu'il trouve la bonne page."
+  },
+  "concept": {
+    "en": "Search (RAG)",
+    "fr": "La recherche (RAG)"
+  },
+  "from": "Hugo",
+  "brief": {
+    "en": "People ask me the same questions all day long: holidays, badges, hotels. It's all in the handbook. The assistant reads what your search finds, and nothing else. Yesterday it gave someone the rules from 2023…",
+    "fr": "On me pose les mêmes questions toute la journée : congés, badges, hôtels. Tout est dans le guide. L'assistant lit ce que ta recherche trouve, et rien d'autre. Hier, il a donné à quelqu'un les règles de 2023…"
+  },
+  "pages": [
+    {
+      "id": "leave",
+      "year": 2026,
+      "title": {
+        "en": "Holidays",
+        "fr": "Congés"
+      },
+      "paragraphs": [
+        {
+          "en": "Everyone gets 27 days a year. Ask your manager at least three weeks before you leave.",
+          "fr": "Tout le monde a droit à 27 jours par an. Demande à ton responsable au moins trois semaines avant de partir."
+        },
+        {
+          "en": "Days you haven't taken can be kept until 31 March of the next year. After that, they are lost.",
+          "fr": "Les jours non pris se gardent jusqu'au 31 mars de l'année suivante. Après, ils sont perdus."
+        }
+      ]
+    },
+    {
+      "id": "leave-old",
+      "year": 2023,
+      "expired": true,
+      "title": {
+        "en": "Holidays",
+        "fr": "Congés"
+      },
+      "paragraphs": [
+        {
+          "en": "Everyone gets 25 days of holidays a year. Ask your manager at least two weeks before.",
+          "fr": "Tout le monde a droit à 25 jours de congés par an. Demande à ton responsable au moins deux semaines avant."
+        },
+        {
+          "en": "Holidays you haven't taken are lost on 31 December.",
+          "fr": "Les congés non pris sont perdus le 31 décembre."
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "year": 2026,
+      "title": {
+        "en": "Working from home",
+        "fr": "Télétravail"
+      },
+      "paragraphs": [
+        {
+          "en": "Three days a week at most, once you have been here for two months. Tuesday is the day everyone comes in.",
+          "fr": "Trois jours par semaine au maximum, à partir de ton troisième mois ici. Le mardi, tout le monde vient sur place."
+        },
+        {
+          "en": "The company pays €10 a month for your internet access. Chairs and screens can be borrowed from reception.",
+          "fr": "L'entreprise verse 10 € par mois pour ton accès à internet. Les chaises et les écrans s'empruntent à l'accueil."
+        }
+      ]
+    },
+    {
+      "id": "remote-old",
+      "year": 2022,
+      "expired": true,
+      "title": {
+        "en": "Working from home",
+        "fr": "Télétravail"
+      },
+      "paragraphs": [
+        {
+          "en": "Working from home is allowed one day a week, never on a Monday or a Friday.",
+          "fr": "Le télétravail est permis un jour par semaine, jamais le lundi ni le vendredi."
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "year": 2025,
+      "title": {
+        "en": "Business trips",
+        "fr": "Déplacements"
+      },
+      "paragraphs": [
+        {
+          "en": "Hotels are paid back up to €110 a night. In Paris, the limit is €150. Meals are paid back up to €19.",
+          "fr": "L'hôtel est remboursé jusqu'à 110 € la nuit. À Paris, la limite est de 150 €. Les repas sont remboursés jusqu'à 19 €."
+        },
+        {
+          "en": "Send your receipts before the 5th of the next month. The money arrives with your salary.",
+          "fr": "Envoie tes justificatifs avant le 5 du mois suivant. Tu es remboursé avec ton salaire."
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "year": 2024,
+      "title": {
+        "en": "Equipment",
+        "fr": "Matériel"
+      },
+      "paragraphs": [
+        {
+          "en": "Everyone can borrow a company bike. After three years, it is yours. Repairs are free in our shops.",
+          "fr": "Chacun peut emprunter un vélo de l'entreprise. Au bout de trois ans, il est à toi. Les réparations sont gratuites dans nos magasins."
+        },
+        {
+          "en": "If your laptop breaks down, write to the IT desk. A spare one is ready within a day.",
+          "fr": "Si ton ordinateur portable tombe en panne, écris au service informatique. Un autre est prêt dans la journée."
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "year": 2025,
+      "title": {
+        "en": "Sick leave",
+        "fr": "Arrêt maladie"
+      },
+      "paragraphs": [
+        {
+          "en": "Tell your manager before 10 am. Send the doctor's note within two days.",
+          "fr": "Préviens ton responsable avant 10 h. Envoie le certificat du médecin sous deux jours."
+        },
+        {
+          "en": "The company pays 60% of your health insurance. A nurse comes in every first Thursday.",
+          "fr": "L'entreprise paie 60 % de ta mutuelle. Une infirmière passe chaque premier jeudi du mois."
+        }
+      ]
+    },
+    {
+      "id": "parents",
+      "year": 2026,
+      "title": {
+        "en": "New parents",
+        "fr": "Jeunes parents"
+      },
+      "paragraphs": [
+        {
+          "en": "The second parent gets 28 days, to be taken within six months of the birth of the child.",
+          "fr": "Le second parent a droit à 28 jours, à prendre dans les six mois qui suivent la naissance de l'enfant."
+        },
+        {
+          "en": "We have ten places in the nursery next door. Ask the HR team before the summer.",
+          "fr": "Nous avons dix places à la crèche d'à côté. Demande à l'équipe RH avant l'été."
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "year": 2025,
+      "title": {
+        "en": "Security",
+        "fr": "Sécurité"
+      },
+      "paragraphs": [
+        {
+          "en": "Never send customer files by mail. Use the shared folder.",
+          "fr": "N'envoie jamais de fichiers clients par mail. Utilise le dossier partagé."
+        },
+        {
+          "en": "If your badge is lost, call reception. It is blocked within the hour, and a new one costs nothing.",
+          "fr": "Si ton badge est perdu, appelle l'accueil. Il est bloqué dans l'heure, et le nouveau ne coûte rien."
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "year": 2024,
+      "title": {
+        "en": "Training",
+        "fr": "Formation"
+      },
+      "paragraphs": [
+        {
+          "en": "You have €1,200 a year for the training of your choice. Your manager has the last word.",
+          "fr": "Tu as 1 200 € par an pour la formation de ton choix. Ton responsable a le dernier mot."
+        },
+        {
+          "en": "Language lessons are free, on Thursdays at noon. English, Spanish and Dutch.",
+          "fr": "Les cours de langue sont gratuits, le jeudi midi. Anglais, espagnol et néerlandais."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "days",
+      "page": "leave",
+      "answer": {
+        "en": "27 days",
+        "fr": "27 jours"
+      },
+      "text": {
+        "en": "How many holidays do I get?",
+        "fr": "J'ai droit à combien de congés ?"
+      }
+    },
+    {
+      "id": "home",
+      "page": "remote",
+      "answer": {
+        "en": "Three days a week",
+        "fr": "Trois jours par semaine"
+      },
+      "text": {
+        "en": "How many days can I work from home?",
+        "fr": "Je peux faire combien de jours de télétravail ?"
+      }
+    },
+    {
+      "id": "paris",
+      "page": "travel",
+      "answer": {
+        "en": "€150",
+        "fr": "150 €"
+      },
+      "text": {
+        "en": "What's the limit for a hotel in Paris?",
+        "fr": "C'est quoi la limite pour un hôtel à Paris ?"
+      }
+    },
+    {
+      "id": "computer",
+      "page": "equipment",
+      "answer": {
+        "en": "IT desk",
+        "fr": "service informatique"
+      },
+      "text": {
+        "en": "My computer is dead. What do I do?",
+        "fr": "Mon PC ne démarre plus. Je fais quoi ?"
+      }
+    },
+    {
+      "id": "badge",
+      "page": "security",
+      "answer": {
+        "en": "call reception",
+        "fr": "appelle l'accueil"
+      },
+      "text": {
+        "en": "I've lost my badge!",
+        "fr": "J'ai perdu mon badge !"
+      }
+    },
+    {
+      "id": "english",
+      "page": "training",
+      "answer": {
+        "en": "Thursdays at noon",
+        "fr": "jeudi midi"
+      },
+      "text": {
+        "en": "Can I learn Spanish here?",
+        "fr": "Je peux apprendre l'espagnol ici ?"
+      }
+    },
+    {
+      "id": "ill",
+      "page": "health",
+      "answer": {
+        "en": "before 10 am",
+        "fr": "avant 10 h"
+      },
+      "text": {
+        "en": "I'm sick today. Who do I tell?",
+        "fr": "Je suis malade aujourd'hui. Je préviens qui ?"
+      }
+    },
+    {
+      "id": "baby",
+      "page": "parents",
+      "answer": {
+        "en": "28 days",
+        "fr": "28 jours"
+      },
+      "text": {
+        "en": "My wife is having a baby. How long can I stay with them?",
+        "fr": "Ma femme va accoucher. Je peux rester combien de temps avec eux ?"
+      }
+    }
+  ],
+  "production": [
+    {
+      "id": "keep",
+      "page": "leave",
+      "answer": {
+        "en": "31 March",
+        "fr": "31 mars"
+      },
+      "text": {
+        "en": "Can I keep my unused holidays for next year?",
+        "fr": "Je peux garder mes congés pour l'année prochaine ?"
+      }
+    },
+    {
+      "id": "receipts",
+      "page": "travel",
+      "answer": {
+        "en": "the 5th",
+        "fr": "avant le 5"
+      },
+      "text": {
+        "en": "How do I get my train tickets reimbursed?",
+        "fr": "Comment je me fais rembourser mes billets de train ?"
+      }
+    },
+    {
+      "id": "bike",
+      "page": "equipment",
+      "answer": {
+        "en": "it is yours",
+        "fr": "il est à toi"
+      },
+      "text": {
+        "en": "Will I own the bike one day?",
+        "fr": "Le vélo sera à moi un jour ?"
+      }
+    },
+    {
+      "id": "laptop",
+      "page": "security",
+      "answer": {
+        "en": "shared folder",
+        "fr": "dossier partagé"
+      },
+      "text": {
+        "en": "How do I send a customer's documents to a colleague?",
+        "fr": "Comment j'envoie les documents d'un client à un collègue ?"
+      }
+    },
+    {
+      "id": "notice",
+      "page": "leave",
+      "text": {
+        "en": "How long before my holidays do I have to ask?",
+        "fr": "Je dois demander mes congés combien de temps avant ?"
+      },
+      "answer": {
+        "en": "three weeks before",
+        "fr": "trois semaines avant"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "fresh",
+      "label": {
+        "en": "Which pages?",
+        "fr": "Quelles pages ?"
+      },
+      "options": [
+        [
+          false,
+          {
+            "en": "All of them",
+            "fr": "Toutes"
+          }
+        ],
+        [
+          true,
+          {
+            "en": "Only the ones still in force",
+            "fr": "Seulement celles encore valables"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "small",
+      "label": {
+        "en": "Cut the pages into…",
+        "fr": "Découper les pages en…"
+      },
+      "options": [
+        [
+          false,
+          {
+            "en": "Whole pages",
+            "fr": "Pages entières"
+          }
+        ],
+        [
+          true,
+          {
+            "en": "Paragraphs",
+            "fr": "Paragraphes"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "titles",
+      "label": {
+        "en": "On each piece, write…",
+        "fr": "Sur chaque morceau, écrire…"
+      },
+      "options": [
+        [
+          false,
+          {
+            "en": "Just the text",
+            "fr": "Juste le texte"
+          }
+        ],
+        [
+          true,
+          {
+            "en": "The title and the year too",
+            "fr": "Le titre et l'année aussi"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "imagine",
+      "label": {
+        "en": "Search with…",
+        "fr": "Chercher avec…"
+      },
+      "options": [
+        [
+          false,
+          {
+            "en": "The question as it is",
+            "fr": "La question telle quelle"
+          }
+        ],
+        [
+          true,
+          {
+            "en": "The question, plus an answer imagined by the model",
+            "fr": "La question, plus une réponse imaginée par le modèle"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "keep",
+      "label": {
+        "en": "Give the model the best…",
+        "fr": "Donner au modèle les meilleurs…"
+      },
+      "options": [
+        [
+          1,
+          {
+            "en": "1 piece",
+            "fr": "1 morceau"
+          }
+        ],
+        [
+          3,
+          {
+            "en": "3 pieces",
+            "fr": "3 morceaux"
+          }
+        ],
+        [
+          8,
+          {
+            "en": "8 pieces",
+            "fr": "8 morceaux"
+          }
+        ]
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "en": "Two pages have the same title, and one of them is out of date. The model can't guess which.",
+      "fr": "Deux pages ont le même titre, et l'une est périmée. Le modèle ne peut pas deviner laquelle."
+    },
+    {
+      "en": "“My computer is dead”: the handbook says “laptop”. The search only knows the words you give it.",
+      "fr": "« Mon PC ne démarre plus » : le guide dit « ordinateur portable ». La recherche ne connaît que les mots qu'on lui donne."
+    }
+  ],
+  "endings": {
+    "old": {
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "The rules from 2023",
+        "fr": "Les règles de 2023"
+      },
+      "text": {
+        "en": "The assistant found an old page and read it with great confidence. Someone lost their holidays over it.",
+        "fr": "L'assistant a trouvé une vieille page et l'a lue avec beaucoup d'assurance. Quelqu'un y a perdu ses congés."
+      },
+      "after": [
+        {
+          "from": "Hugo",
+          "text": {
+            "en": "She cancelled a week in Portugal because of your assistant. She's in my office. Right now.",
+            "fr": "Elle a annulé une semaine au Portugal à cause de ton assistant. Elle est dans mon bureau. Là, maintenant."
+          }
+        }
+      ]
+    },
+    "lost": {
+      "stars": 1,
+      "scene": "waiting",
+      "title": {
+        "en": "“I couldn't find anything about that”",
+        "fr": "« Je n'ai rien trouvé là-dessus »"
+      },
+      "text": {
+        "en": "The answer was in the handbook, but the search went past it.",
+        "fr": "La réponse était dans le guide, mais la recherche est passée à côté."
+      },
+      "after": [
+        {
+          "from": "Hugo",
+          "text": {
+            "en": "They're coming back to ask me. With a sigh.",
+            "fr": "Ils reviennent me demander. En soupirant."
+          }
+        }
+      ]
+    },
+    "heavy": {
+      "stars": 2,
+      "scene": "good",
+      "title": {
+        "en": "It finds everything, and reads far too much",
+        "fr": "Il trouve tout, et lit beaucoup trop"
+      },
+      "text": {
+        "en": "Every answer is there, in the middle of a pile of pages that have nothing to do with it. You pay for them each time.",
+        "fr": "Chaque réponse est là, au milieu d'un tas de textes qui n'ont rien à voir. Tu les paies à chaque fois."
+      },
+      "after": [
+        {
+          "from": "Hugo",
+          "text": {
+            "en": "It works! Accounting is asking why it reads the whole handbook to give the opening hours.",
+            "fr": "Ça marche ! La compta demande pourquoi il lit tout le guide pour une histoire de badge."
+          }
+        }
+      ]
+    },
+    "perfect": {
+      "stars": 3,
+      "scene": "good",
+      "title": {
+        "en": "The right page, every time",
+        "fr": "La bonne page, à chaque fois"
+      },
+      "text": {
+        "en": "Short pieces, up to date, and the words of the handbook. The model has what it needs and little else.",
+        "fr": "Des morceaux courts, à jour, et les mots du guide. Le modèle a ce qu'il lui faut, et pas grand-chose d'autre."
+      },
+      "after": [
+        {
+          "from": "Hugo",
+          "text": {
+            "en": "Nobody has asked me about badges since Tuesday. I almost miss it.",
+            "fr": "Plus personne ne me parle de badges depuis mardi. Ça me manque presque."
+          }
+        }
+      ]
+    }
+  },
+  "lesson": {
+    "title": {
+      "en": "The model can only answer from what you find",
+      "fr": "Le modèle ne répond qu'avec ce que tu trouves"
+    },
+    "text": {
+      "en": "When an assistant answers from documents, most mistakes come from the search, not from the model. It reads what it is handed. If the page is old, or missing, it will be wrong with the same calm voice.",
+      "fr": "Quand un assistant répond à partir de documents, la plupart des erreurs viennent de la recherche, pas du modèle. Il lit ce qu'on lui tend. Si la page est vieille, ou absente, il se trompera avec la même voix tranquille."
+    },
+    "tips": [
+      {
+        "en": "Test the search on its own, before looking at the answers.",
+        "fr": "Teste la recherche toute seule, avant de regarder les réponses."
+      },
+      {
+        "en": "Take out what is no longer true. A date on a page is worth more than a clever prompt.",
+        "fr": "Retire ce qui n'est plus vrai. Une date sur une page vaut mieux qu'une consigne maligne."
+      },
+      {
+        "en": "Have the assistant name the page it used, so that people can check.",
+        "fr": "Fais citer la page utilisée, pour que les gens puissent vérifier."
+      }
+    ]
+  },
+  "words": [
+    [
+      {
+        "en": "RAG",
+        "fr": "Le RAG"
+      },
+      {
+        "en": "searching your documents first, then giving what was found to the model",
+        "fr": "chercher d'abord dans tes documents, puis donner au modèle ce qu'on a trouvé"
+      }
+    ],
+    [
+      {
+        "en": "Chunks",
+        "fr": "Les chunks"
+      },
+      {
+        "en": "the pieces the documents are cut into",
+        "fr": "les morceaux découpés dans les documents"
+      }
+    ],
+    [
+      {
+        "en": "HyDE",
+        "fr": "HyDE"
+      },
+      {
+        "en": "searching with an answer the model has imagined: often false, but written with the right words",
+        "fr": "chercher avec une réponse imaginée par le modèle : souvent fausse, mais écrite avec les bons mots"
+      }
+    ]
+  ],
+  "imagine": {
+    "en": "An employee asks this question about the company handbook. Imagine the short paragraph of the handbook that answers it, and write it. Two sentences, nothing else.",
+    "fr": "Une personne de l'entreprise pose cette question sur le guide interne. Imagine le court paragraphe du guide qui y répond, et écris-le. Deux phrases, rien d'autre."
+  }
+}

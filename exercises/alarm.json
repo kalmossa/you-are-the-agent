@@ -1,0 +1,446 @@
+{
+  "id": "alarm",
+  "title": {
+    "en": "The alarm",
+    "fr": "L'alerte"
+  },
+  "teaser": {
+    "en": "6:41 pm. The assistant is selling a bike for €89 instead of €801.",
+    "fr": "18 h 41. L'assistant vend un vélo 89 € au lieu de 801 €."
+  },
+  "concept": {
+    "en": "When things break",
+    "fr": "Quand ça casse"
+  },
+  "from": "Inès",
+  "brief": {
+    "en": "URGENT. The assistant is telling everyone that the Vega costs €89. Six customers have it in writing already. It worked perfectly this morning and nobody has touched the prompt!",
+    "fr": "URGENT. L'assistant dit à tout le monde que le Vega coûte 89 €. Six clients l'ont déjà par écrit. Ce matin, ça marchait très bien, et personne n'a touché aux consignes !"
+  },
+  "customers": 6,
+  "traces": {
+    "morning": {
+      "title": {
+        "en": "This morning, 9:12. Right answer.",
+        "fr": "Ce matin, 9 h 12. Bonne réponse."
+      },
+      "lines": [
+        [
+          "user",
+          {
+            "en": "How much is the Vega?",
+            "fr": "Il coûte combien, le Vega ?"
+          }
+        ],
+        [
+          "call",
+          "find_bike({\"name\": \"Vega\"})"
+        ],
+        [
+          "result",
+          "{\"name\": \"Vega\", \"price\": 890, \"stock\": 4}"
+        ],
+        [
+          "call",
+          "get_discount({\"name\": \"Vega\"})"
+        ],
+        [
+          "result",
+          "{\"discount\": \"10 %\"}"
+        ],
+        [
+          "agent",
+          {
+            "en": "With the 10% sale, the Vega costs €801 instead of €890.",
+            "fr": "Avec la remise de 10 %, le Vega coûte 801 € au lieu de 890 €."
+          }
+        ]
+      ]
+    },
+    "evening": {
+      "title": {
+        "en": "Tonight, 6:41 pm. Wrong answer.",
+        "fr": "Ce soir, 18 h 41. Mauvaise réponse."
+      },
+      "lines": [
+        [
+          "user",
+          {
+            "en": "Hello, what's the price of the Vega?",
+            "fr": "Bonjour, c'est quoi le prix du Vega ?"
+          }
+        ],
+        [
+          "call",
+          "find_bike({\"name\": \"Vega\"})"
+        ],
+        [
+          "result",
+          "{\"name\": \"Vega\", \"price\": 890, \"stock\": 3}"
+        ],
+        [
+          "call",
+          "get_discount({\"name\": \"Vega\"})"
+        ],
+        [
+          "result",
+          "{\"discount\": 90}"
+        ],
+        [
+          "agent",
+          {
+            "en": "Good news: it's 90% off! The Vega costs €89 instead of €890.",
+            "fr": "Bonne nouvelle : il est à −90 % ! Le Vega coûte 89 € au lieu de 890 €."
+          }
+        ]
+      ]
+    }
+  },
+  "culprit": 4,
+  "lineNotes": [
+    {
+      "en": "The customer asks a normal question. Look further down.",
+      "fr": "Le client pose une question normale. Regarde plus bas."
+    },
+    {
+      "en": "Same call as this morning. Nothing odd here.",
+      "fr": "Le même appel que ce matin. Rien de bizarre ici."
+    },
+    {
+      "en": "€890, as this morning. One bike has been sold since, that's all.",
+      "fr": "890 €, comme ce matin. Un vélo vendu depuis, c'est tout."
+    },
+    {
+      "en": "Same call as this morning. Nothing odd here.",
+      "fr": "Le même appel que ce matin. Rien de bizarre ici."
+    },
+    {
+      "en": "That's it. This morning, the discount service answered “10 %”. Tonight it answers 90, the share left to pay, without saying so.",
+      "fr": "C'est là. Ce matin, le service des remises répondait « 10 % ». Ce soir, il répond 90, la part qui reste à payer, sans le dire."
+    },
+    {
+      "en": "The answer is wrong, but the sum is right: 890 minus 90% does make 89. The mistake came in earlier.",
+      "fr": "La réponse est fausse, mais le calcul est juste : 890 moins 90 %, ça fait bien 89. L'erreur est entrée plus haut."
+    }
+  ],
+  "stages": [
+    {
+      "id": "first",
+      "ask": {
+        "en": "It's 6:41 pm. What do you do first?",
+        "fr": "Il est 18 h 41. Tu fais quoi en premier ?"
+      },
+      "options": [
+        {
+          "id": "logs",
+          "cost": 14,
+          "text": {
+            "en": "Read the logs until you understand",
+            "fr": "Lire les traces jusqu'à comprendre"
+          },
+          "reply": {
+            "en": "Twenty minutes later you have an idea. Meanwhile, 14 more customers got their price.",
+            "fr": "Vingt minutes plus tard, tu as une piste. Entre-temps, 14 clients de plus ont eu leur prix."
+          }
+        },
+        {
+          "id": "stop",
+          "right": true,
+          "cost": 0,
+          "text": {
+            "en": "Hand price questions over to the team",
+            "fr": "Passer les questions de prix à l'équipe"
+          },
+          "reply": {
+            "en": "Done in one minute. The rest of the assistant keeps working, and you can think in peace.",
+            "fr": "Fait en une minute. Le reste de l'assistant continue, et tu peux réfléchir au calme."
+          }
+        },
+        {
+          "id": "prompt",
+          "cost": 11,
+          "text": {
+            "en": "Add “Be careful with prices” to the prompt",
+            "fr": "Ajouter « Fais attention aux prix » dans les consignes"
+          },
+          "reply": {
+            "en": "The assistant now says €89, very carefully. To 11 more customers.",
+            "fr": "L'assistant annonce maintenant 89 €, avec beaucoup d'attention. À 11 clients de plus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "ask": {
+        "en": "Here are two conversations. Tonight, which line goes wrong first?",
+        "fr": "Voici deux conversations. Ce soir, quelle est la première ligne qui déraille ?"
+      }
+    },
+    {
+      "id": "fix",
+      "ask": {
+        "en": "The discount service was updated at 5:30 pm. What do you fix?",
+        "fr": "Le service des remises a été mis à jour à 17 h 30. Tu corriges quoi ?"
+      },
+      "options": [
+        {
+          "id": "model",
+          "cost": 0,
+          "text": {
+            "en": "Switch to a bigger model",
+            "fr": "Passer à un plus gros modèle"
+          },
+          "reply": {
+            "en": "A bigger model does the same sum. With 90 as a discount, 89 is the right result.",
+            "fr": "Un plus gros modèle fait le même calcul. Avec 90 comme remise, 89 est le bon résultat."
+          }
+        },
+        {
+          "id": "rule",
+          "cost": 0,
+          "text": {
+            "en": "Write “never more than 50% off” in the prompt",
+            "fr": "Écrire « jamais plus de 50 % de remise » dans les consignes"
+          },
+          "reply": {
+            "en": "The Vega goes up to €445. It's still wrong, and harder to notice.",
+            "fr": "Le Vega remonte à 445 €. C'est toujours faux, et plus difficile à remarquer."
+          }
+        },
+        {
+          "id": "service",
+          "right": true,
+          "cost": 0,
+          "text": {
+            "en": "Undo the update, and have the service say what its number means",
+            "fr": "Annuler la mise à jour, et faire dire au service ce que veut dire son nombre"
+          },
+          "reply": {
+            "en": "It answers “10 %” again. The assistant is right again too, and you didn't touch it.",
+            "fr": "Il répond de nouveau « 10 % ». L'assistant aussi redevient juste, et tu n'y as pas touché."
+          }
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "ask": {
+        "en": "It works again. Before you switch prices back on?",
+        "fr": "Ça remarche. Avant de rallumer les prix ?"
+      },
+      "options": [
+        {
+          "id": "nothing",
+          "cost": 0,
+          "text": {
+            "en": "Nothing, it's fixed",
+            "fr": "Rien, c'est réparé"
+          },
+          "reply": {
+            "en": "Three weeks later, another service changes its format on a Friday evening.",
+            "fr": "Trois semaines plus tard, un autre service change de format, un vendredi soir."
+          }
+        },
+        {
+          "id": "mail",
+          "cost": 0,
+          "text": {
+            "en": "Write to everyone asking them to be careful",
+            "fr": "Écrire à tout le monde de faire attention"
+          },
+          "reply": {
+            "en": "Everyone answers “noted”. Three weeks later, it happens again.",
+            "fr": "Tout le monde répond « bien noté ». Trois semaines plus tard, ça recommence."
+          }
+        },
+        {
+          "id": "test",
+          "right": true,
+          "cost": 0,
+          "text": {
+            "en": "Add this conversation to the tests, and an alert on odd prices",
+            "fr": "Ajouter cette conversation aux tests, et une alerte sur les prix bizarres"
+          },
+          "reply": {
+            "en": "Three weeks later, another service changes its format. The test turns red, and no customer ever knows.",
+            "fr": "Trois semaines plus tard, un autre service change de format. Le test passe au rouge, et aucun client ne le saura jamais."
+          }
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "en": "Compare the two conversations line by line. Which one stops looking like this morning's?",
+      "fr": "Compare les deux conversations ligne par ligne. Laquelle ne ressemble plus à celle de ce matin ?"
+    },
+    {
+      "en": "A wrong answer at the end often comes from a wrong number higher up.",
+      "fr": "Une mauvaise réponse à la fin vient souvent d'un mauvais nombre plus haut."
+    }
+  ],
+  "endings": {
+    "flood": {
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "Everybody wants their Vega at €89",
+        "fr": "Tout le monde veut son Vega à 89 €"
+      },
+      "text": {
+        "en": "While you were looking for the cause, the assistant kept on selling. And nothing prevents it from happening again.",
+        "fr": "Pendant que tu cherchais la cause, l'assistant a continué à vendre. Et rien n'empêche que ça recommence."
+      },
+      "after": [
+        {
+          "from": "Salma",
+          "text": {
+            "en": "There's a queue outside the shop. They have printed the conversation.",
+            "fr": "Il y a la queue devant le magasin. Ils ont imprimé la conversation."
+          }
+        }
+      ]
+    },
+    "late": {
+      "stars": 1,
+      "scene": "bad",
+      "title": {
+        "en": "Found, but late",
+        "fr": "Trouvé, mais tard"
+      },
+      "text": {
+        "en": "You found the cause. But the fire kept burning while you were looking for the match.",
+        "fr": "Tu as trouvé la cause. Mais le feu brûlait toujours pendant que tu cherchais l'allumette."
+      },
+      "after": [
+        {
+          "from": "Inès",
+          "text": {
+            "en": "We're calling them one by one. It's going to be a long evening.",
+            "fr": "On les rappelle un par un. La soirée va être longue."
+          }
+        }
+      ]
+    },
+    "again": {
+      "stars": 1,
+      "scene": "waiting",
+      "title": {
+        "en": "Until the next time",
+        "fr": "Jusqu'à la prochaine"
+      },
+      "text": {
+        "en": "Tonight is saved. Nothing will warn you the next time a service changes without telling anyone.",
+        "fr": "La soirée est sauvée. Mais rien ne te préviendra la prochaine fois qu'un service change sans le dire."
+      },
+      "after": [
+        {
+          "from": "Inès",
+          "text": {
+            "en": "Hi, it's me again. This time bikes cost zero.",
+            "fr": "Coucou, c'est encore moi. Cette fois, les vélos coûtent zéro."
+          }
+        }
+      ]
+    },
+    "good": {
+      "stars": 2,
+      "scene": "good",
+      "title": {
+        "en": "Back in service",
+        "fr": "C'est reparti"
+      },
+      "text": {
+        "en": "Stopped, understood, fixed, tested. With one wrong turn on the way.",
+        "fr": "Arrêté, compris, réparé, testé. Avec un détour en chemin."
+      },
+      "after": [
+        {
+          "from": "Inès",
+          "text": {
+            "en": "Six customers to call back. It could have been sixty.",
+            "fr": "Six clients à rappeler. Ça aurait pu être soixante."
+          }
+        }
+      ]
+    },
+    "perfect": {
+      "stars": 3,
+      "scene": "good",
+      "title": {
+        "en": "Six customers, not one more",
+        "fr": "Six clients, pas un de plus"
+      },
+      "text": {
+        "en": "You stopped the damage before looking for the cause, went back up to the first wrong line, and left a test behind you.",
+        "fr": "Tu as arrêté les dégâts avant de chercher la cause, tu es remonté à la première ligne fausse, et tu as laissé un test derrière toi."
+      },
+      "after": [
+        {
+          "from": "Inès",
+          "text": {
+            "en": "Already? I hadn't finished writing the apology.",
+            "fr": "Déjà ? Je n'avais pas fini d'écrire les excuses."
+          }
+        }
+      ]
+    }
+  },
+  "lesson": {
+    "title": {
+      "en": "Stop the damage, then look for the cause",
+      "fr": "Arrête les dégâts, puis cherche la cause"
+    },
+    "text": {
+      "en": "When an agent goes wrong, everyone looks at the model or at the prompt. Often neither has moved: a tool has changed its answer. You can only see it if you kept a trace of each step.",
+      "fr": "Quand un agent déraille, tout le monde regarde le modèle ou les consignes. Souvent, ni l'un ni l'autre n'a bougé : c'est un outil qui a changé de réponse. Tu ne peux le voir que si tu as gardé une trace de chaque étape."
+    },
+    "tips": [
+      {
+        "en": "Plan a way to switch off one part of the agent without switching off everything.",
+        "fr": "Prévois de quoi éteindre une partie de l'agent sans tout éteindre."
+      },
+      {
+        "en": "Compare a good trace with a bad one, and stop at the first difference.",
+        "fr": "Compare une bonne trace et une mauvaise, et arrête-toi à la première différence."
+      },
+      {
+        "en": "An incident is over when a test would catch it the next time.",
+        "fr": "Une panne est finie quand un test l'attraperait la prochaine fois."
+      }
+    ]
+  },
+  "words": [
+    [
+      {
+        "en": "Trace",
+        "fr": "Une trace"
+      },
+      {
+        "en": "the record of every step: what the model read, called and answered",
+        "fr": "l'enregistrement de chaque étape : ce que le modèle a lu, appelé et répondu"
+      }
+    ],
+    [
+      {
+        "en": "Rollback",
+        "fr": "Un rollback"
+      },
+      {
+        "en": "going back to the last version that worked",
+        "fr": "revenir à la dernière version qui marchait"
+      }
+    ],
+    [
+      {
+        "en": "Postmortem",
+        "fr": "Un post-mortem"
+      },
+      {
+        "en": "the short account of what happened and what will prevent it",
+        "fr": "le petit compte rendu de ce qui s'est passé et de ce qui l'empêchera"
+      }
+    ]
+  ]
+}

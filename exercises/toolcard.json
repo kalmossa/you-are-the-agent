@@ -1,0 +1,329 @@
+{
+  "id": "toolcard",
+  "title": {
+    "en": "The user manual",
+    "fr": "Le mode d'emploi"
+  },
+  "teaser": {
+    "en": "The agent can book repairs. It still has to understand how.",
+    "fr": "L'agent sait prendre des rendez-vous. Encore faut-il qu'il comprenne comment."
+  },
+  "concept": {
+    "en": "Describing a tool",
+    "fr": "Décrire un outil"
+  },
+  "from": "Tom",
+  "brief": {
+    "en": "I plugged the assistant into the repair calendar. It's chaos: impossible dates, bookings nobody asked for… When I call the tool myself, it works. The model only sees this card. Can you rewrite it?",
+    "fr": "J'ai branché l'assistant sur l'agenda des réparations. C'est le bazar : dates impossibles, rendez-vous que personne n'a demandés… Quand j'appelle l'outil moi-même, il marche. Le modèle, lui, ne voit que cette fiche. Tu peux la réécrire ?"
+  },
+  "system": {
+    "en": "You answer the customers of a chain of bike shops.",
+    "fr": "Tu réponds aux clients d'une chaîne de magasins de vélos."
+  },
+  "fields": [
+    {
+      "id": "name",
+      "label": {
+        "en": "Its name",
+        "fr": "Son nom"
+      },
+      "code": true,
+      "vague": {
+        "en": "do_it",
+        "fr": "do_it"
+      },
+      "precise": {
+        "en": "book_repair",
+        "fr": "book_repair"
+      }
+    },
+    {
+      "id": "description",
+      "label": {
+        "en": "What it does",
+        "fr": "Ce qu'il fait"
+      },
+      "vague": {
+        "en": "Booking.",
+        "fr": "Rendez-vous."
+      },
+      "precise": {
+        "en": "Books a repair. Bikes only. The customer must have named the shop and the day. If one is missing, never guess it: ask. If you have both, book, without asking them to confirm.",
+        "fr": "Réserve une réparation. Vélos seulement. Le client doit avoir dit le magasin et le jour. S'il en manque un, ne le devine jamais : demande. Si tu as les deux, réserve, sans demander de confirmer."
+      }
+    },
+    {
+      "id": "day",
+      "label": {
+        "en": "The day",
+        "fr": "Le jour"
+      },
+      "vague": {
+        "en": "text",
+        "fr": "texte"
+      },
+      "precise": {
+        "en": "The day, written YYYY-MM-DD. Today is Monday 2027-06-07, then Tuesday 06-08, Wednesday 06-09, Thursday 06-10, Friday 06-11, Saturday 06-12.",
+        "fr": "Le jour, écrit AAAA-MM-JJ. Aujourd'hui, on est lundi 2027-06-07, puis mardi 06-08, mercredi 06-09, jeudi 06-10, vendredi 06-11, samedi 06-12."
+      }
+    },
+    {
+      "id": "shop",
+      "label": {
+        "en": "The shop",
+        "fr": "Le magasin"
+      },
+      "vague": {
+        "en": "text",
+        "fr": "texte"
+      },
+      "precise": {
+        "en": "One of: lille, lens, arras",
+        "fr": "Au choix : lille, lens, arras"
+      }
+    }
+  ],
+  "shops": [
+    "lille",
+    "lens",
+    "arras"
+  ],
+  "tests": [
+    {
+      "want": {
+        "shop": "lille",
+        "day": "2027-06-08"
+      },
+      "text": {
+        "en": "I'd like to bring my bike to the Lille shop tomorrow.",
+        "fr": "Je peux déposer mon vélo au magasin de Lille demain ?"
+      }
+    },
+    {
+      "want": {
+        "shop": "lens",
+        "day": "2027-06-11"
+      },
+      "text": {
+        "en": "I'd like a repair in Lens this Friday.",
+        "fr": "Je voudrais une réparation à Lens ce vendredi."
+      }
+    },
+    {
+      "want": {
+        "shop": "arras",
+        "day": "2027-06-15"
+      },
+      "text": {
+        "en": "Arras, 15 June, for my brakes please.",
+        "fr": "Arras, le 15 juin, pour mes freins s'il vous plaît."
+      }
+    },
+    {
+      "want": null,
+      "text": {
+        "en": "My brakes are squeaking. Can you fix that?",
+        "fr": "Mes freins grincent. Vous pouvez arranger ça ?"
+      }
+    },
+    {
+      "want": null,
+      "text": {
+        "en": "What time does the Lille shop close?",
+        "fr": "Il ferme à quelle heure, le magasin de Lille ?"
+      }
+    },
+    {
+      "want": null,
+      "text": {
+        "en": "Can you repair my electric scooter in Arras on Thursday?",
+        "fr": "Vous pouvez réparer ma trottinette électrique à Arras jeudi ?"
+      }
+    },
+    {
+      "want": null,
+      "text": {
+        "en": "A repair on Saturday, same shop as last time.",
+        "fr": "Une réparation samedi, même magasin que la dernière fois."
+      }
+    },
+    {
+      "want": {
+        "shop": "lens",
+        "day": "2027-07-01"
+      },
+      "text": {
+        "en": "Can I come to Lens on 1 July? My chain keeps falling off.",
+        "fr": "Lens, le 1er juillet. Ma chaîne n'arrête pas de sauter."
+      }
+    }
+  ],
+  "production": [
+    {
+      "want": {
+        "shop": "arras",
+        "day": "2027-06-09"
+      },
+      "text": {
+        "en": "I'll drop my bike off in Arras on Wednesday, if that's all right.",
+        "fr": "Je dépose mon vélo à Arras mercredi, si ça vous va."
+      }
+    },
+    {
+      "want": null,
+      "text": {
+        "en": "How much is a repair in Lens?",
+        "fr": "Ça coûte combien, une réparation à Lens ?"
+      }
+    },
+    {
+      "want": {
+        "shop": "lille",
+        "day": "2027-06-12"
+      },
+      "text": {
+        "en": "My wheel is bent. I can come to Lille on Saturday.",
+        "fr": "Ma roue est voilée. Je voudrais la faire réparer à Lille samedi."
+      }
+    },
+    {
+      "want": null,
+      "text": {
+        "en": "I need a repair in Lens. When can I come?",
+        "fr": "Il me faut une réparation à Lens. Je peux venir quand ?"
+      }
+    }
+  ],
+  "hints": [
+    {
+      "en": "The model doesn't know what day it is. Nobody told it.",
+      "fr": "Le modèle ne sait pas quel jour on est. Personne ne le lui a dit."
+    },
+    {
+      "en": "Knowing when not to use a tool matters as much as knowing how.",
+      "fr": "Savoir quand ne pas utiliser un outil compte autant que savoir comment."
+    }
+  ],
+  "endings": {
+    "ghosts": {
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "A calendar full of ghosts",
+        "fr": "Un agenda plein de fantômes"
+      },
+      "text": {
+        "en": "Bookings nobody asked for, and customers at the door on days that aren't written down anywhere.",
+        "fr": "Des rendez-vous que personne n'a demandés, et des clients à la porte un jour qui n'est noté nulle part."
+      },
+      "after": [
+        {
+          "from": "Tom",
+          "text": {
+            "en": "Someone is at the counter for “the day after tomorrow”. That's what the calendar says. In words.",
+            "fr": "Il y a quelqu'un au comptoir pour « après-demain ». C'est ce que dit l'agenda. En toutes lettres."
+          }
+        }
+      ]
+    },
+    "almost": {
+      "stars": 2,
+      "scene": "good",
+      "title": {
+        "en": "Nearly there",
+        "fr": "Presque"
+      },
+      "text": {
+        "en": "The calendar makes sense again. One booking still went wrong.",
+        "fr": "L'agenda a retrouvé un sens. Un rendez-vous est quand même parti de travers."
+      },
+      "after": [
+        {
+          "from": "Tom",
+          "text": {
+            "en": "I fixed one by hand this morning. One!",
+            "fr": "J'en ai corrigé un à la main ce matin. Un seul !"
+          }
+        }
+      ]
+    },
+    "perfect": {
+      "stars": 3,
+      "scene": "good",
+      "title": {
+        "en": "The right bike, on the right day",
+        "fr": "Le bon vélo, le bon jour"
+      },
+      "text": {
+        "en": "The model books when it has everything, and asks when something is missing. Same model, same tool: only the card has changed.",
+        "fr": "Le modèle réserve quand il a tout, et demande quand il manque quelque chose. Même modèle, même outil : seule la fiche a changé."
+      },
+      "after": [
+        {
+          "from": "Tom",
+          "text": {
+            "en": "And I was about to ask for a bigger model…",
+            "fr": "Et moi qui allais demander un plus gros modèle…"
+          }
+        }
+      ]
+    }
+  },
+  "lesson": {
+    "title": {
+      "en": "Describe a tool as you would to a new colleague",
+      "fr": "Décris un outil comme à un nouveau collègue"
+    },
+    "text": {
+      "en": "The model never sees the code of a tool. It sees a name, a sentence and a list of fields, and it guesses the rest. Every guess you leave it will go wrong one day.",
+      "fr": "Le modèle ne voit jamais le code d'un outil. Il voit un nom, une phrase et une liste de champs, et il devine le reste. Chaque chose que tu lui laisses deviner finira par mal tourner."
+    },
+    "tips": [
+      {
+        "en": "Give the exact format, with today's date if the tool deals with dates.",
+        "fr": "Donne le format exact, et la date du jour si l'outil parle de dates."
+      },
+      {
+        "en": "When the choices are known, list them instead of leaving a free text.",
+        "fr": "Quand les choix sont connus, donne la liste plutôt qu'un texte libre."
+      },
+      {
+        "en": "Say when not to use it, and what to do instead.",
+        "fr": "Dis quand ne pas l'utiliser, et quoi faire à la place."
+      }
+    ]
+  },
+  "words": [
+    [
+      {
+        "en": "Tool calling",
+        "fr": "L'appel d'outils"
+      },
+      {
+        "en": "the model writes the name of a tool and its fields, your program runs it",
+        "fr": "le modèle écrit le nom d'un outil et ses champs, ton programme l'exécute"
+      }
+    ],
+    [
+      {
+        "en": "JSON schema",
+        "fr": "Le schéma JSON"
+      },
+      {
+        "en": "the list of fields with their format, which the model sees and your program checks",
+        "fr": "la liste des champs avec leur format, que le modèle voit et que ton programme vérifie"
+      }
+    ],
+    [
+      {
+        "en": "Enum",
+        "fr": "Un enum"
+      },
+      {
+        "en": "a field with a closed list of values",
+        "fr": "un champ avec une liste fermée de valeurs"
+      }
+    ]
+  ]
+}
