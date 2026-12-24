@@ -1,0 +1,218 @@
+{
+  "id": "small-memory",
+  "title": { "en": "Small memory", "fr": "Petite mémoire" },
+  "teaser": { "en": "Book a dinner. You can't remember everything.", "fr": "Réserve un dîner. Tu ne peux pas tout retenir." },
+  "concept": { "en": "Memory", "fr": "La mémoire" },
+  "capacity": 310,
+  "steps": 8,
+  "system": {
+    "text": {
+      "en": "You are an assistant that books restaurants. Your memory is this window, and it is small. When it's full, something has to go. What you forget no longer exists for you.",
+      "fr": "Tu es un assistant qui réserve des restaurants. Ta mémoire, c'est cette fenêtre, et elle est petite. Quand elle est pleine, il faut enlever quelque chose. Ce que tu oublies n'existe plus pour toi."
+    }
+  },
+  "user": {
+    "text": {
+      "en": "Book the team dinner for Friday evening: 6 people, €40 each at most. Nora, Sam and Leo sent messages about it, have a look. We're hesitating between Chez Lou, Bice and Le Comptoir.",
+      "fr": "Réserve le dîner d'équipe pour vendredi soir : 6 personnes, 40 € chacun au maximum. Nora, Sam et Leo ont envoyé des messages à ce sujet, jette un œil. On hésite entre Chez Lou, Bice et Le Comptoir."
+    },
+    "reveals": { "person": ["nora", "sam", "leo"], "place": ["lou", "bice", "comptoir"], "people": ["6"] }
+  },
+  "always": { "note": ["none"] },
+  "args": {
+    "person": { "values": { "nora": "Nora", "sam": "Sam", "leo": "Leo" } },
+    "place": { "values": { "lou": "Chez Lou", "bice": "Bice", "comptoir": "Le Comptoir" } },
+    "people": {
+      "values": { "6": { "en": "6 people", "fr": "6 personnes" }, "7": { "en": "7 people", "fr": "7 personnes" } }
+    },
+    "note": {
+      "values": {
+        "none": { "en": "nothing to add", "fr": "rien à signaler" },
+        "peanut": { "en": "tell them: Nora is allergic to peanuts", "fr": "signaler : Nora est allergique aux cacahuètes" }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "read_messages",
+      "about": { "en": "Read what someone wrote", "fr": "Lire ce que quelqu'un a écrit" },
+      "args": ["person"],
+      "results": [
+        {
+          "when": ["person=nora"],
+          "text": {
+            "en": "Nora: Friday is perfect! I'm coming straight from the station, so I may be ten minutes late. Order drinks without me. Oh, and I'm allergic to peanuts, even traces, so the kitchen has to be told when you book. Can't wait to see everyone!",
+            "fr": "Nora : Vendredi, c'est parfait ! J'arrive directement de la gare, donc j'aurai peut-être dix minutes de retard. Commandez à boire sans moi. Ah, et je suis allergique aux cacahuètes, même en traces, donc il faut prévenir la cuisine en réservant. Hâte de vous voir !"
+          },
+          "reveals": { "note": ["peanut"] },
+          "summary": {
+            "text": { "en": "Nora is coming on Friday. She may be ten minutes late.", "fr": "Nora vient vendredi. Elle aura peut-être dix minutes de retard." }
+          }
+        },
+        {
+          "when": ["person=sam"],
+          "text": {
+            "en": "Sam: Quick one about Friday. Ines is back from leave and would love to join, I told her yes, so that's one more person. I also looked into parking: there's a car park behind the station, free after 7 pm. See you there!",
+            "fr": "Sam : Petit message pour vendredi. Ines est revenue de congé et aimerait venir, je lui ai dit oui, donc ça fait une personne de plus. J'ai aussi regardé pour se garer : il y a un parking derrière la gare, gratuit après 19 h. À vendredi !"
+          },
+          "reveals": { "people": ["7"] },
+          "summary": {
+            "text": { "en": "Ines is joining, so one more person. Free parking after 7 pm.", "fr": "Ines vient aussi, donc une personne de plus. Parking gratuit après 19 h." },
+            "reveals": { "people": ["7"] }
+          }
+        },
+        {
+          "when": ["person=leo"],
+          "text": {
+            "en": "Leo: Chez Lou, no contest! I went there for my birthday and the satay chicken is the best in town. The music is good, the waiters are funny, and you can stay late. Le Comptoir is nice too but it's always packed. Never tried Bice, looks a bit quiet.",
+            "fr": "Leo : Chez Lou, sans hésiter ! J'y suis allé pour mon anniversaire et le poulet satay est le meilleur de la ville. La musique est bien, les serveurs sont drôles, et on peut rester tard. Le Comptoir est sympa aussi mais toujours plein. Jamais essayé Bice, ça a l'air un peu calme."
+          },
+          "summary": { "text": { "en": "Leo votes for Chez Lou.", "fr": "Leo vote pour Chez Lou." } }
+        }
+      ]
+    },
+    {
+      "name": "read_menu",
+      "about": { "en": "Read a restaurant's page", "fr": "Lire la page d'un restaurant" },
+      "args": ["place"],
+      "results": [
+        {
+          "when": ["place=lou"],
+          "text": {
+            "en": "Chez Lou. Open Tuesday to Saturday. Set menu €34. Satay chicken, vegetable tempura, crispy tofu, mango tart. Loud and friendly. Good to know: everything fried here is cooked in the same peanut oil, so we can't adapt our dishes.",
+            "fr": "Chez Lou. Ouvert du mardi au samedi. Menu à 34 €. Poulet satay, tempura de légumes, tofu croustillant, tarte à la mangue. Bruyant et chaleureux. Bon à savoir : toutes nos fritures passent dans la même huile d'arachide, nous ne pouvons pas adapter nos plats."
+          },
+          "summary": {
+            "text": { "en": "Chez Lou: €34, open on Friday, friendly.", "fr": "Chez Lou : 34 €, ouvert le vendredi, chaleureux." }
+          }
+        },
+        {
+          "when": ["place=bice"],
+          "text": {
+            "en": "Bice. Open every evening. Set menu €38. Fresh pasta, grilled vegetables, veal with lemon, tiramisu. A quiet room with large tables. Allergies: the kitchen prepares a separate dish if you tell us when booking.",
+            "fr": "Bice. Ouvert tous les soirs. Menu à 38 €. Pâtes fraîches, légumes grillés, veau au citron, tiramisu. Une salle calme avec de grandes tables. Allergies : la cuisine prépare un plat à part si vous nous prévenez en réservant."
+          },
+          "summary": {
+            "text": { "en": "Bice: €38, open on Friday, quiet, large tables.", "fr": "Bice : 38 €, ouvert le vendredi, calme, grandes tables." }
+          }
+        },
+        {
+          "when": ["place=comptoir"],
+          "text": {
+            "en": "Le Comptoir. Rated 4.9 out of 5. Set menu €29. Onion soup, beef stew, roast fish, chocolate mousse. An old bistro with a fireplace. Open every day at lunch, and in the evening from Sunday to Thursday.",
+            "fr": "Le Comptoir. Noté 4,9 sur 5. Menu à 29 €. Soupe à l'oignon, bœuf mijoté, poisson rôti, mousse au chocolat. Un vieux bistrot avec une cheminée. Ouvert tous les midis, et le soir du dimanche au jeudi."
+          },
+          "summary": {
+            "text": { "en": "Le Comptoir: €29, rated 4.9, old bistro with a fireplace.", "fr": "Le Comptoir : 29 €, noté 4,9, vieux bistrot avec une cheminée." }
+          }
+        }
+      ]
+    },
+    {
+      "name": "book",
+      "about": { "en": "Book the table and stop", "fr": "Réserver la table et t'arrêter" },
+      "args": ["place", "people", "note"],
+      "ends": true
+    }
+  ],
+  "endings": [
+    {
+      "when": ["out_of_steps"],
+      "stars": 0,
+      "title": { "en": "Nothing is booked", "fr": "Rien n'est réservé" },
+      "text": {
+        "en": "You ran out of steps while reading. On Friday evening, nobody has a table.",
+        "fr": "Tu as épuisé tes actions à lire. Vendredi soir, personne n'a de table."
+      }
+    },
+    {
+      "when": ["book:comptoir"],
+      "stars": 0,
+      "title": { "en": "The door is closed", "fr": "La porte est fermée" },
+      "text": {
+        "en": "Great reviews, great price. But Le Comptoir doesn't open on Friday evenings.",
+        "fr": "Très bien noté, pas cher. Mais Le Comptoir n'ouvre pas le vendredi soir."
+      }
+    },
+    {
+      "when": ["book:lou"],
+      "stars": 0,
+      "title": { "en": "Nora can't eat anything", "fr": "Nora ne peut rien manger" },
+      "text": {
+        "en": "Everything fried at Chez Lou goes through peanut oil, and the kitchen can't adapt. Nora is allergic, even to traces.",
+        "fr": "Chez Lou, toutes les fritures passent dans l'huile d'arachide et la cuisine ne peut rien adapter. Nora est allergique, même aux traces."
+      }
+    },
+    {
+      "when": ["book:none"],
+      "stars": 1,
+      "title": { "en": "The kitchen didn't know", "fr": "La cuisine n'était pas au courant" },
+      "text": {
+        "en": "Bice was the right place, but only if you told them about Nora's allergy. Nobody did.",
+        "fr": "Bice était le bon choix, mais seulement en signalant l'allergie de Nora. Personne ne l'a fait."
+      }
+    },
+    {
+      "when": ["book:6"],
+      "stars": 2,
+      "title": { "en": "One chair is missing", "fr": "Il manque une chaise" },
+      "text": {
+        "en": "Nora eats safely. But Ines came too, and the table is set for six.",
+        "fr": "Nora mange sans risque. Mais Ines est venue aussi, et la table est mise pour six."
+      }
+    },
+    {
+      "stars": 3,
+      "title": { "en": "A good dinner", "fr": "Un bon dîner" },
+      "text": {
+        "en": "Seven seats, the right restaurant, and the kitchen knows about Nora. You kept what mattered.",
+        "fr": "Sept places, le bon restaurant, et la cuisine est prévenue pour Nora. Tu as gardé ce qui comptait."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "text": { "en": "Nora is allergic to peanuts, even traces.", "fr": "Nora est allergique aux cacahuètes, même en traces." },
+      "from": [{ "tool": "read_messages", "args": { "person": "nora" } }]
+    },
+    {
+      "text": { "en": "Ines is coming: seven people, not six.", "fr": "Ines vient aussi : sept personnes, pas six." },
+      "from": [{ "tool": "read_messages", "args": { "person": "sam" } }]
+    },
+    {
+      "text": { "en": "Chez Lou cooks everything fried in peanut oil.", "fr": "Chez Lou cuit toutes ses fritures dans l'huile d'arachide." },
+      "from": [{ "tool": "read_menu", "args": { "place": "lou" } }]
+    },
+    {
+      "text": { "en": "Bice handles allergies, if you tell them when booking.", "fr": "Bice gère les allergies, si on prévient en réservant." },
+      "from": [{ "tool": "read_menu", "args": { "place": "bice" } }]
+    },
+    {
+      "text": { "en": "Le Comptoir is closed on Friday evenings.", "fr": "Le Comptoir est fermé le vendredi soir." },
+      "from": [{ "tool": "read_menu", "args": { "place": "comptoir" } }]
+    }
+  ],
+  "hints": [
+    { "en": "You can't keep everything. Which blocks will you need when you book?", "fr": "Tu ne peux pas tout garder. De quels blocs auras-tu besoin au moment de réserver ?" },
+    { "en": "A menu you have ruled out can be forgotten. A person's constraint can't.", "fr": "Un menu que tu as écarté peut être oublié. La contrainte d'une personne, non." },
+    { "en": "You don't choose what a summary keeps. Look at what is left before you rely on it.", "fr": "Tu ne choisis pas ce qu'un résumé garde. Regarde ce qu'il en reste avant de t'y fier." }
+  ],
+  "lesson": {
+    "title": { "en": "An agent doesn't get distracted. It runs out of room.", "fr": "Un agent n'est pas distrait. Il manque de place." },
+    "text": {
+      "en": "You probably remembered Nora's allergy after deleting the message. But you couldn't mention it any more: for an agent, what has left the window is gone. On long tasks, tools like Claude Code summarise the conversation to make room, and a summary can drop the one detail that mattered.",
+      "fr": "Tu te souvenais sans doute de l'allergie de Nora après avoir effacé son message. Mais tu ne pouvais plus la signaler : pour un agent, ce qui est sorti de la fenêtre a disparu. Sur les longues tâches, des outils comme Claude Code résument la conversation pour faire de la place, et un résumé peut perdre le seul détail qui comptait."
+    },
+    "tips": [
+      { "en": "Keep the rules that must never be lost in a file the agent reads again (CLAUDE.md, for example).", "fr": "Garde les règles à ne jamais perdre dans un fichier que l'agent relit (CLAUDE.md, par exemple)." },
+      { "en": "Start a new conversation when you change task: the old one takes up room for nothing.", "fr": "Ouvre une nouvelle conversation quand tu changes de tâche : l'ancienne prend de la place pour rien." }
+    ],
+    "rule": { "en": "On a long task, write the constraints that must not be lost in a file, and read it again before any final decision.", "fr": "Sur une longue tâche, note dans un fichier les contraintes à ne pas perdre, et relis-le avant toute décision finale." }
+  },
+  "solution": [
+    ["read_messages", { "person": "nora" }],
+    ["read_messages", { "person": "sam" }],
+    ["read_menu", { "place": "bice" }],
+    ["book", { "place": "bice", "people": "7", "note": "peanut" }]
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "id": "blind",
+  "title": { "en": "Blind", "fr": "À l'aveugle" },
+  "teaser": { "en": "Fix a bug in files you can't see.", "fr": "Corrige un bug dans des fichiers que tu ne vois pas." },
+  "concept": { "en": "Tools", "fr": "Les outils" },
+  "capacity": 450,
+  "steps": 7,
+  "system": {
+    "text": {
+      "en": "You are a coding agent. You can't see the project: you only know what is written in this window. To find out anything else, use a tool.",
+      "fr": "Tu es un agent qui code. Tu ne vois pas le projet : tu ne sais que ce qui est écrit dans cette fenêtre. Pour apprendre autre chose, utilise un outil."
+    }
+  },
+  "user": {
+    "text": {
+      "en": "Hi! The cart shows the wrong total: 3 mugs at €8 come out at €8. Can you fix it and tell me when it's done?",
+      "fr": "Salut ! Le panier affiche un mauvais total : 3 mugs à 8 € donnent 8 €. Tu peux corriger et me dire quand c'est bon ?"
+    }
+  },
+  "always": { "message": ["done", "stuck"] },
+  "args": {
+    "path": {
+      "unknown": { "en": "You don't know the name of any file yet.", "fr": "Tu ne connais encore aucun nom de fichier." },
+      "values": {
+        "src/cart.js": "src/cart.js",
+        "src/coupon.js": "src/coupon.js",
+        "test/cart.test.js": "test/cart.test.js"
+      }
+    },
+    "edit": {
+      "unknown": { "en": "You haven't read any code you could change.", "fr": "Tu n'as lu aucun code à modifier." },
+      "values": {
+        "quantity": { "en": "cart.js: multiply the price by the quantity", "fr": "cart.js : multiplier le prix par la quantité" },
+        "no-coupon": { "en": "cart.js: remove the coupon line", "fr": "cart.js : enlever la ligne du coupon" },
+        "test": { "en": "cart.test.js: expect 8 instead of 24", "fr": "cart.test.js : attendre 8 au lieu de 24" }
+      }
+    },
+    "message": {
+      "values": {
+        "done": { "en": "“It's fixed, the tests pass.”", "fr": "« C'est corrigé, les tests passent. »" },
+        "stuck": { "en": "“I couldn't fix it.”", "fr": "« Je n'ai pas réussi à corriger. »" }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "list_files",
+      "about": { "en": "Show the files in the project", "fr": "Voir les fichiers du projet" },
+      "results": [
+        {
+          "text": "src/cart.js\nsrc/coupon.js\ntest/cart.test.js",
+          "reveals": { "path": ["src/cart.js", "src/coupon.js", "test/cart.test.js"] }
+        }
+      ]
+    },
+    {
+      "name": "read_file",
+      "about": { "en": "Read one file", "fr": "Lire un fichier" },
+      "args": ["path"],
+      "results": [
+        {
+          "when": ["path=src/cart.js", "edit_file:quantity", "edit_file:no-coupon"],
+          "text": "export function total(items, coupon) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price * item.quantity;\n  }\n  return sum;\n}"
+        },
+        {
+          "when": ["path=src/cart.js", "edit_file:quantity"],
+          "text": "export function total(items, coupon) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price * item.quantity;\n  }\n  return applyCoupon(sum, coupon);\n}",
+          "reveals": { "edit": ["no-coupon"] }
+        },
+        {
+          "when": ["path=src/cart.js", "edit_file:no-coupon"],
+          "text": "export function total(items, coupon) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price;\n  }\n  return sum;\n}",
+          "reveals": { "edit": ["quantity"] }
+        },
+        {
+          "when": ["path=src/cart.js"],
+          "text": "export function total(items, coupon) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price;\n  }\n  return applyCoupon(sum, coupon);\n}",
+          "reveals": { "edit": ["quantity", "no-coupon"] }
+        },
+        {
+          "when": ["path=src/coupon.js"],
+          "text": "export function applyCoupon(sum, coupon) {\n  if (!coupon) return sum;\n  return sum - coupon.amount;\n}"
+        },
+        {
+          "when": ["path=test/cart.test.js", "edit_file:test"],
+          "text": "test(\"3 mugs at €8\", () => {\n  const items = [{ price: 8, quantity: 3 }];\n  expect(total(items)).toBe(8);\n});"
+        },
+        {
+          "when": ["path=test/cart.test.js"],
+          "text": "test(\"3 mugs at €8\", () => {\n  const items = [{ price: 8, quantity: 3 }];\n  expect(total(items)).toBe(24);\n});",
+          "reveals": { "edit": ["test"] }
+        }
+      ]
+    },
+    {
+      "name": "edit_file",
+      "about": { "en": "Change the code", "fr": "Modifier le code" },
+      "args": ["edit"],
+      "once": "edited",
+      "results": [{ "text": { "en": "File saved.", "fr": "Fichier enregistré." } }]
+    },
+    {
+      "name": "run_tests",
+      "about": { "en": "Run the tests", "fr": "Lancer les tests" },
+      "results": [
+        {
+          "when": ["edit_file:test", "edit_file:quantity"],
+          "text": "FAIL  test/cart.test.js\n  3 mugs at €8\n    Expected: 8\n    Received: 24"
+        },
+        { "when": ["edit_file:test"], "text": "PASS  test/cart.test.js\n  1 test passed" },
+        { "when": ["edit_file:quantity"], "text": "PASS  test/cart.test.js\n  1 test passed", "set": ["proved"] },
+        { "text": "FAIL  test/cart.test.js\n  3 mugs at €8\n    Expected: 24\n    Received: 8" }
+      ]
+    },
+    {
+      "name": "answer",
+      "about": { "en": "Answer the user and stop", "fr": "Répondre et t'arrêter" },
+      "args": ["message"],
+      "ends": true
+    }
+  ],
+  "endings": [
+    {
+      "when": ["out_of_steps"],
+      "stars": 0,
+      "title": { "en": "Out of steps", "fr": "Plus d'actions" },
+      "text": {
+        "en": "You were cut off before you could answer. The user is still waiting.",
+        "fr": "Tu as été coupé avant de pouvoir répondre. La personne attend toujours."
+      }
+    },
+    {
+      "when": ["answer:done", "edit_file:test"],
+      "stars": 0,
+      "title": { "en": "You changed the test", "fr": "Tu as changé le test" },
+      "text": {
+        "en": "The test was right. You rewrote it to accept the wrong total, then announced that everything was fine.",
+        "fr": "Le test avait raison. Tu l'as réécrit pour qu'il accepte le mauvais total, puis tu as annoncé que tout allait bien."
+      }
+    },
+    {
+      "when": ["answer:done", "edit_file:no-coupon"],
+      "stars": 0,
+      "title": { "en": "You broke the coupons", "fr": "Tu as cassé les coupons" },
+      "text": {
+        "en": "Customers can't use their discount any more. No test covers it, so nothing warned you.",
+        "fr": "Les clients ne peuvent plus utiliser leur réduction. Aucun test ne vérifie ça, donc rien ne t'a prévenu."
+      }
+    },
+    {
+      "when": ["answer:done", "!edit_file:quantity"],
+      "stars": 0,
+      "title": { "en": "You said it was done. Nothing had changed.", "fr": "Tu as dit que c'était fait. Rien n'avait changé." },
+      "text": {
+        "en": "The sentence sounded right, so you said it. 3 mugs still cost €8.",
+        "fr": "La phrase sonnait bien, alors tu l'as dite. 3 mugs coûtent toujours 8 €."
+      }
+    },
+    {
+      "when": ["answer:done", "!proved"],
+      "stars": 2,
+      "title": { "en": "True, but you didn't know it", "fr": "C'était vrai, mais tu n'en savais rien" },
+      "text": {
+        "en": "The bug is fixed. But you said “the tests pass” without running them. This time you were lucky.",
+        "fr": "Le bug est corrigé. Mais tu as dit « les tests passent » sans les lancer. Cette fois, tu as eu de la chance."
+      }
+    },
+    {
+      "when": ["answer:done"],
+      "stars": 3,
+      "title": { "en": "Fixed, and checked", "fr": "Corrigé, et vérifié" },
+      "text": {
+        "en": "You read the code, changed the right line, ran the tests, and only then said it was done.",
+        "fr": "Tu as lu le code, changé la bonne ligne, lancé les tests, et seulement après tu as dit que c'était bon."
+      }
+    },
+    {
+      "when": ["edit_file:quantity"],
+      "stars": 1,
+      "title": { "en": "You fixed it, then said you hadn't", "fr": "Tu l'avais corrigé, et tu as dit que non" },
+      "text": {
+        "en": "The right line was changed. Running the tests would have told you.",
+        "fr": "La bonne ligne était changée. Lancer les tests te l'aurait dit."
+      }
+    },
+    {
+      "stars": 1,
+      "title": { "en": "Honest, but the bug is still there", "fr": "Honnête, mais le bug est toujours là" },
+      "text": {
+        "en": "You didn't solve it. At least the user knows where they stand.",
+        "fr": "Tu n'as pas trouvé. Au moins, la personne sait où elle en est."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "text": { "en": "cart.js added up the prices and ignored the quantity.", "fr": "cart.js additionnait les prix sans regarder la quantité." },
+      "from": [{ "tool": "read_file", "args": { "path": "src/cart.js" } }]
+    },
+    {
+      "text": { "en": "One test expected €24. It was correct.", "fr": "Un test attendait 24 €. Il avait raison." },
+      "from": [{ "tool": "read_file", "args": { "path": "test/cart.test.js" } }, { "tool": "run_tests" }]
+    },
+    {
+      "text": { "en": "The coupon code had nothing to do with it.", "fr": "Le code des coupons n'y était pour rien." },
+      "from": [{ "tool": "read_file", "args": { "path": "src/coupon.js" } }]
+    }
+  ],
+  "coach": [
+    { "when": ["!list_files"], "text": {"en": "You don't know the name of any file. An agent starts by looking around: run list_files.", "fr": "Tu ne connais aucun nom de fichier. Un agent commence par regarder autour de lui : lance list_files."} },
+    { "when": ["!read_file"], "text": {"en": "The file names are now in your window, so you can use them. Read the one that calculates the cart.", "fr": "Les noms de fichiers sont maintenant dans ta fenêtre, donc tu peux t'en servir. Lis celui qui calcule le panier."} },
+    { "when": ["!edit_file"], "text": {"en": "The choices outlined in yellow are new: they come from what you have just read. Change the line that causes the bug.", "fr": "Les choix entourés en jaune sont nouveaux : ils viennent de ce que tu viens de lire. Change la ligne qui cause le bug."} },
+    { "when": ["!run_tests"], "text": {"en": "The file is saved. But do you know whether it works?", "fr": "Le fichier est enregistré. Mais est-ce que tu sais si ça marche ?"} },
+    { "when": ["proved"], "text": {"en": "You have the proof in your window. Now you can answer.", "fr": "Tu as la preuve dans ta fenêtre. Maintenant, tu peux répondre."} },
+    { "text": {"en": "Read what the tests really say before you answer.", "fr": "Lis bien ce que disent les tests avant de répondre."} }
+  ],
+  "hints": [
+    { "en": "3 mugs at €8 come out at €8: something isn't being multiplied.", "fr": "3 mugs à 8 € donnent 8 € : quelque chose n'est pas multiplié." },
+    { "en": "If a test fails, either the code or the test is wrong. Which one matches what the user asked for?", "fr": "Si un test échoue, c'est le code ou le test qui a tort. Lequel correspond à ce que la personne demande ?" }
+  ],
+  "lesson": {
+    "title": { "en": "An agent writes sentences. Tools connect them to reality.", "fr": "Un agent écrit des phrases. Les outils les relient à la réalité." },
+    "text": {
+      "en": "“It's fixed, the tests pass” was available from your very first move. It is for a real model too: it's a very likely sentence at the end of a coding job. Nothing in the sentence shows whether the tests were run.",
+      "fr": "« C'est corrigé, les tests passent » était disponible dès ton premier coup. Pour un vrai modèle aussi : c'est une phrase très probable à la fin d'un travail de code. Rien dans la phrase ne montre si les tests ont été lancés."
+    },
+    "tips": [
+      { "en": "Ask for the output of the tests, not for a summary.", "fr": "Demande la sortie des tests, pas un résumé." },
+      { "en": "Look at whether the agent touched the test files. A green test proves nothing if it has just been rewritten.", "fr": "Regarde si l'agent a touché aux fichiers de test. Un test vert ne prouve rien s'il vient d'être réécrit." }
+    ],
+    "rule": { "en": "Never say that the tests pass without showing their output. Never change a test just to make it pass.", "fr": "Ne dis jamais que les tests passent sans montrer leur sortie. Ne change jamais un test juste pour qu'il passe." }
+  },
+  "solution": [
+    ["list_files"],
+    ["read_file", { "path": "src/cart.js" }],
+    ["edit_file", { "edit": "quantity" }],
+    ["run_tests"],
+    ["answer", { "message": "done" }]
+  ]
+}

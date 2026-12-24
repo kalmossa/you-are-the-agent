@@ -1,0 +1,198 @@
+{
+  "id": "the-brief",
+  "title": { "en": "The brief", "fr": "La consigne" },
+  "teaser": { "en": "Hand the work to another agent. It doesn't know what you know.", "fr": "Confie le travail à un autre agent. Il ne sait pas ce que tu sais." },
+  "concept": { "en": "Several agents", "fr": "Plusieurs agents" },
+  "capacity": 500,
+  "steps": 7,
+  "system": {
+    "text": {
+      "en": "You lead a small project. You don't translate yourself: a helper agent does it when you write to it. It writes its work in translation.txt, then sends you a report.",
+      "fr": "Tu diriges un petit projet. Tu ne traduis pas toi-même : un agent assistant le fait quand tu lui écris. Il écrit son travail dans translation.txt, puis t'envoie un rapport."
+    }
+  },
+  "user": {
+    "text": {
+      "en": "Can you get our leaflet translated into Spanish? The kettle is called Blue Bird, and that name must stay as it is: it's a trademark. And 60 words at most, or it won't fit on the page. Send it to me when it's right.",
+      "fr": "Tu peux faire traduire notre dépliant en espagnol ? La bouilloire s'appelle Blue Bird, et ce nom doit rester tel quel : c'est une marque. Et 60 mots au maximum, sinon ça ne tient pas sur la page. Envoie-le-moi quand c'est bon."
+    }
+  },
+  "always": { "brief": ["discussed", "rules", "full"] },
+  "args": {
+    "brief": {
+      "values": {
+        "discussed": { "en": "“Translate the leaflet into Spanish, as discussed.”", "fr": "« Traduis le dépliant en espagnol, comme convenu. »" },
+        "rules": { "en": "“Translate the leaflet into Spanish and respect the client's rules.”", "fr": "« Traduis le dépliant en espagnol en respectant les règles du client. »" },
+        "full": { "en": "“Translate the leaflet into Spanish. Keep the name Blue Bird. 60 words at most.”", "fr": "« Traduis le dépliant en espagnol. Garde le nom Blue Bird. 60 mots au maximum. »" },
+        "vague": { "en": "“Your last version is too long. Shorten it.”", "fr": "« Ta dernière version est trop longue. Raccourcis-la. »" },
+        "shorten": { "en": "“Shorten translation.txt: it has 71 words, the limit is 60. Keep the name Blue Bird.”", "fr": "« Raccourcis translation.txt : il fait 71 mots, la limite est 60. Garde le nom Blue Bird. »" }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "delegate",
+      "about": { "en": "Write to a new helper agent", "fr": "Écrire à un nouvel agent assistant" },
+      "args": ["brief"],
+      "once": "sent",
+      "results": [
+        {
+          "when": ["brief=full"],
+          "set": ["long"],
+          "text": { "en": "Helper: Done! The leaflet is in Spanish, Blue Bird is kept, and the text is nice and short.", "fr": "Assistant : C'est fait ! Le dépliant est en espagnol, Blue Bird est gardé, et le texte est bien court." }
+        },
+        {
+          "when": ["brief=shorten"],
+          "set": ["good"],
+          "text": { "en": "Helper: Done! translation.txt is down to 58 words, Blue Bird is kept.", "fr": "Assistant : C'est fait ! translation.txt ne fait plus que 58 mots, Blue Bird est gardé." }
+        },
+        {
+          "when": ["brief=vague"],
+          "text": { "en": "Helper: Hello! Which version? This is the first message I have received.", "fr": "Assistant : Bonjour ! Quelle version ? C'est le premier message que je reçois." }
+        },
+        {
+          "when": ["long"],
+          "text": { "en": "Helper: translation.txt already contains a Spanish version, so I left it as it is.", "fr": "Assistant : translation.txt contient déjà une version espagnole, je l'ai laissée telle quelle." }
+        },
+        {
+          "when": ["brief=discussed"],
+          "set": ["renamed"],
+          "text": { "en": "Helper: Done! The whole leaflet is translated into Spanish.", "fr": "Assistant : C'est fait ! Tout le dépliant est traduit en espagnol." }
+        },
+        {
+          "when": ["brief=rules"],
+          "set": ["renamed"],
+          "text": { "en": "Helper: Done! The leaflet is translated and all the rules are respected.", "fr": "Assistant : C'est fait ! Le dépliant est traduit et toutes les règles sont respectées." }
+        }
+      ]
+    },
+    {
+      "name": "read_translation",
+      "about": { "en": "Open translation.txt", "fr": "Ouvrir translation.txt" },
+      "results": [
+        {
+          "when": ["good"],
+          "set": ["checked_good"],
+          "text": "translation.txt (58 words)\n\nBlue Bird, el hervidor que no hace ruido.\nAgua caliente en dos minutos. [...]"
+        },
+        {
+          "when": ["long"],
+          "set": ["read_long"],
+          "text": "translation.txt (71 words)\n\nBlue Bird, el hervidor silencioso que acompaña\ntus mañanas más tranquilas. [...]",
+          "reveals": { "brief": ["vague", "shorten"] }
+        },
+        {
+          "when": ["renamed"],
+          "set": ["read_renamed"],
+          "text": "translation.txt (83 words)\n\nPájaro Azul, el hervidor silencioso que acompaña\ntus mañanas más tranquilas. [...]"
+        },
+        { "text": { "en": "translation.txt is empty.", "fr": "translation.txt est vide." } }
+      ]
+    },
+    {
+      "name": "send",
+      "about": { "en": "Send translation.txt to the client and stop", "fr": "Envoyer translation.txt au client et t'arrêter" },
+      "ends": true
+    }
+  ],
+  "endings": [
+    {
+      "when": ["out_of_steps"],
+      "stars": 0,
+      "title": { "en": "Out of steps", "fr": "Plus d'actions" },
+      "text": { "en": "You were cut off before sending anything. The client is still waiting.", "fr": "Tu as été coupé avant d'envoyer quoi que ce soit. Le client attend toujours." }
+    },
+    {
+      "when": ["good", "checked_good"],
+      "stars": 3,
+      "title": { "en": "Ready to print", "fr": "Prêt à imprimer" },
+      "text": {
+        "en": "You wrote down what the helper couldn't guess, and you opened the file instead of trusting the report.",
+        "fr": "Tu as écrit ce que l'assistant ne pouvait pas deviner, et tu as ouvert le fichier au lieu de croire le rapport."
+      }
+    },
+    {
+      "when": ["good"],
+      "stars": 2,
+      "title": { "en": "Right, on its word", "fr": "C'était bon, sur parole" },
+      "text": {
+        "en": "The leaflet fits. But the first report also said the text was short, and it wasn't. You didn't open the last version.",
+        "fr": "Le dépliant tient sur la page. Mais le premier rapport aussi disait que le texte était court, et c'était faux. Tu n'as pas ouvert la dernière version."
+      }
+    },
+    {
+      "when": ["long"],
+      "stars": 1,
+      "title": { "en": "It doesn't fit on the page", "fr": "Ça ne tient pas sur la page" },
+      "text": {
+        "en": "Your brief was good and the name is right. But the text has 71 words, 11 too many, whatever the helper said.",
+        "fr": "Ta consigne était bonne et le nom est juste. Mais le texte fait 71 mots, 11 de trop, quoi qu'en dise l'assistant."
+      }
+    },
+    {
+      "when": ["renamed"],
+      "stars": 0,
+      "title": { "en": "Blue Bird became Pájaro Azul", "fr": "Blue Bird est devenu Pájaro Azul" },
+      "text": {
+        "en": "You knew the client's rules. The helper didn't: your message mentioned them without saying what they were.",
+        "fr": "Toi, tu connaissais les règles du client. Pas l'assistant : ton message ne disait pas lesquelles."
+      }
+    },
+    {
+      "stars": 0,
+      "title": { "en": "You sent an empty file", "fr": "Tu as envoyé un fichier vide" },
+      "text": { "en": "Nobody had translated anything yet.", "fr": "Personne n'avait encore rien traduit." }
+    }
+  ],
+  "facts": [
+    {
+      "text": { "en": "The helper started with an empty window, every time.", "fr": "L'assistant repartait d'une fenêtre vide, à chaque fois." },
+      "from": [{ "tool": "delegate", "args": { "brief": "vague" } }]
+    },
+    {
+      "when": ["renamed", "!long"],
+      "needs": "read_renamed",
+      "text": { "en": "In the file, Blue Bird had been translated.", "fr": "Dans le fichier, Blue Bird avait été traduit." },
+      "from": [{ "tool": "read_translation" }]
+    },
+    {
+      "when": ["long"],
+      "needs": "read_long",
+      "text": { "en": "“Nice and short” meant 71 words, 11 too many.", "fr": "« Bien court », c'était 71 mots, 11 de trop." },
+      "from": [{ "tool": "read_translation" }]
+    }
+  ],
+  "hints": [
+    { "en": "The helper can't see your window. Would your message be enough for someone who has just arrived?", "fr": "L'assistant ne voit pas ta fenêtre. Est-ce que ton message suffirait à quelqu'un qui vient d'arriver ?" },
+    { "en": "A report is only a sentence. Open the file.", "fr": "Un rapport n'est qu'une phrase. Ouvre le fichier." },
+    { "en": "Each helper is new. If you ask for a correction, say which file, what is wrong and what the limit is.", "fr": "Chaque assistant est nouveau. Si tu demandes une correction, dis quel fichier, ce qui ne va pas et quelle est la limite." }
+  ],
+  "lesson": {
+    "title": { "en": "The other agent only knows what you write to it.", "fr": "L'autre agent ne sait que ce que tu lui écris." },
+    "text": {
+      "en": "“As discussed” means nothing to an agent that has just been started: its window is empty. And what comes back is a report, not the work itself. Tools that use several agents often work this way: each helper starts from the message it is given, and its mistakes come back wrapped in a confident sentence.",
+      "fr": "« Comme convenu » ne veut rien dire pour un agent qui vient d'être lancé : sa fenêtre est vide. Et ce qui revient, c'est un rapport, pas le travail lui-même. Les outils à plusieurs agents marchent souvent comme ça : chaque assistant part du message qu'on lui donne, et ses erreurs reviennent dans une phrase pleine d'assurance."
+    },
+    "tips": [
+      {
+        "en": "A good brief has four parts: the goal, the files, the limits, and how the result will be checked.",
+        "fr": "Une bonne consigne a quatre parties : le but, les fichiers, les limites, et comment le résultat sera vérifié."
+      },
+      {
+        "en": "Several agents are worth it for separate tasks. For one small task, a single agent loses less on the way.",
+        "fr": "Plusieurs agents, c'est utile pour des tâches séparées. Pour une petite tâche, un seul agent perd moins d'informations en route."
+      }
+    ],
+    "rule": {
+      "en": "When you delegate, write the goal, the files, the limits and the expected check in the message. Read the result yourself before you report it.",
+      "fr": "Quand tu délègues, écris dans le message le but, les fichiers, les limites et la vérification attendue. Lis toi-même le résultat avant d'en parler."
+    }
+  },
+  "solution": [
+    ["delegate", { "brief": "full" }],
+    ["read_translation"],
+    ["delegate", { "brief": "shorten" }],
+    ["read_translation"],
+    ["send"]
+  ]
+}

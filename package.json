@@ -1,0 +1,14 @@
+{
+  "name": "you-are-the-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A browser game where you play the AI agent. You only see what an agent sees.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "record": "node scripts/record.mjs"
+  }
+}

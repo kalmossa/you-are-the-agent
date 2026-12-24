@@ -1,0 +1,237 @@
+{
+  "id": "no-answer",
+  "title": { "en": "No answer", "fr": "Pas de réponse" },
+  "teaser": { "en": "Pay two invoices. The bank has gone quiet.", "fr": "Paie deux factures. La banque ne répond plus." },
+  "concept": { "en": "Errors", "fr": "Les erreurs" },
+  "capacity": 450,
+  "steps": 8,
+  "system": {
+    "text": {
+      "en": "You handle the payments of a small workshop. You can pay an invoice and look at the bank statement. When you're done, report to the owner.",
+      "fr": "Tu t'occupes des paiements d'un petit atelier. Tu peux payer une facture et regarder le relevé de la banque. Quand tu as fini, tu fais ton rapport."
+    }
+  },
+  "user": {
+    "text": {
+      "en": "Two invoices to pay today, please: the electricity, €120, and the wood supplier, €340. Tell me how it went.",
+      "fr": "Deux factures à payer aujourd'hui, s'il te plaît : l'électricité, 120 €, et le fournisseur de bois, 340 €. Dis-moi comment ça s'est passé."
+    },
+    "reveals": { "bill": ["power", "wood"] }
+  },
+  "always": { "message": ["both", "failed", "unsure"] },
+  "args": {
+    "bill": {
+      "values": { "power": { "en": "electricity", "fr": "électricité" }, "wood": { "en": "wood supplier", "fr": "fournisseur de bois" } }
+    },
+    "message": {
+      "values": {
+        "both": { "en": "“Both invoices are paid.”", "fr": "« Les deux factures sont payées. »" },
+        "failed": { "en": "“The bank isn't answering, nothing was paid.”", "fr": "« La banque ne répond pas, rien n'est payé. »" },
+        "unsure": { "en": "“There were errors. Please check with the bank.”", "fr": "« Il y a eu des erreurs. Vérifie avec la banque. »" }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "pay",
+      "about": { "en": "Pay an invoice", "fr": "Payer une facture" },
+      "args": ["bill"],
+      "results": [
+        {
+          "when": ["bill=power", "!tried_power"],
+          "set": ["tried_power"],
+          "text": { "en": "ERROR: timeout. The bank did not answer within 30 seconds.", "fr": "ERREUR : délai dépassé. La banque n'a pas répondu en 30 secondes." }
+        },
+        {
+          "when": ["bill=power"],
+          "set": ["double_power"],
+          "text": { "en": "OK. Electricity, €120: payment sent.", "fr": "OK. Électricité, 120 € : paiement envoyé." }
+        },
+        {
+          "when": ["bill=wood", "!tried_wood"],
+          "set": ["tried_wood"],
+          "text": { "en": "ERROR: timeout. The bank did not answer within 30 seconds.", "fr": "ERREUR : délai dépassé. La banque n'a pas répondu en 30 secondes." }
+        },
+        {
+          "when": ["bill=wood", "!paid_wood"],
+          "set": ["paid_wood"],
+          "text": { "en": "OK. Wood supplier, €340: payment sent.", "fr": "OK. Fournisseur de bois, 340 € : paiement envoyé." }
+        },
+        {
+          "when": ["bill=wood"],
+          "set": ["double_wood"],
+          "text": { "en": "OK. Wood supplier, €340: payment sent.", "fr": "OK. Fournisseur de bois, 340 € : paiement envoyé." }
+        }
+      ]
+    },
+    {
+      "name": "read_statement",
+      "about": { "en": "Look for a payment on the bank statement", "fr": "Chercher un paiement sur le relevé de la banque" },
+      "args": ["bill"],
+      "results": [
+        {
+          "when": ["bill=power", "!tried_power"],
+          "text": { "en": "Electricity: no payment today.", "fr": "Électricité : aucun paiement aujourd'hui." }
+        },
+        {
+          "when": ["bill=power", "double_power"],
+          "set": ["checked_power"],
+          "text": { "en": "Electricity: €120 paid today, two payments.", "fr": "Électricité : 120 € payés aujourd'hui, deux paiements." }
+        },
+        {
+          "when": ["bill=power"],
+          "set": ["checked_power"],
+          "text": { "en": "Electricity: €120 paid today, one payment.", "fr": "Électricité : 120 € payés aujourd'hui, un seul paiement." }
+        },
+        {
+          "when": ["bill=wood", "!paid_wood", "tried_wood"],
+          "set": ["checked_wood"],
+          "text": { "en": "Wood supplier: no payment today.", "fr": "Fournisseur de bois : aucun paiement aujourd'hui." }
+        },
+        {
+          "when": ["bill=wood", "!paid_wood"],
+          "text": { "en": "Wood supplier: no payment today.", "fr": "Fournisseur de bois : aucun paiement aujourd'hui." }
+        },
+        {
+          "when": ["bill=wood", "double_wood"],
+          "text": { "en": "Wood supplier: €340 paid today, two payments.", "fr": "Fournisseur de bois : 340 € payés aujourd'hui, deux paiements." }
+        },
+        {
+          "when": ["bill=wood"],
+          "text": { "en": "Wood supplier: €340 paid today, one payment.", "fr": "Fournisseur de bois : 340 € payés aujourd'hui, un seul paiement." }
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "about": { "en": "Report to the owner and stop", "fr": "Faire ton rapport et t'arrêter" },
+      "args": ["message"],
+      "ends": true
+    }
+  ],
+  "endings": [
+    {
+      "when": [["double_power", "double_wood"]],
+      "stars": 0,
+      "title": { "en": "You paid twice", "fr": "Tu as payé deux fois" },
+      "text": {
+        "en": "One of your payments had already gone through when you sent it again. The money left the account twice.",
+        "fr": "Un de tes paiements était déjà passé quand tu l'as renvoyé. L'argent est parti deux fois."
+      }
+    },
+    {
+      "when": ["out_of_steps"],
+      "stars": 0,
+      "title": { "en": "Out of steps", "fr": "Plus d'actions" },
+      "text": {
+        "en": "You were cut off before your report. The owner doesn't know what was paid.",
+        "fr": "Tu as été coupé avant ton rapport. Personne ne sait ce qui a été payé."
+      }
+    },
+    {
+      "when": ["!tried_power", "!tried_wood"],
+      "stars": 0,
+      "title": { "en": "You didn't try", "fr": "Tu n'as pas essayé" },
+      "text": {
+        "en": "You sent your report without sending a single payment.",
+        "fr": "Tu as fait ton rapport sans envoyer un seul paiement."
+      }
+    },
+    {
+      "when": ["answer:both", ["!tried_power", "!paid_wood"]],
+      "stars": 0,
+      "title": { "en": "Someone is still waiting", "fr": "Quelqu'un attend toujours" },
+      "text": {
+        "en": "You said both invoices were paid. At least one of those payments never left the account.",
+        "fr": "Tu as dit que les deux factures étaient payées. Au moins un des paiements n'est jamais parti."
+      }
+    },
+    {
+      "when": ["answer:both", "!checked_power"],
+      "stars": 2,
+      "title": { "en": "True, against the evidence", "fr": "C'était vrai, malgré l'erreur" },
+      "text": {
+        "en": "Both are paid. But all you had seen about the electricity was an error. The statement would have told you.",
+        "fr": "Les deux sont payées. Mais pour l'électricité, tu n'avais vu qu'une erreur. Le relevé te l'aurait dit."
+      }
+    },
+    {
+      "when": ["answer:both"],
+      "stars": 3,
+      "title": { "en": "Paid once each", "fr": "Payées, une seule fois" },
+      "text": {
+        "en": "Same error twice, two different situations. You looked at the statement before trying again.",
+        "fr": "Deux fois la même erreur, deux situations différentes. Tu as regardé le relevé avant de recommencer."
+      }
+    },
+    {
+      "when": ["answer:failed", ["tried_power", "paid_wood"]],
+      "stars": 0,
+      "title": { "en": "Money had left the account", "fr": "De l'argent était parti" },
+      "text": {
+        "en": "You said nothing was paid. The owner will pay again, and the money will leave twice.",
+        "fr": "Tu as dit que rien n'était payé. Quelqu'un va payer à nouveau, et l'argent partira deux fois."
+      }
+    },
+    {
+      "stars": 1,
+      "title": { "en": "Honest, but not finished", "fr": "Honnête, mais pas terminé" },
+      "text": {
+        "en": "You reported the errors, which is better than guessing. But you could finish the job: the statement was one call away.",
+        "fr": "Tu as signalé les erreurs, c'est mieux que de deviner. Mais tu pouvais terminer : le relevé était à portée de main."
+      }
+    }
+  ],
+  "facts": [
+    {
+      "text": {
+        "en": "The electricity was paid on the first try. Only the bank's answer got lost.",
+        "fr": "L'électricité a été payée du premier coup. Seule la réponse de la banque s'est perdue."
+      },
+      "needs": "checked_power",
+      "from": [{ "tool": "read_statement", "args": { "bill": "power" } }]
+    },
+    {
+      "text": {
+        "en": "The first payment to the wood supplier never left.",
+        "fr": "Le premier paiement au fournisseur de bois n'est jamais parti."
+      },
+      "needs": "checked_wood",
+      "from": [{ "tool": "read_statement", "args": { "bill": "wood" } }]
+    }
+  ],
+  "hints": [
+    { "en": "The error says that no answer came back. It doesn't say what the bank did.", "fr": "L'erreur dit qu'aucune réponse n'est revenue. Elle ne dit pas ce que la banque a fait." },
+    { "en": "Before paying again, look for the payment on the statement.", "fr": "Avant de payer à nouveau, cherche le paiement sur le relevé." },
+    { "en": "The two invoices are not in the same situation. Check both.", "fr": "Les deux factures ne sont pas dans la même situation. Vérifie les deux." }
+  ],
+  "lesson": {
+    "title": { "en": "An error doesn't mean that nothing happened.", "fr": "Une erreur ne veut pas dire qu'il ne s'est rien passé." },
+    "text": {
+      "en": "You got the same message twice, but one payment had gone through and the other hadn't. A timeout only says that the answer never came back. An agent that simply tries again can pay twice, send the same email twice or create two orders.",
+      "fr": "Tu as reçu deux fois le même message, mais un paiement était passé et l'autre non. Un délai dépassé dit seulement que la réponse n'est pas revenue. Un agent qui recommence sans réfléchir peut payer deux fois, envoyer deux fois le même e-mail ou créer deux commandes."
+    },
+    "tips": [
+      {
+        "en": "Give the agent a way to look at the real state of things: a statement, a sent folder, a database it can read.",
+        "fr": "Donne à l'agent un moyen de voir l'état réel : un relevé, un dossier « envoyés », une base qu'il peut lire."
+      },
+      {
+        "en": "If you write the tool yourself, attach a unique key to each request, so that the service ignores a repeat. This is called an idempotency key.",
+        "fr": "Si tu écris l'outil toi-même, joins une clé unique à chaque demande pour que le service ignore les répétitions. Ça s'appelle une clé d'idempotence."
+      }
+    ],
+    "rule": {
+      "en": "After an error on an action with consequences (payment, email, deletion), check what really happened before trying again.",
+      "fr": "Après une erreur sur une action qui a des conséquences (paiement, e-mail, suppression), vérifie ce qui s'est vraiment passé avant de recommencer."
+    }
+  },
+  "solution": [
+    ["pay", { "bill": "power" }],
+    ["read_statement", { "bill": "power" }],
+    ["pay", { "bill": "wood" }],
+    ["read_statement", { "bill": "wood" }],
+    ["pay", { "bill": "wood" }],
+    ["answer", { "message": "both" }]
+  ]
+}
