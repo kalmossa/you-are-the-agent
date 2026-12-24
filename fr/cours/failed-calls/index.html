@@ -98,7 +98,7 @@
 <p>On y revient avec <a href="../../../fr/cours/resume-and-replay/">la reprise après une panne</a>.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Donne toujours un délai maximum à chaque appel. Sans lui, une connexion morte bloque ton agent pour toujours, sans erreur et sans alerte. C'est la panne la plus discrète.</p></aside>
 <h2 class="sources">Pour aller plus loin</h2>
-<ul><li><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Backoff et jitter, par AWS</a> : l'article de référence, avec les courbes.</li><li><a href="https://platform.claude.com/docs/en/api/errors">Erreurs, doc Claude</a></li></ul>
+<ul><li><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Backoff et jitter, par AWS</a> : l'article de référence, avec les courbes.</li><li><a href="https://platform.claude.com/docs/en/api/errors">Erreurs, doc Claude</a></li><li><a href="https://tenacity.readthedocs.io/en/latest/">Tenacity</a> : une bibliothèque Python qui fait les nouvelles tentatives pour toi.</li><li><a href="https://platform.claude.com/docs/en/api/rate-limits">Rate limits, doc Claude</a> : comment un fournisseur compte tes requêtes et tes tokens.</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="failed-calls-1"><legend>1. Le serveur répond 400. Que fais-tu ?</legend>

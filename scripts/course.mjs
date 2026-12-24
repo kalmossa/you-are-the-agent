@@ -22,6 +22,7 @@ export const chapters = json("course/index.json");
 export const allLessons = chapters.flatMap((chapter, c) => chapter.lessons.map((lesson, l) => ({ ...lesson, chapter, c, l })));
 const glossary = json("course/glossary.json");
 const resources = json("course/resources.json");
+const roadmap = json("course/roadmap.json").topics;
 export const exam = { questions: 40, minutes: 45 };
 
 /* Reading the sources */
@@ -277,6 +278,7 @@ ${render(written.text, rules)}
         <ol>${chapter.lessons.map(({ id, covers }) => `<li data-lesson="${id}" data-words="${esc(covers.join(" "))}"><a href="${course}${id}/"><strong>${esc(lessons[id].title)}</strong><span>${inline(lessons[id].short, () => ({ href: "", title: "" }))}</span></a><small>${esc(t.minutes(minutesOf(lessons[id])))}</small></li>`).join("")}</ol></section>`,
         )
         .join("\n      ")}
+      <p class="more-links"><a href="${course}${t.roadmap}/">${esc(t.roadmapTitle)}</a></p>
       <p class="more-links"><a href="${course}${t.resources}/">${esc(t.moreLinks)}</a></p>
     </main>`,
     });
@@ -363,6 +365,30 @@ ${render(written.text, rules)}
       <dl class="glossary">${terms.map(({ id, word, means, lesson }) => `<div id="${id}"><dt>${esc(word)}</dt><dd>${plain(means)}${lesson ? ` <a href="${course}${lesson}/">${esc(lessons[lesson].title)}</a>` : ""}</dd></div>`).join("")}</dl>
       <h2>${esc(t.subjects)}</h2><p>${esc(t.subjectsText)}</p>
       <ul class="subjects">${subjects.map(([name, id]) => `<li><a href="${course}${id}/">${esc(name)}</a></li>`).join("")}</ul></main>`,
+    });
+
+    /* The roadmap, subject by subject */
+    page(t.roadmap, {
+      kind: "roadmap",
+      title: `${t.roadmapTitle} | ${t.title}`,
+      about: t.roadmapPitch(roadmap.length),
+      source: "course/roadmap.json",
+      otherWhere: words[other].roadmap,
+      body(up, course) {
+        const to = (id, name) => `<a data-lesson="${id}" href="${course}${id}/">${esc(name)}</a>`;
+        return `    <main id="main" class="course-page roadmap"><h1>${esc(t.roadmapTitle)}</h1><p class="short">${esc(t.roadmapPitch(roadmap.length))}</p>
+      <p>${esc(t.roadmapText)} <a href="https://roadmap.sh/ai-agents">${esc(t.roadmapSee)}</a></p>
+      ${chapters
+        .map((chapter, c) => {
+          const mapped = ({ covers }) => covers.filter((name) => roadmap.includes(name));
+          const extra = chapter.lessons.filter((lesson) => !mapped(lesson).length);
+          return `<section><h2>${c + 1}. ${esc(text(chapter.title))}</h2><dl class="glossary">${chapter.lessons
+            .filter((lesson) => mapped(lesson).length)
+            .map((lesson) => `<div><dt>${to(lesson.id, lessons[lesson.id].title)}</dt><dd>${mapped(lesson).map(esc).join(" · ")}</dd></div>`)
+            .join("")}</dl>${extra.length ? `<p>${esc(t.roadmapExtra)}</p><ul>${extra.map(({ id }) => `<li>${to(id, lessons[id].title)}</li>`).join("")}</ul>` : ""}</section>`;
+        })
+        .join("\n      ")}</main>`;
+      },
     });
 
     /* The links to other sites */

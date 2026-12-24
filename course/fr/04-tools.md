@@ -163,6 +163,7 @@ Le deuxième dit **ce que ça fait, quand s'en servir, quand ne pas s'en servir,
 @links
 - [Écrire des outils efficaces pour des agents](https://www.anthropic.com/research/writing-tools-for-agents)
 - [Définir des outils, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+- [Tools, spécification MCP](https://modelcontextprotocol.io/specification/latest/server/tools) : ce qu'un outil doit déclarer pour marcher partout.
 
 ? Ton API a vingt routes. Combien d'outils donnes-tu à l'agent ?
 - Vingt, un par route | Il devra enchaîner cinq appels pour une question simple.
@@ -230,6 +231,7 @@ Un outil qui rend 20 000 lignes noie l'agent. Prévois :
 @links
 - [Écrire des outils efficaces pour des agents](https://www.anthropic.com/research/writing-tools-for-agents) : la partie sur les réponses et les erreurs.
 - [Gérer les appels d'outils, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
+- [Tools, spécification MCP](https://modelcontextprotocol.io/specification/latest/server/tools) : comment MCP rend un résultat, et comment il signale une erreur.
 
 ? Le service de paiement n'a pas répondu. Que doit rendre l'outil ?
 - Rien | L'agent croira que ça a échoué, et paiera une deuxième fois.
@@ -281,6 +283,7 @@ Une phrase dans le prompt suffit souvent : « quand plusieurs lectures sont ind�
 @links
 - [Appels en parallèle, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use)
 - [concurrent.futures](https://docs.python.org/fr/3/library/concurrent.futures.html) : les threads simples de Python.
+- [Function calling, doc Gemini](https://aistudio.google.com/docs/function-calling) : les appels en parallèle et à la suite, avec des exemples.
 
 ? Trois recherches indépendantes durent deux secondes chacune. Combien de temps en parallèle ?
 + Environ deux secondes | On attend la plus lente, pas la somme.
@@ -317,6 +320,15 @@ Presque tous les outils d'un agent entrent dans sept familles. Pour chacune, une
 
 Deux temps : chercher, puis ouvrir les pages intéressantes. Les fournisseurs proposent des outils tout prêts, qui tournent chez eux. Demande des sources, et préfère les sites officiels aux copies.
 
+## Les appels d'API
+
+C'est la famille la plus courante : un outil `create_invoice` qui envoie une requête à ton logiciel de factures. Quatre choses à faire dans le code de l'outil :
+
+- **un délai maximum**, sinon une API muette bloque tout l'agent ;
+- **un tri de la réponse** : l'API rend 200 champs, le modèle en a besoin de cinq ;
+- **une erreur lisible** : « cette facture est déjà payée », pas « 409 » ;
+- **une adresse fixée par toi**. Un outil qui accepte n'importe quelle adresse peut lire ton réseau interne, ou envoyer tes données ailleurs.
+
 ## La base de données
 
 Le modèle écrit très bien du SQL. Donne-lui le schéma utile, pas les deux cents tables. Et surtout, protège **dans la base**, pas dans le prompt :
@@ -333,6 +345,27 @@ Pour des questions qui reviennent toujours, un outil précis (`revenue_by_month`
 
 C'est l'outil le plus puissant, parce qu'il remplace tous les autres. Un modèle qui doit additionner 3 000 lignes se trompera en les lisant. S'il écrit trois lignes de Python, il aura juste. C'est aussi la famille la plus risquée : jamais sur ta vraie machine sans bac à sable.
 
+Pour un agent, le terminal (souvent un outil nommé *Bash*) donne accès à tout ce qui est installé : `grep`, `git`, `npm test`. Prévois une limite de temps, une sortie coupée quand elle est trop longue, et une liste de commandes permises. Bloquer « les commandes dangereuses » une par une ne suffit pas : il y a toujours une autre façon d'écrire la même chose.
+
+## Les fichiers
+
+Lire, chercher, modifier, créer. Pour modifier, demande **le passage exact à remplacer** plutôt que le fichier entier : c'est plus court, et une erreur se voit. Et vérifie le chemin dans le code, sinon `../../secrets.txt` sort du dossier permis.
+
+```py
+from pathlib import Path
+ROOT = Path("work").resolve()
+
+def safe(path):
+    full = (ROOT / path).resolve()  # suit les « .. » et les raccourcis
+    if not full.is_relative_to(ROOT):
+        raise PermissionError("Ce fichier est hors du dossier de travail.")
+    return full
+```
+
+## Mail, Slack, SMS
+
+Un message envoyé ne se rattrape pas. Sépare donc deux outils : `draft_message`, libre, et `send_message`, qui demande un accord ou n'accepte que des destinataires connus. Ajoute un plafond par heure. Et souviens-toi que tout message **reçu** est écrit par quelqu'un d'autre : il peut contenir [[prompt-injection|un ordre caché]].
+
 ## L'ordinateur et le navigateur
 
 L'agent regarde une capture d'écran, puis clique et tape. C'est lent, et moins fiable qu'une API. Garde ça pour les logiciels qui n'offrent rien d'autre. Dans un navigateur, lire la structure de la page plutôt qu'une image est souvent plus rapide et plus exact.
@@ -343,6 +376,8 @@ L'agent regarde une capture d'écran, puis clique et tape. C'est lent, et moins 
 - [Computer use, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp) : un navigateur pour agents, qui lit la structure des pages.
 - [Outils proposés par OpenAI](https://developers.openai.com/api/docs/guides/tools)
+- [Bash tool, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) : donner un terminal à un agent, et ses précautions.
+- [Slack, doc développeurs](https://docs.slack.dev) : pour écrire dans une équipe là où elle se trouve déjà.
 
 ? Un agent doit répondre à des questions sur les ventes, en SQL. Quelle est la meilleure protection ?
 - Écrire « ne supprime rien » dans le prompt | Une consigne n'est pas une barrière.
@@ -480,6 +515,7 @@ Dans notre expérience, on a donné des règles de prudence à qwen, comme « v�
 @links
 - [Construire des agents efficaces](https://www.anthropic.com/research/building-effective-agents) : les conditions d'arrêt.
 - [Notre expérience complète](https://github.com/kalmossa/you-are-the-agent#how-a-real-ai-did) : 60 parties, avec et sans les règles.
+- [12-factor agents](https://github.com/humanlayer/12-factor-agents) : des principes pour garder le contrôle de la boucle dans ton code.
 
 ? Où poses-tu la limite de dépense ?
 - Dans le prompt : « ne dépense pas plus de 0,50 € » | Le modèle ne connaît même pas son prix.

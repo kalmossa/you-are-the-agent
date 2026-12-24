@@ -18,6 +18,8 @@ Une **trace** raconte une demande, du début à la fin. Elle est faite de **span
 
 Dans chaque span, garde : le modèle exact, la version du prompt, les tokens (avec ceux du cache), la raison d'arrêt, les arguments et le résultat des outils, l'erreur s'il y en a une, et un numéro de conversation. Masque les [[private-data|données personnelles]] avant d'écrire.
 
+Pouvoir répondre à « que s'est-il passé ? » sans remettre le programme en route, c'est ce qu'on appelle l'**observabilité** (*observability*).
+
 ## Des noms communs
 
 **OpenTelemetry** est la norme pour les traces de tous les logiciels. Elle a une partie dédiée à l'IA : `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.tool.name`… Ces noms bougent encore un peu, mais si tu les suis, tu peux changer d'outil sans tout réécrire.
@@ -46,6 +48,7 @@ Un chiffre vaut par sa **variation**. Alerte sur ce qui change d'un coup : trois
 @links
 - [OpenTelemetry pour l'IA générative](https://github.com/open-telemetry/semantic-conventions-genai)
 - [Langfuse](https://langfuse.com/docs), [Phoenix](https://arize.com/docs/phoenix), [LangSmith](https://docs.langchain.com/langsmith/home), [DeepEval](https://deepeval.com)
+- [Observability primer, OpenTelemetry](https://opentelemetry.io/docs/concepts/observability-primer/) : traces, métriques et journaux, expliqués simplement.
 
 ? Quelle est la différence entre une trace et un span ?
 + La trace raconte toute la demande, le span une seule étape | Les spans s'emboîtent pour former la trace.
@@ -107,6 +110,7 @@ Compare avec ce que ça remplace. Une réponse à 8 centimes qui évite cinq min
 @links
 - [Le cache de prompt, doc Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [LiteLLM, les budgets](https://docs.litellm.ai/docs/proxy/users)
+- [Les modèles d'OpenRouter](https://openrouter.ai/models) : les prix de centaines de modèles au même endroit.
 
 ? Pourquoi 40 étapes coûtent-elles bien plus que quatre fois 10 étapes ?
 - Le fournisseur augmente ses prix | Ils ne changent pas en cours de route.
@@ -168,6 +172,7 @@ La moyenne ment. Avec une médiane de 3 secondes et un p95 de 25 secondes, une p
 @links
 - [Réduire la latence, doc Claude](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency)
 - [Optimiser la latence, doc OpenAI](https://developers.openai.com/api/docs/guides/latency-optimization)
+- [Server-sent events, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) : pour afficher les premiers mots sans attendre la fin.
 
 ? L'agent est lent. Que fais-tu en premier ?
 - Je prends un modèle plus rapide | Et si c'était l'agenda ?

@@ -33,6 +33,7 @@ Trouver des doublons, regrouper mille avis clients par thème, repérer un messa
 @links
 - [MTEB](https://huggingface.co/spaces/mteb/leaderboard) : le classement des modèles d'embeddings, par langue et par tâche.
 - [Sentence Transformers](https://sbert.net) : la bibliothèque Python pour en faire tourner chez toi.
+- [Embeddings, doc Gemini](https://aistudio.google.com/docs/embeddings) : un modèle d'embeddings par API, avec ses réglages.
 
 ? Pourquoi les embeddings trouvent-ils « Il n'y a pas de casserole » pour « Dans quoi cuire mes pâtes ? » ?
 - Les deux phrases ont un mot en commun | Justement, non.
@@ -93,6 +94,8 @@ Un document change : son ancien vecteur est faux. Un document disparaît : son v
 @links
 - [pgvector](https://github.com/pgvector/pgvector)
 - [Qdrant, les filtres](https://qdrant.tech/documentation/search/filtering/)
+- [Faiss](https://github.com/facebookresearch/faiss) : la bibliothèque de Meta pour chercher vite parmi des millions de vecteurs.
+- [Chroma](https://docs.trychroma.com) : une base de vecteurs simple à lancer sur son ordinateur.
 
 ? Tu as 3 000 pages et déjà une base PostgreSQL. Que choisis-tu ?
 + pgvector dans la base existante | Un seul système à sauvegarder, et tes droits d'accès s'appliquent.
@@ -151,6 +154,7 @@ Un PDF avec ses en-têtes répétés, un tableau transformé en bouillie, un men
 @links
 - [Contextual retrieval](https://www.anthropic.com/research/contextual-retrieval) : la méthode et ses chiffres.
 - [Évaluer le découpage, par Chroma](https://www.trychroma.com/research/evaluating-chunking)
+- [Text splitters, doc LangChain](https://docs.langchain.com/oss/python/integrations/splitters) : les découpages tout prêts, par type de document.
 
 ? Un morceau dit : « Il est possible jusqu'à 13 h. » Quel est le problème ?
 - Il est trop long | Au contraire.
@@ -282,6 +286,7 @@ La recherche est rapide mais approximative. Un **reranker** est un modèle plus 
 @links
 - [L'article d'origine sur la fusion des rangs](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
 - [Contextual retrieval](https://www.anthropic.com/research/contextual-retrieval) : les gains mesurés étape par étape.
+- [Hybrid search, Elastic](https://www.elastic.co/docs/solutions/search/hybrid-search) : la même recette dans un moteur de recherche très répandu.
 
 ? Quelle recherche trouve le mieux la référence « E-4012 » ?
 + La recherche par mots | Une référence n'a pas de sens, elle a une orthographe.
@@ -348,6 +353,7 @@ Regarde toujours **d'abord ce que la recherche a rendu**. Le plus souvent, le mo
 @links
 - [L'article d'origine du RAG](https://arxiv.org/abs/2005.11401)
 - [Citations, doc Claude](https://platform.claude.com/docs/en/build-with-claude/citations)
+- [Advanced RAG, Hugging Face](https://huggingface.co/learn/cookbook/en/advanced_rag) : un RAG complet en Python, étape par étape.
 
 ? L'assistant répond « je ne sais pas », alors que la page existe. Où regardes-tu d'abord ?
 - Le prompt | Il n'y peut rien si la page n'est pas arrivée.
@@ -400,6 +406,7 @@ Pour des questions sur des *relations* (« quels fournisseurs dépendent de cett
 @links
 - [Un système de recherche à plusieurs agents](https://www.anthropic.com/research/multi-agent-research-system)
 - [GraphRAG](https://microsoft.github.io/graphrag/)
+- [Self-RAG](https://arxiv.org/abs/2310.11511) : un modèle qui décide lui-même s'il doit chercher.
 
 ? Quelle question réclame une recherche agentique ?
 - « À quelle heure est le départ ? » | Une seule page, une seule recherche.
@@ -627,6 +634,7 @@ La dernière ligne surprend toujours. Une réponse juste sans la bonne page est 
 @links
 - [Ragas](https://docs.ragas.io) : ces mesures, prêtes à l'emploi.
 - [Évaluer un RAG, par Hugging Face](https://huggingface.co/learn/cookbook/en/rag_evaluation)
+- [Evaluation measures, Wikipedia](https://en.wikipedia.org/wiki/Evaluation_measures_%28information_retrieval%29) : toutes les mesures d'une recherche, avec leurs formules.
 
 ? La bonne page n'est jamais dans les cinq premières. Quel chiffre le montre ?
 + Le rappel à 5 | Il compte les bonnes pages présentes dans les cinq premières.

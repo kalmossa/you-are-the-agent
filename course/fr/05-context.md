@@ -46,6 +46,7 @@ Il est relu à **chaque** étape, donc garde-le court. Un fichier de 800 lignes 
 @links
 - [Ingénierie du contexte pour les agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [AGENTS.md](https://agents.md) : le format partagé par beaucoup d'outils.
+- [Context engineering, doc LangChain](https://docs.langchain.com/oss/python/langchain/context-engineering) : la même idée, avec du code.
 
 ? Qu'est-ce que l'ingénierie du contexte ?
 - Écrire un prompt plus long | Souvent, c'est l'inverse.
@@ -92,6 +93,7 @@ L'agent était bon pendant vingt étapes. Puis il oublie une règle, redemande u
 @links
 - [Context Rot, par Chroma](https://www.trychroma.com/research/context-rot) : l'étude, avec les courbes.
 - [Lost in the middle](https://arxiv.org/abs/2307.03172) : l'article sur le milieu oublié.
+- [Long context, doc Gemini](https://aistudio.google.com/docs/long-context) : le point de vue d'un fournisseur de très grandes fenêtres.
 
 ? Ton agent marche bien 20 étapes, puis se met à oublier ses règles. La fenêtre n'est remplie qu'à 40 %. Est-ce possible ?
 - Non, il reste de la place | La place restante ne dit rien de l'attention.
@@ -155,6 +157,7 @@ L'allergie a survécu. C'est exactement ce qu'il faut vérifier.
 @links
 - [Compaction, doc Claude](https://platform.claude.com/docs/en/build-with-claude/compaction)
 - [Modifier le contexte, doc Claude](https://platform.claude.com/docs/en/build-with-claude/context-editing)
+- [Sessions, OpenAI Agents SDK](https://openai.github.io/openai-agents-python/sessions/) : comment un framework garde et raccourcit l'historique.
 
 ? La fenêtre se remplit. Que retires-tu en premier ?
 - La demande de l'utilisateur | C'est la dernière chose à perdre.
@@ -213,6 +216,7 @@ La réponse contient le nombre de tokens relus depuis le cache. Suis la **part d
 @links
 - [Prompt caching, doc Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [Prompt caching, doc OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching)
+- [Context caching, doc Gemini](https://aistudio.google.com/docs/caching) : un troisième fournisseur, avec d'autres règles.
 
 ? Où mets-tu l'heure exacte pour garder le cache ?
 - Au début des règles | Tout ce qui suit serait recalculé à chaque appel.
@@ -265,6 +269,8 @@ Ces mots viennent de la psychologie et reviennent souvent en entretien. Ils sont
 @links
 - [Outil de mémoire, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
 - [La mémoire dans LangGraph](https://docs.langchain.com/oss/python/concepts/memory) : court terme, long terme, avec du code.
+- [Cognitive Architectures for Language Agents](https://arxiv.org/abs/2309.02427) : l'article qui range les mémoires d'un agent par famille.
+- [MemGPT](https://arxiv.org/abs/2310.08560) : l'idée d'un modèle qui gère sa mémoire comme un ordinateur.
 
 ? « En mars, le serrurier est venu pour la clé coincée. » Quelle sorte de souvenir est-ce ?
 - Sémantique | Ce serait un fait général, comme « la serrure est fragile ».

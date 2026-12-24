@@ -113,6 +113,7 @@ You don't need all six. Numbers 2 and 4, properly finished, cover most interview
 @links
 - [AI Engineering Hub](https://github.com/patchy631/ai-engineering-hub): dozens of examples to read for ideas.
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents)
+- [Hugging Face Spaces](https://huggingface.co/spaces): a place to put your demo online, and to see others.
 
 ? Which of these projects gets the most attention?
 - A general chatbot, with six frameworks | You see them everywhere, and nobody knows whether they work.
@@ -170,6 +171,7 @@ Contributing to an open source project works very well too. Start by correcting 
 @links
 - [Oh Shit, Git!?!](https://ohshitgit.com): to repair a repository without crying.
 - [Removing a secret from Git, GitHub docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+- [Make a README](https://www.makeareadme.com): what a good README holds, with a template.
 
 ? What goes at the very top of a README?
 + One sentence that says what it does and for whom | People decide in a few seconds whether to go on.
@@ -226,6 +228,7 @@ The last one is among the best answers there are.
 @links
 - [AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/), the book by Chip Huyen: the best overview to prepare for an interview.
 - [Designing Data-Intensive Applications](https://dataintensive.net), by Martin Kleppmann: for everything that isn't AI.
+- [The System Design Primer](https://github.com/donnemartin/system-design-primer): the basics of the design interview, outside AI.
 
 ? "Design a support agent." What's your first sentence?
 - "I'd use LangGraph and a vector database" | You're answering before you know the problem.

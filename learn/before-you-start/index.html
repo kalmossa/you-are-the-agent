@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/before-you-start/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/before-you-start/","@type":"LearningResource","name":"What to know before you start","description":"Python, HTTP, JSON, Git, a little SQL. You don't need to be an expert, or to know the maths of machine learning.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/before-you-start/","@type":"LearningResource","name":"What to know before you start","description":"Python, HTTP, JSON, Git, a little SQL. You don't need to be an expert, or to know the maths of machine learning.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 1</span> The job</summary><ol><li data-lesson="the-job" ><a href="../../learn/the-job/" >AI agent engineer: what is this job?</a></li><li data-lesson="what-ads-ask" ><a href="../../learn/what-ads-ask/" >What job ads really ask for</a></li><li data-lesson="what-is-an-agent" ><a href="../../learn/what-is-an-agent/" >What exactly is an agent?</a></li><li data-lesson="agent-or-not" ><a href="../../learn/agent-or-not/" >Do you really need an agent?</a></li><li data-lesson="before-you-start" class="here"><a href="../../learn/before-you-start/" aria-current="page">What to know before you start</a></li><li data-lesson="first-call" ><a href="../../learn/first-call/" >Your first call to a model</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#job">Chapter 1</a>, lesson 5 of 6 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#job">Chapter 1</a>, lesson 5 of 6 <span>6 min</span></p>
         <h1>What to know before you start</h1>
         <p class="short">Python, HTTP, JSON, Git, a little SQL. You don't need to be an expert, or to know the maths of machine learning.</p>
         <article class="prose">
@@ -58,6 +58,17 @@
 <h2>The minimum</h2>
 <div class="table"><table><thead><tr><th scope="col">Subject</th><th scope="col">You're ready if you can…</th></tr></thead><tbody><tr><th scope="row">Python</th><td>write a function, a simple class, a <code>try/except</code>, and read a file</td></tr><tr><th scope="row">JSON</th><td>read a nested object and fix one comma too many</td></tr><tr><th scope="row">HTTP and REST APIs</th><td>send a <code>POST</code> with a header, and say what 200, 401, 429 and 500 mean</td></tr><tr><th scope="row">Terminal</th><td>move to a folder, run a script, set an environment variable</td></tr><tr><th scope="row">Git</th><td>make a branch, a commit, a pull request, and undo a mistake</td></tr><tr><th scope="row">SQL</th><td>write a <code>SELECT</code> with a <code>WHERE</code> and a join</td></tr></tbody></table></div>
 <p>TypeScript is the second language of the job, mostly for web products. The ideas of this course are exactly the same there.</p>
+<h2>The moves to know by heart</h2>
+<p>The terminal and Git, to try an idea without breaking anything:</p>
+<figure class="listing "><pre tabindex="0"><code>git switch -c trial           <span class="c-comment"> # a branch of its own</span>
+git diff                      <span class="c-comment"> # read what changed</span>
+git add -p                    <span class="c-comment"> # choose what you keep</span>
+git commit -m <span class="c-string">&quot;Limit to 8 turns&quot;</span>
+git restore agent.py          <span class="c-comment"> # throw away a change you haven't saved</span></code></pre></figure>
+<p>You'll use them even more with a coding agent: it writes fast, and <code>git diff</code> is how you check its work.</p>
+<p>And an HTTP request, since nearly all models and tools go through one:</p>
+<figure class="listing "><pre tabindex="0"><code>curl -i https://api.example.com/bookings -H <span class="c-string">&quot;Authorization: Bearer $API_KEY&quot;</span> -H <span class="c-string">&quot;Content-Type: application/json&quot;</span> -d <span class="c-string">'{&quot;guest&quot;: &quot;Nora&quot;, &quot;nights&quot;: 2}'</span></code></pre></figure>
+<p>An address, a method (<code>GET</code> to read, <code>POST</code> to create), headers, a body in JSON, and a code in return: 2xx is fine; 4xx, there is a problem with your request; 5xx, it's their server.</p>
 <h2>What becomes useful very soon</h2>
 <ul><li><strong>Async code.</strong> An agent spends its time waiting: for the model, an API, a database. With <code>asyncio</code> or threads, it waits for ten things at once instead of one after the other.</li><li><strong>Types.</strong> Describing the shape of your data (<code>pydantic</code> in Python, <code>zod</code> in TypeScript) saves you half of the surprises, since the model hands you JSON.</li><li><strong>Docker.</strong> To lock up the code the agent runs, and to ship your own.</li><li><strong>Tests.</strong> <code>pytest</code> is enough. You'll test your code on one side, and the behaviour of the model on the other.</li></ul>
 <h2>What you don't need</h2>

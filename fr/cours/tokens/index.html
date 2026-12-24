@@ -54,7 +54,7 @@
         <h1>Les tokens : ce que le modèle lit vraiment</h1>
         <p class="short">Le modèle ne voit ni lettres ni mots, mais des morceaux de texte. Tu paies au morceau, et la place est comptée.</p>
         <article class="prose">
-<p>Demande à un modèle combien il y a de « r » dans « fraise ». S'il hésite, ce n'est pas qu'il est bête : il ne voit pas les lettres. Avant d'arriver au modèle, ton texte est découpé en morceaux, les <strong>tokens</strong>, et chaque morceau devient un numéro.</p>
+<p>Demande à un modèle combien il y a de « r » dans « fraise ». S'il hésite, ce n'est pas qu'il est bête : il ne voit pas les lettres. Avant d'arriver au modèle, ton texte est découpé en morceaux, les <strong>tokens</strong>, et chaque morceau devient un numéro. Ce découpage s'appelle la <em>tokenization</em>.</p>
 <p>Voici de vrais comptes, mesurés avec qwen3.5:9b :</p>
 <div class="table"><table><thead><tr><th scope="col">Texte</th><th scope="col">Tokens</th></tr></thead><tbody><tr><th scope="row"><code>hello</code></th><td>1</td></tr><tr><th scope="row"><code>The invoice was paid yesterday.</code></th><td>6</td></tr><tr><th scope="row"><code>La facture a été payée hier.</code></th><td>8</td></tr><tr><th scope="row"><code>anticonstitutionnellement</code></th><td>4</td></tr><tr><th scope="row"><code>12/24/2026</code></th><td>10</td></tr><tr><th scope="row">🎄</th><td>3</td></tr><tr><th scope="row">Quatre espaces</th><td>1</td></tr><tr><th scope="row"><code>{&quot;name&quot;: &quot;read_mail&quot;, &quot;arguments&quot;: {&quot;id&quot;: 42}}</code></th><td>17</td></tr></tbody></table></div>
 <h2>Ce qu'on y apprend</h2>
@@ -68,7 +68,7 @@
 price(<span class="c-number">40_000</span>, <span class="c-number">500</span>, <span class="c-number">1.0</span>, <span class="c-number">5.0</span>)  <span class="c-comment"># 0.0425 : la lecture fait 94 % de la note</span></code></pre></figure>
 <aside class="note trap"><strong>Le piège</strong><p>« Réponds en moins de mots » fait baisser la petite moitié de la facture. Si ton agent coûte cher, regarde d'abord ce qu'il relit : règles interminables, descriptions d'outils, vieux résultats jamais retirés.</p></aside>
 <h2 class="sources">Pour aller plus loin</h2>
-<ul><li><a href="https://platform.openai.com/tokenizer">Tokenizer d'OpenAI</a> : colle un texte, vois les morceaux.</li><li><a href="https://huggingface.co/learn/llm-course/fr/chapter6/1">Le cours de Hugging Face sur les tokenizers</a> : comment on les fabrique, en français.</li></ul>
+<ul><li><a href="https://platform.openai.com/tokenizer">Tokenizer d'OpenAI</a> : colle un texte, vois les morceaux.</li><li><a href="https://huggingface.co/learn/llm-course/fr/chapter6/1">Le cours de Hugging Face sur les tokenizers</a> : comment on les fabrique, en français.</li><li><a href="https://github.com/openai/tiktoken">tiktoken</a> : la bibliothèque d'OpenAI pour compter les tokens de ses modèles en Python.</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="tokens-1"><legend>1. Pourquoi un modèle peut-il se tromper en comptant les lettres d'un mot ?</legend>

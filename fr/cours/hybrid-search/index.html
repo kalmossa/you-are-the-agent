@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/hybrid-search/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/hybrid-search/","@type":"LearningResource","name":"Mots et sens : la recherche hybride","description":"Les vecteurs comprennent le sens, les mots trouvent les noms exacts. Ensemble, puis triés par un deuxième modèle, ils sont bien meilleurs.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/hybrid-search/","@type":"LearningResource","name":"Mots et sens : la recherche hybride","description":"Les vecteurs comprennent le sens, les mots trouvent les noms exacts. Ensemble, puis triés par un deuxième modèle, ils sont bien meilleurs.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 6</span> Lui donner des connaissances</summary><ol><li data-lesson="embeddings" ><a href="../../../fr/cours/embeddings/" >Les embeddings : chercher par le sens</a></li><li data-lesson="vector-search" ><a href="../../../fr/cours/vector-search/" >Les bases vectorielles</a></li><li data-lesson="chunking" ><a href="../../../fr/cours/chunking/" >Découper les documents</a></li><li data-lesson="data-pipeline" ><a href="../../../fr/cours/data-pipeline/" >Alimenter la recherche, et la garder à jour</a></li><li data-lesson="hybrid-search" class="here"><a href="../../../fr/cours/hybrid-search/" aria-current="page">Mots et sens : la recherche hybride</a></li><li data-lesson="rag" ><a href="../../../fr/cours/rag/" >Le RAG : répondre avec des preuves</a></li><li data-lesson="agentic-search" ><a href="../../../fr/cours/agentic-search/" >Laisser l'agent chercher</a></li><li data-lesson="ask-a-database" ><a href="../../../fr/cours/ask-a-database/" >Interroger une base en français</a></li><li data-lesson="knowledge-graphs" ><a href="../../../fr/cours/knowledge-graphs/" >Suivre les liens : les graphes</a></li><li data-lesson="measure-search" ><a href="../../../fr/cours/measure-search/" >Mesurer sa recherche</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 6</a>, leçon 5 sur 10 <span>3 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#knowledge">Chapitre 6</a>, leçon 5 sur 10 <span>4 min</span></p>
         <h1>Mots et sens : la recherche hybride</h1>
         <p class="short">Les vecteurs comprennent le sens, les mots trouvent les noms exacts. Ensemble, puis triés par un deuxième modèle, ils sont bien meilleurs.</p>
         <article class="prose">
@@ -97,7 +97,7 @@
 <p>« Et pour le chien ? » ne se cherche pas tel quel. Avant de chercher, fais-la réécrire avec l'historique : « Les chiens sont-ils acceptés dans le studio ? ». Pour une question à plusieurs volets, fais plusieurs recherches.</p>
 <aside class="note job"><strong>Au travail</strong><p>L'ordre qui marche : d'abord BM25 (une heure de travail), mesure ; puis les vecteurs, mesure ; puis le reranking, mesure. Arrête-toi quand le gain ne vaut plus la complexité. Parfois, c'est après la première étape.</p></aside>
 <h2 class="sources">Pour aller plus loin</h2>
-<ul><li><a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf">L'article d'origine sur la fusion des rangs</a></li><li><a href="https://www.anthropic.com/research/contextual-retrieval">Contextual retrieval</a> : les gains mesurés étape par étape.</li></ul>
+<ul><li><a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf">L'article d'origine sur la fusion des rangs</a></li><li><a href="https://www.anthropic.com/research/contextual-retrieval">Contextual retrieval</a> : les gains mesurés étape par étape.</li><li><a href="https://www.elastic.co/docs/solutions/search/hybrid-search">Hybrid search, Elastic</a> : la même recette dans un moteur de recherche très répandu.</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="hybrid-search-1"><legend>1. Quelle recherche trouve le mieux la référence « E-4012 » ?</legend>

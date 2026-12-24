@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/tool-results/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/tool-results/","@type":"LearningResource","name":"Résultats et erreurs : ce que l'outil répond","description":"Une bonne erreur dit ce qui s'est passé et quoi faire ensuite. Une réponse floue fait prendre une mauvaise décision.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/tool-results/","@type":"LearningResource","name":"Résultats et erreurs : ce que l'outil répond","description":"Une bonne erreur dit ce qui s'est passé et quoi faire ensuite. Une réponse floue fait prendre une mauvaise décision.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" class="here"><a href="../../../fr/cours/tool-results/" aria-current="page">Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 4 sur 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 4 sur 8 <span>5 min</span></p>
         <h1>Résultats et erreurs : ce que l'outil répond</h1>
         <p class="short">Une bonne erreur dit ce qui s'est passé et quoi faire ensuite. Une réponse floue fait prendre une mauvaise décision.</p>
         <article class="prose">
@@ -72,7 +72,7 @@
 <p>« Aucun résultat » peut vouloir dire que ça n'existe pas, ou que la recherche a échoué. Écris lequel. Même chose pour une liste coupée : si tu ne le dis pas, l'agent croira qu'il a tout vu.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Une liste vide rendue à la place d'une erreur est la source de beaucoup de « l'agent invente ». Il n'a pas inventé : on lui a dit qu'il n'y avait rien.</p></aside>
 <h2 class="sources">Pour aller plus loin</h2>
-<ul><li><a href="https://www.anthropic.com/research/writing-tools-for-agents">Écrire des outils efficaces pour des agents</a> : la partie sur les réponses et les erreurs.</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Gérer les appels d'outils, doc Claude</a></li></ul>
+<ul><li><a href="https://www.anthropic.com/research/writing-tools-for-agents">Écrire des outils efficaces pour des agents</a> : la partie sur les réponses et les erreurs.</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Gérer les appels d'outils, doc Claude</a></li><li><a href="https://modelcontextprotocol.io/specification/latest/server/tools">Tools, spécification MCP</a> : comment MCP rend un résultat, et comment il signale une erreur.</li></ul>
         </article>
         <a class="play-it" href="../../../fr/#/no-answer"><span class="pane"><svg xmlns="http://www.w3.org/2000/svg" class="scene lit" viewBox="0 0 480 300" aria-hidden="true">
     <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.6"/><stop offset="0.45" stop-color="#fff3d6" stop-opacity="0.2"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>

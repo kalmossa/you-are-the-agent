@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/kinds-of-tools/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/kinds-of-tools/","@type":"LearningResource","name":"The toolbox of an agent","description":"Search, code, databases, messages, files, a browser: what each family allows, and what it can break.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/kinds-of-tools/","@type":"LearningResource","name":"The toolbox of an agent","description":"Search, code, databases, messages, files, a browser: what each family allows, and what it can break.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 4</span> The loop and the tools</summary><ol><li data-lesson="agent-loop" ><a href="../../learn/agent-loop/" >Build the loop yourself</a></li><li data-lesson="tool-calling" ><a href="../../learn/tool-calling/" >How a model calls a tool</a></li><li data-lesson="tool-design" ><a href="../../learn/tool-design/" >Designing good tools</a></li><li data-lesson="tool-results" ><a href="../../learn/tool-results/" >Results and errors: what the tool answers</a></li><li data-lesson="parallel-calls" ><a href="../../learn/parallel-calls/" >Several tools at once</a></li><li data-lesson="kinds-of-tools" class="here"><a href="../../learn/kinds-of-tools/" aria-current="page">The toolbox of an agent</a></li><li data-lesson="computer-use" ><a href="../../learn/computer-use/" >Using a screen like a person</a></li><li data-lesson="loop-limits" ><a href="../../learn/loop-limits/" >Knowing when to stop</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#tools">Chapter 4</a>, lesson 6 of 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#tools">Chapter 4</a>, lesson 6 of 8 <span>6 min</span></p>
         <h1>The toolbox of an agent</h1>
         <p class="short">Search, code, databases, messages, files, a browser: what each family allows, and what it can break.</p>
         <article class="prose">
@@ -58,6 +58,9 @@
 <div class="table"><table><thead><tr><th scope="col">Family</th><th scope="col">What it's for</th><th scope="col">The worst</th><th scope="col">The precaution</th></tr></thead><tbody><tr><th scope="row">Web search</th><td>What is recent, with sources</td><td>A page holds hidden orders</td><td>Treat pages as text from strangers</td></tr><tr><th scope="row">API calls</th><td>Your services: calendar, payment, stock</td><td>An action done twice</td><td>Idempotency key, reduced rights</td></tr><tr><th scope="row">Database</th><td>Exact figures</td><td><code>DELETE</code> with no <code>WHERE</code>, or a leak</td><td>Read-only account, limited queries</td></tr><tr><th scope="row">Code and terminal</th><td>Calculate, sort, test, automate anything</td><td>Anything at all</td><td><a href="../../learn/sandbox/">A sandbox</a></td></tr><tr><th scope="row">Files</th><td>Read, write, keep notes</td><td>Overwriting the only copy</td><td>An allowed folder, backups</td></tr><tr><th scope="row">Mail, Slack, SMS</th><td>Warn people, answer them</td><td>A message to the wrong person</td><td>A draft, then approval</td></tr><tr><th scope="row">Computer and browser</th><td>Software with no API</td><td>A click in the wrong place</td><td>A separate session, allowed sites</td></tr></tbody></table></div>
 <h2>Web search</h2>
 <p>Two moves: search, then open the interesting pages. Providers offer ready-made tools that run on their side. Ask for sources, and prefer official sites to copies.</p>
+<h2>API calls</h2>
+<p>This is the most common family: a <code>create_invoice</code> tool that sends a request to your billing software. Four things to do in the code of the tool:</p>
+<ul><li><strong>a time limit</strong>, or a silent API blocks the whole agent;</li><li><strong>a sorted answer</strong>: the API returns 200 fields, the model needs five of them;</li><li><strong>an error it can read</strong>: &quot;this invoice is already paid&quot;, not &quot;409&quot;;</li><li><strong>an address you set yourself</strong>. A tool that accepts any address can read your internal network, or send your data elsewhere.</li></ul>
 <h2>The database</h2>
 <p>The model writes very good SQL. Give it the part of the schema it needs, not all two hundred tables. And above all, protect things <strong>in the database</strong>, not in the prompt:</p>
 <figure class="listing "><pre tabindex="0"><code><span class="c-keyword">CREATE</span> <span class="c-keyword">ROLE</span> agent LOGIN;
@@ -66,11 +69,24 @@ ALTER <span class="c-keyword">ROLE</span> agent <span class="c-keyword">SET</spa
 <p>For questions that keep coming back, a precise tool (<code>revenue_by_month</code>) is safer than free SQL.</p>
 <h2>Code and the terminal</h2>
 <p>It's the most powerful tool, because it replaces all the others. A model that has to add up 3,000 lines will get it wrong by reading them. If it writes three lines of Python, it will be right. It's also the riskiest family: never on your real machine without a sandbox.</p>
+<p>For an agent, the terminal (often a tool called <em>Bash</em>) opens up everything that is installed: <code>grep</code>, <code>git</code>, <code>npm test</code>. Plan a time limit, an output that is cut when it's too long, and a list of allowed commands. Blocking &quot;dangerous commands&quot; one by one isn't enough: there is always another way to write the same thing.</p>
+<h2>Files</h2>
+<p>Read, search, change, create. To change a file, ask for <strong>the exact passage to replace</strong> rather than the whole file: it's shorter, and a mistake shows. And check the path in the code, or <code>../../secrets.txt</code> gets out of the allowed folder.</p>
+<figure class="listing "><pre tabindex="0"><code><span class="c-keyword">from</span> pathlib <span class="c-keyword">import</span> Path
+ROOT = Path(<span class="c-string">&quot;work&quot;</span>).resolve()
+
+<span class="c-keyword">def</span> safe(path):
+    full = (ROOT / path).resolve()  <span class="c-comment"># follows every &quot;..&quot; and shortcut</span>
+    <span class="c-keyword">if</span> <span class="c-keyword">not</span> full.is_relative_to(ROOT):
+        <span class="c-keyword">raise</span> PermissionError(<span class="c-string">&quot;This file is outside the work folder.&quot;</span>)
+    <span class="c-keyword">return</span> full</code></pre></figure>
+<h2>Mail, Slack, SMS</h2>
+<p>A message that is sent can't be taken back. So split it into two tools: <code>draft_message</code>, free to use, and <code>send_message</code>, which asks for approval or only accepts known recipients. Add a limit per hour. And remember that every message you <strong>receive</strong> was written by someone else: it can hold <a href="../../learn/prompt-injection/">a hidden order</a>.</p>
 <h2>The computer and the browser</h2>
 <p>The agent looks at a screenshot, then clicks and types. It's slow, and less reliable than an API. Keep it for software that offers nothing else. In a browser, reading the structure of the page rather than a picture is often faster and more exact.</p>
 <aside class="note job"><strong>At work</strong><p>In order of preference: an API, then a command-line tool, then the browser, then the screen. The further down you go, the slower and more fragile it gets.</p></aside>
 <h2 class="sources">To go further</h2>
-<ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use, Claude docs</a></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a>: a browser for agents, which reads the structure of pages.</li><li><a href="https://developers.openai.com/api/docs/guides/tools">Tools offered by OpenAI</a></li></ul>
+<ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use, Claude docs</a></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a>: a browser for agents, which reads the structure of pages.</li><li><a href="https://developers.openai.com/api/docs/guides/tools">Tools offered by OpenAI</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool">Bash tool, Claude docs</a>: giving an agent a terminal, and the precautions.</li><li><a href="https://docs.slack.dev">Slack, developer docs</a>: to write to a team where it already is.</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="kinds-of-tools-1"><legend>1. An agent has to answer questions about sales, in SQL. What's the best protection?</legend>

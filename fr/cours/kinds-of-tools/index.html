@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-tools/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-tools/","@type":"LearningResource","name":"La boîte à outils d'un agent","description":"Recherche, code, base de données, messages, fichiers, navigateur : ce que chaque famille permet, et ce qu'elle peut casser.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/kinds-of-tools/","@type":"LearningResource","name":"La boîte à outils d'un agent","description":"Recherche, code, base de données, messages, fichiers, navigateur : ce que chaque famille permet, et ce qu'elle peut casser.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" class="here"><a href="../../../fr/cours/kinds-of-tools/" aria-current="page">La boîte à outils d'un agent</a></li><li data-lesson="computer-use" ><a href="../../../fr/cours/computer-use/" >Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 6 sur 8 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 6 sur 8 <span>6 min</span></p>
         <h1>La boîte à outils d'un agent</h1>
         <p class="short">Recherche, code, base de données, messages, fichiers, navigateur : ce que chaque famille permet, et ce qu'elle peut casser.</p>
         <article class="prose">
@@ -58,6 +58,9 @@
 <div class="table"><table><thead><tr><th scope="col">Famille</th><th scope="col">À quoi ça sert</th><th scope="col">Le pire</th><th scope="col">La précaution</th></tr></thead><tbody><tr><th scope="row">Recherche web</th><td>Ce qui est récent, avec des sources</td><td>Une page contient des ordres cachés</td><td>Traiter les pages comme du texte d'inconnu</td></tr><tr><th scope="row">Appels d'API</th><td>Tes services : agenda, paiement, stock</td><td>Une action en double</td><td>Clé d'idempotence, droits réduits</td></tr><tr><th scope="row">Base de données</th><td>Des chiffres exacts</td><td><code>DELETE</code> sans <code>WHERE</code>, ou une fuite</td><td>Compte en lecture seule, requêtes limitées</td></tr><tr><th scope="row">Code et terminal</th><td>Calculer, trier, tester, tout automatiser</td><td>N'importe quoi</td><td><a href="../../../fr/cours/sandbox/">Bac à sable</a></td></tr><tr><th scope="row">Fichiers</th><td>Lire, écrire, garder des notes</td><td>Écraser le seul exemplaire</td><td>Un dossier autorisé, des sauvegardes</td></tr><tr><th scope="row">Mail, Slack, SMS</th><td>Prévenir, répondre</td><td>Un message envoyé à la mauvaise personne</td><td>Brouillon, puis validation</td></tr><tr><th scope="row">Ordinateur et navigateur</th><td>Les logiciels sans API</td><td>Un clic au mauvais endroit</td><td>Session à part, sites autorisés</td></tr></tbody></table></div>
 <h2>La recherche web</h2>
 <p>Deux temps : chercher, puis ouvrir les pages intéressantes. Les fournisseurs proposent des outils tout prêts, qui tournent chez eux. Demande des sources, et préfère les sites officiels aux copies.</p>
+<h2>Les appels d'API</h2>
+<p>C'est la famille la plus courante : un outil <code>create_invoice</code> qui envoie une requête à ton logiciel de factures. Quatre choses à faire dans le code de l'outil :</p>
+<ul><li><strong>un délai maximum</strong>, sinon une API muette bloque tout l'agent ;</li><li><strong>un tri de la réponse</strong> : l'API rend 200 champs, le modèle en a besoin de cinq ;</li><li><strong>une erreur lisible</strong> : « cette facture est déjà payée », pas « 409 » ;</li><li><strong>une adresse fixée par toi</strong>. Un outil qui accepte n'importe quelle adresse peut lire ton réseau interne, ou envoyer tes données ailleurs.</li></ul>
 <h2>La base de données</h2>
 <p>Le modèle écrit très bien du SQL. Donne-lui le schéma utile, pas les deux cents tables. Et surtout, protège <strong>dans la base</strong>, pas dans le prompt :</p>
 <figure class="listing "><pre tabindex="0"><code><span class="c-keyword">CREATE</span> <span class="c-keyword">ROLE</span> agent LOGIN;
@@ -66,11 +69,24 @@ ALTER <span class="c-keyword">ROLE</span> agent <span class="c-keyword">SET</spa
 <p>Pour des questions qui reviennent toujours, un outil précis (<code>revenue_by_month</code>) est plus sûr que du SQL libre.</p>
 <h2>Le code et le terminal</h2>
 <p>C'est l'outil le plus puissant, parce qu'il remplace tous les autres. Un modèle qui doit additionner 3 000 lignes se trompera en les lisant. S'il écrit trois lignes de Python, il aura juste. C'est aussi la famille la plus risquée : jamais sur ta vraie machine sans bac à sable.</p>
+<p>Pour un agent, le terminal (souvent un outil nommé <em>Bash</em>) donne accès à tout ce qui est installé : <code>grep</code>, <code>git</code>, <code>npm test</code>. Prévois une limite de temps, une sortie coupée quand elle est trop longue, et une liste de commandes permises. Bloquer « les commandes dangereuses » une par une ne suffit pas : il y a toujours une autre façon d'écrire la même chose.</p>
+<h2>Les fichiers</h2>
+<p>Lire, chercher, modifier, créer. Pour modifier, demande <strong>le passage exact à remplacer</strong> plutôt que le fichier entier : c'est plus court, et une erreur se voit. Et vérifie le chemin dans le code, sinon <code>../../secrets.txt</code> sort du dossier permis.</p>
+<figure class="listing "><pre tabindex="0"><code><span class="c-keyword">from</span> pathlib <span class="c-keyword">import</span> Path
+ROOT = Path(<span class="c-string">&quot;work&quot;</span>).resolve()
+
+<span class="c-keyword">def</span> safe(path):
+    full = (ROOT / path).resolve()  <span class="c-comment"># suit les « .. » et les raccourcis</span>
+    <span class="c-keyword">if</span> <span class="c-keyword">not</span> full.is_relative_to(ROOT):
+        <span class="c-keyword">raise</span> PermissionError(<span class="c-string">&quot;Ce fichier est hors du dossier de travail.&quot;</span>)
+    <span class="c-keyword">return</span> full</code></pre></figure>
+<h2>Mail, Slack, SMS</h2>
+<p>Un message envoyé ne se rattrape pas. Sépare donc deux outils : <code>draft_message</code>, libre, et <code>send_message</code>, qui demande un accord ou n'accepte que des destinataires connus. Ajoute un plafond par heure. Et souviens-toi que tout message <strong>reçu</strong> est écrit par quelqu'un d'autre : il peut contenir <a href="../../../fr/cours/prompt-injection/">un ordre caché</a>.</p>
 <h2>L'ordinateur et le navigateur</h2>
 <p>L'agent regarde une capture d'écran, puis clique et tape. C'est lent, et moins fiable qu'une API. Garde ça pour les logiciels qui n'offrent rien d'autre. Dans un navigateur, lire la structure de la page plutôt qu'une image est souvent plus rapide et plus exact.</p>
 <aside class="note job"><strong>Au travail</strong><p>Dans l'ordre de préférence : une API, puis un outil en ligne de commande, puis le navigateur, puis l'écran. Plus tu descends, plus c'est lent et fragile.</p></aside>
 <h2 class="sources">Pour aller plus loin</h2>
-<ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use, doc Claude</a></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a> : un navigateur pour agents, qui lit la structure des pages.</li><li><a href="https://developers.openai.com/api/docs/guides/tools">Outils proposés par OpenAI</a></li></ul>
+<ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use, doc Claude</a></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a> : un navigateur pour agents, qui lit la structure des pages.</li><li><a href="https://developers.openai.com/api/docs/guides/tools">Outils proposés par OpenAI</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool">Bash tool, doc Claude</a> : donner un terminal à un agent, et ses précautions.</li><li><a href="https://docs.slack.dev">Slack, doc développeurs</a> : pour écrire dans une équipe là où elle se trouve déjà.</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="kinds-of-tools-1"><legend>1. Un agent doit répondre à des questions sur les ventes, en SQL. Quelle est la meilleure protection ?</legend>

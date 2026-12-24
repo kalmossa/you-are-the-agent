@@ -95,6 +95,7 @@ spans, stack = [], []
 {&quot;name&quot;: &quot;execute_tool get_booking&quot;, &quot;ms&quot;: 20, …}
 {&quot;name&quot;: &quot;invoke_agent flat&quot;, &quot;ms&quot;: 70, …}</code></pre></figure>
 <p>In each span, keep: the exact model, the version of the prompt, the tokens (including those from the cache), the reason it stopped, the arguments and results of tools, the error if there is one, and a conversation number. Mask <a href="../../learn/private-data/">personal data</a> before you write.</p>
+<p>Being able to answer &quot;what happened?&quot; without running the program again is called <strong>observability</strong>.</p>
 <h2>Shared names</h2>
 <p><strong>OpenTelemetry</strong> is the standard for traces of every kind of software. It has a part for AI: <code>gen_ai.request.model</code>, <code>gen_ai.usage.input_tokens</code>, <code>gen_ai.tool.name</code>… These names still move a little, but if you follow them, you can change tools without rewriting everything.</p>
 <h2>The tools</h2>
@@ -104,7 +105,7 @@ spans, stack = [], []
 <p>A figure matters by its <strong>change</strong>. Raise an alert on what moves suddenly: three times more steps since this morning is often an API that changed its answers.</p>
 <aside class="note trap"><strong>The trap</strong><p>&quot;No errors&quot; doesn't mean &quot;all is well&quot;. An agent that politely makes up an answer returns a lovely code 200. Mark a sample of <em>real</em> answers every day.</p></aside>
 <h2 class="sources">To go further</h2>
-<ul><li><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry for generative AI</a></li><li><a href="https://langfuse.com/docs">Langfuse</a>, <a href="https://arize.com/docs/phoenix">Phoenix</a>, <a href="https://docs.langchain.com/langsmith/home">LangSmith</a>, <a href="https://deepeval.com">DeepEval</a></li></ul>
+<ul><li><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry for generative AI</a></li><li><a href="https://langfuse.com/docs">Langfuse</a>, <a href="https://arize.com/docs/phoenix">Phoenix</a>, <a href="https://docs.langchain.com/langsmith/home">LangSmith</a>, <a href="https://deepeval.com">DeepEval</a></li><li><a href="https://opentelemetry.io/docs/concepts/observability-primer/">Observability primer, OpenTelemetry</a>: traces, metrics and logs, explained simply.</li></ul>
         </article>
         <a class="play-it" href="../../#/alarm"><span class="pane"><svg xmlns="http://www.w3.org/2000/svg" class="scene lit" viewBox="0 0 480 300" aria-hidden="true">
     <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.6"/><stop offset="0.45" stop-color="#fff3d6" stop-opacity="0.2"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>

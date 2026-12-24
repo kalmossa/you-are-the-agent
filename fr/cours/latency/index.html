@@ -67,7 +67,7 @@
 <p>La moyenne ment. Avec une médiane de 3 secondes et un p95 de 25 secondes, une personne sur vingt attend une éternité, et c'est elle qui écrit l'avis. Fixe un délai maximal à chaque appel et à chaque outil, et prévois quoi répondre quand il est dépassé.</p>
 <aside class="note trap"><strong>Le piège</strong><p>Un nouvel essai automatique double l'attente. Avec trois essais de 30 secondes, ta limite réelle est de 90 secondes. Donne un délai à la <strong>demande entière</strong>, pas seulement à chaque appel.</p></aside>
 <h2 class="sources">Pour aller plus loin</h2>
-<ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency">Réduire la latence, doc Claude</a></li><li><a href="https://developers.openai.com/api/docs/guides/latency-optimization">Optimiser la latence, doc OpenAI</a></li></ul>
+<ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency">Réduire la latence, doc Claude</a></li><li><a href="https://developers.openai.com/api/docs/guides/latency-optimization">Optimiser la latence, doc OpenAI</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events">Server-sent events, MDN</a> : pour afficher les premiers mots sans attendre la fin.</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="latency-1"><legend>1. L'agent est lent. Que fais-tu en premier ?</legend>

@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/","@type":"LearningResource","name":"Les cinq schémas de workflow","description":"Enchaîner, aiguiller, paralléliser, répartir, corriger. Avec ces cinq-là, beaucoup de produits n'ont pas besoin d'un agent.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/","@type":"LearningResource","name":"Les cinq schémas de workflow","description":"Enchaîner, aiguiller, paralléliser, répartir, corriger. Avec ces cinq-là, beaucoup de produits n'ont pas besoin d'un agent.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 9</span> Architectures</summary><ol><li data-lesson="workflow-patterns" class="here"><a href="../../../fr/cours/workflow-patterns/" aria-current="page">Les cinq schémas de workflow</a></li><li data-lesson="agent-patterns" ><a href="../../../fr/cours/agent-patterns/" >Les façons de faire raisonner un agent</a></li><li data-lesson="multi-agent" ><a href="../../../fr/cours/multi-agent/" >Plusieurs agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../../fr/cours/handoffs-and-a2a/" >Se passer la main</a></li><li data-lesson="frameworks" ><a href="../../../fr/cours/frameworks/" >Quel framework choisir ?</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#architecture">Chapitre 9</a>, leçon 1 sur 5 <span>3 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#architecture">Chapitre 9</a>, leçon 1 sur 5 <span>4 min</span></p>
         <h1>Les cinq schémas de workflow</h1>
         <p class="short">Enchaîner, aiguiller, paralléliser, répartir, corriger. Avec ces cinq-là, beaucoup de produits n'ont pas besoin d'un agent.</p>
         <article class="prose">
@@ -68,6 +68,7 @@
 <h2>5. Écrire, critiquer, recommencer</h2>
 <figure class="flow wide loops"><ol><li><span class="box model"><b>Écrire</b></span></li><li><span class="box code"><b>Juger</b><small>une règle, ou un autre modèle</small></span></li><li><span class="box model"><b>Corriger</b><small>avec la critique</small></span></li></ol><figcaption>Jusqu'à ce que ce soit bon, trois tours au maximum.</figcaption></figure>
 <p>Ça marche quand on sait dire <strong>ce qui ne va pas</strong>. « 94 caractères, le maximum est 80 » fait progresser. « Peut mieux faire » ne sert à rien.</p>
+<aside class="note job"><strong>Au travail</strong><p>Leurs noms anglais, ceux des articles et des entretiens : <em>prompt chaining</em>, <em>routing</em>, <em>parallelization</em>, <em>orchestrator-workers</em>, <em>evaluator-optimizer</em>.</p></aside>
 <h2>Trois d'entre eux en code</h2>
 <figure class="listing "><figcaption><a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/patterns.py">patterns.py</a></figcaption><pre tabindex="0"><code><span class="c-keyword">def</span> route(message):
     <span class="c-string">&quot;&quot;&quot;Routing: a small question first, then the right specialist.&quot;&quot;&quot;</span>
@@ -95,7 +96,7 @@
 <p>Rien de magique : des fonctions Python qui en appellent d'autres. Et on peut les combiner : aiguiller d'abord, puis enchaîner.</p>
 <aside class="note trap"><strong>Le piège</strong><p>N'empile pas les schémas parce qu'ils sont élégants. Chaque étape ajoute du délai, un prix et une façon de rater. Ajoute-en une quand tes mesures montrent qu'elle rapporte.</p></aside>
 <h2 class="sources">Pour aller plus loin</h2>
-<ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Construire des agents efficaces</a> : la source de ces cinq noms.</li><li><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">Workflows et agents, doc LangGraph</a> : les mêmes schémas, en code.</li></ul>
+<ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Construire des agents efficaces</a> : la source de ces cinq noms.</li><li><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">Workflows et agents, doc LangGraph</a> : les mêmes schémas, en code.</li><li><a href="https://github.com/humanlayer/12-factor-agents">12-factor agents</a> : pourquoi beaucoup de bons produits restent surtout du code.</li></ul>
         </article>
         <a class="play-it" href="../../../fr/#/inbox"><span class="pane"><svg xmlns="http://www.w3.org/2000/svg" class="scene lit" viewBox="0 0 480 300" aria-hidden="true">
     <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.6"/><stop offset="0.45" stop-color="#fff3d6" stop-opacity="0.2"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>

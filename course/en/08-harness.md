@@ -36,6 +36,7 @@ Each part exists because the model couldn't do something. Models improve, and so
 @links
 - [Harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [Exploring Generative AI, martinfowler.com](https://martinfowler.com/articles/exploring-gen-ai.html): notes from the field about coding agents.
 
 ? The agent says "tests passed" without having run them. What's the sturdiest repair?
 - Writing "don't lie" in the prompt | It doesn't always know that it's wrong.
@@ -98,6 +99,8 @@ A new sandbox for each task, destroyed at the end. Yesterday's booby-trapped fil
 @links
 - [The sandbox of Claude Code](https://www.anthropic.com/research/claude-code-sandboxing): why you need both files and network.
 - [Docker security](https://docs.docker.com/engine/security/)
+- [gVisor](https://gvisor.dev/docs/): one more layer of isolation around a container.
+- [E2B](https://e2b.dev/docs): sandboxes for rent, made for agents.
 
 ? The agent can only write in one folder, but its network is open. What's the risk?
 - None, it can't break anything | It can still send things.
@@ -167,6 +170,7 @@ A prompt asks. A hook guarantees.
 @links
 - [Claude Code hooks](https://code.claude.com/docs/en/hooks)
 - [Best practices with Claude Code](https://code.claude.com/docs/en/best-practices): giving the agent a way to check.
+- [pre-commit](https://pre-commit.com): automatic checks before each commit, with or without an agent.
 
 ? The agent announces "the booking has been created". What's the best proof?
 - It wrote it twice | Repeating isn't proving.
@@ -228,6 +232,7 @@ The opposite matters too: the person must be able to **interrupt** the agent, co
 @links
 - [Interrupts, LangGraph docs](https://docs.langchain.com/oss/python/langgraph/interrupts)
 - [Human in the loop, OpenAI Agents SDK](https://openai.github.io/openai-agents-python/human_in_the_loop/)
+- [Permissions, Claude Code](https://code.claude.com/docs/en/permissions): a real example of "allow, ask, deny" rules.
 
 ? Which action deserves approval every time?
 - Reading the guide of the flat | No effect, no risk.
@@ -290,6 +295,7 @@ In all three cases, plan for: a single copy at a time, a budget per run, a messa
 @links
 - [Harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - [The Ralph loop](https://ghuntley.com/ralph/), by Geoffrey Huntley
+- [Temporal](https://docs.temporal.io): a tool for long jobs that have to survive crashes.
 
 ? Where is the progress of a job of several hours kept?
 - In the window of the model | It fills up, and vanishes at each new start.

@@ -42,6 +42,7 @@ Ils restent, en plus. **Les tests unitaires** vérifient tes outils, sans modèl
 @links
 - [Démystifier les évaluations d'agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) : le meilleur point de départ.
 - [Pourquoi tes produits IA ont besoin d'évaluations](https://hamel.dev/blog/posts/evals/), par Hamel Husain
+- [pytest](https://docs.pytest.org/en/stable/) : l'outil de test de Python, qui suffit pour commencer.
 
 ? Combien de cas pour commencer ?
 - Mille, sinon ça ne vaut rien | Tu n'en écriras jamais mille avant d'avoir commencé.
@@ -174,6 +175,7 @@ Vérifie alors des *propriétés* (« le paiement a été vérifié avant ») pl
 @links
 - [Démystifier les évaluations d'agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 - [Évaluer une trajectoire, doc LangSmith](https://docs.langchain.com/langsmith/trajectory-evals)
+- [openai/evals](https://github.com/openai/evals) : des évaluations ouvertes, pour voir comment elles notent.
 
 ? L'agent a pris un chemin inattendu mais le résultat est parfait. Que note-t-on ?
 + Réussi | On note ce qui a changé, sauf si une étape était obligatoire ou interdite.
@@ -225,6 +227,10 @@ Un seul pourcentage d'accord trompe : si 95 % des réponses sont bonnes, un juge
 
 Quand il se trompe, améliore sa définition ou ajoute l'exemple. Puis revérifie sur d'autres cas que ceux que tu viens de lui montrer.
 
+## Garder des personnes dans la boucle
+
+Le juge ne remplace pas les gens, il choisit ce qu'ils regardent. Chaque semaine, quelqu'un du métier relit une petite pile : les réponses où le juge hésite, celles que les clients ont mal notées, et quelques-unes prises **au hasard**, sinon tu ne vois jamais ce que le juge rate. Chaque désaccord devient un nouveau cas de test. On appelle ça l'évaluation avec un humain dans la boucle (*human-in-the-loop evals*).
+
 ## Ses mauvaises habitudes
 
 - **L'ordre.** Entre deux réponses, il préfère souvent la première. Fais-le juger dans les deux sens.
@@ -237,6 +243,7 @@ Quand il se trompe, améliore sa définition ou ajoute l'exemple. Puis revérifi
 @links
 - [Créer un juge qui aide vraiment](https://hamel.dev/blog/posts/llm-judge/), par Hamel Husain
 - [Juger des LLM avec des LLM](https://arxiv.org/abs/2306.05685) : l'étude sur les biais.
+- [LLM evaluators, Eugene Yan](https://eugeneyan.com/writing/llm-evaluators/) : un grand tour des études sur les modèles qui jugent.
 
 ? 95 % des réponses sont bonnes, et ton juge est d'accord avec toi à 95 %. Est-il bon ?
 - Oui, 95 % c'est excellent | Un juge qui dit toujours « réussi » ferait pareil.
@@ -292,6 +299,7 @@ L'état final, comme toujours. Puis, sur la conversation entière : a-t-il redem
 @links
 - [τ-bench](https://github.com/sierra-research/tau2-bench) : un test connu, avec clients simulés, outils et règles.
 - [Évaluer plusieurs tours, doc Ragas](https://docs.ragas.io/en/stable/howtos/applications/evaluating_multi_turn_conversations/) : un exemple complet, en Python.
+- [tau-bench](https://arxiv.org/abs/2406.12045) : l'article qui a fait connaître le client simulé.
 
 ? L'agent écrit « l'hôte a été prévenu » alors qu'il n'a aucun outil pour ça. Comment l'attraper ?
 - En lui demandant d'être honnête | Ça aide un peu. Ça ne le détecte pas.
@@ -350,6 +358,8 @@ Deux chiffres, deux besoins. Pour trouver *une* solution parmi plusieurs essais 
 
 @links
 - [Ajouter des barres d'erreur aux évaluations](https://arxiv.org/abs/2411.00640) : l'article, avec les formules.
+- [Sample size calculator, Evan Miller](https://www.evanmiller.org/ab-testing/sample-size.html) : combien d'essais il faut pour voir une différence.
+- [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals) : la version courte de l'article ci-dessus.
 
 ? 8 sur 10 hier, 9 sur 10 aujourd'hui. Que conclus-tu ?
 - Dix points de mieux | L'écart est largement dans la part du hasard.
@@ -403,6 +413,7 @@ Chaque famille importante devient un **cas de test** et, si on peut, un contrôl
 @links
 - [Le guide des évaluations](https://hamel.dev/blog/posts/evals-faq/), par Hamel Husain et Shreya Shankar : très concret sur l'analyse d'erreurs.
 - [Bien évaluer, doc OpenAI](https://developers.openai.com/api/docs/guides/evaluation-best-practices) : la suite logique, une fois les erreurs classées.
+- [A Field Guide to Improving AI Products, Hamel Husain](https://hamel.dev/blog/posts/field-guide/) : la méthode appliquée à de vrais produits.
 
 ? Par quoi commences-tu quand l'agent échoue souvent ?
 - Par réécrire le prompt | Tu ne sais pas encore ce qui cloche.

@@ -44,6 +44,8 @@ loop: Until it's good, three rounds at most.
 
 It works when you can say **what is wrong**. "94 characters, the maximum is 80" leads to progress. "Could do better" is no use.
 
+!job Their official names, the ones in articles and interviews: *prompt chaining*, *routing*, *parallelization*, *orchestrator-workers*, *evaluator-optimizer*.
+
 ## Three of them in code
 
 @code patterns.py | def route | if __name__
@@ -55,6 +57,7 @@ Nothing magical: Python functions that call others. And they combine: route firs
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): where these five names come from.
 - [Workflows and agents, LangGraph docs](https://docs.langchain.com/oss/python/langgraph/workflows-agents): the same patterns, in code.
+- [12-factor agents](https://github.com/humanlayer/12-factor-agents): why many good products remain mostly code.
 
 ? You ask the question three times and take the majority, but the mistake is still there. Why?
 + The model is always wrong in the same way | Voting corrects chance, not a misunderstanding.
@@ -167,6 +170,7 @@ Agents that *search* in parallel don't get in each other's way. Agents that *wri
 @links
 - [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system), by Anthropic
 - [Why multi-agent systems fail](https://arxiv.org/abs/2503.13657): a study of the failures.
+- [Don't Build Multi-Agents, Cognition](https://cognition.com/blog/dont-build-multi-agents): the opposite view, to read right after the first one.
 
 ? What's a good reason to add a second agent?
 - To make it look like a team | Imitating an org chart doesn't help the model.
@@ -223,6 +227,7 @@ Treat an outside agent as a stranger: its answers are text to check, and its req
 @links
 - [A2A](https://a2a-protocol.org): the protocol.
 - [Handoffs, OpenAI Agents SDK](https://openai.github.io/openai-agents-python/handoffs/)
+- [A2A samples](https://github.com/a2aproject/a2a-samples): agents that talk to each other, in several languages.
 
 ? The customer must talk to billing until the end of the exchange. What do you choose?
 + A handoff | The new agent takes over the conversation, with its own instructions and rights.

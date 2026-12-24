@@ -67,7 +67,8 @@ lights up on the map.
 ![The interview: a question, the points they expect to tick, and a good answer](docs/interview.png)
 
 To be sure nothing was forgotten, we compared the course with the [AI Agents roadmap of
-roadmap.sh](https://roadmap.sh/ai-agents): each of its 145 topics has its lesson, and a test checks it.
+roadmap.sh](https://roadmap.sh/ai-agents): each of its 145 topics has its lesson, and a test checks it. [The full list](https://kalmossa.github.io/you-are-the-agent/learn/roadmap/) shows them one
+by one, and ticks those you have passed.
 
 A roadmap doesn't say everything an employer expects. So we also read [eighteen job
 adverts](https://kalmossa.github.io/you-are-the-agent/learn/what-ads-ask/) from December 2026, in France, the United Kingdom

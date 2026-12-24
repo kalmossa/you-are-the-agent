@@ -18,6 +18,8 @@ A **trace** tells the story of one request, from start to finish. It's made of *
 
 In each span, keep: the exact model, the version of the prompt, the tokens (including those from the cache), the reason it stopped, the arguments and results of tools, the error if there is one, and a conversation number. Mask [[private-data|personal data]] before you write.
 
+Being able to answer "what happened?" without running the program again is called **observability**.
+
 ## Shared names
 
 **OpenTelemetry** is the standard for traces of every kind of software. It has a part for AI: `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.tool.name`… These names still move a little, but if you follow them, you can change tools without rewriting everything.
@@ -46,6 +48,7 @@ A figure matters by its **change**. Raise an alert on what moves suddenly: three
 @links
 - [OpenTelemetry for generative AI](https://github.com/open-telemetry/semantic-conventions-genai)
 - [Langfuse](https://langfuse.com/docs), [Phoenix](https://arize.com/docs/phoenix), [LangSmith](https://docs.langchain.com/langsmith/home), [DeepEval](https://deepeval.com)
+- [Observability primer, OpenTelemetry](https://opentelemetry.io/docs/concepts/observability-primer/): traces, metrics and logs, explained simply.
 
 ? What's the difference between a trace and a span?
 + The trace tells the whole request, the span a single step | Spans fit together to make up the trace.
@@ -107,6 +110,7 @@ Compare with what it replaces. An answer at 8 cents that saves Nadia five minute
 @links
 - [Prompt caching, Claude docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [LiteLLM, budgets](https://docs.litellm.ai/docs/proxy/users)
+- [The models of OpenRouter](https://openrouter.ai/models): the prices of hundreds of models in one place.
 
 ? Why do 40 steps cost far more than four times 10 steps?
 - The provider raises its prices | They don't change along the way.
@@ -168,6 +172,7 @@ The average lies. With a median of 3 seconds and a p95 of 25 seconds, one person
 @links
 - [Reducing latency, Claude docs](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency)
 - [Latency optimisation, OpenAI docs](https://developers.openai.com/api/docs/guides/latency-optimization)
+- [Server-sent events, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events): to show the first words without waiting for the end.
 
 ? The agent is slow. What do you do first?
 - I take a faster model | What if it was the calendar?

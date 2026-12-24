@@ -252,6 +252,11 @@ html[data-lamp="off"] .messages .assistant { background: #e4ece8; color: #17201e
 .resources .ask ul { list-style: square; padding-left: 1.2rem; display: grid; gap: 0.25rem; line-height: 1.45; }
 .resources .ask > ul:last-child { padding-bottom: 1.25rem; }
 .resources dt a::after, .resources .ask li a::after, .prose .sources + ul a[href^="http"]::after { content: "\2197" / ""; font-size: 0.8em; margin-left: 0.2em; }
+.more-links + .more-links { margin-top: 0.75rem; }
+.roadmap section > p { margin-top: 1rem; }
+.roadmap .glossary > div { grid-template-columns: 20rem minmax(0, 1fr); }
+.roadmap section ul { list-style: square; padding-left: 1.2rem; line-height: 1.6; }
+.roadmap .done::before { content: "\2713  " / ""; font-weight: 700; }
 .more-links { margin-top: 3rem; font-size: 1.1875rem; font-weight: 600; }
 .subjects { columns: 15rem; column-gap: 2rem; margin-top: 1rem; }
 .subjects li { break-inside: avoid; padding: 0.2rem 0; line-height: 1.35; }
@@ -293,7 +298,7 @@ html[data-lamp="off"] .messages .assistant { background: #e4ece8; color: #17201e
   .play-it { grid-template-columns: 7rem 1fr; gap: 0.9rem; font-size: 1.0625rem; }
   .map li { grid-template-columns: 1fr; gap: 0.15rem; }
   .map ol { gap: 0.55rem; }
-  .glossary > div { grid-template-columns: minmax(0, 1fr); }
+  .glossary > div, .roadmap .glossary > div { grid-template-columns: minmax(0, 1fr); }
   .glossary dd a { white-space: normal; }
   .course-talk { grid-template-columns: 4rem minmax(0, 1fr); }
   .course-foot p { padding-inline: 1rem; }

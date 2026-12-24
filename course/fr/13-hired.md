@@ -113,6 +113,7 @@ Tu n'as pas besoin des six. Le 2 et le 4, bien finis, couvrent la plupart des en
 @links
 - [AI Engineering Hub](https://github.com/patchy631/ai-engineering-hub) : des dizaines d'exemples à lire pour trouver des idées.
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents)
+- [Hugging Face Spaces](https://huggingface.co/spaces) : un endroit pour mettre ta démo en ligne, et en voir d'autres.
 
 ? Lequel de ces projets retient le plus l'attention ?
 - Un chatbot général, avec six frameworks | On en voit partout, et on ne sait pas s'il marche.
@@ -170,6 +171,7 @@ Contribuer à un projet libre marche aussi très bien. Commence par corriger une
 @links
 - [Oh Shit, Git!?!](https://ohshitgit.com/fr) : pour réparer un dépôt sans pleurer.
 - [Retirer un secret de Git, doc GitHub](https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+- [Make a README](https://www.makeareadme.com) : ce qu'un bon README contient, avec un modèle.
 
 ? Que met-on tout en haut d'un README ?
 + Une phrase qui dit ce que ça fait et pour qui | La personne décide en quelques secondes si elle continue.
@@ -226,6 +228,7 @@ La dernière est l'une des meilleures réponses qui existent.
 @links
 - [AI Engineering](https://www.oreilly.com/library/view/ai-engineering/9781098166298/), le livre de Chip Huyen : la meilleure vue d'ensemble pour préparer un entretien.
 - [Designing Data-Intensive Applications](https://dataintensive.net), de Martin Kleppmann : pour tout ce qui n'est pas l'IA.
+- [The System Design Primer](https://github.com/donnemartin/system-design-primer) : les bases de l'entretien de conception, hors IA.
 
 ? « Concevez un agent de support. » Quelle est ta première phrase ?
 - « Je prendrais LangGraph et une base de vecteurs » | Tu réponds avant de connaître le problème.

@@ -36,6 +36,7 @@ Chaque pièce existe parce que le modèle ne savait pas faire quelque chose. Les
 @links
 - [Des harnais pour les agents au long cours](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - [Construire des agents efficaces](https://www.anthropic.com/research/building-effective-agents)
+- [Exploring Generative AI, martinfowler.com](https://martinfowler.com/articles/exploring-gen-ai.html) : des notes de terrain sur les agents de code.
 
 ? L'agent dit « tests réussis » sans les avoir lancés. Quelle est la réparation la plus solide ?
 - Écrire « ne mens pas » dans le prompt | Il ne sait pas toujours qu'il se trompe.
@@ -98,6 +99,8 @@ Un bac à sable neuf par tâche, détruit à la fin. Un fichier piégé d'hier n
 @links
 - [Le bac à sable de Claude Code](https://www.anthropic.com/research/claude-code-sandboxing) : pourquoi il faut les fichiers et le réseau.
 - [Sécurité de Docker](https://docs.docker.com/engine/security/)
+- [gVisor](https://gvisor.dev/docs/) : une couche d'isolation en plus autour d'un conteneur.
+- [E2B](https://e2b.dev/docs) : des bacs à sable à louer, faits pour les agents.
 
 ? L'agent ne peut écrire que dans un dossier, mais son réseau est ouvert. Quel est le risque ?
 - Aucun, il ne peut rien casser | Il peut encore envoyer.
@@ -167,6 +170,7 @@ Un prompt demande. Un hook garantit.
 @links
 - [Les hooks de Claude Code](https://code.claude.com/docs/en/hooks)
 - [Bonnes pratiques avec Claude Code](https://code.claude.com/docs/en/best-practices) : donner à l'agent un moyen de vérifier.
+- [pre-commit](https://pre-commit.com) : des contrôles automatiques avant chaque commit, avec ou sans agent.
 
 ? L'agent annonce « la réservation est créée ». Quelle est la meilleure preuve ?
 - Il l'a écrit deux fois | Répéter n'est pas prouver.
@@ -228,6 +232,7 @@ L'inverse compte aussi : la personne doit pouvoir **interrompre** l'agent, corri
 @links
 - [Interruptions, doc LangGraph](https://docs.langchain.com/oss/python/langgraph/interrupts)
 - [Personne dans la boucle, SDK OpenAI Agents](https://openai.github.io/openai-agents-python/human_in_the_loop/)
+- [Permissions, Claude Code](https://code.claude.com/docs/en/permissions) : un exemple réel de règles « autoriser, demander, refuser ».
 
 ? Quelle action mérite une validation à chaque fois ?
 - Lire le guide de l'appartement | Aucun effet, aucun risque.
@@ -290,6 +295,7 @@ Dans ces trois cas, prévois : un seul exemplaire à la fois, un budget par lanc
 @links
 - [Des harnais pour les agents au long cours](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - [La boucle Ralph](https://ghuntley.com/ralph/), par Geoffrey Huntley
+- [Temporal](https://docs.temporal.io) : un outil pour les travaux longs qui doivent survivre aux pannes.
 
 ? Où est gardé l'avancement d'un travail de plusieurs heures ?
 - Dans la fenêtre du modèle | Elle se remplit, et disparaît à chaque reprise.

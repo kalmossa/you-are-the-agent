@@ -39,6 +39,7 @@ With a streamed answer, plan for three things:
 @links
 - [Streaming, Claude docs](https://platform.claude.com/docs/en/build-with-claude/streaming)
 - [Streaming, Ollama docs](https://docs.ollama.com/capabilities/streaming)
+- [Server-sent events, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events): the web technique behind many streamed answers.
 
 ? The guest writes "and for two nights?". How does the model know what this is about?
 - The provider keeps the conversation | Some APIs offer it as an option, but the model still reads it all again.
@@ -101,6 +102,7 @@ Put what never changes first, and what changes last: the date, the guest's name,
 @links
 - [Prompt best practices, Claude docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 - [Prompt guide, OpenAI docs](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [Prompting strategies, Gemini docs](https://aistudio.google.com/docs/prompting-strategies): the advice of Google, to compare with the other two.
 
 ? Which instruction will help most in a case nobody planned for?
 - "Be professional." | Too vague: two people would read it differently.
@@ -175,6 +177,7 @@ It's clearer, and it's a first barrier against booby-trapped texts. Only a first
 @links
 - [Prompting Guide](https://www.promptingguide.ai): the full catalogue.
 - [Showing examples, Claude docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903): the research paper behind "reason step by step".
 
 ? The model mistakes "Is it cold in Lyon?" for a heating breakdown. What do you do?
 + I add this example with the right answer | A borderline case shown beats a long definition.
@@ -298,6 +301,8 @@ We come back to this with [[resume-and-replay|starting again after a crash]].
 @links
 - [Backoff and jitter, by AWS](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/): the reference article, with the curves.
 - [Errors, Claude docs](https://platform.claude.com/docs/en/api/errors)
+- [Tenacity](https://tenacity.readthedocs.io/en/latest/): a Python library that does the retries for you.
+- [Rate limits, Claude docs](https://platform.claude.com/docs/en/api/rate-limits): how one provider counts your requests and your tokens.
 
 ? The server answers 400. What do you do?
 - I wait and try again | The same request will get the same answer.

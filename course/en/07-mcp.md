@@ -36,6 +36,7 @@ tool: The server -- calendar, database, GitHub
 @links
 - [The official MCP site](https://modelcontextprotocol.io)
 - [The official registry](https://registry.modelcontextprotocol.io): the published servers.
+- [MCP Course, Hugging Face](https://huggingface.co/learn/mcp-course): a free course that starts from scratch.
 
 ? Who decides whether an MCP tool may run?
 - The server | It runs the tool, but it isn't what grants access to your conversation.
@@ -231,6 +232,7 @@ With stdio, there's no OAuth: secrets arrive through environment variables.
 @links
 - [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
 - [Authorization, in the specification](https://modelcontextprotocol.io/specification/latest/basic/authorization)
+- [OAuth 2.1](https://oauth.net/2.1/): the sign-in standard MCP builds on.
 
 ? Where can a malicious order hide in an MCP server?
 - Only in its code | The code matters, but the model also reads text.
@@ -420,6 +422,7 @@ The format is open: the same folder works in many agents. A **plugin** bundles s
 @links
 - [Agent Skills](https://agentskills.io): the open format.
 - [Best practices for writing a skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+- [anthropics/skills](https://github.com/anthropics/skills): real Skills to open and copy.
 
 ? The agent never uses your skill, perfect though it is. What do you fix?
 - The content of SKILL.md | It doesn't even read it.

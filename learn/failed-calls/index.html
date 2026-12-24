@@ -98,7 +98,7 @@
 <p>We come back to this with <a href="../../learn/resume-and-replay/">starting again after a crash</a>.</p>
 <aside class="note trap"><strong>The trap</strong><p>Always give each call a maximum time. Without one, a dead connection blocks your agent for ever, with no error and no alert. It's the quietest failure there is.</p></aside>
 <h2 class="sources">To go further</h2>
-<ul><li><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Backoff and jitter, by AWS</a>: the reference article, with the curves.</li><li><a href="https://platform.claude.com/docs/en/api/errors">Errors, Claude docs</a></li></ul>
+<ul><li><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Backoff and jitter, by AWS</a>: the reference article, with the curves.</li><li><a href="https://platform.claude.com/docs/en/api/errors">Errors, Claude docs</a></li><li><a href="https://tenacity.readthedocs.io/en/latest/">Tenacity</a>: a Python library that does the retries for you.</li><li><a href="https://platform.claude.com/docs/en/api/rate-limits">Rate limits, Claude docs</a>: how one provider counts your requests and your tokens.</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="failed-calls-1"><legend>1. The server answers 400. What do you do?</legend>

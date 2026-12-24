@@ -2,7 +2,7 @@
 title: Tokens: what the model really reads
 short: The model sees neither letters nor words, only pieces of text. You pay by the piece, and space is limited.
 
-Ask a model how many r's there are in "strawberry". If it hesitates, it isn't stupid: it doesn't see the letters. Before it reaches the model, your text is cut into pieces, called **tokens**, and each piece becomes a number.
+Ask a model how many r's there are in "strawberry". If it hesitates, it isn't stupid: it doesn't see the letters. Before it reaches the model, your text is cut into pieces, called **tokens**, and each piece becomes a number. This cutting is called *tokenization*.
 
 Here are real counts, measured with qwen3.5:9b:
 
@@ -42,6 +42,7 @@ price(40_000, 500, 1.0, 5.0)  # 0.0425: reading is 94% of the bill
 @links
 - [OpenAI's tokenizer](https://platform.openai.com/tokenizer): paste a text, see the pieces.
 - [The Hugging Face course on tokenizers](https://huggingface.co/learn/llm-course/chapter6/1): how they are made.
+- [tiktoken](https://github.com/openai/tiktoken): the OpenAI library that counts the tokens of its models in Python.
 
 ? Why can a model get the letters of a word wrong?
 - It never learned to count | It counts things it can see fairly well.
@@ -108,6 +109,8 @@ The model learned all this from a huge amount of text, up to a given date. It do
 @links
 - [The illustrated transformer](https://jalammar.github.io/illustrated-transformer/): the explanation in drawings that everybody quotes.
 - [Neural networks, by 3Blue1Brown](https://www.3blue1brown.com/topics/neural-networks): if you'd like to see the maths move.
+- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): a small model that runs in your browser, to watch as it works.
+- [LLM Visualization](https://bbycroft.net/llm): the same kind of model, in 3D, one operation at a time.
 
 ? You want your agent to choose the right tool as steadily as possible. Which temperature?
 + Close to 0 | You keep the most likely choices, with the least chance involved.
@@ -164,6 +167,7 @@ A window of a million tokens doesn't mean you should fill it. The more text you 
 @links
 - [Context windows, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [Conversation state, OpenAI docs](https://developers.openai.com/api/docs/guides/conversation-state): the same idea at another provider.
+- [Long context, Gemini docs](https://aistudio.google.com/docs/long-context): what a very large window changes, and its limits.
 
 ? What takes up room in the context window?
 - Only the last message | The model reads the whole conversation at each call.
@@ -218,6 +222,7 @@ It was the most famous trick of 2023. With a reasoning model, it's nearly useles
 @links
 - [Effort, Claude docs](https://platform.claude.com/docs/en/build-with-claude/effort)
 - [Reasoning models, OpenAI docs](https://developers.openai.com/api/docs/guides/reasoning)
+- [Thinking, Gemini docs](https://aistudio.google.com/docs/thinking): the same setting at Google.
 
 ? You sort ten thousand messages a day into four categories. Which setting do you try first?
 - The highest effort, to be safe | You pay for a long draft on an easy question.
@@ -392,6 +397,7 @@ Two words you'll come across: **LoRA**, a light way of training that only adds a
 @links
 - [The Hugging Face course](https://huggingface.co/learn/llm-course): for the day you want to train.
 - [Model optimization, OpenAI docs](https://developers.openai.com/api/docs/guides/model-optimization): in which order to go about it.
+- [PEFT, Hugging Face](https://huggingface.co/blog/peft): training a small part of a model instead of all of it.
 
 ? A hotel wants its assistant to know the prices, which change every month. What do you suggest?
 - Train it every month | Expensive, slow, and it will mix old and new prices.

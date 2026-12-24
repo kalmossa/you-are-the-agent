@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/sandbox/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/sandbox/","@type":"LearningResource","name":"The sandbox","description":"A closed place where the agent can break everything with no consequences. Limited files, filtered network, secrets outside.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/sandbox/","@type":"LearningResource","name":"The sandbox","description":"A closed place where the agent can break everything with no consequences. Limited files, filtered network, secrets outside.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 8</span> The harness</summary><ol><li data-lesson="what-is-a-harness" ><a href="../../learn/what-is-a-harness/" >The harness: everything but the model</a></li><li data-lesson="sandbox" class="here"><a href="../../learn/sandbox/" aria-current="page">The sandbox</a></li><li data-lesson="hooks-and-checks" ><a href="../../learn/hooks-and-checks/" >Check, don't believe</a></li><li data-lesson="human-in-the-loop" ><a href="../../learn/human-in-the-loop/" >When to ask a person</a></li><li data-lesson="long-tasks" ><a href="../../learn/long-tasks/" >Jobs that last for hours</a></li><li data-lesson="resume-and-replay" ><a href="../../learn/resume-and-replay/" >Starting again after a crash</a></li><li data-lesson="coding-agents" ><a href="../../learn/coding-agents/" >Coding with an agent every day</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#harness">Chapter 8</a>, lesson 2 of 7 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#harness">Chapter 8</a>, lesson 2 of 7 <span>4 min</span></p>
         <h1>The sandbox</h1>
         <p class="short">A closed place where the agent can break everything with no consequences. Limited files, filtered network, secrets outside.</p>
         <article class="prose">
@@ -71,7 +71,7 @@
 <h2>Throw it away</h2>
 <p>A new sandbox for each task, destroyed at the end. Yesterday's booby-trapped file doesn't contaminate today's work, and two customers never share anything.</p>
 <h2 class="sources">To go further</h2>
-<ul><li><a href="https://www.anthropic.com/research/claude-code-sandboxing">The sandbox of Claude Code</a>: why you need both files and network.</li><li><a href="https://docs.docker.com/engine/security/">Docker security</a></li></ul>
+<ul><li><a href="https://www.anthropic.com/research/claude-code-sandboxing">The sandbox of Claude Code</a>: why you need both files and network.</li><li><a href="https://docs.docker.com/engine/security/">Docker security</a></li><li><a href="https://gvisor.dev/docs/">gVisor</a>: one more layer of isolation around a container.</li><li><a href="https://e2b.dev/docs">E2B</a>: sandboxes for rent, made for agents.</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="sandbox-1"><legend>1. The agent can only write in one folder, but its network is open. What's the risk?</legend>

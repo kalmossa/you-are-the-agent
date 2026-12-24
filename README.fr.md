@@ -61,14 +61,15 @@ s'allume sur la carte.
   études de cas à concevoir de bout en bout, et 6 programmes où trouver l'erreur.
 - **[Un glossaire](https://kalmossa.github.io/you-are-the-agent/fr/cours/glossaire/)** de 171 mots, chacun relié à sa leçon.
 - **[Les liens qui valent le détour](https://kalmossa.github.io/you-are-the-agent/fr/cours/ressources/)** : 60 sites pour
-  apprendre, vérifier, s'exercer ou demander, avec ceux qui sont en français. Et les 273 liens des leçons, par chapitre.
+  apprendre, vérifier, s'exercer ou demander, avec ceux qui sont en français. Et les 335 liens des leçons, par chapitre.
 - **Des ponts vers le jeu** : après la leçon sur l'injection de prompt, une mission te met à la place de l'agent qui se fait
   avoir.
 
 ![L'entretien : une question, les points attendus à cocher, et une bonne réponse](docs/interview.fr.png)
 
 Pour être sûr de ne rien oublier, on a comparé le cours à la [feuille de route « AI Agents » de
-roadmap.sh](https://roadmap.sh/ai-agents) : ses 145 sujets ont tous leur leçon, et un test le vérifie.
+roadmap.sh](https://roadmap.sh/ai-agents) : ses 145 sujets ont tous leur leçon, et un test le vérifie. [La liste complète](https://kalmossa.github.io/you-are-the-agent/fr/cours/roadmap/) les montre un
+par un, et coche ceux que tu as réussis.
 
 Une feuille de route ne dit pas tout ce qu'un employeur attend. On a donc aussi lu [dix-huit offres
 d'emploi](https://kalmossa.github.io/you-are-the-agent/fr/cours/what-ads-ask/) de décembre 2026, en France, au Royaume-Uni

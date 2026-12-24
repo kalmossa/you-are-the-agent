@@ -44,6 +44,8 @@ loop: Jusqu'à ce que ce soit bon, trois tours au maximum.
 
 Ça marche quand on sait dire **ce qui ne va pas**. « 94 caractères, le maximum est 80 » fait progresser. « Peut mieux faire » ne sert à rien.
 
+!job Leurs noms anglais, ceux des articles et des entretiens : *prompt chaining*, *routing*, *parallelization*, *orchestrator-workers*, *evaluator-optimizer*.
+
 ## Trois d'entre eux en code
 
 @code patterns.py | def route | if __name__
@@ -55,6 +57,7 @@ Rien de magique : des fonctions Python qui en appellent d'autres. Et on peut les
 @links
 - [Construire des agents efficaces](https://www.anthropic.com/research/building-effective-agents) : la source de ces cinq noms.
 - [Workflows et agents, doc LangGraph](https://docs.langchain.com/oss/python/langgraph/workflows-agents) : les mêmes schémas, en code.
+- [12-factor agents](https://github.com/humanlayer/12-factor-agents) : pourquoi beaucoup de bons produits restent surtout du code.
 
 ? Tu poses trois fois la question et prends la majorité, mais l'erreur reste. Pourquoi ?
 + Le modèle se trompe toujours de la même façon | Le vote corrige le hasard, pas une incompréhension.
@@ -167,6 +170,7 @@ Des agents qui *cherchent* en parallèle ne se gênent pas. Des agents qui *écr
 @links
 - [Notre système de recherche à plusieurs agents](https://www.anthropic.com/research/multi-agent-research-system), par Anthropic
 - [Pourquoi les systèmes multi-agents échouent](https://arxiv.org/abs/2503.13657) : une étude des pannes.
+- [Don't Build Multi-Agents, Cognition](https://cognition.com/blog/dont-build-multi-agents) : l'avis contraire, à lire juste après le premier.
 
 ? Quelle est une bonne raison d'ajouter un deuxième agent ?
 - Pour que ça ressemble à une équipe | Imiter un organigramme n'aide pas le modèle.
@@ -223,6 +227,7 @@ Traite un agent extérieur comme un inconnu : ses réponses sont du texte à vé
 @links
 - [A2A](https://a2a-protocol.org) : le protocole.
 - [Les relais, SDK OpenAI Agents](https://openai.github.io/openai-agents-python/handoffs/)
+- [Exemples A2A](https://github.com/a2aproject/a2a-samples) : des agents qui se parlent, en plusieurs langages.
 
 ? Le client doit parler au service facturation jusqu'à la fin de l'échange. Que choisis-tu ?
 + Un passage de relais | Le nouvel agent prend la conversation, avec ses consignes et ses droits.

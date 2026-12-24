@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/","@type":"LearningResource","name":"The five workflow patterns","description":"Chain, route, run in parallel, hand out, correct. With these five, many products don't need an agent.","learningResourceType":"lesson","timeRequired":"PT3M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/","@type":"LearningResource","name":"The five workflow patterns","description":"Chain, route, run in parallel, hand out, correct. With these five, many products don't need an agent.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 9</span> Architectures</summary><ol><li data-lesson="workflow-patterns" class="here"><a href="../../learn/workflow-patterns/" aria-current="page">The five workflow patterns</a></li><li data-lesson="agent-patterns" ><a href="../../learn/agent-patterns/" >Ways to make an agent reason</a></li><li data-lesson="multi-agent" ><a href="../../learn/multi-agent/" >Several agents</a></li><li data-lesson="handoffs-and-a2a" ><a href="../../learn/handoffs-and-a2a/" >Handing over</a></li><li data-lesson="frameworks" ><a href="../../learn/frameworks/" >Which framework to choose?</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#architecture">Chapter 9</a>, lesson 1 of 5 <span>3 min</span></p>
+        <p class="crumb"><a href="../../learn/#architecture">Chapter 9</a>, lesson 1 of 5 <span>4 min</span></p>
         <h1>The five workflow patterns</h1>
         <p class="short">Chain, route, run in parallel, hand out, correct. With these five, many products don't need an agent.</p>
         <article class="prose">
@@ -68,6 +68,7 @@
 <h2>5. Write, criticise, start again</h2>
 <figure class="flow wide loops"><ol><li><span class="box model"><b>Write</b></span></li><li><span class="box code"><b>Judge</b><small>a rule, or another model</small></span></li><li><span class="box model"><b>Correct</b><small>with the criticism</small></span></li></ol><figcaption>Until it's good, three rounds at most.</figcaption></figure>
 <p>It works when you can say <strong>what is wrong</strong>. &quot;94 characters, the maximum is 80&quot; leads to progress. &quot;Could do better&quot; is no use.</p>
+<aside class="note job"><strong>At work</strong><p>Their official names, the ones in articles and interviews: <em>prompt chaining</em>, <em>routing</em>, <em>parallelization</em>, <em>orchestrator-workers</em>, <em>evaluator-optimizer</em>.</p></aside>
 <h2>Three of them in code</h2>
 <figure class="listing "><figcaption><a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/code/patterns.py">patterns.py</a></figcaption><pre tabindex="0"><code><span class="c-keyword">def</span> route(message):
     <span class="c-string">&quot;&quot;&quot;Routing: a small question first, then the right specialist.&quot;&quot;&quot;</span>
@@ -95,7 +96,7 @@
 <p>Nothing magical: Python functions that call others. And they combine: route first, then chain.</p>
 <aside class="note trap"><strong>The trap</strong><p>Don't pile up patterns because they're elegant. Each step adds delay, a price and a way to fail. Add one when your measurements show that it pays.</p></aside>
 <h2 class="sources">To go further</h2>
-<ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>: where these five names come from.</li><li><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">Workflows and agents, LangGraph docs</a>: the same patterns, in code.</li></ul>
+<ul><li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>: where these five names come from.</li><li><a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">Workflows and agents, LangGraph docs</a>: the same patterns, in code.</li><li><a href="https://github.com/humanlayer/12-factor-agents">12-factor agents</a>: why many good products remain mostly code.</li></ul>
         </article>
         <a class="play-it" href="../../#/inbox"><span class="pane"><svg xmlns="http://www.w3.org/2000/svg" class="scene lit" viewBox="0 0 480 300" aria-hidden="true">
     <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.6"/><stop offset="0.45" stop-color="#fff3d6" stop-opacity="0.2"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>

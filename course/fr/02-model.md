@@ -2,7 +2,7 @@
 title: Les tokens : ce que le modèle lit vraiment
 short: Le modèle ne voit ni lettres ni mots, mais des morceaux de texte. Tu paies au morceau, et la place est comptée.
 
-Demande à un modèle combien il y a de « r » dans « fraise ». S'il hésite, ce n'est pas qu'il est bête : il ne voit pas les lettres. Avant d'arriver au modèle, ton texte est découpé en morceaux, les **tokens**, et chaque morceau devient un numéro.
+Demande à un modèle combien il y a de « r » dans « fraise ». S'il hésite, ce n'est pas qu'il est bête : il ne voit pas les lettres. Avant d'arriver au modèle, ton texte est découpé en morceaux, les **tokens**, et chaque morceau devient un numéro. Ce découpage s'appelle la *tokenization*.
 
 Voici de vrais comptes, mesurés avec qwen3.5:9b :
 
@@ -42,6 +42,7 @@ price(40_000, 500, 1.0, 5.0)  # 0.0425 : la lecture fait 94 % de la note
 @links
 - [Tokenizer d'OpenAI](https://platform.openai.com/tokenizer) : colle un texte, vois les morceaux.
 - [Le cours de Hugging Face sur les tokenizers](https://huggingface.co/learn/llm-course/fr/chapter6/1) : comment on les fabrique, en français.
+- [tiktoken](https://github.com/openai/tiktoken) : la bibliothèque d'OpenAI pour compter les tokens de ses modèles en Python.
 
 ? Pourquoi un modèle peut-il se tromper en comptant les lettres d'un mot ?
 - Il n'a jamais appris à compter | Il compte plutôt bien des choses qu'il peut voir.
@@ -108,6 +109,8 @@ Le modèle a appris à faire ça sur une énorme quantité de textes, jusqu'à u
 @links
 - [Le transformer illustré](https://jalammar.github.io/illustrated-transformer/) : l'explication en dessins que tout le monde cite.
 - [Réseaux de neurones, par 3Blue1Brown](https://www.3blue1brown.com/topics/neural-networks) : si tu veux voir les maths bouger.
+- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) : un petit modèle qui tourne dans ton navigateur, à regarder calculer.
+- [LLM Visualization](https://bbycroft.net/llm) : le même genre de modèle, en 3D, opération par opération.
 
 ? Tu veux que ton agent choisisse le bon outil de la façon la plus régulière possible. Quelle température ?
 + Proche de 0 | On garde les choix les plus probables, avec le moins de hasard.
@@ -164,6 +167,7 @@ Une fenêtre d'un million de tokens ne veut pas dire qu'il faut la remplir. Plus
 @links
 - [Fenêtres de contexte, doc Claude](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [L'état d'une conversation, doc OpenAI](https://developers.openai.com/api/docs/guides/conversation-state) : la même idée chez un autre fournisseur.
+- [Long context, doc Gemini](https://aistudio.google.com/docs/long-context) : ce que change une très grande fenêtre, et ses limites.
 
 ? Qu'est-ce qui occupe la fenêtre de contexte ?
 - Seulement le dernier message | Le modèle relit toute la conversation à chaque appel.
@@ -218,6 +222,7 @@ C'était l'astuce la plus connue de 2023. Avec un modèle de raisonnement, elle 
 @links
 - [Effort, doc Claude](https://platform.claude.com/docs/en/build-with-claude/effort)
 - [Modèles de raisonnement, doc OpenAI](https://developers.openai.com/api/docs/guides/reasoning)
+- [Thinking, doc Gemini](https://aistudio.google.com/docs/thinking) : le même réglage chez Google.
 
 ? Tu ranges dix mille messages par jour dans quatre cases. Quel réglage essaies-tu d'abord ?
 - Effort au maximum, pour être sûr | Tu paies un long brouillon pour une question facile.
@@ -392,6 +397,7 @@ Deux mots que tu croiseras : **LoRA**, une façon légère d'entraîner qui n'aj
 @links
 - [Le cours de Hugging Face](https://huggingface.co/learn/llm-course/fr) : pour le jour où tu voudras entraîner.
 - [Optimiser un modèle, doc OpenAI](https://developers.openai.com/api/docs/guides/model-optimization) : dans quel ordre s'y prendre.
+- [PEFT, Hugging Face](https://huggingface.co/blog/peft) : entraîner une petite partie d'un modèle au lieu du modèle entier.
 
 ? Un hôtel veut que son assistant connaisse les tarifs, qui changent chaque mois. Que proposes-tu ?
 - L'entraîner chaque mois | Cher, lent, et il mélangera les anciens et les nouveaux tarifs.

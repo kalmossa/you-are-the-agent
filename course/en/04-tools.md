@@ -163,6 +163,7 @@ The second says **what it does, when to use it, when not to, what it returns**, 
 @links
 - [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents)
 - [Defining tools, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+- [Tools, MCP specification](https://modelcontextprotocol.io/specification/latest/server/tools): what a tool has to declare to work everywhere.
 
 ? Your API has twenty routes. How many tools do you give the agent?
 - Twenty, one per route | It will need five calls in a row for a simple question.
@@ -230,6 +231,7 @@ A tool that returns 20,000 lines drowns the agent. Plan for:
 @links
 - [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents): the part about answers and errors.
 - [Handling tool calls, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
+- [Tools, MCP specification](https://modelcontextprotocol.io/specification/latest/server/tools): how MCP returns a result, and how it reports an error.
 
 ? The payment service didn't answer. What should the tool return?
 - Nothing | The agent will think it failed, and pay a second time.
@@ -281,6 +283,7 @@ One sentence in the prompt is often enough: "when several reads are independent,
 @links
 - [Parallel calls, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use)
 - [concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html): simple threads in Python.
+- [Function calling, Gemini docs](https://aistudio.google.com/docs/function-calling): parallel calls and calls in a row, with examples.
 
 ? Three independent searches take two seconds each. How long in parallel?
 + About two seconds | You wait for the slowest, not for the sum.
@@ -317,6 +320,15 @@ Nearly all the tools of an agent fall into seven families. For each one, a quest
 
 Two moves: search, then open the interesting pages. Providers offer ready-made tools that run on their side. Ask for sources, and prefer official sites to copies.
 
+## API calls
+
+This is the most common family: a `create_invoice` tool that sends a request to your billing software. Four things to do in the code of the tool:
+
+- **a time limit**, or a silent API blocks the whole agent;
+- **a sorted answer**: the API returns 200 fields, the model needs five of them;
+- **an error it can read**: "this invoice is already paid", not "409";
+- **an address you set yourself**. A tool that accepts any address can read your internal network, or send your data elsewhere.
+
 ## The database
 
 The model writes very good SQL. Give it the part of the schema it needs, not all two hundred tables. And above all, protect things **in the database**, not in the prompt:
@@ -333,6 +345,27 @@ For questions that keep coming back, a precise tool (`revenue_by_month`) is safe
 
 It's the most powerful tool, because it replaces all the others. A model that has to add up 3,000 lines will get it wrong by reading them. If it writes three lines of Python, it will be right. It's also the riskiest family: never on your real machine without a sandbox.
 
+For an agent, the terminal (often a tool called *Bash*) opens up everything that is installed: `grep`, `git`, `npm test`. Plan a time limit, an output that is cut when it's too long, and a list of allowed commands. Blocking "dangerous commands" one by one isn't enough: there is always another way to write the same thing.
+
+## Files
+
+Read, search, change, create. To change a file, ask for **the exact passage to replace** rather than the whole file: it's shorter, and a mistake shows. And check the path in the code, or `../../secrets.txt` gets out of the allowed folder.
+
+```py
+from pathlib import Path
+ROOT = Path("work").resolve()
+
+def safe(path):
+    full = (ROOT / path).resolve()  # follows every ".." and shortcut
+    if not full.is_relative_to(ROOT):
+        raise PermissionError("This file is outside the work folder.")
+    return full
+```
+
+## Mail, Slack, SMS
+
+A message that is sent can't be taken back. So split it into two tools: `draft_message`, free to use, and `send_message`, which asks for approval or only accepts known recipients. Add a limit per hour. And remember that every message you **receive** was written by someone else: it can hold [[prompt-injection|a hidden order]].
+
 ## The computer and the browser
 
 The agent looks at a screenshot, then clicks and types. It's slow, and less reliable than an API. Keep it for software that offers nothing else. In a browser, reading the structure of the page rather than a picture is often faster and more exact.
@@ -343,6 +376,8 @@ The agent looks at a screenshot, then clicks and types. It's slow, and less reli
 - [Computer use, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp): a browser for agents, which reads the structure of pages.
 - [Tools offered by OpenAI](https://developers.openai.com/api/docs/guides/tools)
+- [Bash tool, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool): giving an agent a terminal, and the precautions.
+- [Slack, developer docs](https://docs.slack.dev): to write to a team where it already is.
 
 ? An agent has to answer questions about sales, in SQL. What's the best protection?
 - Writing "delete nothing" in the prompt | An instruction isn't a barrier.
@@ -480,6 +515,7 @@ In our experiment, we gave qwen careful rules such as "check before you act". It
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): stopping conditions.
 - [Our full experiment](https://github.com/kalmossa/you-are-the-agent#how-a-real-ai-did): 60 games, with and without the rules.
+- [12-factor agents](https://github.com/humanlayer/12-factor-agents): principles to keep control of the loop in your code.
 
 ? Where do you set the spending limit?
 - In the prompt: "don't spend more than €0.50" | The model doesn't even know its price.

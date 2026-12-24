@@ -84,7 +84,7 @@ print()</code></pre></figure>
 <p>With a streamed answer, plan for three things:</p>
 <ul><li><strong>A tool call arrives in pieces.</strong> Wait until its arguments are complete before you run it.</li><li><strong>The connection can drop halfway.</strong> Keep what has arrived, and don't store half a sentence as if it were the answer.</li><li><strong>You can no longer check before you display.</strong> If an answer has to pass a check, show the progress instead (&quot;looking up your booking…&quot;) and display the text once it's approved.</li></ul>
 <h2 class="sources">To go further</h2>
-<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/streaming">Streaming, Claude docs</a></li><li><a href="https://docs.ollama.com/capabilities/streaming">Streaming, Ollama docs</a></li></ul>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/streaming">Streaming, Claude docs</a></li><li><a href="https://docs.ollama.com/capabilities/streaming">Streaming, Ollama docs</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events">Server-sent events, MDN</a>: the web technique behind many streamed answers.</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="messages-1"><legend>1. The guest writes &quot;and for two nights?&quot;. How does the model know what this is about?</legend>

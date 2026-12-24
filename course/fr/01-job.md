@@ -40,6 +40,7 @@ Les chapitres se suivent, mais tu peux sauter ce que tu connais : chaque leçon 
 @links
 - [La carte AI Agents de roadmap.sh](https://roadmap.sh/ai-agents) : tous les sujets du métier sur une page. Ce cours les couvre tous.
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) : l'article que presque tout le métier a lu.
+- [Agents Course, Hugging Face](https://huggingface.co/learn/agents-course) : un cours gratuit, avec des exercices, pour avoir une deuxième explication.
 
 ? Une entreprise cherche quelqu'un pour brancher un modèle existant sur son logiciel de facturation, avec des tests et des garde-fous. Quel métier est-ce ?
 + Ingénieur IA, tendance agents | On part d'un modèle qui existe et on construit le système autour : outils, droits, évaluation.
@@ -167,6 +168,7 @@ Tout le reste du cours sert à garder la souplesse sans payer trop cher la perte
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) : la distinction entre *workflow* et *agent*.
 - [ReAct](https://arxiv.org/abs/2210.03629) : l'article de recherche qui a popularisé « raisonner puis agir ».
+- [LLM Powered Autonomous Agents, Lilian Weng](https://lilianweng.github.io/posts/2023-06-23-agent/) : un long article de 2023 qui découpe un agent en plan, mémoire et outils.
 
 ? Qui exécute vraiment l'outil « envoyer un mail » ?
 - Le modèle | Il ne fait qu'écrire le nom de l'outil et ses arguments.
@@ -223,6 +225,7 @@ C'est pour ça qu'on raccourcit les chemins, qu'on ajoute des vérifications en 
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) : commencer par la solution la plus simple, et les cinq schémas de workflow.
 - [Le guide pratique d'OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) : une autre façon de décider quand un agent se justifie.
+- [Agents Course, Hugging Face](https://huggingface.co/learn/agents-course) : le premier chapitre reprend ces questions pas à pas.
 
 ? Tu dois extraire le nom et le montant de mille factures qui se ressemblent. Que choisis-tu ?
 + Un appel au modèle par facture, puis une vérification par le code | Les étapes sont toujours les mêmes : pas besoin que le modèle choisisse la suite.
@@ -257,6 +260,28 @@ Ce cours suppose que tu sais déjà programmer un peu. Pas en expert : assez pou
 | SQL | écrire un `SELECT` avec un `WHERE` et une jointure |
 
 TypeScript est la deuxième langue du métier, surtout pour les produits web. Les idées de ce cours y sont exactement les mêmes.
+
+## Les gestes à avoir dans les doigts
+
+Le terminal et Git, pour essayer une idée sans rien casser :
+
+```sh
+git switch -c essai            # une branche à part
+git diff                       # relire ce qui a changé
+git add -p                     # choisir ce qu'on garde
+git commit -m "Limite à 8 tours"
+git restore agent.py           # jeter une modification non enregistrée
+```
+
+Tu t'en serviras encore plus avec un agent de code : il écrit vite, et `git diff` est ta façon de le relire.
+
+Et une requête HTTP, puisque modèles et outils passent presque tous par là :
+
+```sh
+curl -i https://api.example.com/bookings -H "Authorization: Bearer $API_KEY" -H "Content-Type: application/json" -d '{"guest": "Nora", "nights": 2}'
+```
+
+Une adresse, une méthode (`GET` pour lire, `POST` pour créer), des en-têtes, un corps en JSON, et un code en retour : 2xx, c'est bon ; 4xx, ta demande a un problème ; 5xx, c'est leur serveur.
 
 ## Ce qui sert très vite ensuite
 

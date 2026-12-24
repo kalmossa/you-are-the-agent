@@ -33,6 +33,7 @@ Finding duplicates, grouping a thousand reviews by theme, spotting a message unl
 @links
 - [MTEB](https://huggingface.co/spaces/mteb/leaderboard): the leaderboard of embedding models, by language and by task.
 - [Sentence Transformers](https://sbert.net): the Python library to run some at home.
+- [Embeddings, Gemini docs](https://aistudio.google.com/docs/embeddings): an embedding model behind an API, with its settings.
 
 ? Why do embeddings find "There is no saucepan" for "What can I boil my pasta in?"
 - The two sentences share a word | Precisely not.
@@ -93,6 +94,8 @@ A document changes: its old vector is wrong. A document disappears: its vector m
 @links
 - [pgvector](https://github.com/pgvector/pgvector)
 - [Qdrant, filters](https://qdrant.tech/documentation/search/filtering/)
+- [Faiss](https://github.com/facebookresearch/faiss): the library from Meta to search millions of vectors fast.
+- [Chroma](https://docs.trychroma.com): a vector database that is easy to run on your computer.
 
 ? You have 3,000 pages and already run PostgreSQL. What do you choose?
 + pgvector in the existing database | One system to back up, and your access rights apply.
@@ -151,6 +154,7 @@ A PDF with its repeated headers, a table turned to mush, a website menu on every
 @links
 - [Contextual retrieval](https://www.anthropic.com/research/contextual-retrieval): the method and its figures.
 - [Evaluating chunking, by Chroma](https://www.trychroma.com/research/evaluating-chunking)
+- [Text splitters, LangChain docs](https://docs.langchain.com/oss/python/integrations/splitters): ready-made ways of cutting, by type of document.
 
 ? A piece says: "It is possible until 1 pm." What's the problem?
 - It's too long | On the contrary.
@@ -282,6 +286,7 @@ The search is fast but rough. A **reranker** is a slower model that reads the qu
 @links
 - [The original paper on rank fusion](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
 - [Contextual retrieval](https://www.anthropic.com/research/contextual-retrieval): the gains, measured step by step.
+- [Hybrid search, Elastic](https://www.elastic.co/docs/solutions/search/hybrid-search): the same recipe in a very common search engine.
 
 ? Which search is best at finding the reference "E-4012"?
 + The search by words | A reference has no meaning, it has a spelling.
@@ -348,6 +353,7 @@ Always look **first at what the search returned**. Most of the time, the model d
 @links
 - [The original RAG paper](https://arxiv.org/abs/2005.11401)
 - [Citations, Claude docs](https://platform.claude.com/docs/en/build-with-claude/citations)
+- [Advanced RAG, Hugging Face](https://huggingface.co/learn/cookbook/en/advanced_rag): a complete RAG in Python, step by step.
 
 ? The assistant answers "I don't know", though the page exists. Where do you look first?
 - The prompt | It can't help if the page never arrived.
@@ -400,6 +406,7 @@ For questions about *relations* ("which suppliers depend on this factory?"), som
 @links
 - [A multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
 - [GraphRAG](https://microsoft.github.io/graphrag/)
+- [Self-RAG](https://arxiv.org/abs/2310.11511): a model that decides for itself whether to search.
 
 ? Which question calls for agentic search?
 - "What time is check-out?" | One page, one search.
@@ -627,6 +634,7 @@ The last line always comes as a surprise. A right answer without the right page 
 @links
 - [Ragas](https://docs.ragas.io): these measures, ready to use.
 - [Evaluating RAG, by Hugging Face](https://huggingface.co/learn/cookbook/en/rag_evaluation)
+- [Evaluation measures, Wikipedia](https://en.wikipedia.org/wiki/Evaluation_measures_%28information_retrieval%29): all the measures of a search, with their formulas.
 
 ? The right page is never in the first five. Which number shows it?
 + Recall at 5 | It counts the right pages found in the first five.

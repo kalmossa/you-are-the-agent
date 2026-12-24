@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/before-you-start/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/before-you-start/","@type":"LearningResource","name":"Ce qu'il faut savoir avant","description":"Python, HTTP, JSON, Git, un peu de SQL. Pas besoin d'être expert, ni de connaître les maths du machine learning.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/before-you-start/","@type":"LearningResource","name":"Ce qu'il faut savoir avant","description":"Python, HTTP, JSON, Git, un peu de SQL. Pas besoin d'être expert, ni de connaître les maths du machine learning.","learningResourceType":"lesson","timeRequired":"PT6M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 1</span> Le métier</summary><ol><li data-lesson="the-job" ><a href="../../../fr/cours/the-job/" >Ingénieur IA agentique : c'est quoi, ce métier ?</a></li><li data-lesson="what-ads-ask" ><a href="../../../fr/cours/what-ads-ask/" >Ce que demandent vraiment les offres</a></li><li data-lesson="what-is-an-agent" ><a href="../../../fr/cours/what-is-an-agent/" >Un agent, c'est quoi exactement ?</a></li><li data-lesson="agent-or-not" ><a href="../../../fr/cours/agent-or-not/" >Faut-il vraiment un agent ?</a></li><li data-lesson="before-you-start" class="here"><a href="../../../fr/cours/before-you-start/" aria-current="page">Ce qu'il faut savoir avant</a></li><li data-lesson="first-call" ><a href="../../../fr/cours/first-call/" >Ton premier appel à un modèle</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#job">Chapitre 1</a>, leçon 5 sur 6 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#job">Chapitre 1</a>, leçon 5 sur 6 <span>6 min</span></p>
         <h1>Ce qu'il faut savoir avant</h1>
         <p class="short">Python, HTTP, JSON, Git, un peu de SQL. Pas besoin d'être expert, ni de connaître les maths du machine learning.</p>
         <article class="prose">
@@ -58,6 +58,17 @@
 <h2>Le minimum</h2>
 <div class="table"><table><thead><tr><th scope="col">Sujet</th><th scope="col">Tu es prêt si tu sais…</th></tr></thead><tbody><tr><th scope="row">Python</th><td>écrire une fonction, une classe simple, un <code>try/except</code>, lire un fichier</td></tr><tr><th scope="row">JSON</th><td>lire un objet imbriqué et corriger une virgule en trop</td></tr><tr><th scope="row">HTTP et API REST</th><td>faire un <code>POST</code> avec un en-tête, et dire ce que veulent dire 200, 401, 429 et 500</td></tr><tr><th scope="row">Terminal</th><td>aller dans un dossier, lancer un script, définir une variable d'environnement</td></tr><tr><th scope="row">Git</th><td>faire une branche, un commit, une pull request, et annuler une erreur</td></tr><tr><th scope="row">SQL</th><td>écrire un <code>SELECT</code> avec un <code>WHERE</code> et une jointure</td></tr></tbody></table></div>
 <p>TypeScript est la deuxième langue du métier, surtout pour les produits web. Les idées de ce cours y sont exactement les mêmes.</p>
+<h2>Les gestes à avoir dans les doigts</h2>
+<p>Le terminal et Git, pour essayer une idée sans rien casser :</p>
+<figure class="listing "><pre tabindex="0"><code>git switch -c essai           <span class="c-comment"> # une branche à part</span>
+git diff                      <span class="c-comment"> # relire ce qui a changé</span>
+git add -p                    <span class="c-comment"> # choisir ce qu'on garde</span>
+git commit -m <span class="c-string">&quot;Limite à 8 tours&quot;</span>
+git restore agent.py          <span class="c-comment"> # jeter une modification non enregistrée</span></code></pre></figure>
+<p>Tu t'en serviras encore plus avec un agent de code : il écrit vite, et <code>git diff</code> est ta façon de le relire.</p>
+<p>Et une requête HTTP, puisque modèles et outils passent presque tous par là :</p>
+<figure class="listing "><pre tabindex="0"><code>curl -i https://api.example.com/bookings -H <span class="c-string">&quot;Authorization: Bearer $API_KEY&quot;</span> -H <span class="c-string">&quot;Content-Type: application/json&quot;</span> -d <span class="c-string">'{&quot;guest&quot;: &quot;Nora&quot;, &quot;nights&quot;: 2}'</span></code></pre></figure>
+<p>Une adresse, une méthode (<code>GET</code> pour lire, <code>POST</code> pour créer), des en-têtes, un corps en JSON, et un code en retour : 2xx, c'est bon ; 4xx, ta demande a un problème ; 5xx, c'est leur serveur.</p>
 <h2>Ce qui sert très vite ensuite</h2>
 <ul><li><strong>L'asynchrone.</strong> Un agent passe son temps à attendre : le modèle, une API, une base. Avec <code>asyncio</code> ou des threads, il attend dix choses à la fois au lieu d'une après l'autre.</li><li><strong>Le typage.</strong> Décrire la forme de tes données (<code>pydantic</code> en Python, <code>zod</code> en TypeScript) évite la moitié des surprises, puisque le modèle te rend du JSON.</li><li><strong>Docker.</strong> Pour enfermer le code que l'agent lance, et pour livrer le tien.</li><li><strong>Les tests.</strong> <code>pytest</code> suffit. Tu testeras d'un côté ton code, de l'autre le comportement du modèle.</li></ul>
 <h2>Ce dont tu n'as pas besoin</h2>

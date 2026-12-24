@@ -84,7 +84,7 @@ print()</code></pre></figure>
 <p>Avec une réponse en streaming, trois choses à prévoir :</p>
 <ul><li><strong>Un appel d'outil arrive en morceaux.</strong> Attends que ses arguments soient complets avant de l'exécuter.</li><li><strong>La connexion peut couper au milieu.</strong> Garde ce qui est arrivé, et n'enregistre pas un bout de phrase comme si c'était la réponse.</li><li><strong>Tu ne peux plus vérifier avant d'afficher.</strong> Si une réponse doit passer un contrôle, montre plutôt l'avancement (« je cherche ta réservation… ») et affiche le texte une fois validé.</li></ul>
 <h2 class="sources">Pour aller plus loin</h2>
-<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/streaming">Streaming, doc Claude</a></li><li><a href="https://docs.ollama.com/capabilities/streaming">Streaming, doc Ollama</a></li></ul>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/streaming">Streaming, doc Claude</a></li><li><a href="https://docs.ollama.com/capabilities/streaming">Streaming, doc Ollama</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events">Server-sent events, MDN</a> : la technique web derrière beaucoup de réponses en streaming.</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="messages-1"><legend>1. Le client écrit « et pour deux nuits ? ». Comment le modèle sait-il de quoi on parle ?</legend>

@@ -1,7 +1,7 @@
 // The words of the course pages, outside of the lessons. Used to build the pages and by the scripts of the pages.
 export const words = {
   en: {
-    folder: "learn/", quiz: "quiz", interview: "interview", glossary: "glossary", resources: "resources",
+    folder: "learn/", quiz: "quiz", interview: "interview", glossary: "glossary", resources: "resources", roadmap: "roadmap",
     site: "You are the agent", course: "Course", game: "Game", tests: "Tests", interviews: "Interview", terms: "Glossary", links: "Links",
     title: "Become an AI agent engineer",
     pitch: (lessons, chapters) => `The whole job, from the first call to a model to the job interview: ${chapters} chapters, ${lessons} short lessons, code that runs on your own computer, and a game to practise.`,
@@ -36,6 +36,7 @@ export const words = {
     answer: "The answer", step: "Open the step",
     glossaryTitle: "Glossary", glossaryPitch: (n) => `${n} words of the job, each in a sentence or two.`,
     subjects: "All the subjects", subjectsText: "Everything the course covers, in alphabetical order, with the lesson that explains it.",
+    roadmapTitle: "The whole roadmap", roadmapPitch: (n) => `The ${n} subjects of the AI Agents roadmap by roadmap.sh, each with the lesson that explains it.`, roadmapText: "A subject gets its tick when you pass the questions of its lesson.", roadmapExtra: "Not on the roadmap, but useful for the job:", roadmapSee: "The original map",
     resourcesTitle: "The links worth your time", resourcesPitch: (n) => `${n} good places to learn, look something up, practise or ask. Free, unless it says otherwise.`, inFrench: "in French",
     fromLessons: "The links of the lessons", fromLessonsText: (n) => `Each lesson ends with the pages that helped to write it. Here are all ${n} of them, chapter by chapter.`, moreLinks: "Courses, documentation, papers, places to ask: all the links",
     filter: "Find a word", updated: (date) => `Facts checked on ${date}.`, date: "24 December 2026",
@@ -43,7 +44,7 @@ export const words = {
     nadia: "Nadia",
   },
   fr: {
-    folder: "fr/cours/", quiz: "quiz", interview: "entretien", glossary: "glossaire", resources: "ressources",
+    folder: "fr/cours/", quiz: "quiz", interview: "entretien", glossary: "glossaire", resources: "ressources", roadmap: "roadmap",
     site: "Tu es l'agent", course: "Cours", game: "Jeu", tests: "Tests", interviews: "Entretien", terms: "Glossaire", links: "Liens",
     title: "Devenir ingénieur IA agentique",
     pitch: (lessons, chapters) => `Tout le métier, du premier appel à un modèle jusqu'à l'entretien d'embauche : ${chapters} chapitres, ${lessons} leçons courtes, du code qui tourne sur ton ordinateur, et un jeu pour t'entraîner.`,
@@ -78,6 +79,7 @@ export const words = {
     answer: "La réponse", step: "Ouvrir l'étape",
     glossaryTitle: "Glossaire", glossaryPitch: (n) => `${n} mots du métier, chacun en une ou deux phrases.`,
     subjects: "Tous les sujets", subjectsText: "Tout ce que le cours couvre, dans l'ordre alphabétique, avec la leçon qui l'explique.",
+    roadmapTitle: "Toute la roadmap", roadmapPitch: (n) => `Les ${n} sujets de la roadmap AI Agents de roadmap.sh, chacun avec la leçon qui l'explique.`, roadmapText: "Un sujet se coche quand tu as réussi les questions de sa leçon. Les noms sont en anglais, comme sur la carte et dans les offres d'emploi.", roadmapExtra: "Pas sur la roadmap, mais utile pour le métier :", roadmapSee: "La carte d'origine",
     resourcesTitle: "Les liens qui valent le détour", resourcesPitch: (n) => `${n} bons endroits pour apprendre, vérifier, s'exercer ou demander. Gratuits, sauf quand c'est écrit.`, inFrench: "en français",
     fromLessons: "Les liens des leçons", fromLessonsText: (n) => `Chaque leçon finit par les pages qui ont aidé à l'écrire. Les voici toutes, chapitre par chapitre : ${n} liens.`, moreLinks: "Cours, documentations, articles, endroits où demander : tous les liens",
     filter: "Chercher un mot", updated: (date) => `Faits vérifiés le ${date}.`, date: "24 décembre 2026",

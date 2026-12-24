@@ -24,6 +24,10 @@ test("the pages are the ones the sources give", () => {
 test("the course covers the whole roadmap", () => {
   const covered = new Set(allLessons.flatMap(({ covers }) => covers));
   assert.deepEqual(read("course/roadmap.json").topics.filter((topic) => !covered.has(topic)), []);
+  for (const path of ["learn/roadmap/index.html", "fr/cours/roadmap/index.html"]) {
+    const shown = [...pages.get(path).matchAll(/<dd>(.*?)<\/dd>/g)].flatMap(([, names]) => names.split(" · "));
+    assert.equal(shown.length, read("course/roadmap.json").topics.length, path);
+  }
 });
 
 test("both languages say the same things in the same order", () => {
@@ -92,7 +96,7 @@ test("every lesson sends to other sites, and the page of links has them all", ()
     const page = pages.get(path);
     for (const { id } of allLessons) {
       const links = [...lessons[lang][id].text.matchAll(/\]\((https?:[^)\s]+)\)/g)].map(([, link]) => link);
-      assert.ok(links.length > 1, `${lang} ${id}: ${links.length} link`);
+      assert.ok(links.length > 2, `${lang} ${id}: ${links.length} link`);
       for (const link of lessons[lang][id].text.split(/^@links$/m)[1].matchAll(/\]\((https?:[^)\s]+)\)/g)) assert.ok(page.includes(`href="${link[1].replace(/&/g, "&amp;")}"`), `${id}: ${link[1]}`);
     }
   }

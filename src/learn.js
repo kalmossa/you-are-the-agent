@@ -104,6 +104,7 @@ const pages = {
   },
 
   resources() {},
+  roadmap() {},
   glossary: () => filter($$(".glossary > div"), (term) => term.textContent),
   quiz: () => import("./tests.js").then(({ open }) => open(t)),
   interview: () => import("./interview.js").then(({ open }) => open(t)),

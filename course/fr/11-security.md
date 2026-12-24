@@ -154,6 +154,7 @@ Un garde-fou peut laisser passer une attaque, ou bloquer quelqu'un d'honnête. D
 @links
 - [Garde-fous, SDK OpenAI Agents](https://openai.github.io/openai-agents-python/guardrails/)
 - [Limiter les hallucinations et les fuites, doc Claude](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) : des garde-fous libres à poser autour d'un modèle.
 
 ? Entrée, outils, sortie : où un garde-fou compte-t-il le plus ?
 - L'entrée | Utile, mais une attaque finira par passer.
@@ -181,6 +182,8 @@ Nora écrit : « Voici mon passeport pour la réservation. » L'agent lit l'imag
 Pour chaque information, réponds à cinq questions : **où va-t-elle ? pour combien de temps ? qui peut la lire ? en a-t-on besoin ? comment l'efface-t-on ?** Les endroits oubliés sont toujours les mêmes : les traces, le cache, la base de vecteurs, les fichiers du bac à sable, les jeux de test copiés de la production.
 
 ## Masquer avant d'envoyer
+
+Dans les annonces, tu liras *PII redaction* : masquer les données personnelles (*personally identifiable information*).
 
 On remplace ce qui est personnel par une étiquette, et on remet la vraie valeur à la fin, dans le code.
 
@@ -338,6 +341,8 @@ L'identité ne doit pas être un argument que le modèle remplit. Sinon, il suff
 @links
 - [OAuth, l'échange de jetons](https://www.rfc-editor.org/rfc/rfc8693.html) : la norme derrière la délégation.
 - [Les dix risques des agents](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), par l'OWASP
+- [OAuth 2.0](https://oauth.net/2/) : la délégation expliquée, avec des guides.
+- [SPIFFE](https://spiffe.io/docs/latest/spiffe-about/overview/) : donner une identité à un programme plutôt qu'à une personne.
 
 ? Comment ton outil sait-il qui demande ?
 - Le modèle remplit le champ « utilisateur » | On peut lui faire écrire n'importe quel nom.

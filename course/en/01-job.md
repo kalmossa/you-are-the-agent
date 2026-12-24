@@ -40,6 +40,7 @@ The chapters follow each other, but skip what you know: each lesson ends with th
 @links
 - [The AI Agents roadmap of roadmap.sh](https://roadmap.sh/ai-agents): every subject of the job on one page. This course covers all of them.
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): the article nearly everyone in the field has read.
+- [Agents Course, Hugging Face](https://huggingface.co/learn/agents-course): a free course with exercises, for a second explanation.
 
 ? A company needs someone to connect an existing model to its billing software, with tests and limits. Which job is it?
 + AI engineer, on the agent side | You start from a model that exists and build the system around it: tools, rights, evaluation.
@@ -167,6 +168,7 @@ The rest of this course is about keeping the flexibility without paying too much
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): the difference between a *workflow* and an *agent*.
 - [ReAct](https://arxiv.org/abs/2210.03629): the research paper that made "reason, then act" popular.
+- [LLM Powered Autonomous Agents, Lilian Weng](https://lilianweng.github.io/posts/2023-06-23-agent/): a long article from 2023 that splits an agent into planning, memory and tools.
 
 ? Who really runs the "send a mail" tool?
 - The model | It only writes the name of the tool and its arguments.
@@ -223,6 +225,7 @@ That's why we shorten the paths, add checks along the way, and leave to the code
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): start with the simplest solution, and the five workflow patterns.
 - [OpenAI's practical guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/): another way to decide when an agent is justified.
+- [Agents Course, Hugging Face](https://huggingface.co/learn/agents-course): the first unit goes through these questions step by step.
 
 ? You have to extract the name and the amount from a thousand similar invoices. What do you choose?
 + One call to the model per invoice, then a check by the code | The steps never change: no need for the model to choose what comes next.
@@ -257,6 +260,28 @@ This course assumes you can already program a little. Not like an expert: enough
 | SQL | write a `SELECT` with a `WHERE` and a join |
 
 TypeScript is the second language of the job, mostly for web products. The ideas of this course are exactly the same there.
+
+## The moves to know by heart
+
+The terminal and Git, to try an idea without breaking anything:
+
+```sh
+git switch -c trial            # a branch of its own
+git diff                       # read what changed
+git add -p                     # choose what you keep
+git commit -m "Limit to 8 turns"
+git restore agent.py           # throw away a change you haven't saved
+```
+
+You'll use them even more with a coding agent: it writes fast, and `git diff` is how you check its work.
+
+And an HTTP request, since nearly all models and tools go through one:
+
+```sh
+curl -i https://api.example.com/bookings -H "Authorization: Bearer $API_KEY" -H "Content-Type: application/json" -d '{"guest": "Nora", "nights": 2}'
+```
+
+An address, a method (`GET` to read, `POST` to create), headers, a body in JSON, and a code in return: 2xx is fine; 4xx, there is a problem with your request; 5xx, it's their server.
 
 ## What becomes useful very soon
 

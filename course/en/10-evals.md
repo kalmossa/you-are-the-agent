@@ -42,6 +42,7 @@ They stay, on top. **Unit tests** check your tools, with no model: fast, exact, 
 @links
 - [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents): the best place to start.
 - [Your AI product needs evals](https://hamel.dev/blog/posts/evals/), by Hamel Husain
+- [pytest](https://docs.pytest.org/en/stable/): the test tool of Python, enough to get started.
 
 ? How many cases to start with?
 - A thousand, or it's worthless | You'll never write a thousand before you've begun.
@@ -174,6 +175,7 @@ A bare "fail" doesn't help you improve. Split it up: did it find the right mail?
 @links
 - [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 - [Evaluating a trajectory, LangSmith docs](https://docs.langchain.com/langsmith/trajectory-evals)
+- [openai/evals](https://github.com/openai/evals): open evaluations, to see how they mark.
 
 ? The agent took an unexpected path but the result is perfect. What mark does it get?
 + Pass | You mark what changed, unless a step was compulsory or forbidden.
@@ -225,6 +227,10 @@ A single percentage of agreement is misleading: if 95% of the answers are good, 
 
 When it's wrong, improve its definition or add the example. Then check again on other cases than the ones you've just shown it.
 
+## Keeping people in the loop
+
+The judge doesn't replace people, it chooses what they look at. Each week, someone who knows the subject reads a small pile: the answers where the judge hesitates, those customers marked down, and a few picked **at random**, or you never see what the judge misses. Each disagreement becomes a new test case. This is called *human-in-the-loop evals*.
+
 ## Its bad habits
 
 - **Order.** Between two answers, it often prefers the first. Have it judge both ways round.
@@ -237,6 +243,7 @@ When it's wrong, improve its definition or add the example. Then check again on 
 @links
 - [Creating an LLM judge that drives results](https://hamel.dev/blog/posts/llm-judge/), by Hamel Husain
 - [Judging LLMs with LLMs](https://arxiv.org/abs/2306.05685): the study on biases.
+- [LLM evaluators, Eugene Yan](https://eugeneyan.com/writing/llm-evaluators/): a wide tour of the studies on models that judge.
 
 ? 95% of the answers are good, and your judge agrees with you 95% of the time. Is it good?
 - Yes, 95% is excellent | A judge that always says "pass" would do the same.
@@ -292,6 +299,7 @@ The final state, as always. Then, over the whole conversation: did it ask again 
 @links
 - [τ-bench](https://github.com/sierra-research/tau2-bench): a well-known test, with simulated users, tools and rules.
 - [Evaluating several turns, Ragas docs](https://docs.ragas.io/en/stable/howtos/applications/evaluating_multi_turn_conversations/): a complete example, in Python.
+- [tau-bench](https://arxiv.org/abs/2406.12045): the paper that made the simulated customer known.
 
 ? The agent writes "the host has been notified" when it has no tool for that. How do you catch it?
 - By asking it to be honest | It helps a little. It doesn't detect anything.
@@ -350,6 +358,8 @@ Two figures, two needs. To find *one* solution among several attempts: the chanc
 
 @links
 - [Adding error bars to evals](https://arxiv.org/abs/2411.00640): the paper, with the formulas.
+- [Sample size calculator, Evan Miller](https://www.evanmiller.org/ab-testing/sample-size.html): how many trials it takes to see a difference.
+- [A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals): the short version of the paper above.
 
 ? 8 out of 10 yesterday, 9 out of 10 today. What do you conclude?
 - Ten points better | The gap is well within what chance can do.
@@ -403,6 +413,7 @@ Each important family becomes a **test case** and, if possible, an automatic che
 @links
 - [The guide to evals](https://hamel.dev/blog/posts/evals-faq/), by Hamel Husain and Shreya Shankar: very practical on error analysis.
 - [Evaluation best practices, OpenAI docs](https://developers.openai.com/api/docs/guides/evaluation-best-practices): what comes next, once your errors are sorted.
+- [A Field Guide to Improving AI Products, Hamel Husain](https://hamel.dev/blog/posts/field-guide/): the method applied to real products.
 
 ? Where do you start when the agent often fails?
 - By rewriting the prompt | You don't know yet what's wrong.

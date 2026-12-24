@@ -154,6 +154,7 @@ A guardrail can let an attack through, or block someone honest. Tightening one o
 @links
 - [Guardrails, OpenAI Agents SDK](https://openai.github.io/openai-agents-python/guardrails/)
 - [Reducing hallucinations and leaks, Claude docs](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
+- [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails): open-source guardrails to put around a model.
 
 ? Input, tools, output: where does a guardrail matter most?
 - The entrance | Useful, but an attack will get through in the end.
@@ -181,6 +182,8 @@ Nora writes: "Here's my passport for the booking." The agent reads the picture, 
 For each piece of information, answer five questions: **where does it go? for how long? who can read it? do we need it? how do we erase it?** The forgotten places are always the same: traces, the cache, the vector database, the files of the sandbox, the test sets copied from production.
 
 ## Masking before sending
+
+In job adverts you'll read *PII redaction*: hiding personal data (*personally identifiable information*).
 
 You replace what is personal with a label, and put the real value back at the end, in the code.
 
@@ -338,6 +341,8 @@ Write a test that logs in at one and tries to read from the other. It takes ten 
 @links
 - [OAuth token exchange](https://www.rfc-editor.org/rfc/rfc8693.html): the standard behind delegation.
 - [The ten risks of agents](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), by OWASP
+- [OAuth 2.0](https://oauth.net/2/): delegation explained, with guides.
+- [SPIFFE](https://spiffe.io/docs/latest/spiffe-about/overview/): giving an identity to a program rather than to a person.
 
 ? How does your tool know who is asking?
 - The model fills in the "user" field | It can be made to write any name.

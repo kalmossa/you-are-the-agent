@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/prompt-techniques/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/prompt-techniques/","@type":"LearningResource","name":"Les techniques qui servent encore","description":"Des exemples, un travail découpé, la preuve avant la réponse, et des balises. Le reste du folklore, tu peux l'oublier.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/prompt-techniques/","@type":"LearningResource","name":"Les techniques qui servent encore","description":"Des exemples, un travail découpé, la preuve avant la réponse, et des balises. Le reste du folklore, tu peux l'oublier.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 3</span> Parler au modèle</summary><ol><li data-lesson="messages" ><a href="../../../fr/cours/messages/" >Une conversation, c'est une liste de messages</a></li><li data-lesson="system-prompt" ><a href="../../../fr/cours/system-prompt/" >Écrire un bon prompt système</a></li><li data-lesson="prompt-techniques" class="here"><a href="../../../fr/cours/prompt-techniques/" aria-current="page">Les techniques qui servent encore</a></li><li data-lesson="structured-outputs" ><a href="../../../fr/cours/structured-outputs/" >Des réponses que ton code peut lire</a></li><li data-lesson="failed-calls" ><a href="../../../fr/cours/failed-calls/" >Quand l'appel échoue</a></li><li data-lesson="images-and-voice" ><a href="../../../fr/cours/images-and-voice/" >Images, documents et voix</a></li><li data-lesson="voice-agents" ><a href="../../../fr/cours/voice-agents/" >Un agent au téléphone</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 3</a>, leçon 3 sur 7 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#talk">Chapitre 3</a>, leçon 3 sur 7 <span>5 min</span></p>
         <h1>Les techniques qui servent encore</h1>
         <p class="short">Des exemples, un travail découpé, la preuve avant la réponse, et des balises. Le reste du folklore, tu peux l'oublier.</p>
         <article class="prose">
@@ -84,7 +84,7 @@ Réponse : question
 <ul><li>« Tu es un expert mondial avec 30 ans d'expérience » : dire le métier et le public aide, les superlatifs non.</li><li>Promettre un pourboire ou menacer le modèle.</li><li>Les prompts magiques copiés sur internet : ils ont été écrits pour un autre modèle et un autre problème.</li></ul>
 <aside class="note job"><strong>Au travail</strong><p>Une technique ne vaut que si <em>tes</em> tests montent. Change une seule chose à la fois, relance les cas, garde ou jette. Sans ça, tu collectionnes des superstitions.</p></aside>
 <h2 class="sources">Pour aller plus loin</h2>
-<ul><li><a href="https://www.promptingguide.ai/fr">Prompting Guide</a> : le catalogue complet, en français.</li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Montrer des exemples, doc Claude</a></li></ul>
+<ul><li><a href="https://www.promptingguide.ai/fr">Prompting Guide</a> : le catalogue complet, en français.</li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Montrer des exemples, doc Claude</a></li><li><a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting</a> : l'article de recherche derrière « raisonne étape par étape ».</li></ul>
         </article>
         
         <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="prompt-techniques-1"><legend>1. Le modèle confond « Il fait froid à Lyon ? » avec une panne de chauffage. Que fais-tu ?</legend>

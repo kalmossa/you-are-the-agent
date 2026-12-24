@@ -46,6 +46,7 @@ It's read again at **every** step, so keep it short. An 800-line file is expensi
 @links
 - [Context engineering for agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [AGENTS.md](https://agents.md): the format shared by many tools.
+- [Context engineering, LangChain docs](https://docs.langchain.com/oss/python/langchain/context-engineering): the same idea, with code.
 
 ? What is context engineering?
 - Writing a longer prompt | Often it's the opposite.
@@ -92,6 +93,7 @@ The agent was good for twenty steps. Then it forgets a rule, asks again for some
 @links
 - [Context Rot, by Chroma](https://www.trychroma.com/research/context-rot): the study, with the curves.
 - [Lost in the middle](https://arxiv.org/abs/2307.03172): the paper on the forgotten middle.
+- [Long context, Gemini docs](https://aistudio.google.com/docs/long-context): the view of a provider of very large windows.
 
 ? Your agent works well for 20 steps, then starts forgetting its rules. The window is only 40% full. Is that possible?
 - No, there's room left | The room left says nothing about attention.
@@ -155,6 +157,7 @@ The allergy survived. That's exactly what you need to check.
 @links
 - [Compaction, Claude docs](https://platform.claude.com/docs/en/build-with-claude/compaction)
 - [Context editing, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-editing)
+- [Sessions, OpenAI Agents SDK](https://openai.github.io/openai-agents-python/sessions/): how a framework keeps and shortens the history.
 
 ? The window is filling up. What do you remove first?
 - The user's request | It's the last thing to lose.
@@ -213,6 +216,7 @@ The response gives the number of tokens read from the cache. Follow the **cache 
 @links
 - [Prompt caching, Claude docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [Prompt caching, OpenAI docs](https://developers.openai.com/api/docs/guides/prompt-caching)
+- [Context caching, Gemini docs](https://aistudio.google.com/docs/caching): a third provider, with other rules.
 
 ? Where do you put the exact time to keep the cache?
 - At the start of the rules | Everything after it would be calculated again at each call.
@@ -265,6 +269,8 @@ These words come from psychology and often turn up in interviews. They're mostly
 @links
 - [Memory tool, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
 - [Memory in LangGraph](https://docs.langchain.com/oss/python/concepts/memory): short term, long term, with code.
+- [Cognitive Architectures for Language Agents](https://arxiv.org/abs/2309.02427): the paper that sorts the memories of an agent into families.
+- [MemGPT](https://arxiv.org/abs/2310.08560): the idea of a model that manages its memory like a computer.
 
 ? "In March, the locksmith came because the key was stuck." Which kind of memory is it?
 - Semantic | That would be a general fact, such as "the lock is fragile".

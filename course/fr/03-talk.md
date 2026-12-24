@@ -39,6 +39,7 @@ Avec une réponse en streaming, trois choses à prévoir :
 @links
 - [Streaming, doc Claude](https://platform.claude.com/docs/en/build-with-claude/streaming)
 - [Streaming, doc Ollama](https://docs.ollama.com/capabilities/streaming)
+- [Server-sent events, MDN](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) : la technique web derrière beaucoup de réponses en streaming.
 
 ? Le client écrit « et pour deux nuits ? ». Comment le modèle sait-il de quoi on parle ?
 - Le fournisseur garde la conversation | Certaines API le proposent en option, mais le modèle, lui, relit tout.
@@ -101,6 +102,7 @@ Mets ce qui ne change jamais en premier, et ce qui change à la fin : la date, l
 @links
 - [Bonnes pratiques de prompt, doc Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 - [Guide de prompt, doc OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- [Prompting strategies, doc Gemini](https://aistudio.google.com/docs/prompting-strategies) : les conseils de Google, à comparer avec les deux autres.
 
 ? Quelle consigne aidera le plus dans un cas imprévu ?
 - « Sois professionnel. » | Trop vague : deux personnes l'interpréteraient différemment.
@@ -175,6 +177,7 @@ C'est plus clair, et c'est un premier rempart contre les textes piégés. Un pre
 @links
 - [Prompting Guide](https://www.promptingguide.ai/fr) : le catalogue complet, en français.
 - [Montrer des exemples, doc Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903) : l'article de recherche derrière « raisonne étape par étape ».
 
 ? Le modèle confond « Il fait froid à Lyon ? » avec une panne de chauffage. Que fais-tu ?
 + J'ajoute cet exemple avec la bonne réponse | Un cas limite montré vaut mieux qu'une longue définition.
@@ -298,6 +301,8 @@ On y revient avec [[resume-and-replay|la reprise après une panne]].
 @links
 - [Backoff et jitter, par AWS](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) : l'article de référence, avec les courbes.
 - [Erreurs, doc Claude](https://platform.claude.com/docs/en/api/errors)
+- [Tenacity](https://tenacity.readthedocs.io/en/latest/) : une bibliothèque Python qui fait les nouvelles tentatives pour toi.
+- [Rate limits, doc Claude](https://platform.claude.com/docs/en/api/rate-limits) : comment un fournisseur compte tes requêtes et tes tokens.
 
 ? Le serveur répond 400. Que fais-tu ?
 - J'attends et je réessaie | La même demande recevra la même réponse.

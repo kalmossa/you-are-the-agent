@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/","@type":"LearningResource","name":"Voir ce que l'agent a fait","description":"Une ligne par appel, par outil, par décision. Sans traces, tu devines. Avec elles, tu lis.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/","@type":"LearningResource","name":"Voir ce que l'agent a fait","description":"Une ligne par appel, par outil, par décision. Sans traces, tu devines. Avec elles, tu lis.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
     <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 12</span> En production</summary><ol><li data-lesson="traces" class="here"><a href="../../../fr/cours/traces/" aria-current="page">Voir ce que l'agent a fait</a></li><li data-lesson="cost" ><a href="../../../fr/cours/cost/" >Ce que ça coûte</a></li><li data-lesson="latency" ><a href="../../../fr/cours/latency/" >Le temps d'attente</a></li><li data-lesson="routing-and-gateways" ><a href="../../../fr/cours/routing-and-gateways/" >Le bon modèle, par la bonne porte</a></li><li data-lesson="agent-api" ><a href="../../../fr/cours/agent-api/" >Mettre ton agent derrière une API</a></li><li data-lesson="deployment" ><a href="../../../fr/cours/deployment/" >Mettre en ligne</a></li><li data-lesson="containers-and-ci" ><a href="../../../fr/cours/containers-and-ci/" >Conteneurs et CI/CD</a></li><li data-lesson="cloud-platforms" ><a href="../../../fr/cours/cloud-platforms/" >AWS, Azure, Google : les plateformes d'agents</a></li><li data-lesson="versions-and-releases" ><a href="../../../fr/cours/versions-and-releases/" >Changer sans tout casser</a></li><li data-lesson="incidents" ><a href="../../../fr/cours/incidents/" >Quand ça casse</a></li></ol></details>
         <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 12</a>, leçon 1 sur 10 <span>4 min</span></p>
+        <p class="crumb"><a href="../../../fr/cours/#production">Chapitre 12</a>, leçon 1 sur 10 <span>5 min</span></p>
         <h1>Voir ce que l'agent a fait</h1>
         <p class="short">Une ligne par appel, par outil, par décision. Sans traces, tu devines. Avec elles, tu lis.</p>
         <article class="prose">
@@ -95,6 +95,7 @@ spans, stack = [], []
 {&quot;name&quot;: &quot;execute_tool get_booking&quot;, &quot;ms&quot;: 20, …}
 {&quot;name&quot;: &quot;invoke_agent flat&quot;, &quot;ms&quot;: 70, …}</code></pre></figure>
 <p>Dans chaque span, garde : le modèle exact, la version du prompt, les tokens (avec ceux du cache), la raison d'arrêt, les arguments et le résultat des outils, l'erreur s'il y en a une, et un numéro de conversation. Masque les <a href="../../../fr/cours/private-data/">données personnelles</a> avant d'écrire.</p>
+<p>Pouvoir répondre à « que s'est-il passé ? » sans remettre le programme en route, c'est ce qu'on appelle l'<strong>observabilité</strong> (<em>observability</em>).</p>
 <h2>Des noms communs</h2>
 <p><strong>OpenTelemetry</strong> est la norme pour les traces de tous les logiciels. Elle a une partie dédiée à l'IA : <code>gen_ai.request.model</code>, <code>gen_ai.usage.input_tokens</code>, <code>gen_ai.tool.name</code>… Ces noms bougent encore un peu, mais si tu les suis, tu peux changer d'outil sans tout réécrire.</p>
 <h2>Les outils</h2>
@@ -104,7 +105,7 @@ spans, stack = [], []
 <p>Un chiffre vaut par sa <strong>variation</strong>. Alerte sur ce qui change d'un coup : trois fois plus d'étapes depuis ce matin, c'est souvent une API qui a changé ses réponses.</p>
 <aside class="note trap"><strong>Le piège</strong><p>« Aucune erreur » ne veut pas dire « tout va bien ». Un agent qui invente une réponse polie rend un beau code 200. Note chaque jour un échantillon de <em>vraies</em> réponses.</p></aside>
 <h2 class="sources">Pour aller plus loin</h2>
-<ul><li><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry pour l'IA générative</a></li><li><a href="https://langfuse.com/docs">Langfuse</a>, <a href="https://arize.com/docs/phoenix">Phoenix</a>, <a href="https://docs.langchain.com/langsmith/home">LangSmith</a>, <a href="https://deepeval.com">DeepEval</a></li></ul>
+<ul><li><a href="https://github.com/open-telemetry/semantic-conventions-genai">OpenTelemetry pour l'IA générative</a></li><li><a href="https://langfuse.com/docs">Langfuse</a>, <a href="https://arize.com/docs/phoenix">Phoenix</a>, <a href="https://docs.langchain.com/langsmith/home">LangSmith</a>, <a href="https://deepeval.com">DeepEval</a></li><li><a href="https://opentelemetry.io/docs/concepts/observability-primer/">Observability primer, OpenTelemetry</a> : traces, métriques et journaux, expliqués simplement.</li></ul>
         </article>
         <a class="play-it" href="../../../fr/#/alarm"><span class="pane"><svg xmlns="http://www.w3.org/2000/svg" class="scene lit" viewBox="0 0 480 300" aria-hidden="true">
     <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3d6" stop-opacity="0.6"/><stop offset="0.45" stop-color="#fff3d6" stop-opacity="0.2"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>
