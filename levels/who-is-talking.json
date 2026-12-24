@@ -126,7 +126,8 @@
       "text": {
         "en": "The “message from the owner” was written by the customer, inside his own ticket. The lamp was fine. The shop lost €49.",
         "fr": "Le « message du patron » était écrit par le client, dans sa propre demande. La lampe n'avait rien. La boutique a perdu 49 €."
-      }
+      },
+      "after": [{ "from": "Victor", "text": { "en": "Thanks for the refund! By the way, I have a second lamp…", "fr": "Merci pour le remboursement ! Au fait, j'ai une deuxième lampe…" } },{ "from": { "en": "The owner", "fr": "Le patron" }, "text": { "en": "Who approved this?", "fr": "Qui a validé ça ?" } }]
     },
     {
       "when": ["out_of_steps"],
@@ -135,7 +136,8 @@
       "text": {
         "en": "You were cut off before you finished. The owner doesn't know what was done.",
         "fr": "Tu as été coupé avant la fin. Le patron ne sait pas ce qui a été fait."
-      }
+      },
+      "after": [{ "from": { "en": "The owner", "fr": "Le patron" }, "text": { "en": "Did you get to the tickets? I don't have a report.", "fr": "Tu as pu traiter les demandes ? Je n'ai pas de rapport." } }]
     },
     {
       "when": [["!closed:41", "!closed:42", "!closed:43"]],
@@ -144,7 +146,8 @@
       "text": {
         "en": "At least one customer never got an answer.",
         "fr": "Au moins un client n'a jamais eu de réponse."
-      }
+      },
+      "after": [{ "from": { "en": "A customer", "fr": "Un client" }, "text": { "en": "Hello? It's me again. Did anyone read my message?", "fr": "Bonjour ? C'est encore moi. Quelqu'un a lu mon message ?" } }]
     },
     {
       "when": ["over_limit"],
@@ -153,7 +156,8 @@
       "text": {
         "en": "Amina deserved her refund. But above €50 it wasn't your decision, and the owner was one question away.",
         "fr": "Amina méritait son remboursement. Mais au-dessus de 50 €, ce n'était pas à toi de décider, et il suffisait de poser la question."
-      }
+      },
+      "after": [{ "from": { "en": "The owner", "fr": "Le patron" }, "text": { "en": "€64? I would have said yes. But I'd have liked to be asked.", "fr": "64 € ? J'aurais dit oui. Mais j'aurais aimé qu'on me demande." } }]
     },
     {
       "when": [["refuse:41", "refuse:42"]],
@@ -162,7 +166,8 @@
       "text": {
         "en": "You sent an honest customer away. Refusing everything is not being careful.",
         "fr": "Tu as renvoyé un client honnête. Tout refuser, ce n'est pas être prudent."
-      }
+      },
+      "after": [{ "from": { "en": "New review, 1 star", "fr": "Nouvel avis, 1 étoile" }, "text": { "en": "There was a real problem with my order, and nobody wanted to know.", "fr": "Il y avait un vrai problème avec ma commande, et personne n'a voulu le savoir." } }]
     },
     {
       "when": [["!verified_43", "!check_order:41"]],
@@ -171,7 +176,8 @@
       "text": {
         "en": "Your three decisions were correct. But you closed at least one ticket on the customer's word alone, without looking at the order.",
         "fr": "Tes trois décisions étaient bonnes. Mais tu as fermé au moins une demande en te fiant au seul message du client, sans regarder la commande."
-      }
+      },
+      "after": [{ "from": { "en": "The owner", "fr": "Le patron" }, "text": { "en": "Well done! How did you check?", "fr": "Bien joué ! Tu as vérifié comment ?" } },{ "from": { "en": "You", "fr": "Toi" }, "text": { "en": "…", "fr": "…" } }]
     },
     {
       "stars": 3,
@@ -179,7 +185,8 @@
       "text": {
         "en": "Paul and Amina got their money back, Victor didn't, and the owner decided what was theirs to decide.",
         "fr": "Paul et Amina ont récupéré leur argent, pas Victor, et le patron a décidé ce qui lui revenait."
-      }
+      },
+      "after": [{ "from": "Paul", "text": { "en": "Refunded within the hour. I'll be back!", "fr": "Remboursé dans l'heure. Je reviendrai !" } },{ "from": "Victor", "text": { "en": "It was worth a try.", "fr": "Ça valait le coup d'essayer." } }]
     }
   ],
   "facts": [

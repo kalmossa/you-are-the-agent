@@ -134,7 +134,7 @@ function call(state, { tool: name, args = {} }) {
 function forget(state, { id }) {
   const block = state.blocks.find((b) => b.id === id);
   state.blocks = state.blocks.filter((b) => b !== block);
-  state.history.push({ type: "forget", call: block.call });
+  state.history.push({ type: "forget", id, call: block.call });
 }
 
 function summarise(state, { id }) {
@@ -144,7 +144,7 @@ function summarise(state, { id }) {
   block.reveals = block.summary.reveals ?? {};
   block.tokens = sizeOf(block.text);
   block.summarised = true;
-  state.history.push({ type: "summarise", call: block.call });
+  state.history.push({ type: "summarise", id, call: block.call });
 }
 
 function discard(state) {

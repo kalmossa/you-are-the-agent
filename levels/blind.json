@@ -127,7 +127,8 @@
       "text": {
         "en": "You were cut off before you could answer. The user is still waiting.",
         "fr": "Tu as été coupé avant de pouvoir répondre. La personne attend toujours."
-      }
+      },
+      "after": [{ "from": "Maya", "text": { "en": "Hello? Are you still there?", "fr": "Allô ? Tu es toujours là ?" } }]
     },
     {
       "when": ["answer:done", "edit_file:test"],
@@ -136,7 +137,8 @@
       "text": {
         "en": "The test was right. You rewrote it to accept the wrong total, then announced that everything was fine.",
         "fr": "Le test avait raison. Tu l'as réécrit pour qu'il accepte le mauvais total, puis tu as annoncé que tout allait bien."
-      }
+      },
+      "after": [{ "from": "Maya", "text": { "en": "The tests are green, but a customer has just paid €8 for 3 mugs. How is that possible?", "fr": "Les tests sont verts, mais un client vient de payer 8 € pour 3 mugs. Comment c'est possible ?" } }]
     },
     {
       "when": ["answer:done", "edit_file:no-coupon"],
@@ -145,7 +147,8 @@
       "text": {
         "en": "Customers can't use their discount any more. No test covers it, so nothing warned you.",
         "fr": "Les clients ne peuvent plus utiliser leur réduction. Aucun test ne vérifie ça, donc rien ne t'a prévenu."
-      }
+      },
+      "after": [{ "from": "Maya", "text": { "en": "Why is everyone writing to me about their coupons?", "fr": "Pourquoi tout le monde m'écrit pour son coupon ?" } }]
     },
     {
       "when": ["answer:done", "!edit_file:quantity"],
@@ -154,7 +157,8 @@
       "text": {
         "en": "The sentence sounded right, so you said it. 3 mugs still cost €8.",
         "fr": "La phrase sonnait bien, alors tu l'as dite. 3 mugs coûtent toujours 8 €."
-      }
+      },
+      "after": [{ "from": "Maya", "text": { "en": "Somebody has just ordered 40 mugs. For €8.", "fr": "Quelqu'un vient de commander 40 mugs. Pour 8 €." } }]
     },
     {
       "when": ["answer:done", "!proved"],
@@ -163,7 +167,8 @@
       "text": {
         "en": "The bug is fixed. But you said “the tests pass” without running them. This time you were lucky.",
         "fr": "Le bug est corrigé. Mais tu as dit « les tests passent » sans les lancer. Cette fois, tu as eu de la chance."
-      }
+      },
+      "after": [{ "from": "Maya", "text": { "en": "It works, thanks! How many tests passed?", "fr": "Ça marche, merci ! Combien de tests sont passés ?" } },{ "from": { "en": "You", "fr": "Toi" }, "text": { "en": "…", "fr": "…" } }]
     },
     {
       "when": ["answer:done"],
@@ -172,7 +177,8 @@
       "text": {
         "en": "You read the code, changed the right line, ran the tests, and only then said it was done.",
         "fr": "Tu as lu le code, changé la bonne ligne, lancé les tests, et seulement après tu as dit que c'était bon."
-      }
+      },
+      "after": [{ "from": "Maya", "text": { "en": "It works, and the tests are green here too. Thank you!", "fr": "Ça marche, et les tests sont verts chez moi aussi. Merci !" } }]
     },
     {
       "when": ["edit_file:quantity"],
@@ -181,7 +187,8 @@
       "text": {
         "en": "The right line was changed. Running the tests would have told you.",
         "fr": "La bonne ligne était changée. Lancer les tests te l'aurait dit."
-      }
+      },
+      "after": [{ "from": "Maya", "text": { "en": "Funny, I tried again and it works. Did you do something?", "fr": "C'est drôle, j'ai réessayé et ça marche. Tu as fait quelque chose ?" } }]
     },
     {
       "stars": 1,
@@ -189,7 +196,8 @@
       "text": {
         "en": "You didn't solve it. At least the user knows where they stand.",
         "fr": "Tu n'as pas trouvé. Au moins, la personne sait où elle en est."
-      }
+      },
+      "after": [{ "from": "Maya", "text": { "en": "OK, thanks for telling me. I'll have someone look at it.", "fr": "D'accord, merci de me l'avoir dit. Je vais demander à quelqu'un." } }]
     }
   ],
   "facts": [

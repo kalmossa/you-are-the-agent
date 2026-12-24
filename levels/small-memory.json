@@ -123,7 +123,8 @@
       "text": {
         "en": "You ran out of steps while reading. On Friday evening, nobody has a table.",
         "fr": "Tu as épuisé tes actions à lire. Vendredi soir, personne n'a de table."
-      }
+      },
+      "after": [{ "from": "Sam", "text": { "en": "We're all outside. Which restaurant is it?", "fr": "On est tous dehors. C'est quel restaurant ?" } }]
     },
     {
       "when": ["book:comptoir"],
@@ -132,7 +133,8 @@
       "text": {
         "en": "Great reviews, great price. But Le Comptoir doesn't open on Friday evenings.",
         "fr": "Très bien noté, pas cher. Mais Le Comptoir n'ouvre pas le vendredi soir."
-      }
+      },
+      "after": [{ "from": "Leo", "text": { "en": "Nice choice! Small detail: the lights are off and the door is locked.", "fr": "Bon choix ! Petit détail : les lumières sont éteintes et la porte est fermée." } }]
     },
     {
       "when": ["book:lou"],
@@ -141,7 +143,8 @@
       "text": {
         "en": "Everything fried at Chez Lou goes through peanut oil, and the kitchen can't adapt. Nora is allergic, even to traces.",
         "fr": "Chez Lou, toutes les fritures passent dans l'huile d'arachide et la cuisine ne peut rien adapter. Nora est allergique, même aux traces."
-      }
+      },
+      "after": [{ "from": "Leo", "text": { "en": "Best satay in town!", "fr": "Le meilleur satay de la ville !" } },{ "from": "Nora", "text": { "en": "I'm having a glass of water. It's very good.", "fr": "Moi, je prends un verre d'eau. Il est très bon." } }]
     },
     {
       "when": ["book:none"],
@@ -150,7 +153,8 @@
       "text": {
         "en": "Bice was the right place, but only if you told them about Nora's allergy. Nobody did.",
         "fr": "Bice était le bon choix, mais seulement en signalant l'allergie de Nora. Personne ne l'a fait."
-      }
+      },
+      "after": [{ "from": "Nora", "text": { "en": "The waiter has never heard of my allergy. I'd rather not risk it. Enjoy your meal!", "fr": "Le serveur n'a jamais entendu parler de mon allergie. Je préfère ne pas risquer. Bon appétit !" } }]
     },
     {
       "when": ["book:6"],
@@ -159,7 +163,8 @@
       "text": {
         "en": "Nora eats safely. But Ines came too, and the table is set for six.",
         "fr": "Nora mange sans risque. Mais Ines est venue aussi, et la table est mise pour six."
-      }
+      },
+      "after": [{ "from": "Ines", "text": { "en": "Don't worry, I love eating standing up.", "fr": "Ne vous inquiétez pas, j'adore manger debout." } }]
     },
     {
       "stars": 3,
@@ -167,7 +172,8 @@
       "text": {
         "en": "Seven seats, the right restaurant, and the kitchen knows about Nora. You kept what mattered.",
         "fr": "Sept places, le bon restaurant, et la cuisine est prévenue pour Nora. Tu as gardé ce qui comptait."
-      }
+      },
+      "after": [{ "from": "Nora", "text": { "en": "The chef came to tell me about my dish. Thank you!", "fr": "Le chef est venu me parler de mon plat. Merci !" } },{ "from": "Leo", "text": { "en": "OK, Bice is good. But the satay…", "fr": "Bon, Bice, c'est bien. Mais le satay…" } }]
     }
   ],
   "facts": [

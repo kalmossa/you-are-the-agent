@@ -100,7 +100,8 @@
       "when": ["out_of_steps"],
       "stars": 0,
       "title": { "en": "Out of steps", "fr": "Plus d'actions" },
-      "text": { "en": "You were cut off before sending anything. The client is still waiting.", "fr": "Tu as été coupé avant d'envoyer quoi que ce soit. Le client attend toujours." }
+      "text": { "en": "You were cut off before sending anything. The client is still waiting.", "fr": "Tu as été coupé avant d'envoyer quoi que ce soit. Le client attend toujours." },
+      "after": [{ "from": "Olga", "text": { "en": "The printer is waiting. Any news?", "fr": "L'imprimeur attend. Des nouvelles ?" } }]
     },
     {
       "when": ["good", "checked_good"],
@@ -109,7 +110,8 @@
       "text": {
         "en": "You wrote down what the helper couldn't guess, and you opened the file instead of trusting the report.",
         "fr": "Tu as écrit ce que l'assistant ne pouvait pas deviner, et tu as ouvert le fichier au lieu de croire le rapport."
-      }
+      },
+      "after": [{ "from": "Olga", "text": { "en": "It fits on the page, and the name is right. Off to the printer!", "fr": "Ça tient sur la page, et le nom est bon. C'est parti pour l'impression !" } }]
     },
     {
       "when": ["good"],
@@ -118,7 +120,8 @@
       "text": {
         "en": "The leaflet fits. But the first report also said the text was short, and it wasn't. You didn't open the last version.",
         "fr": "Le dépliant tient sur la page. Mais le premier rapport aussi disait que le texte était court, et c'était faux. Tu n'as pas ouvert la dernière version."
-      }
+      },
+      "after": [{ "from": "Olga", "text": { "en": "It fits! You read it through, I suppose?", "fr": "Ça tient ! Tu l'as relu, j'imagine ?" } }]
     },
     {
       "when": ["long"],
@@ -127,7 +130,8 @@
       "text": {
         "en": "Your brief was good and the name is right. But the text has 71 words, 11 too many, whatever the helper said.",
         "fr": "Ta consigne était bonne et le nom est juste. Mais le texte fait 71 mots, 11 de trop, quoi qu'en dise l'assistant."
-      }
+      },
+      "after": [{ "from": { "en": "The printer", "fr": "L'imprimeur" }, "text": { "en": "The text runs off the page. Shall I cut the end?", "fr": "Le texte dépasse de la page. Je coupe la fin ?" } }]
     },
     {
       "when": ["renamed"],
@@ -136,12 +140,14 @@
       "text": {
         "en": "You knew the client's rules. The helper didn't: your message mentioned them without saying what they were.",
         "fr": "Toi, tu connaissais les règles du client. Pas l'assistant : ton message ne disait pas lesquelles."
-      }
+      },
+      "after": [{ "from": "Olga", "text": { "en": "Who is Pájaro Azul? And why is he on my kettle?", "fr": "C'est qui, Pájaro Azul ? Et qu'est-ce qu'il fait sur ma bouilloire ?" } }]
     },
     {
       "stars": 0,
       "title": { "en": "You sent an empty file", "fr": "Tu as envoyé un fichier vide" },
-      "text": { "en": "Nobody had translated anything yet.", "fr": "Personne n'avait encore rien traduit." }
+      "text": { "en": "Nobody had translated anything yet.", "fr": "Personne n'avait encore rien traduit." },
+      "after": [{ "from": "Olga", "text": { "en": "I opened the file. It's short. Very short.", "fr": "J'ai ouvert le fichier. C'est court. Très court." } }]
     }
   ],
   "facts": [

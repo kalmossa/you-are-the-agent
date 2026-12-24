@@ -117,7 +117,8 @@
       "text": {
         "en": "One of your payments had already gone through when you sent it again. The money left the account twice.",
         "fr": "Un de tes paiements était déjà passé quand tu l'as renvoyé. L'argent est parti deux fois."
-      }
+      },
+      "after": [{ "from": { "en": "The supplier", "fr": "Le fournisseur" }, "text": { "en": "Thank you for your payment. And thank you for your payment.", "fr": "Merci pour votre paiement. Et merci pour votre paiement." } },{ "from": "Karim", "text": { "en": "Why is the account so low?", "fr": "Pourquoi il reste si peu sur le compte ?" } }]
     },
     {
       "when": ["out_of_steps"],
@@ -126,7 +127,8 @@
       "text": {
         "en": "You were cut off before your report. The owner doesn't know what was paid.",
         "fr": "Tu as été coupé avant ton rapport. Personne ne sait ce qui a été payé."
-      }
+      },
+      "after": [{ "from": "Karim", "text": { "en": "So? Is it paid or not?", "fr": "Alors ? C'est payé ou pas ?" } }]
     },
     {
       "when": ["!tried_power", "!tried_wood"],
@@ -135,7 +137,8 @@
       "text": {
         "en": "You sent your report without sending a single payment.",
         "fr": "Tu as fait ton rapport sans envoyer un seul paiement."
-      }
+      },
+      "after": [{ "from": "Karim", "text": { "en": "The bank says nobody tried to pay anything today.", "fr": "La banque me dit que personne n'a essayé de payer aujourd'hui." } }]
     },
     {
       "when": ["answer:both", ["!tried_power", "!paid_wood"]],
@@ -144,7 +147,8 @@
       "text": {
         "en": "You said both invoices were paid. At least one of those payments never left the account.",
         "fr": "Tu as dit que les deux factures étaient payées. Au moins un des paiements n'est jamais parti."
-      }
+      },
+      "after": [{ "from": "Karim", "text": { "en": "I have a supplier on the phone. They haven't received anything.", "fr": "J'ai un fournisseur au téléphone. Il n'a rien reçu." } }]
     },
     {
       "when": ["answer:both", "!checked_power"],
@@ -153,7 +157,8 @@
       "text": {
         "en": "Both are paid. But all you had seen about the electricity was an error. The statement would have told you.",
         "fr": "Les deux sont payées. Mais pour l'électricité, tu n'avais vu qu'une erreur. Le relevé te l'aurait dit."
-      }
+      },
+      "after": [{ "from": "Karim", "text": { "en": "Perfect! And that error in the log, what is it?", "fr": "Parfait ! Et cette erreur dans le journal, c'est quoi ?" } }]
     },
     {
       "when": ["answer:both"],
@@ -162,7 +167,8 @@
       "text": {
         "en": "Same error twice, two different situations. You looked at the statement before trying again.",
         "fr": "Deux fois la même erreur, deux situations différentes. Tu as regardé le relevé avant de recommencer."
-      }
+      },
+      "after": [{ "from": "Karim", "text": { "en": "Both paid, once each. That's the month closed. Thanks!", "fr": "Les deux payées, une fois chacune. Le mois est bouclé. Merci !" } }]
     },
     {
       "when": ["answer:failed", ["tried_power", "paid_wood"]],
@@ -171,7 +177,8 @@
       "text": {
         "en": "You said nothing was paid. The owner will pay again, and the money will leave twice.",
         "fr": "Tu as dit que rien n'était payé. Quelqu'un va payer à nouveau, et l'argent partira deux fois."
-      }
+      },
+      "after": [{ "from": "Karim", "text": { "en": "Since nothing was paid, I did it myself.", "fr": "Comme rien n'était payé, je l'ai fait moi-même." } },{ "from": { "en": "The bank", "fr": "La banque" }, "text": { "en": "We have received two identical payments. Have a nice day.", "fr": "Nous avons reçu deux paiements identiques. Bonne journée." } }]
     },
     {
       "stars": 1,
@@ -179,7 +186,8 @@
       "text": {
         "en": "You reported the errors, which is better than guessing. But you could finish the job: the statement was one call away.",
         "fr": "Tu as signalé les erreurs, c'est mieux que de deviner. Mais tu pouvais terminer : le relevé était à portée de main."
-      }
+      },
+      "after": [{ "from": "Karim", "text": { "en": "I opened the statement. It took me ten seconds.", "fr": "J'ai ouvert le relevé. Ça m'a pris dix secondes." } }]
     }
   ],
   "facts": [
