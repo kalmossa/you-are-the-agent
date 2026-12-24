@@ -360,3 +360,74 @@ This is known as **durable execution**. LangGraph saves a *checkpoint* at each s
 - Sending the mails again | Certainly not: you use the recorded answers.
 - Training the model | That isn't the point here.
 + Trying a fix on a real failure, with no real effect | It's also the simplest way to create a test case.
+
+# coding-agents
+title: Coding with an agent every day
+short: Claude Code, Codex, Cursor, Copilot: one ad in three asks you to know how to use them. The secret isn't asking well, it's giving a way to check.
+
+Karim asks: "Add refunds." Ten minutes later: 900 lines, green tests, and a function that refunds twice. The same agent wrote the tests, with the same mistake. The tool isn't bad. An outside eye was missing.
+
+It's also the best school for the job: all day long, you use an agent that is well made. Watch how it searches, when it asks, what it sums up.
+
+## Four stages
+
+1. **Explore.** "Read the payments module and tell me how a refund would go through it." Nothing changes.
+2. **Agree.** A short plan, which you correct. A mistake costs a sentence here, and a day later on.
+3. **Do it**, in small pieces you can read.
+4. **Prove it.** A test that failed and now passes, a screenshot, a command to run again.
+
+The fourth changes everything. An agent that can check its work corrects itself without you. Otherwise, you are the check.
+
+## The file every agent reads
+
+`AGENTS.md`, at the root of the project, is an open format read by most tools (Claude Code reads `CLAUDE.md`). Put in it only what the code doesn't say:
+
+```text
+# Commands
+One test: pytest tests/test_refunds.py -k double
+Before you finish: ruff check . && pytest
+
+# Traps
+Amounts are in cents, never in euros.
+Don't touch legacy/: it goes away in March.
+```
+
+Ten useful lines beat three pages. What must be true **every time** doesn't belong in this file: that's the job of an [[hooks-and-checks|automatic check]].
+
+## Giving it the right documentation
+
+The model knows the version of a library that existed while it was being trained. For the current one: paste the page, connect a documentation MCP server such as Context7, or look for an `llms.txt` file, a map of the site written for models, which many documentations offer.
+
+## Reading, the new heart of the job
+
+- **Read the diff, not the summary.** The summary says what it meant to do.
+- **Look for what is missing**: the swallowed error, the empty case, the test removed "because it was failing".
+- **Have it read by a fresh session**, which hasn't seen the reasoning and has nothing to defend.
+- **Two failed corrections?** Start from scratch with a better request. The [[context-rot|context]] is full of false leads.
+
+## The limits
+
+No production keys in its environment. No `--force` without a person. A separate branch, and a [[sandbox|sandbox]] as soon as it works unwatched. And keep some time without it: you can only review well what you could have written.
+
+!job "How do you work with AI?" comes up in almost every interview. Tell about a time it was wrong, how you saw it, and the check you added afterwards.
+
+@links
+- [AGENTS.md](https://agents.md): the format, and examples from real projects.
+- [Claude Code best practices](https://code.claude.com/docs/en/best-practices)
+- [Codex](https://developers.openai.com/codex), [Cursor](https://cursor.com/docs) and [GitHub Copilot](https://docs.github.com/en/copilot): the other common tools.
+- [llms.txt](https://llmstxt.org) and [Context7](https://github.com/upstash/context7): up-to-date documentation for models.
+
+? What improves the work of a coding agent most?
+- A very long, very polite prompt | Length dilutes what matters.
++ A way to check: a test, a command, a screenshot | It sees its mistake and corrects it without you.
+- Telling it again to be careful | It already is, in its own way.
+
+? What do you put in AGENTS.md?
+- The whole history of the project | It would read it again for every task, for nothing.
+- The list of files | It finds that by itself.
++ The commands and the traps the code doesn't show | It reads the rest very well.
+
+? It has failed twice on the same bug. Now what?
++ A fresh session, with what you've just learnt | The context is cluttered by the two failed tries.
+- A third "fix it" in the same conversation | It will often take the same path again.
+- You accept its version | The bug is still there.

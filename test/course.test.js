@@ -65,7 +65,7 @@ test("every question has three answers, one of them right, and a reason for each
 test("the right answer doesn't stand out by its place", () => {
   const places = [0, 0, 0];
   for (const { questions } of [read("learn/questions.json"), read("fr/cours/questions.json")]) for (const { answers } of questions) places[answers.findIndex(({ right }) => right)]++;
-  for (const n of places) assert.ok(n > 120 && n < 190, places.join());
+  for (const n of places) assert.ok(n > 150 && n < 235, places.join());
 });
 
 test("what the course points to exists", () => {
@@ -84,6 +84,33 @@ test("what the course points to exists", () => {
     }
     const image = page.match(/og:image" content="https:\/\/kalmossa\.github\.io\/you-are-the-agent\/([^"]+)"/)[1];
     assert.ok(existsSync(file(image)), `${path}: ${image}`);
+  }
+});
+
+test("every lesson sends to other sites, and the page of links has them all", () => {
+  for (const [lang, path] of [["en", "learn/resources/index.html"], ["fr", "fr/cours/ressources/index.html"]]) {
+    const page = pages.get(path);
+    for (const { id } of allLessons) {
+      const links = [...lessons[lang][id].text.matchAll(/\]\((https?:[^)\s]+)\)/g)].map(([, link]) => link);
+      assert.ok(links.length > 1, `${lang} ${id}: ${links.length} link`);
+      for (const link of lessons[lang][id].text.split(/^@links$/m)[1].matchAll(/\]\((https?:[^)\s]+)\)/g)) assert.ok(page.includes(`href="${link[1].replace(/&/g, "&amp;")}"`), `${id}: ${link[1]}`);
+    }
+  }
+  for (const { id, title, about, links } of read("course/resources.json")) {
+    assert.ok(id && title.en && title.fr && about.en && about.fr);
+    for (const one of links) assert.ok(one.name && one.en && one.fr && one.url.startsWith("https://"), one.name);
+    assert.equal(new Set(links.map(({ url }) => url)).size, links.length, id);
+  }
+});
+
+test("the READMEs give the real figures", () => {
+  const python = readdirSync(file("course/code")).filter((name) => name.endsWith(".py")).length;
+  const asked = readInterview("en").flatMap(({ questions }) => questions).length;
+  for (const [path, page, name] of [["README.md", "index.html", ["short lessons", "Python files", "questions, by chapter", "questions\\s+from junior", "words, each", "topics"]], ["README.fr.md", "fr/index.html", ["leçons courtes", "fichiers Python", "questions, par chapitre", "questions de débutant", "mots, chacun", "sujets"]]]) {
+    const figures = [allLessons.length, python, 3 * allLessons.length, asked, read("course/glossary.json").length, read("course/roadmap.json").topics.length];
+    figures.forEach((n, i) => assert.match(text(path), new RegExp(`\\b${n} ${name[i]}`), `${path}: ${n} ${name[i]}`));
+    chapters.forEach((chapter, i) => assert.match(text(path), new RegExp(`^\\| \\[${i + 1}\\. .*\\| ${chapter.lessons.length} \\|`, "m"), `${path}: ${chapter.id}`));
+    assert.match(text(page), new RegExp(`${allLessons.length} ${name[0]}`), page);
   }
 });
 

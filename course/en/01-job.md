@@ -56,6 +56,80 @@ The chapters follow each other, but skip what you know: each lesson ends with th
 - Tuning the weights of the model | That's training: another job.
 + Building and measuring everything around the model | Tools, context, limits, tests, monitoring: that's where reliability is won.
 
+# what-ads-ask
+title: What job ads really ask for
+short: We read eighteen job ads, line by line. Here is what comes back, how often, and the lesson that prepares you for it.
+
+In December 2026, we opened eighteen ads for this job: seven in France, five in the United Kingdom, six in the United States or remote. Banks, health insurers, start-ups, consulting firms. And we counted by hand.
+
+| What they ask for | Ads out of 18 | To prepare for it |
+|---|---|---|
+| Python | 17 | [[before-you-start|What to know first]] |
+| Following the agent in production: traces, figures, alerts | 17 | [[traces|Traces]] |
+| Evaluating: test sets, judge, measures | 16 | [[first-eval|Your first evaluation]] |
+| Connecting APIs and tools | 16 | [[tool-calling|Tool calling]] |
+| Understanding a business and talking to non-technical people | 16 | [[business-value|Value]] |
+| The cloud: AWS, Azure or Google Cloud | 15 | [[cloud-platforms|The platforms]] |
+| RAG and document search | 14 | [[rag|RAG]] |
+| Docker, often with Kubernetes | 13 | [[containers-and-ci|Containers and CI/CD]] |
+| Security: injections, permissions, guardrails | 13 | [[prompt-injection|Trapped texts]] |
+| An agent framework (LangGraph named 5 times) | 12 | [[frameworks|Frameworks]] |
+| CI/CD | 12 | [[containers-and-ci|Containers and CI/CD]] |
+| MCP | 11 | [[why-mcp|Why MCP]] |
+| Law and compliance | 9 | [[law-and-ethics|The law]] |
+| Approval by a person | 8 | [[human-in-the-loop|Asking someone]] |
+| Keeping costs under control | 8 | [[cost|Cost]] |
+| Preparing data | 7 | [[data-pipeline|Feeding the search]] |
+| Another language, often TypeScript | 7 | [[before-you-start|What to know first]] |
+| SQL and databases | 6 | [[ask-a-database|Asking a database]] |
+| Working with a coding agent | 6 | [[coding-agents|Coding with an agent]] |
+| Adapting or training a model | 5 | [[fine-tuning|Training a little]] |
+| Voice | 3 | [[voice-agents|An agent on the phone]] |
+
+Eighteen ads isn't many: read these figures as a direction, not as statistics.
+
+## What it tells you
+
+- **The word you see everywhere is "production".** Many ads add "beyond a proof of concept", the demo that works once in a meeting.
+- **Measuring matters as much as building.** Evaluation is named more often than any framework.
+- **Explaining is a technical skill.** One ad even says that defending a choice in front of people who don't code is "non-negotiable".
+- **Only four ads name PyTorch.** You are asked to use models, rarely to make them.
+
+## What about experience?
+
+Half of them give a number of years, between three and eight. Most of the time it means *software* experience, with a year or two of it on models. If you come from software, you already have part of it. If you are starting out, aim for internships, apprenticeships and firms that train people, and bring [[projects|a project that really runs]]. An agent used by ten people for a month answers a good part of the table.
+
+An ad is a wish list. If you tick two thirds of it and can say how you'd learn the rest, apply.
+
+## Do it again for your city
+
+1. Take ten ads you like. Copy them into a file.
+2. Write one line per skill, and count.
+3. Circle the three most wanted ones that you can't *show*.
+4. That's your programme for the next two months.
+
+!job Keep the exact sentences. "Set up evaluations before each release": if you've done it, put it in your CV in those words. Recruiters look for their own.
+
+@links
+- [Wellfound](https://wellfound.com/jobs): start-up jobs, many of them remote.
+- [The AI Engineer map of roadmap.sh](https://roadmap.sh/ai-engineer): the job next door, to compare.
+- [Work at a Startup](https://www.workatastartup.com): the start-ups of Y Combinator.
+
+? An ad asks for five years. You have two in software and an agent online. What do you do?
+- Nothing, it takes five years | It's often a wish, not a wall.
++ You apply, and show the agent, its figures and its failures | Proof from production weighs a lot.
+- You write five years in your CV | It shows after three questions, and it ends there.
+
+? What comes back more often than the name of a framework?
+- The name of a specific model | Models change too fast for that.
+- Training models | Only five ads out of eighteen.
++ Evaluation, and following the agent in production | Sixteen and seventeen ads out of eighteen.
+
+? How do you choose what to learn next?
++ By counting what ten ads you like ask for | You are then working towards a real job.
+- By following the latest trend | It will have changed before you're done.
+- By going through maths again from the start | Useful for another job than this one.
+
 # what-is-an-agent
 title: What exactly is an agent?
 short: A model, some tools, and a loop: it chooses an action, looks at the result, and starts again until it's done.
@@ -148,6 +222,7 @@ That's why we shorten the paths, add checks along the way, and leave to the code
 
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): start with the simplest solution, and the five workflow patterns.
+- [OpenAI's practical guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/): another way to decide when an agent is justified.
 
 ? You have to extract the name and the amount from a thousand similar invoices. What do you choose?
 + One call to the model per invoice, then a check by the code | The steps never change: no need for the model to choose what comes next.

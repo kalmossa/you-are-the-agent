@@ -85,6 +85,17 @@ Trois remèdes, qu'on verra tous en détail :
 2. Lui dire qu'il a le droit de répondre « je ne sais pas ».
 3. Vérifier avec du code ce qui peut l'être.
 
+## Les autres boutons
+
+| Réglage | Ce qu'il fait | Quand y toucher |
+|---|---|---|
+| `top_p` | Ne garde que les tokens les plus probables, jusqu'à un total, 0,9 par exemple | À la place de la température, pas en même temps |
+| `max_tokens` | Coupe la réponse à cette longueur | Toujours, pour tenir le coût |
+| `stop` | Arrête d'écrire dès que ce texte apparaît | Pour un format fixe |
+| `frequency_penalty`, `presence_penalty` | Rendent les répétitions plus rares | Rarement : ils peuvent abîmer du code ou du JSON |
+
+La longueur maximale est un couperet, pas une consigne : la phrase s'arrête au milieu. Si tu veux une réponse courte, demande-la courte. Et regarde toujours la **raison de fin** renvoyée par l'API : elle te dit si le modèle avait terminé.
+
 ## Et le transformer ?
 
 C'est le nom de l'architecture qui fait ce calcul. L'idée à retenir : l'**attention**. Pour chaque token, le modèle regarde tous ceux d'avant et décide lesquels comptent. Dans « Nora a perdu sa clé, elle appelle l'hôte », c'est l'attention qui relie « elle » à Nora. Deux conséquences pour toi :
@@ -152,6 +163,7 @@ Une fenêtre d'un million de tokens ne veut pas dire qu'il faut la remplir. Plus
 
 @links
 - [Fenêtres de contexte, doc Claude](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [L'état d'une conversation, doc OpenAI](https://developers.openai.com/api/docs/guides/conversation-state) : la même idée chez un autre fournisseur.
 
 ? Qu'est-ce qui occupe la fenêtre de contexte ?
 - Seulement le dernier message | Le modèle relit toute la conversation à chaque appel.
@@ -278,6 +290,75 @@ Le même modèle réussit bien mieux dans un bon harnais. Et deux modèles qui o
 + Lire les échecs, puis corriger les outils, les règles et le contexte | C'est souvent là qu'est la cause, et ça ne coûte rien de plus par appel.
 - Monter la température | Ça ajoute du hasard, pas de la qualité.
 
+# run-an-open-model
+title: Faire tourner un modèle ouvert
+short: Des modèles se téléchargent et tournent chez toi. La question n'est pas « est-ce possible ? », mais « est-ce que ça rentre, et est-ce que ça vaut le coup ? »
+
+Un modèle, c'est un gros fichier de nombres : ses **poids**. Quand l'éditeur les publie, tu peux les télécharger et les faire tourner sur ta machine. Tout le code de ce cours a été essayé comme ça, avec un petit modèle, sur un ordinateur portable.
+
+« Poids ouverts » ne veut pas dire « fais ce que tu veux ». Lis la **licence** : Apache 2.0 et MIT permettent presque tout, d'autres limitent l'usage commercial ou le nombre d'utilisateurs.
+
+## Est-ce que ça rentre ?
+
+C'est la mémoire de la carte graphique (**GPU**) qui décide. Deux choses la remplissent : les poids, et ce que le modèle garde de chaque conversation en cours.
+
+@demo fits
+
+Le calcul tient en deux lignes. Les chiffres viennent de la fiche publique de chaque modèle.
+
+@code fits.py
+
+```out
+Mistral-7B-v0.3  16 bits,  1 at once: 14.5 +  1.0 = 15.5 GB
+Mistral-7B-v0.3   4 bits,  1 at once:  3.6 +  1.0 =  4.7 GB
+Mistral-7B-v0.3   4 bits, 20 at once:  3.6 + 21.0 = 24.6 GB
+Qwen3-32B         4 bits, 20 at once: 16.4 + 41.9 = 58.3 GB
+```
+
+La troisième ligne surprend toujours : à vingt conversations, ce ne sont plus les poids qui coûtent, ce sont **les gens**. Prévois encore 10 à 20 % de marge.
+
+## Quantifier
+
+Par défaut, chaque poids est écrit sur 16 bits. Le **quantifier**, c'est l'arrondir sur 8 ou 4 bits. Le fichier devient deux à quatre fois plus petit, et le modèle perd un peu en justesse. À 4 bits, c'est souvent acceptable, mais « souvent » n'est pas une mesure : relance [[first-eval|tes évaluations]] sur la version quantifiée, pas sur l'originale.
+
+## Les programmes qui servent un modèle
+
+| Outil | Pour quoi |
+|---|---|
+| **Ollama**, **LM Studio**, **llama.cpp** | Ton ordinateur : une commande, une personne |
+| **vLLM**, **SGLang** | Un serveur : beaucoup de demandes à la fois |
+
+La différence tient à un mot, *batching*. Un serveur comme vLLM fait avancer des dizaines de réponses ensemble au lieu de les traiter une par une. Tous parlent à peu près la même langue que l'API d'OpenAI, donc ton code ne change presque pas.
+
+Tu croiseras aussi des modèles **MoE** (*mixture of experts*). Ils ont beaucoup de poids, mais n'en utilisent qu'une petite partie à chaque mot. Ils sont rapides pour leur taille. Il faut quand même loger *tous* les poids.
+
+## Est-ce que ça vaut le coup ?
+
+Oui, si les données n'ont pas le droit de sortir, si le volume est énorme et régulier, s'il faut marcher sans réseau, ou si tu as un petit modèle [[fine-tuning|entraîné pour toi]]. Sinon, fais le compte honnêtement : une carte louée coûte le même prix la nuit, quand personne ne parle, et quelqu'un doit la surveiller.
+
+!trap Un petit modèle qui répond bien aux questions peut être mauvais pour appeler des outils. Teste-le sur *ton* travail, avec tes outils, avant de compter les économies.
+
+@links
+- [Ollama](https://ollama.com) : le plus court chemin vers un modèle chez toi.
+- [vLLM](https://docs.vllm.ai) : servir beaucoup de monde.
+- [La quantification, doc Hugging Face](https://huggingface.co/docs/transformers/quantization/overview) : les méthodes et ce qu'elles coûtent.
+- [Hugging Face](https://huggingface.co/models) : les modèles ouverts, avec leur fiche et leur licence.
+
+? Un modèle tient dans ta carte pour une personne. À vingt, il plante. Pourquoi ?
+- Les poids sont copiés vingt fois | Ils sont partagés par toutes les conversations.
++ Chaque conversation garde sa propre mémoire | À vingt, elle peut dépasser le poids du modèle.
+- Le modèle se fatigue | Il fait le même calcul à chaque fois.
+
+? Que fais-tu après avoir quantifié un modèle à 4 bits ?
++ Tu relances tes évaluations sur cette version-là | L'arrondi change un peu les réponses, et tu veux savoir où.
+- Rien, la perte est toujours négligeable | Souvent, pas toujours, et ça dépend du travail.
+- Tu montes la température pour compenser | Ça ajoute du hasard, pas de la justesse.
+
+? Dans quel cas une API reste-t-elle le meilleur choix ?
+- Quand les données ne peuvent pas quitter l'hôpital | C'est au contraire une bonne raison d'héberger.
+- Quand il faut marcher sans réseau | Une API a besoin du réseau.
++ Quand le trafic est petit et irrégulier | Tu ne paies que les appels, pas la carte qui attend.
+
 # prompt-or-train
 title: Prompt, documents ou entraînement ?
 short: Trois façons d'adapter un modèle. Dans cet ordre : le prompt, puis les documents, puis l'entraînement, seulement si les deux premiers ne suffisent pas.
@@ -326,3 +407,78 @@ Deux mots que tu croiseras : **LoRA**, une façon légère d'entraîner qui n'aj
 - L'entraînement, puisque c'est le plus puissant | C'est aussi le plus long et le plus difficile à maintenir.
 - Les documents | Souvent utiles, mais une consigne claire suffit peut-être.
 + Le prompt, avec des cas de test pour le mesurer | Tu sauras vite ce qui manque vraiment.
+
+# fine-tuning
+title: Entraîner un peu : LoRA, DPO, distillation
+short: Quand le prompt et les documents ne suffisent plus, on peut donner une habitude à un modèle. Le plus dur n'est pas l'entraînement, c'est de réunir de bons exemples.
+
+Une mutuelle reçoit deux millions de courriers par an. Un grand modèle les range très bien, mais la facture est lourde. Elle a déjà cent mille courriers bien rangés par des humains. Voilà un vrai cas pour entraîner : une tâche **étroite**, **répétée**, avec **beaucoup d'exemples justes**. Si tu hésites encore, reviens à [[prompt-or-train|la question d'avant]].
+
+## Les mots, un par un
+
+| Mot | Ce que ça fait | Ce qu'il te faut |
+|---|---|---|
+| **Fine-tuning supervisé** (SFT) | Imiter des réponses modèles | Des paires question, bonne réponse |
+| **LoRA** | La même chose, en n'entraînant que de petites matrices ajoutées | Bien moins de mémoire |
+| **QLoRA** | LoRA sur un modèle arrondi à 4 bits | Une seule carte, souvent |
+| **DPO** | Préférer une réponse à une autre | Des paires : la choisie, la refusée |
+| **RLHF** | Apprendre à partir de notes humaines, avec un modèle qui note | Une grosse équipe |
+| **Distillation** | Un petit modèle imite un grand | Des réponses du grand, et le droit de s'en servir |
+
+En pratique, tu commenceras presque toujours par du SFT avec LoRA. Le résultat est un petit fichier, un **adaptateur**, qu'on pose sur le modèle d'origine. Tu peux en avoir un par client, et l'enlever s'il est mauvais.
+
+## À quoi ressemblent les exemples
+
+Une ligne par exemple, au format des conversations :
+
+```json
+{"messages": [{"role": "user", "content": "Je n'ai toujours pas reçu ma carte."}, {"role": "assistant", "content": "{\"service\": \"carte\", \"urgent\": false}"}]}
+```
+
+Et pour DPO, une question avec deux réponses :
+
+```json
+{"prompt": "Mon remboursement a du retard.", "chosen": "Il part vendredi. Voici le numéro de suivi : …", "rejected": "Je comprends votre frustration et je vous présente toutes nos excuses pour…"}
+```
+
+## Le chemin
+
+```flow
+code: Mesurer l'existant -- le meilleur prompt, avec un chiffre
+data: Réunir les exemples -- relus, variés, sans données privées
+code: En garder 10 à 20 % de côté -- l'entraînement ne les voit jamais
+model: Entraîner -- quelques heures, plusieurs essais
+code: Comparer -- aux mêmes cas que le prompt
+```
+
+La deuxième case prend 80 % du temps. Quelques centaines d'exemples impeccables valent mieux que dix mille lignes copiées d'une vieille base. Si deux collègues rangent le même courrier différemment, le modèle apprendra le désaccord.
+
+## Ce qui tourne mal
+
+- **Il a appris par cœur.** Parfait sur les exemples, mauvais sur le reste. C'est le *surapprentissage* : arrête plus tôt, ou varie les exemples.
+- **Il a oublié le reste.** Excellent pour ranger, incapable d'appeler un outil. Teste aussi ce que tu ne voulais *pas* changer.
+- **Les données étaient privées.** Un modèle peut réciter ce qu'il a vu. On ne retire pas un nom d'un modèle entraîné : on recommence.
+- **Le modèle de base est remplacé.** L'adaptateur ne marche qu'avec le sien. Garde tes données et ton script : ce sont eux, ton trésor.
+
+!job En entretien, raconte la décision plus que la technique : « Le prompt plafonnait à 88 %, l'entraînement donnait 93 % pour un dixième du prix, et on gardait le grand modèle pour les cas incertains. »
+
+@links
+- [TRL](https://huggingface.co/docs/trl/index) : la bibliothèque la plus utilisée pour SFT et DPO.
+- [LoRA expliqué](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora) : pourquoi si peu de paramètres suffisent.
+- [Le cours de Hugging Face](https://huggingface.co/learn/llm-course/fr) : gratuit, en français, avec des carnets à lancer.
+- [Unsloth](https://unsloth.ai/docs) : entraîner avec peu de mémoire.
+
+? Que contient un adaptateur LoRA ?
+- Une copie complète du modèle | C'est justement ce qu'il évite.
++ De petites matrices qui s'ajoutent au modèle d'origine | On peut le poser, l'enlever, en avoir un par usage.
+- Une liste de prompts | Il change les calculs, pas le texte envoyé.
+
+? Le modèle entraîné a 99 % sur ses exemples et 71 % sur de nouveaux. Que s'est-il passé ?
+- Il lui faut plus de passages sur les mêmes exemples | Ça aggraverait le problème.
+- Les nouveaux cas sont mal notés | Possible, mais ce n'est pas la première piste.
++ Il a appris par cœur | Il faut des exemples plus variés, ou s'arrêter plus tôt.
+
+? Tu as des paires « cette réponse est meilleure que celle-là ». Quelle méthode va avec ?
++ DPO | Elle apprend directement à préférer l'une à l'autre.
+- La quantification | Elle réduit la taille, elle n'apprend rien.
+- Le RAG | Il donne des documents à lire, il ne change pas le modèle.

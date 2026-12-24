@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr" data-page="lesson" data-id="computer-use">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Utiliser un écran comme une personne | Devenir ingénieur IA agentique</title>
+    <meta name="description" content="Quand un logiciel n'a pas d'API, l'agent peut regarder l'écran, cliquer et taper. C'est puissant, lent, et ça se surveille de près." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/computer-use/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/computer-use/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/computer-use/" />
+    <meta property="og:title" content="Utiliser un écran comme une personne | Devenir ingénieur IA agentique" />
+    <meta property="og:description" content="Quand un logiciel n'a pas d'API, l'agent peut regarder l'écran, cliquer et taper. C'est puissant, lent, et ça se surveille de près." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/computer-use/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/computer-use/","@type":"LearningResource","name":"Utiliser un écran comme une personne","description":"Quand un logiciel n'a pas d'API, l'agent peut regarder l'écran, cliquer et taper. C'est puissant, lent, et ça se surveille de près.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <link rel="stylesheet" href="../../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Aller à la leçon</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../../fr/" aria-label="Tu es l'agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 137 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(106 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(145 0)" d="M27 8C24 2 20 0 14 0C6 0 1 4 1 11C1 19 7 21 14 22C22 23 28 26 28 33C28 40 22 44 14 44C7 44 2 41 0 36"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0V44H24"/><path transform="translate(38 0)" d="M1 0V11"/><path transform="translate(54 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(100 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(146 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(185 0)" d="M0 44V0L29 44V0"/><path transform="translate(228 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
+      <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../../learn/computer-use/" hreflang="en" lang="en" data-lang="en">English</a>
+        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 4</span> La boucle et les outils</summary><ol><li data-lesson="agent-loop" ><a href="../../../fr/cours/agent-loop/" >Construis la boucle toi-même</a></li><li data-lesson="tool-calling" ><a href="../../../fr/cours/tool-calling/" >Comment un modèle appelle un outil</a></li><li data-lesson="tool-design" ><a href="../../../fr/cours/tool-design/" >Dessiner de bons outils</a></li><li data-lesson="tool-results" ><a href="../../../fr/cours/tool-results/" >Résultats et erreurs : ce que l'outil répond</a></li><li data-lesson="parallel-calls" ><a href="../../../fr/cours/parallel-calls/" >Plusieurs outils à la fois</a></li><li data-lesson="kinds-of-tools" ><a href="../../../fr/cours/kinds-of-tools/" >La boîte à outils d'un agent</a></li><li data-lesson="computer-use" class="here"><a href="../../../fr/cours/computer-use/" aria-current="page">Utiliser un écran comme une personne</a></li><li data-lesson="loop-limits" ><a href="../../../fr/cours/loop-limits/" >Savoir s'arrêter</a></li></ol></details>
+        <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../../fr/cours/#tools">Chapitre 4</a>, leçon 7 sur 8 <span>4 min</span></p>
+        <h1>Utiliser un écran comme une personne</h1>
+        <p class="short">Quand un logiciel n'a pas d'API, l'agent peut regarder l'écran, cliquer et taper. C'est puissant, lent, et ça se surveille de près.</p>
+        <article class="prose">
+<p>La mairie a un vieux logiciel de réservation de salles. Pas d'API, pas d'export, l'éditeur a disparu. Karim y recopie quarante demandes par semaine. Un agent peut le faire à sa place, en se servant de l'écran comme lui.</p>
+<h2>Une boucle, avec des yeux</h2>
+<figure class="flow wide loops"><ol><li><span class="box code"><b>Une image de l'écran, ou la structure de la page</b></span></li><li><span class="box model"><b>Choisit une action</b><small>cliquer, taper, défiler</small></span></li><li><span class="box tool"><b>Le navigateur la fait</b></span></li></ol><figcaption>L'écran a changé : on recommence, jusqu'à ce que la tâche soit finie</figcaption></figure>
+<p>C'est la <a href="../../../fr/cours/agent-loop/">boucle que tu connais</a>. Seuls les outils changent.</p>
+<h2>Deux façons de voir</h2>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">La structure de la page</th><th scope="col">L'image</th></tr></thead><tbody><tr><th scope="row">Ce que lit le modèle</th><td>La liste des boutons et des champs</td><td>Une capture d'écran</td></tr><tr><th scope="row">Marche sur</th><td>Les sites web bien faits</td><td>Tout, y compris un vieux logiciel</td></tr><tr><th scope="row">Forces</th><td>Rapide, précis, moins cher</td><td>Voit les graphiques et les cartes</td></tr><tr><th scope="row">Faiblesses</th><td>Aveugle si la page est mal construite</td><td>Clique à côté, plus lent</td></tr></tbody></table></div>
+<p>Commence par la structure. C'est la même que celle des lecteurs d'écran : un site accessible aux personnes aveugles l'est aussi à ton agent. Playwright MCP fonctionne comme ça.</p>
+<h2>Le rendre fiable</h2>
+<ul><li><strong>Vérifie après chaque action</strong>, pas à la fin. A-t-il vraiment cliqué sur « Enregistrer » ? Relis la page, cherche la ligne créée.</li><li><strong>Donne l'adresse directe</strong> quand elle existe, plutôt que « va dans le menu, puis… ».</li><li><strong>Limite les pas et le temps.</strong> Une fenêtre inattendue, et il peut tourner en rond pendant une heure.</li><li><strong>Garde les captures.</strong> Ta seule façon de comprendre une erreur.</li><li><strong>Transforme ce qui se répète en script.</strong> Si le chemin est toujours le même, l'agent sert à <em>écrire</em> le script Playwright, puis on lance le script. L'agent ne revient que quand la page a changé.</li></ul>
+<h2>Le garder sous contrôle</h2>
+<p>Un navigateur ouvert avec ta session, c'est toute ta vie numérique à portée de clic. Et chaque page lue est un <a href="../../../fr/cours/prompt-injection/">texte d'inconnu</a>.</p>
+<ol><li>Une machine à part, un profil vide, jamais ton navigateur.</li><li>Une liste de sites autorisés.</li><li>Un compte créé pour lui, avec peu de droits.</li><li>Une personne pour les achats, les envois et les suppressions.</li><li>Les mots de passe tapés par ton programme, pas donnés au modèle.</li></ol>
+<p>Et respecte les sites : lis leurs conditions, n'essaie pas de contourner un CAPTCHA, ne va pas plus vite qu'une personne. S'ils proposent une API, c'est elle qu'il faut prendre.</p>
+<aside class="note trap"><strong>Le piège</strong><p>La démo réussit neuf fois sur dix, et tout le monde applaudit. Sur quarante demandes par semaine, ça fait quatre salles mal réservées. Demande-toi qui les verra, et comment.</p></aside>
+<h2 class="sources">Pour aller plus loin</h2>
+<ul><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a> : un navigateur pour ton agent, par la structure de la page.</li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use, doc Claude</a> : l'écran entier, et les précautions.</li><li><a href="https://developers.openai.com/api/docs/guides/tools-computer-use">Computer use, doc OpenAI</a></li><li><a href="https://docs.browser-use.com">Browser Use</a> : une bibliothèque Python en open source.</li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="computer-use-1"><legend>1. Le même formulaire doit être rempli mille fois, toujours de la même façon. Que proposes-tu ?</legend>
+        <ul><li><button type="button" >Rien, sans API c'est impossible</button><p class="why">Un navigateur se pilote très bien par un script.</p></li><li><button type="button" data-right>Un script, écrit avec l'aide de l'agent</button><p class="why">Rapide et répétable. L'agent revient si la page change.</p></li><li><button type="button" >Un agent qui regarde l'écran mille fois</button><p class="why">Lent, cher, et mille occasions de se tromper.</p></li></ul></fieldset><fieldset class="q" data-q="computer-use-2"><legend>2. Pourquoi lire la structure de la page plutôt qu'une image, quand on peut ?</legend>
+        <ul><li><button type="button" data-right>C'est plus rapide, plus précis et moins cher</button><p class="why">L'image reste utile pour ce qui n'a pas de structure.</p></li><li><button type="button" >L'image est interdite par les sites</button><p class="why">Ce n'est pas la raison.</p></li><li><button type="button" >C'est plus joli</button><p class="why">L'agent s'en moque.</p></li></ul></fieldset><fieldset class="q" data-q="computer-use-3"><legend>3. Où l'agent doit-il naviguer ?</legend>
+        <ul><li><button type="button" >Dans ton navigateur, pour profiter de tes connexions</button><p class="why">Une page piégée aurait alors accès à tout.</p></li><li><button type="button" >Peu importe, il ne fait que lire</button><p class="why">Il lit, il clique, et il est connecté.</p></li><li><button type="button" data-right>Dans un profil vide, sur une machine à part, avec son propre compte</button><p class="why">S'il est piégé, il n'a presque rien à donner.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../../fr/cours/kinds-of-tools/"><small>Leçon précédente</small>La boîte à outils d'un agent</a><a class="after" href="../../../fr/cours/loop-limits/"><small>Leçon suivante</small>Savoir s'arrêter</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Gratuit et open source. Faits vérifiés le 24 décembre 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/fr/04-tools.md">Corriger cette page sur GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../../src/learn.js"></script>
+  </body>
+</html>

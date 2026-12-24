@@ -150,6 +150,8 @@ Un prompt qui demande de lire, juger, corriger, traduire et mettre en page fera 
 
 Demande la citation, ou le calcul, **avant** la conclusion. Le modèle écrit de gauche à droite : s'il donne le verdict en premier, la justification ne sert qu'à le défendre. S'il cite d'abord la page, il s'appuie dessus.
 
+Cette idée a un nom : la **chaîne de pensée** (*chain of thought*). « Réfléchis étape par étape » aidait beaucoup les anciens modèles. Les [[reasoning-models|modèles qui raisonnent]] le font sans qu'on le demande : dis-leur plutôt ce qu'ils doivent vérifier avant de conclure.
+
 ## 4. Séparer les consignes des données
 
 ```text
@@ -366,3 +368,67 @@ Au téléphone, tout se joue sur le délai : au-delà d'une seconde, la conversa
 + On garde le texte : on peut tester, vérifier et remplacer chaque étape | C'est plus facile à surveiller qu'un modèle voix à voix.
 - Elle répond plus vite | C'est plutôt l'inverse : trois étapes s'enchaînent.
 - Elle comprend mieux le ton de la voix | Le ton se perd dans la transcription.
+
+# voice-agents
+title: Un agent au téléphone
+short: À l'oral, le temps est une matière première. Il faut savoir quand la personne a fini, répondre en une seconde, et se taire quand elle reprend la parole.
+
+« Bonjour, je voudrais… euh… décaler mon rendez-vous de… attendez, je regarde mon agenda. » À l'écrit, ce serait une phrase. À l'oral, il y a deux silences où un mauvais agent se jette pour répondre. La voix ajoute au métier une difficulté qu'aucun prompt ne règle : **le tour de parole**.
+
+## Où passe la seconde
+
+Une conversation reste agréable si la réponse commence en une seconde environ. Voici où elle part. Déplace les curseurs :
+
+@demo delay
+
+Trois façons de gagner du temps : lancer la synthèse vocale dès la **première phrase**, sans attendre la fin de la réponse ; prendre un petit modèle pour les échanges simples ; et préparer à l'avance ce qu'on sait déjà, comme la fiche de la personne qui appelle.
+
+## Savoir quand parler, savoir se taire
+
+- **La fin du tour.** Un détecteur de voix (*VAD*) repère le silence. Trop court, tu coupes la parole. Trop long, tu parais lent. Les bons systèmes regardent aussi la phrase : « je voudrais… » n'est pas finie, même après une seconde.
+- **L'interruption** (*barge-in*). La personne parle pendant que l'agent parle : il s'arrête tout de suite. Et il note ce qu'elle a **vraiment entendu**, pas toute la phrase qu'il avait prévue.
+- **L'attente.** Un outil prend trois secondes ? « Je regarde le planning. » Sans ça, la personne dit « allô ? ».
+
+## Écrire pour l'oreille
+
+Une consigne de voix n'est pas une consigne d'écran :
+
+```text
+Phrases courtes. Une seule question à la fois.
+Pas de liste, pas de lien, pas de tableau.
+Les nombres comme on les dit : « quatorze heures trente ».
+Avant toute action, répète l'essentiel et attends un oui.
+Si tu n'as pas compris deux fois de suite, passe à une personne.
+```
+
+Les noms, les adresses mail et les numéros sont ce que la transcription rate le plus. Fais répéter, épeler, ou envoie un SMS à confirmer. Un outil reçoit « Dupont ou Dupond » et vérifie dans la base.
+
+## Deux architectures
+
+La **chaîne** (transcription, modèle, synthèse) laisse voir le texte à chaque étape : plus simple à [[traces|suivre]] et à corriger. Le **voix à voix** est plus rapide et entend l'hésitation, mais se contrôle moins bien. Au téléphone d'une entreprise, on commence souvent par la chaîne. Des outils comme LiveKit Agents ou Pipecat fournissent le tour de parole, l'interruption et le raccord au réseau téléphonique (*SIP*).
+
+## Tester avec de vraies oreilles
+
+Rejoue des enregistrements avec du bruit de rue, des accents, des gens âgés, un enfant qui crie derrière. Mesure le délai au 95e centile, les coupures de parole, les passages à une personne, et surtout : **est-ce que le rendez-vous est bon ?**
+
+!trap Dis dès le début que c'est une IA, et que l'appel est enregistré s'il l'est. En Europe, la première phrase est une obligation, et la seconde demande une vraie raison. Une voix clonée sans accord écrit, c'est non.
+
+@links
+- [LiveKit Agents](https://docs.livekit.io/agents/) : tour de parole, interruptions, téléphone, en open source.
+- [Pipecat](https://docs.pipecat.ai/) : assembler sa chaîne vocale en Python.
+- [Agents vocaux, doc OpenAI](https://developers.openai.com/api/docs/guides/voice-agents) : les deux architectures comparées.
+
+? La personne coupe la parole à l'agent. Que doit-il faire ?
+- Finir sa phrase, puis écouter | C'est exactement ce qui énerve au téléphone.
++ S'arrêter, et retenir seulement ce qui a été entendu | Sinon il croit avoir donné une information qu'elle n'a pas eue.
+- Recommencer depuis le début | Elle a déjà entendu une partie.
+
+? L'agent répond 300 millisecondes après chaque silence. Quel problème vas-tu entendre ?
++ Il coupe les gens qui réfléchissent | Un silence n'est pas toujours une fin de phrase.
+- Il paraît trop lent | C'est plutôt l'inverse.
+- Il coûte plus cher | Le délai d'attente ne change presque rien au prix.
+
+? Comment prendre une adresse mail au téléphone sans erreur ?
+- Faire confiance à la transcription | Les adresses sont ce qu'elle rate le plus.
+- La demander trois fois | Trois fois la même erreur, et une personne agacée.
++ La relire en l'épelant, ou envoyer un message à confirmer | L'erreur se voit avant l'action.

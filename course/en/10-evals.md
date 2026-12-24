@@ -58,6 +58,74 @@ They stay, on top. **Unit tests** check your tools, with no model: fast, exact, 
 - A model as a judge | It could very well notice nothing.
 + A unit test of the tool | You don't need a model to check a multiplication.
 
+# test-data
+title: Where do good test cases come from?
+short: Real exchanges, made-up cases to fill the gaps, and two people who mark without talking to each other. A test set is something you grow.
+
+Your agent scores 96%. Well done. Except that the fifty cases were written by the person who wrote the prompt, on a Tuesday, in an hour. They all look like what that person had in mind. Customers write "whats teh code???" at three in the morning.
+
+## Three sources, in this order
+
+1. **Real exchanges.** Picked at random, plus every known failure. With [[private-data|personal data masked]] before they enter the file.
+2. **The people who do the work.** "Give me the five requests that make you sigh." An hour with them is worth a week of guessing.
+3. **Made-up cases**, for what is rare or hasn't happened yet.
+
+## Making cases up without going in circles
+
+Ask a model to "write 100 customer questions" and you'll get the same one a hundred times, very polite. Cross some lists instead:
+
+```text
+Who        : in a hurry · elderly · not fluent · unhappy
+What       : lost code · heating · invoice · cancellation
+Difficulty : clear · incomplete · two requests in one · off topic
+```
+
+4 × 4 × 4 = 64 situations. A model writes one for each, you read them, and throw away the third that sounds wrong. That's **synthetic data**. It's there to cover, not to prove: your official figure must come from real exchanges.
+
+## Two people mark the same thing
+
+Before you measure an agent, measure **the humans**. Take twenty answers, and have two people mark them separately.
+
+@code agreement.py | def agreement | if __name__
+
+```out
+same mark: 90%, kappa: 0.61
+read together: [14, 16]
+```
+
+90% agreement sounds excellent. But almost all the answers were good: by ticking "good" everywhere, you'd already agree most of the time. **Cohen's kappa** takes that share of luck away. 0 means "no better than chance", 1 "always agree". Below about 0.6, your marking rule is too vague. Read the cases you disagree on together: that's where the real rule gets written.
+
+Then do the same between the humans and your [[llm-judge|judge model]].
+
+## A test set needs looking after
+
+- **Two sets.** One you look at every day, one you only open before a release. If the first goes up and the second doesn't, you've learnt your cases by heart.
+- **One case per real failure.** The same day.
+- **Cases that leave.** The summer offer is over? So is its case.
+- **A label on each one**: the subject, how serious it is, where it comes from. "96%" becomes "99% on codes, 71% on refunds".
+
+!trap Serious mistakes are rare, and chance won't show you any. If one answer in a thousand is dangerous, a hundred cases drawn at random almost certainly contain none. Go looking for them on purpose, and count them separately.
+
+@links
+- [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents): what a good test set is made of.
+- [Generating a test set, Ragas docs](https://docs.ragas.io/en/stable/getstarted/rag_testset_generation/): questions made from your own documents.
+- [Hamel Husain's blog](https://hamel.dev/blog/posts/evals/): the practice, with real products.
+
+? Two people agree on 90% of the answers. Is that enough?
+- Yes, 90% is a very good figure | If almost everything is "good", luck does a large part of it.
++ It depends on how much is due to chance | That's what kappa takes away.
+- No, it always has to be 100% | Humans almost never get there.
+
+? What are cases made up by a model for?
++ Covering situations that are rare or not seen yet | You read them, and keep real exchanges for the official figure.
+- Replacing real exchanges | They're too clean for that.
+- Making the number of cases bigger | The same question a hundred times measures one thing.
+
+? The score goes up every week, but so do the complaints. A likely explanation?
+- Customers exaggerate | Possible, but doubt your measure first.
+- You need even more cases of the same kind | They'd tell you again that all is well.
++ The prompt has adapted to your cases, not to the customers | A second set, rarely opened, would have shown it.
+
 # graders
 title: Marking: the result or the path?
 short: First mark what changed in the world. Look at the path to understand, or when it really matters.
@@ -223,6 +291,7 @@ The final state, as always. Then, over the whole conversation: did it ask again 
 
 @links
 - [τ-bench](https://github.com/sierra-research/tau2-bench): a well-known test, with simulated users, tools and rules.
+- [Evaluating several turns, Ragas docs](https://docs.ragas.io/en/stable/howtos/applications/evaluating_multi_turn_conversations/): a complete example, in Python.
 
 ? The agent writes "the host has been notified" when it has no tool for that. How do you catch it?
 - By asking it to be honest | It helps a little. It doesn't detect anything.
@@ -333,6 +402,7 @@ Each important family becomes a **test case** and, if possible, an automatic che
 
 @links
 - [The guide to evals](https://hamel.dev/blog/posts/evals-faq/), by Hamel Husain and Shreya Shankar: very practical on error analysis.
+- [Evaluation best practices, OpenAI docs](https://developers.openai.com/api/docs/guides/evaluation-best-practices): what comes next, once your errors are sorted.
 
 ? Where do you start when the agent often fails?
 - By rewriting the prompt | You don't know yet what's wrong.
@@ -398,3 +468,61 @@ Going from fifty models to three. After that, [[first-eval|your twenty cases]] d
 + Shortening the list of candidates before testing on my own problem | It opens the choice, it doesn't close it.
 - Choosing the first one straight away | It's first at a different exam from yours.
 - Nothing | It saves you from trying fifty models.
+
+# eval-tools
+title: Tools for measuring and watching
+short: Langfuse, LangSmith, Phoenix, Ragas, DeepEval, Promptfoo: they do two different jobs. Start with a file, then choose by what gets in your way.
+
+One ad names Langfuse, another DeepEval, a third Ragas and Opik. It looks like ten things to learn. In fact there are **two jobs**: keeping a trace of what happened, and marking answers. Learn one of each, and the others take an hour to read.
+
+## The map
+
+| Tool | Its job | Good to know |
+|---|---|---|
+| **Langfuse** | Traces, marks, prompt versions | Open source, on your server or hosted |
+| **LangSmith** | Traces, marks, comparisons | Paid service with a free plan, closely tied to LangGraph |
+| **Arize Phoenix** | Traces, marks, experiments | Open source, follows OpenTelemetry, easy to run on your computer |
+| **Braintrust** | Comparing versions, marking, watching | Paid service with a free plan |
+| **Opik** | Traces and evaluations | Open source, made by Comet |
+| **MLflow** | Following experiments, and agents too | Open source, already there in many data teams |
+| **DeepEval** | Marking, inside pytest tests | Many ready-made measures |
+| **Ragas** | Marking a RAG | Search and answer measured separately |
+| **Promptfoo** | Comparing prompts, attacking an agent | A YAML file and a command |
+| **Inspect** | Large evaluations of agents | Open source, from the UK AI Security Institute |
+
+## No tool at first
+
+A file of cases, [[first-eval|thirty lines of Python]], a table of results. Keep that as long as it holds. Then you'll know exactly what you're buying:
+
+- you get lost in the traces → a **tracing** tool;
+- two colleagues have to mark answers → a tool with **annotation**;
+- tests must block a release → DeepEval or Promptfoo in [[containers-and-ci|CI]].
+
+## Don't get locked in
+
+Send your traces in the **OpenTelemetry** format. Almost all these tools can read it, so you can switch without touching the agent. And keep your test cases in *your* repository, in JSON or CSV: they are what's worth something, not the screen that shows them.
+
+## Beware of ready-made marks
+
+"Faithfulness: 0.87." Behind it, there is almost always a judge model with a prompt written by someone else. Before you trust it, compare it with [[test-data|humans]] on thirty of your answers. A simple check of your own, "is the price quoted the one in the database?", beats a clever mark nobody can explain.
+
+!job "Do you know LangSmith?" If you've done the same with Phoenix, say so: "I've used Phoenix, it works the same way: traces, test sets, comparing versions." Then show a bug you found with it.
+
+@links
+- [Langfuse](https://langfuse.com/docs), [LangSmith](https://docs.langchain.com/langsmith/home), [Phoenix](https://arize.com/docs/phoenix), [Braintrust](https://www.braintrust.dev/docs), [Opik](https://www.comet.com/docs/opik/), [MLflow](https://mlflow.org/docs/latest/genai/)
+- [DeepEval](https://deepeval.com/docs/getting-started), [Ragas](https://docs.ragas.io/en/stable/), [Promptfoo](https://www.promptfoo.dev/docs/intro/), [Inspect](https://inspect.aisi.org.uk/)
+
+? A team of two has twenty test cases. Where should they start?
+- With the most complete platform | They'd spend the week setting it up.
++ With a file and a small script | Then they'll know what they really miss.
+- Nowhere, twenty cases aren't enough | Twenty cases already show a lot.
+
+? How do you keep the option of changing tracing tool in a year?
++ Send the traces in the OpenTelemetry format | Almost all of them can read it.
+- Choose the best-known one | It can change its prices, or disappear.
+- Write your own tool | A lot of work to redo what exists.
+
+? A tool says "faithfulness: 0.87". What do you do before trusting it?
+- Aim for 0.90 | You don't know yet what the figure measures.
+- Show it in the meeting | Someone will ask what it means.
++ Compare it with human marks on your answers | It's a judge like any other: you check it.

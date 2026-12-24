@@ -150,6 +150,8 @@ A prompt that asks to read, judge, correct, translate and lay out will do all of
 
 Ask for the quote, or the calculation, **before** the conclusion. The model writes from left to right: if it gives the verdict first, the explanation only serves to defend it. If it quotes the page first, it can lean on it.
 
+This idea has a name: **chain of thought**. "Think step by step" helped older models a lot. [[reasoning-models|Reasoning models]] do it without being asked: tell them instead what to check before they conclude.
+
 ## 4. Keep instructions and data apart
 
 ```text
@@ -366,3 +368,67 @@ On the phone, it's all about delay: beyond a second, the conversation gets painf
 + You keep the text: you can test, check and replace each step | It's easier to watch over than a voice-to-voice model.
 - It answers faster | Rather the opposite: three steps follow each other.
 - It understands the tone of voice better | The tone is lost in the transcription.
+
+# voice-agents
+title: An agent on the phone
+short: In speech, time is the raw material. You need to know when the person has finished, answer within a second, and stop talking when they start again.
+
+"Hello, I'd like to… er… move my appointment from… hold on, let me check my diary." In writing, that would be one sentence. In speech, there are two silences where a bad agent jumps in. Voice adds a difficulty to the job that no prompt solves: **taking turns**.
+
+## Where the second goes
+
+A conversation stays pleasant if the answer starts within about a second. Here is where that second goes. Move the sliders:
+
+@demo delay
+
+Three ways to save time: start the voice on the **first sentence**, without waiting for the end of the answer; use a small model for simple exchanges; and prepare what you already know, such as the file of the person calling.
+
+## Knowing when to speak, knowing when to stop
+
+- **The end of a turn.** A voice detector (*VAD*) spots silence. Too short, and you cut people off. Too long, and you seem slow. Good systems also look at the sentence: "I'd like to…" isn't finished, even after a second.
+- **Interruption** (*barge-in*). The person talks while the agent is talking: it stops at once. And it notes what they **really heard**, not the whole sentence it had planned.
+- **Waiting.** A tool takes three seconds? "Let me check the schedule." Without that, the person says "hello?".
+
+## Writing for the ear
+
+Instructions for a voice aren't instructions for a screen:
+
+```text
+Short sentences. One question at a time.
+No lists, no links, no tables.
+Say numbers the way people do: "half past two".
+Before any action, repeat the main points and wait for a yes.
+If you didn't understand twice in a row, hand over to a person.
+```
+
+Names, email addresses and numbers are what transcription gets wrong most. Ask people to repeat, to spell, or send a text to confirm. A tool gets "Thomson or Thompson" and checks in the database.
+
+## Two architectures
+
+The **chain** (transcription, model, speech) lets you see the text at every step: easier to [[traces|follow]] and to correct. **Voice to voice** is faster and hears hesitation, but is harder to control. On a company's phone line, people often start with the chain. Tools such as LiveKit Agents or Pipecat provide turn taking, interruption and the link to the phone network (*SIP*).
+
+## Test with real ears
+
+Play recordings again with street noise, accents, older people, a child shouting in the background. Measure the delay at the 95th percentile, how often people get cut off, how many calls go to a person, and above all: **is the appointment right?**
+
+!trap Say from the start that it's an AI, and that the call is recorded if it is. In Europe, the first sentence is an obligation, and the second needs a real reason. A cloned voice without written consent: no.
+
+@links
+- [LiveKit Agents](https://docs.livekit.io/agents/): turn taking, interruptions, telephone, open source.
+- [Pipecat](https://docs.pipecat.ai/): put your own voice chain together in Python.
+- [Voice agents, OpenAI docs](https://developers.openai.com/api/docs/guides/voice-agents): the two architectures compared.
+
+? The person interrupts the agent. What should it do?
+- Finish its sentence, then listen | That's exactly what annoys people on the phone.
++ Stop, and remember only what was heard | Otherwise it thinks it gave information they never got.
+- Start again from the beginning | They already heard part of it.
+
+? The agent answers 300 milliseconds after every silence. What problem will you hear?
++ It cuts off people who are thinking | A silence isn't always the end of a sentence.
+- It seems too slow | It's rather the opposite.
+- It costs more | The waiting time hardly changes the price.
+
+? How do you take an email address over the phone without a mistake?
+- Trust the transcription | Addresses are what it gets wrong most.
+- Ask for it three times | The same mistake three times, and an annoyed person.
++ Spell it back, or send a message to confirm | The mistake shows before the action.

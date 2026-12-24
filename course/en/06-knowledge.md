@@ -167,6 +167,84 @@ A PDF with its repeated headers, a table turned to mush, a website menu on every
 - give every page to the model | Only the section around the right piece.
 + find with a precise piece, then give the model the section around it | You get both the precision and the context.
 
+# data-pipeline
+title: Feeding the search, and keeping it up to date
+short: Read, clean, cut, store, then do it again every night. An assistant that quotes last year's price has a plumbing problem, not a model problem.
+
+The new price has been online since Monday. On Thursday, the assistant still quotes the old one. People change the prompt, then the model. Nothing. The real culprit: nobody ran the indexing again. In a real [[rag|RAG]] project, half the work is here.
+
+## The chain
+
+```flow
+data: The sources -- folders, wiki, tickets, database
+code: Extract -- clean text, with its headings
+code: Cut -- and note where it comes from
+model: Compute the vectors
+data: The index -- with permissions and date
+```
+
+It's called an **ingestion** pipeline, or **ETL** (*extract, transform, load*). The word is old and so is the craft: use what data engineers already know.
+
+## Extracting: the real work
+
+| Source | The trap | The remedy |
+|---|---|---|
+| PDF | Two columns read as one, tables turned to mush | A tool that understands the page, like Docling |
+| Scanned page | No text at all | Character recognition (OCR), and a check of the numbers |
+| Wiki, website | Menus and footers repeated everywhere | Keep the main content |
+| Emails, tickets | The same conversation quoted five times | Keep the last useful message |
+| Spreadsheet | Rows without their header | One sentence per row, or [[ask-a-database|a database]] |
+
+Open twenty results at random and read them. It's the best hour of the project.
+
+## Updating without starting over
+
+Computing the vectors of ten thousand pages every night is a waste when three have changed. Keep a **fingerprint** of each document, and compare.
+
+@code sync_documents.py | def sync | if __name__
+
+```out
+first day  {'added': 3, 'changed': 0, 'removed': 0, 'same': 0}
+second day {'added': 0, 'changed': 1, 'removed': 1, 'same': 1}
+a guest reads ['A late check-out costs 20 euros.']
+```
+
+Three things to notice:
+
+- **`removed`**. The most common omission. A document deleted at the source must leave the index, or the assistant will quote it for years.
+- **`readers`**. Permissions travel *with* the document. And you filter **before** searching: the salary sheet never reaches the model.
+- The same program can run ten times in a row without breaking anything.
+
+## When should it run?
+
+At night, if a day's delay bothers nobody. At each change, if the source can tell you (a *webhook*). At the moment of the question, for what moves all the time: stock or a price doesn't go in an index, you read it with a tool. To chain and watch all this, teams often use Airflow, Dagster or Prefect. A scheduled task is enough to start.
+
+## Watching it like a product
+
+Four figures: how many documents, the age of the oldest, how many failed last night, how many empty pieces. An unreadable file goes into a "look at this" folder, it doesn't block the others. And if 40% of the documents disappear at once, stop and ask: the source is probably down.
+
+!trap Changing the vector model means computing **everything** again: old and new vectors can't be compared. Prepare the new index next to the old one, test it, then switch.
+
+@links
+- [Docling](https://docling-project.github.io/docling/): turns PDFs, Word files and pictures into tidy text. Free software.
+- [Unstructured](https://docs.unstructured.io): the same idea, with many connectors.
+- [Dagster](https://docs.dagster.io) and [Airflow](https://airflow.apache.org/docs/): chaining, running again, watching.
+
+? The assistant quotes a document deleted six months ago. Where is the bug?
+- In the model, which remembers it | It remembers nothing, it read it this morning.
++ In the ingestion, which never deletes | It adds what's new and forgets to remove.
+- In the prompt | No instruction can fix an old index.
+
+? Where do you check that Paul is allowed to read a page?
++ In the index, before the search | What isn't found can't leak.
+- In the prompt: "don't show the salaries" | It has already read them, and it can be tricked.
+- After the answer, by reading it again | Too late, and easy to miss.
+
+? One night, 40% of the documents have vanished from the source. What should the pipeline do?
+- Delete everything, it follows the source | Tomorrow the assistant would know nothing.
+- Ignore it and say nothing | The problem would last for weeks.
++ Stop and tell someone | A change that big is almost always a failure.
+
 # hybrid-search
 title: Words and meaning: hybrid search
 short: Vectors understand meaning, words find exact names. Together, then sorted by a second model, they're much better.
@@ -337,6 +415,163 @@ For questions about *relations* ("which suppliers depend on this factory?"), som
 - Carry on until it finds something | That may never happen, and each try costs money.
 + Answer with what it has, and say what is missing | A partial, honest answer is useful.
 - Give the most likely answer | That's making things up, 15 searches late.
+
+# ask-a-database
+title: Asking a database in plain English
+short: The model writes SQL easily. The danger isn't the error on the screen, it's the query that works and gives a wrong figure.
+
+"How much money are we still waiting for?" No document holds the answer. It's in a table, and it has to be added up. For figures, you don't look for a passage: you ask the database. That's **text-to-SQL**.
+
+## The set-up
+
+```flow
+person: A question
+model: Writes a query -- with the schema in front of it
+code: Runs it -- read-only, with limits
+model: Corrects it -- if the database returns an error
+person: The figure, and the query to check it
+```
+
+@code ask_database.py | def run | if __name__
+
+Look where the protections are: in the **database**. Even if someone tricks the model, `DELETE` answers `not authorized`. In production, add a read-only account and a copy of the database, so you don't slow down the real one.
+
+## The wrong figure
+
+We asked a small model the question, with the table as it was: a price, and a `paid` column holding 0 or 1. Here is one of its tries:
+
+```sql
+SELECT flat, SUM(price - paid) AS remaining_amount
+FROM bookings GROUP BY flat;
+```
+
+It subtracted 1 from the price. The query is valid, the database says nothing, and the studio shows 449 euros to receive instead of 180. Nobody will notice.
+
+Explaining the column better wasn't enough. What helped was a **view**: the same table, with names that leave no doubt.
+
+```sql
+CREATE VIEW stays AS SELECT id, flat, guest, arrives,
+  price * paid AS money_received,
+  price * (1 - paid) AS money_missing
+FROM bookings;
+```
+
+Out of five questions, this small model got **one** right with the table, and **three** with the view. A large model does better, but the lesson stands: first improve what it reads. Companies call this a **semantic layer**: a place where "revenue" has one definition, and only one.
+
+## With two hundred tables
+
+- **Show it little.** First find the five useful tables, then give their schema.
+- **Give examples**: ten questions with their correct query. Nothing helps more.
+- **Explain the values**: "`status` is `C` for confirmed, `X` for cancelled".
+- **One tool per frequent question.** `revenue_by_month(year)` is always right. Keep free SQL for the rest.
+
+## Being honest about the answer
+
+Show the query, or a sentence that sums it up: "I added up the unpaid stays, without the cancelled ones." That's often when the person says "oh no, count those too".
+
+!trap Your test shouldn't compare queries, because two different ones can both be right. It compares the **results**, on a small database whose answers you know by heart.
+
+@links
+- [Authorization in SQLite](https://www.sqlite.org/c3ref/set_authorizer.html): refusing an action in the database itself.
+- [Row security, PostgreSQL](https://www.postgresql.org/docs/current/ddl-rowsecurity.html): everyone sees only their own rows.
+- [BIRD](https://bird-bench.github.io): a well-known text-to-SQL benchmark, to see where models stand.
+
+? A query runs without an error. What do you know?
+- That the figure is right | It can subtract 1 from the price and still be valid.
++ That the syntax is right, nothing more | You check the meaning with cases whose answer you know.
+- That the model understood the question | It may have understood something else.
+
+? The model often gets a badly named column wrong. The best remedy?
++ A view with clear names | You correct what it reads, for every question at once.
+- "Be very careful" in the prompt | It's already doing its best with what it reads.
+- More tries until it passes | A wrong answer passes the first time.
+
+? Where do you put the ban on deleting?
+- In the prompt | A trapped text can get around it.
+- In a message to the team | The model doesn't read your messages.
++ In the permissions of the database | It refuses, whatever the model asks for.
+
+# knowledge-graphs
+title: Following links: graphs
+short: Some answers aren't in any passage: they are in the relations between several. That's what a graph is for, and it costs enough to think twice.
+
+"The lift at number 12 is broken. Who should we tell?" One page is about the lift. Another says that the loft is at number 12. A third, that Nora is staying in the loft. None of them holds the answer. You have to **follow the links**, one by one.
+
+## Dots and arrows
+
+A **knowledge graph** stores things and how they relate:
+
+```flow
+data: The lift
+data: The building at number 12 -- it uses it
+data: The loft -- it's in the building
+person: Nora and Mia -- they are staying there
+```
+
+Searching by meaning finds what *looks like* the question. A graph finds what is *connected* to it. Nora looks nothing like a lift.
+
+## Start without a special database
+
+A table with three columns and a query that calls itself already do the job:
+
+```sql
+WITH RECURSIVE touched(name, steps) AS (
+  SELECT 'lift', 0
+  UNION
+  SELECT links.a, steps + 1 FROM links JOIN touched ON links.b = touched.name
+  WHERE steps < 4
+)
+SELECT name, steps FROM touched;
+```
+
+```out
+lift 0 · building 12 1 · Loft 2 · Mia 3 · Nora 3
+```
+
+A graph database such as **Neo4j** becomes useful with millions of links, or questions that take six steps. Its language is called Cypher, and a model writes it the way it writes SQL, with the [[ask-a-database|same traps]].
+
+## What about GraphRAG?
+
+It's a method published by Microsoft. A model reads all your documents, picks out the people, the places and their links, groups what belongs together, then writes a summary of each group. You can then answer two sorts of questions:
+
+- **local** ones: "What do we know about this supplier?" You start from it and look around.
+- **global** ones: "What are the main themes of these thousand reports?" You read the summaries of the groups. Plain RAG fails here, because no passage talks about the whole.
+
+## The price
+
+| | Plain RAG | Graph |
+|---|---|---|
+| Preparing | One vector per piece | A model reads everything, sometimes several times |
+| Updating | Easy | Tricky: one name changes, ten links move |
+| Getting it wrong | A bad passage | "Mr Martin" and "Paul Martin": one person or two? |
+
+The last box, knowing whether two names mean the same thing, is the real work. It doesn't go away because a model does it.
+
+## How to decide
+
+Take thirty real questions. Count the ones that need two or more documents to be connected. Fewer than five? Stay with RAG, with a [[agentic-search|search in several steps]]: the agent will follow the links itself. Many, and the links are already in a database (customers, contracts, parts)? Use **those links**: they are correct.
+
+!job "Why not a graph?" is a common question. A good answer starts with the number of questions that need one.
+
+@links
+- [GraphRAG](https://microsoft.github.io/graphrag/): the method, the code and its search modes.
+- [Neo4j](https://neo4j.com/docs/): the best-known graph database.
+- [Graphiti](https://help.getzep.com/graphiti/getting-started/welcome): a graph that remembers *when* something was true, for the memory of an agent.
+
+? "Which customers are affected by this supplier's failure?" Why does plain RAG struggle?
+- The question is too long | Its length changes nothing.
++ The answer is spread over several connected pages | None of them looks like the question by itself.
+- It needs a larger model | A large model only reads what was found.
+
+? Your contracts are already linked to customers in a database. Where do the links of your graph come from?
+- From a model that reads all the PDFs again | Expensive, and it will sometimes be wrong.
+- From searching by meaning | That gives resemblances, not links.
++ From the database, which already knows them | They are exact and up to date.
+
+? Two questions out of thirty need documents to be connected. What do you do?
++ You keep RAG and let the agent search several times | Far less work for two questions.
+- You build a full graph | A big project for 7% of the cases.
+- You ignore those two questions | The agent can often answer them in two searches.
 
 # measure-search
 title: Measuring your search

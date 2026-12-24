@@ -359,6 +359,77 @@ L'agent regarde une capture d'écran, puis clique et tape. C'est lent, et moins 
 + Le navigateur ou l'écran, dans une session à part | C'est justement à ça que ça sert.
 - Deviner ce qu'il contient | Un agent qui devine invente.
 
+# computer-use
+title: Utiliser un écran comme une personne
+short: Quand un logiciel n'a pas d'API, l'agent peut regarder l'écran, cliquer et taper. C'est puissant, lent, et ça se surveille de près.
+
+La mairie a un vieux logiciel de réservation de salles. Pas d'API, pas d'export, l'éditeur a disparu. Karim y recopie quarante demandes par semaine. Un agent peut le faire à sa place, en se servant de l'écran comme lui.
+
+## Une boucle, avec des yeux
+
+```flow
+code: Une image de l'écran, ou la structure de la page
+model: Choisit une action -- cliquer, taper, défiler
+tool: Le navigateur la fait
+loop: L'écran a changé : on recommence, jusqu'à ce que la tâche soit finie
+```
+
+C'est la [[agent-loop|boucle que tu connais]]. Seuls les outils changent.
+
+## Deux façons de voir
+
+| | La structure de la page | L'image |
+|---|---|---|
+| Ce que lit le modèle | La liste des boutons et des champs | Une capture d'écran |
+| Marche sur | Les sites web bien faits | Tout, y compris un vieux logiciel |
+| Forces | Rapide, précis, moins cher | Voit les graphiques et les cartes |
+| Faiblesses | Aveugle si la page est mal construite | Clique à côté, plus lent |
+
+Commence par la structure. C'est la même que celle des lecteurs d'écran : un site accessible aux personnes aveugles l'est aussi à ton agent. Playwright MCP fonctionne comme ça.
+
+## Le rendre fiable
+
+- **Vérifie après chaque action**, pas à la fin. A-t-il vraiment cliqué sur « Enregistrer » ? Relis la page, cherche la ligne créée.
+- **Donne l'adresse directe** quand elle existe, plutôt que « va dans le menu, puis… ».
+- **Limite les pas et le temps.** Une fenêtre inattendue, et il peut tourner en rond pendant une heure.
+- **Garde les captures.** Ta seule façon de comprendre une erreur.
+- **Transforme ce qui se répète en script.** Si le chemin est toujours le même, l'agent sert à *écrire* le script Playwright, puis on lance le script. L'agent ne revient que quand la page a changé.
+
+## Le garder sous contrôle
+
+Un navigateur ouvert avec ta session, c'est toute ta vie numérique à portée de clic. Et chaque page lue est un [[prompt-injection|texte d'inconnu]].
+
+1. Une machine à part, un profil vide, jamais ton navigateur.
+2. Une liste de sites autorisés.
+3. Un compte créé pour lui, avec peu de droits.
+4. Une personne pour les achats, les envois et les suppressions.
+5. Les mots de passe tapés par ton programme, pas donnés au modèle.
+
+Et respecte les sites : lis leurs conditions, n'essaie pas de contourner un CAPTCHA, ne va pas plus vite qu'une personne. S'ils proposent une API, c'est elle qu'il faut prendre.
+
+!trap La démo réussit neuf fois sur dix, et tout le monde applaudit. Sur quarante demandes par semaine, ça fait quatre salles mal réservées. Demande-toi qui les verra, et comment.
+
+@links
+- [Playwright MCP](https://github.com/microsoft/playwright-mcp) : un navigateur pour ton agent, par la structure de la page.
+- [Computer use, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) : l'écran entier, et les précautions.
+- [Computer use, doc OpenAI](https://developers.openai.com/api/docs/guides/tools-computer-use)
+- [Browser Use](https://docs.browser-use.com) : une bibliothèque Python en open source.
+
+? Le même formulaire doit être rempli mille fois, toujours de la même façon. Que proposes-tu ?
+- Un agent qui regarde l'écran mille fois | Lent, cher, et mille occasions de se tromper.
++ Un script, écrit avec l'aide de l'agent | Rapide et répétable. L'agent revient si la page change.
+- Rien, sans API c'est impossible | Un navigateur se pilote très bien par un script.
+
+? Pourquoi lire la structure de la page plutôt qu'une image, quand on peut ?
+- C'est plus joli | L'agent s'en moque.
+- L'image est interdite par les sites | Ce n'est pas la raison.
++ C'est plus rapide, plus précis et moins cher | L'image reste utile pour ce qui n'a pas de structure.
+
+? Où l'agent doit-il naviguer ?
++ Dans un profil vide, sur une machine à part, avec son propre compte | S'il est piégé, il n'a presque rien à donner.
+- Dans ton navigateur, pour profiter de tes connexions | Une page piégée aurait alors accès à tout.
+- Peu importe, il ne fait que lire | Il lit, il clique, et il est connecté.
+
 # loop-limits
 title: Savoir s'arrêter
 short: Une boucle sans limite finit par coûter cher ou par tourner en rond. Pose des plafonds dans le code, et prévois une fin propre.

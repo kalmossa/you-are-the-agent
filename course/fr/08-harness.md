@@ -360,3 +360,74 @@ On parle d'**exécution durable**. LangGraph enregistre un *checkpoint* à chaqu
 - À refaire partir les mails | Surtout pas : on utilise les réponses enregistrées.
 - À entraîner le modèle | Ce n'est pas le but ici.
 + À essayer une correction sur un vrai échec, sans effet réel | C'est aussi la façon la plus simple de créer un cas de test.
+
+# coding-agents
+title: Coder tous les jours avec un agent
+short: Claude Code, Codex, Cursor, Copilot : une annonce sur trois demande de savoir s'en servir. Le secret n'est pas de bien demander, c'est de donner un moyen de vérifier.
+
+Karim demande : « Ajoute les remboursements. » Dix minutes plus tard, 900 lignes, des tests verts, et une fonction qui rembourse deux fois. Les tests étaient écrits par le même agent, avec la même erreur. L'outil n'est pas mauvais. Il manquait un œil extérieur.
+
+C'est aussi la meilleure école du métier : tu utilises toute la journée un agent bien fait. Regarde comment il cherche, quand il demande, ce qu'il résume.
+
+## Quatre temps
+
+1. **Explorer.** « Lis le module des paiements et dis-moi comment un remboursement passerait. » Rien n'est modifié.
+2. **S'accorder.** Un plan court, que tu corriges. Une erreur coûte une phrase ici, et une journée plus tard.
+3. **Faire**, par petits morceaux que tu peux relire.
+4. **Prouver.** Un test qui échouait et qui passe, une capture, une commande à relancer.
+
+Le quatrième change tout. Un agent qui peut vérifier son travail se corrige sans toi. Sinon, c'est toi, la vérification.
+
+## Le fichier que tout agent lit
+
+`AGENTS.md`, à la racine du projet, est un format ouvert lu par la plupart des outils (Claude Code lit `CLAUDE.md`). Mets-y seulement ce que le code ne dit pas :
+
+```text
+# Commandes
+Un seul test : pytest tests/test_refunds.py -k double
+Avant de rendre : ruff check . && pytest
+
+# Pièges
+Les montants sont en centimes, jamais en euros.
+Ne touche pas à legacy/ : il part en mars.
+```
+
+Dix lignes utiles battent trois pages. Ce qui doit être vrai **à chaque fois** ne va pas dans ce fichier : c'est le rôle d'un [[hooks-and-checks|contrôle automatique]].
+
+## Lui donner la bonne documentation
+
+Le modèle connaît la version d'une bibliothèque qui existait pendant son apprentissage. Pour l'actuelle : colle la page, branche un serveur MCP de documentation comme Context7, ou cherche un fichier `llms.txt`, un plan du site écrit pour les modèles, que beaucoup de documentations proposent.
+
+## Relire, le nouveau cœur du métier
+
+- **Lis le diff, pas le résumé.** Le résumé dit ce qu'il voulait faire.
+- **Cherche ce qui manque** : l'erreur avalée, le cas vide, le test supprimé « parce qu'il échouait ».
+- **Fais relire par une session neuve**, qui n'a pas vu le raisonnement et n'a rien à défendre.
+- **Deux corrections ratées ?** Repars de zéro avec une meilleure demande. Le [[context-rot|contexte]] est plein de fausses pistes.
+
+## Les limites
+
+Pas de clés de production dans son environnement. Pas de `--force` sans personne. Une branche à part, et un [[sandbox|bac à sable]] dès qu'il travaille sans surveillance. Et garde des moments sans lui : on ne relit bien que ce qu'on saurait écrire.
+
+!job « Comment travaillez-vous avec l'IA ? » arrive dans presque tous les entretiens. Raconte une fois où il s'est trompé, comment tu l'as vu, et le contrôle que tu as ajouté ensuite.
+
+@links
+- [AGENTS.md](https://agents.md) : le format, et des exemples de vrais projets.
+- [Bonnes pratiques de Claude Code](https://code.claude.com/docs/en/best-practices)
+- [Codex](https://developers.openai.com/codex), [Cursor](https://cursor.com/docs) et [GitHub Copilot](https://docs.github.com/en/copilot) : les autres outils courants.
+- [llms.txt](https://llmstxt.org) et [Context7](https://github.com/upstash/context7) : une documentation à jour pour les modèles.
+
+? Qu'est-ce qui améliore le plus le travail d'un agent de code ?
+- Un prompt très long et très poli | La longueur dilue ce qui compte.
++ Un moyen de vérifier : un test, une commande, une capture | Il voit son erreur et la corrige sans toi.
+- Lui répéter d'être prudent | Il l'est déjà à sa façon.
+
+? Que mets-tu dans AGENTS.md ?
+- Toute l'histoire du projet | Il la relirait à chaque tâche, pour rien.
+- La liste des fichiers | Il la trouve tout seul.
++ Les commandes et les pièges que le code ne montre pas | Le reste, il le lit très bien.
+
+? Il a échoué deux fois sur le même bug. Et maintenant ?
++ Une session neuve, avec ce que tu viens d'apprendre | Le contexte est encombré par les deux essais ratés.
+- Un troisième « corrige » dans la même conversation | Il repartira souvent sur la même piste.
+- Tu acceptes sa version | Le bug, lui, est toujours là.

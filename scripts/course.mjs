@@ -21,6 +21,7 @@ export const languages = ["en", "fr"];
 export const chapters = json("course/index.json");
 export const allLessons = chapters.flatMap((chapter, c) => chapter.lessons.map((lesson, l) => ({ ...lesson, chapter, c, l })));
 const glossary = json("course/glossary.json");
+const resources = json("course/resources.json");
 export const exam = { questions: 40, minutes: 45 };
 
 /* Reading the sources */
@@ -173,7 +174,7 @@ export function build() {
     <header class="course-top"><div>
       <a class="brand" href="${up}${home}" aria-label="${esc(t.site)}">${mascot("idle", { tall: true })}${mark(lang)}</a>
       <nav class="two-parts" aria-label="${esc(t.site)}"><a href="${course}" aria-current="true">${esc(t.course)}</a><a href="${up}${home}#/">${esc(t.game)}</a></nav>
-      <nav class="course-nav">${link(t.quiz, t.tests, kind === "quiz")}${link(t.interview, t.interviews, kind === "interview")}${link(t.glossary, t.terms, kind === "glossary")}</nav>
+      <nav class="course-nav">${link(t.quiz, t.tests, kind === "quiz")}${link(t.interview, t.interviews, kind === "interview")}${link(t.glossary, t.terms, kind === "glossary")}${link(t.resources, t.links, kind === "resources")}</nav>
       <p class="course-tools"><a class="other-lang" href="${up}${there}" hreflang="${other}" lang="${other}" data-lang="${other}">${other === "fr" ? "Français" : "English"}</a>
         <button class="lamp" type="button" aria-label="${esc(t.lamp)}" title="${esc(t.lamp)}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
     </div></header>
@@ -276,6 +277,7 @@ ${render(written.text, rules)}
         <ol>${chapter.lessons.map(({ id, covers }) => `<li data-lesson="${id}" data-words="${esc(covers.join(" "))}"><a href="${course}${id}/"><strong>${esc(lessons[id].title)}</strong><span>${inline(lessons[id].short, () => ({ href: "", title: "" }))}</span></a><small>${esc(t.minutes(minutesOf(lessons[id])))}</small></li>`).join("")}</ol></section>`,
         )
         .join("\n      ")}
+      <p class="more-links"><a href="${course}${t.resources}/">${esc(t.moreLinks)}</a></p>
     </main>`,
     });
 
@@ -301,10 +303,11 @@ ${render(written.text, rules)}
 
     /* The interview */
     const themes = readInterview(lang);
+    const interviewPitch = t.interviewPitch(themes.reduce((sum, { questions }) => sum + questions.length, 0));
     page(t.interview, {
       kind: "interview",
       title: `${t.interviewTitle} | ${t.title}`,
-      about: t.interviewPitch,
+      about: interviewPitch,
       source: `course/${lang}/interview.md`,
       otherWhere: words[other].interview,
       body(up, course) {
@@ -312,7 +315,7 @@ ${render(written.text, rules)}
         const say = (value) => inline(value, rules.links);
         const cases = sections(read(`course/${lang}/cases.md`));
         const bugs = sections(read(`course/${lang}/bugs.md`));
-        return `    <main id="main" class="course-page interview"><h1>${esc(t.interviewTitle)}</h1><p class="short">${esc(t.interviewPitch)}</p>
+        return `    <main id="main" class="course-page interview"><h1>${esc(t.interviewTitle)}</h1><p class="short">${esc(interviewPitch)}</p>
       <nav class="jump"><a href="#practise">${esc(t.practise)}</a>${themes.map(({ id, title }) => `<a href="#${id}">${esc(title)}</a>`).join("")}<a href="#cases">${esc(t.cases)}</a><a href="#bugs">${esc(t.bugs)}</a></nav>
       <section id="practise"><h2>${esc(t.practise)}</h2><p>${esc(t.practiseText)}</p><div id="stage"><noscript><p>${esc(t.demoOff)}</p></noscript></div></section>
       ${themes
@@ -360,6 +363,39 @@ ${render(written.text, rules)}
       <dl class="glossary">${terms.map(({ id, word, means, lesson }) => `<div id="${id}"><dt>${esc(word)}</dt><dd>${plain(means)}${lesson ? ` <a href="${course}${lesson}/">${esc(lessons[lesson].title)}</a>` : ""}</dd></div>`).join("")}</dl>
       <h2>${esc(t.subjects)}</h2><p>${esc(t.subjectsText)}</p>
       <ul class="subjects">${subjects.map(([name, id]) => `<li><a href="${course}${id}/">${esc(name)}</a></li>`).join("")}</ul></main>`,
+    });
+
+    /* The links to other sites */
+    const groups = resources.map((group) => ({ ...group, links: group.links.filter(({ only }) => !only || only === lang) }));
+    const linksOf = ({ id }) => lessons[id].text.split(/^@links$/m)[1]?.trim() ?? "";
+    const count = (source) => (source.match(/\]\(https?:/g) ?? []).length;
+    page(t.resources, {
+      kind: "resources",
+      title: `${t.resourcesTitle} | ${t.title}`,
+      about: t.resourcesPitch(groups.reduce((sum, { links }) => sum + links.length, 0)),
+      source: "course/resources.json",
+      otherWhere: words[other].resources,
+      data: { "@type": "CollectionPage", name: t.resourcesTitle },
+      body(up, course) {
+        const rules = options(up, course);
+        return `    <main id="main" class="course-page resources"><h1>${esc(t.resourcesTitle)}</h1><p class="short">${esc(t.resourcesPitch(groups.reduce((sum, { links }) => sum + links.length, 0)))}</p>
+      <nav class="jump">${groups.map(({ id, title }) => `<a href="#${id}">${esc(text(title))}</a>`).join("")}<a href="#lessons">${esc(t.fromLessons)}</a></nav>
+      ${groups
+        .map(
+          ({ id, title, about, links }) => `<section id="${id}"><h2>${esc(text(title))}</h2><p>${esc(text(about))}</p>
+        <dl class="glossary">${links.map((one) => `<div><dt><a href="${esc((lang === "fr" && one.fr_url) || one.url)}">${esc((lang === "fr" && one.fr_name) || one.name)}</a></dt><dd>${esc(text(one))}${lang === "fr" && (one.fr_url || one.only) ? ` <small>${esc(t.inFrench)}</small>` : ""}</dd></div>`).join("")}</dl></section>`,
+        )
+        .join("\n      ")}
+      <section id="lessons"><h2>${esc(t.fromLessons)}</h2><p>${esc(t.fromLessonsText(allLessons.reduce((sum, lesson) => sum + count(linksOf(lesson)), 0)))}</p>
+      ${chapters
+        .map(
+          (chapter, c) => `<details class="ask"><summary>${c + 1}. ${esc(text(chapter.title))} <small>${chapter.lessons.reduce((sum, lesson) => sum + count(linksOf(lesson)), 0)}</small></summary>${chapter.lessons
+            .filter((lesson) => linksOf(lesson))
+            .map((lesson) => `<h3><a href="${course}${lesson.id}/">${esc(lessons[lesson.id].title)}</a></h3>${render(linksOf(lesson), rules)}`)
+            .join("")}</details>`,
+        )
+        .join("\n      ")}</section></main>`;
+      },
     });
   }
 

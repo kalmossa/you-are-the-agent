@@ -58,6 +58,74 @@ Ils restent, en plus. **Les tests unitaires** vérifient tes outils, sans modèl
 - Un modèle juge | Il pourrait très bien ne rien remarquer.
 + Un test unitaire de l'outil | Pas besoin de modèle pour vérifier une multiplication.
 
+# test-data
+title: D'où viennent les bons cas de test ?
+short: De vrais échanges, des cas fabriqués pour combler les trous, et deux personnes qui notent sans se parler. Un jeu de test se cultive.
+
+Ton agent obtient 96 %. Bravo. Sauf que les cinquante cas ont été écrits par la personne qui a écrit le prompt, un mardi, en une heure. Ils ressemblent tous à ce qu'elle avait en tête. Les clients, eux, écrivent « c koi le code??? » à trois heures du matin.
+
+## Trois sources, dans cet ordre
+
+1. **Les vrais échanges.** Pris au hasard, plus tous les ratés connus. Avec les [[private-data|données personnelles masquées]] avant d'entrer dans le fichier.
+2. **Les gens du métier.** « Donne-moi les cinq demandes qui te font soupirer. » Une heure avec eux vaut une semaine de devinettes.
+3. **Les cas fabriqués**, pour ce qui est rare ou pas encore arrivé.
+
+## Fabriquer sans tourner en rond
+
+Demande à un modèle « écris 100 questions de clients » et tu auras cent fois la même, bien polie. Croise plutôt des listes :
+
+```text
+Qui        : pressé · âgé · ne parle pas bien la langue · mécontent
+Quoi       : code perdu · chauffage · facture · annulation
+Difficulté : claire · incomplète · deux demandes en une · hors sujet
+```
+
+4 × 4 × 4 = 64 situations. Un modèle en écrit une par situation, tu relis, tu jettes le tiers qui sonne faux. On appelle ça des **données synthétiques**. Elles servent à couvrir, pas à prouver : ton chiffre officiel doit venir de vrais échanges.
+
+## Deux personnes notent la même chose
+
+Avant de mesurer un agent, mesure **les humains**. Prends vingt réponses, fais-les noter par deux personnes séparément.
+
+@code agreement.py | def agreement | if __name__
+
+```out
+same mark: 90%, kappa: 0.61
+read together: [14, 16]
+```
+
+90 % d'accord, ça paraît excellent. Mais presque toutes les réponses étaient bonnes : en cochant « bien » partout, on serait déjà souvent d'accord. Le **kappa de Cohen** enlève cette part de chance. 0 veut dire « pas mieux que le hasard », 1 « toujours d'accord ». Au-dessous de 0,6 environ, ta consigne de notation est trop floue. Relisez ensemble les cas en désaccord : c'est là que la vraie règle s'écrit.
+
+Fais ensuite la même chose entre les humains et ton [[llm-judge|modèle juge]].
+
+## Un jeu de test, ça s'entretient
+
+- **Deux paquets.** Un que tu regardes tous les jours, un que tu n'ouvres qu'avant une mise en ligne. Si le premier monte et pas le second, tu as appris tes cas par cœur.
+- **Un cas par vraie panne.** Le jour même.
+- **Des cas qui partent.** L'offre d'été est finie ? Son cas aussi.
+- **Une étiquette sur chacun** : le sujet, la gravité, la source. « 96 % » devient « 99 % sur les codes, 71 % sur les remboursements ».
+
+!trap Les erreurs graves sont rares, et le hasard ne t'en montrera pas. Si une réponse sur mille est dangereuse, cent cas tirés au sort n'en contiennent presque sûrement aucune. Va les chercher exprès, et compte-les à part.
+
+@links
+- [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) : de quoi est fait un bon jeu de test.
+- [Générer un jeu de test, doc Ragas](https://docs.ragas.io/en/stable/getstarted/rag_testset_generation/) : des questions fabriquées à partir de tes documents.
+- [Le blog de Hamel Husain](https://hamel.dev/blog/posts/evals/) : la pratique, avec de vrais produits.
+
+? Deux personnes sont d'accord sur 90 % des réponses. Est-ce que ça suffit ?
+- Oui, 90 % est un très bon chiffre | Si presque tout est « bien », la chance en fait une grande partie.
++ Ça dépend de la part due au hasard | C'est ce que le kappa enlève.
+- Non, il faut toujours 100 % | Des humains n'y arrivent presque jamais.
+
+? À quoi servent les cas fabriqués par un modèle ?
++ À couvrir des situations rares ou pas encore vues | On les relit, et on garde de vrais échanges pour le chiffre officiel.
+- À remplacer les vrais échanges | Ils sont trop propres pour ça.
+- À gonfler le nombre de cas | Cent fois la même question ne mesure qu'une chose.
+
+? Le score monte chaque semaine, mais les plaintes aussi. Une explication probable ?
+- Les clients exagèrent | Possible, mais commence par douter de ta mesure.
+- Il faut encore plus de cas du même genre | Ils te diraient encore que tout va bien.
++ Le prompt s'est adapté à tes cas, plus aux clients | Un second paquet, rarement ouvert, l'aurait montré.
+
 # graders
 title: Noter : le résultat ou le chemin ?
 short: Note d'abord ce qui a changé dans le monde. Regarde le chemin pour comprendre, ou quand il compte vraiment.
@@ -223,6 +291,7 @@ L'état final, comme toujours. Puis, sur la conversation entière : a-t-il redem
 
 @links
 - [τ-bench](https://github.com/sierra-research/tau2-bench) : un test connu, avec clients simulés, outils et règles.
+- [Évaluer plusieurs tours, doc Ragas](https://docs.ragas.io/en/stable/howtos/applications/evaluating_multi_turn_conversations/) : un exemple complet, en Python.
 
 ? L'agent écrit « l'hôte a été prévenu » alors qu'il n'a aucun outil pour ça. Comment l'attraper ?
 - En lui demandant d'être honnête | Ça aide un peu. Ça ne le détecte pas.
@@ -333,6 +402,7 @@ Chaque famille importante devient un **cas de test** et, si on peut, un contrôl
 
 @links
 - [Le guide des évaluations](https://hamel.dev/blog/posts/evals-faq/), par Hamel Husain et Shreya Shankar : très concret sur l'analyse d'erreurs.
+- [Bien évaluer, doc OpenAI](https://developers.openai.com/api/docs/guides/evaluation-best-practices) : la suite logique, une fois les erreurs classées.
 
 ? Par quoi commences-tu quand l'agent échoue souvent ?
 - Par réécrire le prompt | Tu ne sais pas encore ce qui cloche.
@@ -398,3 +468,61 @@ short: Un classement dit qui est fort à un examen donné. Il aide à choisir de
 + À réduire la liste des candidats avant de tester sur mon problème | Il ouvre le choix, il ne le ferme pas.
 - À choisir directement le premier | Il est premier à un autre examen que le tien.
 - À rien | Il évite d'essayer cinquante modèles.
+
+# eval-tools
+title: Les outils pour mesurer et surveiller
+short: Langfuse, LangSmith, Phoenix, Ragas, DeepEval, Promptfoo : ils font deux métiers différents. Commence par un fichier, puis choisis selon ce qui te gêne.
+
+Une annonce cite Langfuse, une autre DeepEval, une troisième Ragas et Opik. On dirait dix choses à apprendre. En fait, il y a **deux métiers** : garder les traces de ce qui s'est passé, et noter des réponses. Apprends-en un de chaque, les autres se lisent en une heure.
+
+## La carte
+
+| Outil | Son métier | À savoir |
+|---|---|---|
+| **Langfuse** | Traces, notes, versions de prompts | Libre, à installer chez soi ou hébergé |
+| **LangSmith** | Traces, notes, comparaisons | Service payant avec une offre gratuite, très lié à LangGraph |
+| **Arize Phoenix** | Traces, notes, expériences | Libre, suit OpenTelemetry, facile à lancer sur son ordinateur |
+| **Braintrust** | Comparer des versions, noter, surveiller | Service payant avec une offre gratuite |
+| **Opik** | Traces et évaluations | Libre, fait par Comet |
+| **MLflow** | Suivre des essais, et aussi des agents | Libre, déjà là dans beaucoup d'équipes data |
+| **DeepEval** | Noter, dans des tests pytest | Beaucoup de mesures prêtes à l'emploi |
+| **Ragas** | Noter un RAG | Recherche et réponse mesurées séparément |
+| **Promptfoo** | Comparer des prompts, attaquer un agent | Un fichier YAML et une commande |
+| **Inspect** | De grandes évaluations d'agents | Libre, de l'institut britannique de sécurité de l'IA |
+
+## Sans outil d'abord
+
+Un fichier de cas, [[first-eval|trente lignes de Python]], un tableau des résultats. Garde ça tant que ça tient. Tu sauras ensuite exactement ce que tu achètes :
+
+- tu te perds dans les traces → un outil de **traces** ;
+- deux collègues doivent noter des réponses → un outil avec **annotation** ;
+- les tests doivent bloquer une mise en ligne → DeepEval ou Promptfoo dans la [[containers-and-ci|CI]].
+
+## Ne reste pas prisonnier
+
+Envoie tes traces au format **OpenTelemetry**. Presque tous ces outils savent le lire, donc tu peux en changer sans toucher à l'agent. Et garde tes cas de test dans *ton* dépôt, en JSON ou en CSV : ce sont eux qui ont de la valeur, pas l'écran qui les affiche.
+
+## Méfie-toi des notes toutes faites
+
+« Fidélité : 0,87 ». Derrière, il y a presque toujours un modèle juge avec un prompt écrit par quelqu'un d'autre. Avant de t'y fier, compare-le à [[test-data|des humains]] sur trente de tes réponses. Un contrôle simple et à toi, « le prix cité est-il celui de la base ? », bat une note savante que personne ne sait expliquer.
+
+!job « Vous connaissez LangSmith ? » Si tu as fait la même chose avec Phoenix, dis-le : « J'ai utilisé Phoenix, c'est le même principe : traces, jeux de test, comparaison de versions. » Puis montre un bug que tu as trouvé avec.
+
+@links
+- [Langfuse](https://langfuse.com/docs), [LangSmith](https://docs.langchain.com/langsmith/home), [Phoenix](https://arize.com/docs/phoenix), [Braintrust](https://www.braintrust.dev/docs), [Opik](https://www.comet.com/docs/opik/), [MLflow](https://mlflow.org/docs/latest/genai/)
+- [DeepEval](https://deepeval.com/docs/getting-started), [Ragas](https://docs.ragas.io/en/stable/), [Promptfoo](https://www.promptfoo.dev/docs/intro/), [Inspect](https://inspect.aisi.org.uk/)
+
+? Une équipe de deux a vingt cas de test. Par quoi commencer ?
+- Par la plateforme la plus complète | Ils passeraient la semaine à la configurer.
++ Par un fichier et un petit script | Ils sauront ensuite ce qui leur manque vraiment.
+- Par rien, vingt cas ne suffisent pas | Vingt cas révèlent déjà beaucoup.
+
+? Comment pouvoir changer d'outil de traces dans un an ?
++ Envoyer les traces au format OpenTelemetry | Presque tous savent le lire.
+- Choisir le plus connu | Il peut changer ses prix, ou disparaître.
+- Écrire son propre outil | Beaucoup de travail pour refaire ce qui existe.
+
+? Un outil annonce « fidélité : 0,87 ». Que fais-tu avant de t'y fier ?
+- Tu vises 0,90 | Tu ne sais pas encore ce que ce chiffre mesure.
+- Tu l'affiches dans la réunion | Quelqu'un demandera ce qu'il veut dire.
++ Tu le compares à des notes humaines sur tes réponses | C'est un juge comme un autre : il se vérifie.

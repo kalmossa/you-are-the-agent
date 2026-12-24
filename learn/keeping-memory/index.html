@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/learn/keeping-memory/" />
     <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/keeping-memory/","@type":"LearningResource","name":"Keeping a clean memory","description":"A file is enough to start with. One fact per subject, a source, a date, and a way to forget.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/learn/keeping-memory/","@type":"LearningResource","name":"Keeping a clean memory","description":"A file is enough to start with. One fact per subject, a source, a date, and a way to forget.","learningResourceType":"lesson","timeRequired":"PT5M","isPartOf":{"@type":"Course","name":"Become an AI agent engineer","url":"https://kalmossa.github.io/you-are-the-agent/learn/"}}</script>
     <link rel="icon" href="../../docs/icon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +42,7 @@
     <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0L15 22L30 0M15 22V44"/><path transform="translate(44 0)" d="M17 0C6 0 0 8 0 22C0 36 6 44 17 44C28 44 34 36 34 22C34 8 28 0 17 0Z"/><path transform="translate(92 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(154 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(200 0)" d="M0 44V0H15C23 0 27 5 27 12C27 19 23 24 15 24H0M14 24L28 44"/><path transform="translate(242 0)" d="M25 0H0V44H25M0 22H20"/></g></g>
     <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V44M29 0V44M0 22H29"/><path transform="translate(87 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(144 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(190 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(236 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(275 0)" d="M0 44V0L29 44V0"/><path transform="translate(318 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
       <nav class="two-parts" aria-label="You are the agent"><a href="../../learn/" aria-current="true">Course</a><a href="../../#/">Game</a></nav>
-      <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a></nav>
+      <nav class="course-nav"><a href="../../learn/quiz/" >Tests</a><a href="../../learn/interview/" >Interview</a><a href="../../learn/glossary/" >Glossary</a><a href="../../learn/resources/" >Links</a></nav>
       <p class="course-tools"><a class="other-lang" href="../../fr/cours/keeping-memory/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
         <button class="lamp" type="button" aria-label="Turn the light on or off" title="Turn the light on or off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
     </div></header>
@@ -50,7 +50,7 @@
       <nav class="rail" aria-label="Lessons of the chapter"><details open><summary><span>Chapter 5</span> Context and memory</summary><ol><li data-lesson="context-engineering" ><a href="../../learn/context-engineering/" >Choosing what the model sees</a></li><li data-lesson="context-rot" ><a href="../../learn/context-rot/" >Why a long context spoils the answers</a></li><li data-lesson="compaction" ><a href="../../learn/compaction/" >Summarising without losing what matters</a></li><li data-lesson="prompt-caching" ><a href="../../learn/prompt-caching/" >The prompt cache</a></li><li data-lesson="kinds-of-memory" ><a href="../../learn/kinds-of-memory/" >What does an agent remember?</a></li><li data-lesson="keeping-memory" class="here"><a href="../../learn/keeping-memory/" aria-current="page">Keeping a clean memory</a></li></ol></details>
         <p><a href="../../learn/">The map of the course</a></p></nav>
       <main id="main">
-        <p class="crumb"><a href="../../learn/#context">Chapter 5</a>, lesson 6 of 6 <span>4 min</span></p>
+        <p class="crumb"><a href="../../learn/#context">Chapter 5</a>, lesson 6 of 6 <span>5 min</span></p>
         <h1>Keeping a clean memory</h1>
         <p class="short">A file is enough to start with. One fact per subject, a source, a date, and a way to forget.</p>
         <article class="prose">
@@ -107,9 +107,12 @@ FILE = Path(<span class="c-string">&quot;memory.json&quot;</span>)
 <p>For long work, give the agent a folder of notes: <code>plan.md</code>, <code>decisions.md</code>, <code>todo.md</code>. It writes there as it goes and reads it again after a summary or a crash. It's the simplest memory there is, and one of the sturdiest.</p>
 <h2>What about a database?</h2>
 <p>Move on when the file gets in your way: several users at the same time (an ordinary database, one row per fact), or too many memories to read them all (a <a href="../../learn/vector-search/">search by meaning</a>). In every case, keep people strictly apart: the filter by customer goes in the query, not in the prompt.</p>
+<h2>Ready-made tools</h2>
+<p><strong>Mem0</strong>, <strong>Letta</strong> and <strong>Zep</strong> do this work: pulling the facts out of a conversation, replacing the ones that changed, finding the right ones. Ask three questions before you take one: where is the data? how do I erase a person? can I read what was remembered?</p>
+<p>Often, a simple <strong>profile</strong> is enough: a short sheet per person (language, preferences, open case), put into the context at the start of each conversation.</p>
 <aside class="note trap"><strong>The trap</strong><p>What one agent writes today, another will believe tomorrow. A booby-trapped text that makes it into the memory acts on <strong>every</strong> conversation that follows. Look over what goes in, and never keep instructions that came from a stranger.</p></aside>
 <h2 class="sources">To go further</h2>
-<ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool, Claude docs</a>: a memory made of files.</li><li><a href="https://gdpr-info.eu/art-17-gdpr/">The right to erasure in Europe</a></li></ul>
+<ul><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool, Claude docs</a>: a memory made of files.</li><li><a href="https://gdpr-info.eu/art-17-gdpr/">The right to erasure in Europe</a></li><li><a href="https://docs.mem0.ai">Mem0</a>, <a href="https://docs.letta.com">Letta</a>, <a href="https://help.getzep.com">Zep</a></li></ul>
         </article>
         
         <section class="check" id="check"><h2>Check yourself</h2><p>Three questions. The answer comes with the reason.</p><fieldset class="q" data-q="keeping-memory-1"><legend>1. Tom writes &quot;in the end there'll be 8 of us&quot; while the memory says 6. What does good code do?</legend>

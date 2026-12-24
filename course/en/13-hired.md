@@ -1,3 +1,76 @@
+# business-value
+title: Is it worth it?
+short: Choosing the right problem, counting what it brings, explaining it without jargon, and making sure people use it. That's what separates a project from a demo.
+
+"We'd like an AI agent." What for? "For innovation." Three months later, the agent is beautiful and nobody opens it. Sixteen ads out of eighteen want someone who can talk to the business. That's why.
+
+## Choosing the problem
+
+Spend half a day next to the people who do the work. Watch, suggest nothing. Then ask four questions:
+
+1. **Does it happen often?** Ten times a day, not ten times a year.
+2. **Is it annoying?** People will help you if they want to be rid of it.
+3. **Can a mistake be repaired?** Start where a mistake costs an apology, not a lawsuit.
+4. **Can you tell whether it worked?** If not, you won't be able to prove anything.
+
+And the fifth, the most honest: **would a form, a rule or a good filter be enough?** If so, [[agent-or-not|do that]]. People will remember you as the person who saved three months.
+
+## Counting
+
+@demo value
+
+The trap in this sum is the success rate. A request handled badly costs *more* than before: someone has to fix it, and apologise. And count what remains after going online: watching, updating, a day a week of someone's time.
+
+"Time saved" isn't money yet. What will people do with those hours? Ask them, and write the answer down.
+
+## Explaining
+
+| Don't say | Say |
+|---|---|
+| "We have a hybrid RAG with reranking" | "It searches your procedures and shows the page" |
+| "Recall is 0.92" | "Out of a hundred questions, it finds the right page 92 times" |
+| "The model sometimes hallucinates" | "Twice in a hundred, it's wrong. Here is how we see it" |
+| "It's probabilistic" | "Ask twice, get two different sentences, same answer" |
+
+Give the error rate **before** they ask. That's what makes them believe you about the rest.
+
+## Writing your choices down
+
+One page per important decision: the context, what you chose, **what you ruled out and why**, what would change your mind. It's called an **ADR** (*architecture decision record*). In six months, someone will ask "why not LangGraph?". It may be you.
+
+## From pilot to habit
+
+```flow
+code: A mock-up -- one week, ten real cases
+person: A pilot -- five volunteers, one month
+code: Production -- traces, tests, permissions, stop button
+person: A habit -- training, feedback, someone to talk to
+```
+
+Many projects die between the first box and the third, because the mock-up worked too well and nobody had counted the rest. **Before** the pilot, decide on the figure that will mean yes, and the one that will mean no.
+
+!job The **forward deployed engineer** role is exactly this: at the customer's, from a vague need all the way to production. If you like listening as much as coding, look for those ads.
+
+@links
+- [Architecture decision records](https://adr.github.io/): one-page templates.
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents): start simple, and only add what is justified.
+- [Google PAIR Guidebook](https://pair.withgoogle.com/guidebook/): designing AI products for real people.
+
+? "We want an agent for innovation." Your first answer?
+- "Great, LangGraph or CrewAI?" | The framework question comes much later.
++ "Which part of your work weighs on you most at the moment?" | You start from a problem, and it will have a figure.
+- "Impossible without your data" | True later on, but you don't have a problem yet.
+
+? The agent handles 1,000 requests a month. What must you take away from the time saved?
++ The time spent fixing its mistakes and watching it | Without that, the sum always looks good.
+- Nothing, it's time saved | There is always something left to pay.
+- The time spent building it, every month | That one is only paid once.
+
+? When do you set the figure that decides whether the pilot succeeded?
+- At the end, depending on the results | You then always find a figure that suits you.
+- No need, we'll see | And you'll argue for months.
++ Before starting, with the people who do the work | Everyone then knows what yes and no mean.
+
 # projects
 title: Six projects that prove something
 short: A good project solves a real problem, measures its result and shows its failures. One finished project beats eight you've started.

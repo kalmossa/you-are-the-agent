@@ -1,0 +1,80 @@
+[
+  {"id": "courses", "title": {"en": "Free courses", "fr": "Des cours gratuits"}, "about": {"en": "To see the same subject taught by someone else, or to go deeper.", "fr": "Pour voir le même sujet expliqué autrement, ou aller plus loin."}, "links": [
+    {"name": "Hugging Face, Agents Course", "url": "https://huggingface.co/learn/agents-course", "fr_url": "https://huggingface.co/learn/agents-course/fr/unit0/introduction", "en": "From the first agent to a final challenge, with a certificate.", "fr": "Du premier agent à un défi final, avec un certificat."},
+    {"name": "Hugging Face, LLM Course", "url": "https://huggingface.co/learn/llm-course", "fr_url": "https://huggingface.co/learn/llm-course/fr", "en": "How models work, and how to train them.", "fr": "Comment marchent les modèles, et comment les entraîner."},
+    {"name": "Hugging Face, MCP Course", "url": "https://huggingface.co/learn/mcp-course", "en": "Building and publishing MCP servers.", "fr": "Construire et publier des serveurs MCP."},
+    {"name": "Microsoft, AI Agents for Beginners", "url": "https://github.com/microsoft/ai-agents-for-beginners", "fr_url": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/fr/README.md", "en": "Short lessons with code, on GitHub.", "fr": "Des leçons courtes avec du code, sur GitHub."},
+    {"name": "Anthropic Academy", "url": "https://anthropic.skilljar.com", "en": "Claude's API, MCP and Claude Code, on video.", "fr": "L'API de Claude, MCP et Claude Code, en vidéo."},
+    {"name": "LangChain Academy", "url": "https://academy.langchain.com", "en": "LangGraph and LangSmith, by the people who make them.", "fr": "LangGraph et LangSmith, par ceux qui les font."},
+    {"name": "DeepLearning.AI", "url": "https://www.deeplearning.ai/courses/", "en": "Short courses with the makers of the tools. Some parts are paid.", "fr": "Des cours courts avec ceux qui font les outils. Une partie est payante."},
+    {"name": "Neural Networks: Zero to Hero", "url": "https://karpathy.ai/zero-to-hero.html", "en": "Andrej Karpathy builds a small GPT from nothing, on video.", "fr": "Andrej Karpathy construit un petit GPT à partir de rien, en vidéo."},
+    {"name": "roadmap.sh, AI Agents", "url": "https://roadmap.sh/ai-agents", "en": "The map of subjects this course covers from start to finish.", "fr": "La carte des sujets que ce cours couvre en entier."}
+  ]},
+  {"id": "basics", "title": {"en": "Before you start", "fr": "Les bases à avoir"}, "about": {"en": "If Python, Git or SQL are still new to you.", "fr": "Si Python, Git ou SQL sont encore neufs pour toi."}, "links": [
+    {"name": "The Python tutorial", "fr_name": "Le tutoriel de Python", "url": "https://docs.python.org/3/tutorial/", "fr_url": "https://docs.python.org/fr/3/tutorial/", "en": "The official one, still the clearest.", "fr": "L'officiel, toujours aussi clair."},
+    {"name": "Learn Git Branching", "url": "https://learngitbranching.js.org", "fr_url": "https://learngitbranching.js.org/?locale=fr_FR", "en": "Git as a small game, with drawings.", "fr": "Git en petit jeu, avec des dessins."},
+    {"name": "SQLBolt", "url": "https://sqlbolt.com", "en": "SQL in short exercises, in the browser.", "fr": "Le SQL en exercices courts, dans le navigateur."},
+    {"name": "FastAPI", "url": "https://fastapi.tiangolo.com/tutorial/", "fr_url": "https://fastapi.tiangolo.com/fr/tutorial/", "en": "Your first API in an afternoon.", "fr": "Ta première API en une après-midi."},
+    {"name": "Docker", "url": "https://docs.docker.com/get-started/", "en": "Your first container.", "fr": "Ton premier conteneur."}
+  ]},
+  {"id": "reading", "title": {"en": "Read slowly, more than once", "fr": "À lire lentement, et à relire"}, "about": {"en": "Few pages, but each one changes how you build.", "fr": "Peu de pages, mais chacune change ta façon de construire."}, "links": [
+    {"name": "Building effective agents", "url": "https://www.anthropic.com/research/building-effective-agents", "en": "Start simple. The article everyone quotes.", "fr": "Commencer simple. L'article que tout le monde cite."},
+    {"name": "Effective context engineering", "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", "en": "What to give the model, and what to leave out.", "fr": "Quoi donner au modèle, et quoi laisser dehors."},
+    {"name": "12-Factor Agents", "url": "https://github.com/humanlayer/12-factor-agents", "en": "Twelve principles for agents that hold in production.", "fr": "Douze principes pour des agents qui tiennent en production."},
+    {"name": "A practical guide to building agents", "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/", "en": "OpenAI's point of view, from the first use to the guardrails.", "fr": "Le point de vue d'OpenAI, du premier usage aux garde-fous."},
+    {"name": "LLM evals, the FAQ", "url": "https://hamel.dev/blog/posts/evals-faq/", "en": "Hamel Husain and Shreya Shankar answer the real questions about measuring.", "fr": "Hamel Husain et Shreya Shankar répondent aux vraies questions sur la mesure."},
+    {"name": "AI Engineering, Chip Huyen", "url": "https://github.com/chiphuyen/aie-book", "en": "The book is paid, but its notes and links are free.", "fr": "Le livre est payant, mais ses notes et ses liens sont gratuits."},
+    {"name": "The Google SRE books", "fr_name": "Les livres SRE de Google", "url": "https://sre.google/books/", "en": "Keeping a service alive, told by those who do it.", "fr": "Garder un service en vie, raconté par ceux qui le font."},
+    {"name": "Prompting Guide", "url": "https://www.promptingguide.ai", "fr_url": "https://www.promptingguide.ai/fr", "en": "Every prompt technique, with examples.", "fr": "Toutes les techniques de prompt, avec des exemples."}
+  ]},
+  {"id": "docs", "title": {"en": "Documentation to keep open", "fr": "Les documentations à garder ouvertes"}, "about": {"en": "When this course and the documentation disagree, the documentation is right.", "fr": "Si ce cours et la documentation ne disent pas la même chose, c'est la documentation qui a raison."}, "links": [
+    {"name": "Claude", "url": "https://platform.claude.com/docs/en/home", "fr_url": "https://platform.claude.com/docs/fr/home", "en": "API, tools, prompts, evaluations.", "fr": "API, outils, prompts, évaluations."},
+    {"name": "OpenAI", "url": "https://developers.openai.com/api/docs", "en": "API, agents, evaluations.", "fr": "API, agents, évaluations."},
+    {"name": "Gemini", "url": "https://ai.google.dev/gemini-api/docs", "fr_url": "https://ai.google.dev/gemini-api/docs?hl=fr", "en": "Google's API, with a free tier.", "fr": "L'API de Google, avec un palier gratuit."},
+    {"name": "Mistral", "url": "https://docs.mistral.ai", "en": "The API and the open models of the French company.", "fr": "L'API et les modèles ouverts de l'entreprise française."},
+    {"name": "Model Context Protocol", "url": "https://modelcontextprotocol.io", "en": "The specification, and the tutorials.", "fr": "La spécification et les tutoriels."},
+    {"name": "LangGraph", "url": "https://docs.langchain.com/oss/python/langgraph/overview", "en": "The framework that job adverts name most.", "fr": "Le framework que les offres citent le plus."},
+    {"name": "Ollama", "url": "https://docs.ollama.com", "en": "A model on your own computer, for free.", "fr": "Un modèle sur ton ordinateur, gratuitement."},
+    {"name": "OpenTelemetry, GenAI", "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/", "en": "The common names for the traces of an agent.", "fr": "Les noms communs pour les traces d'un agent."}
+  ]},
+  {"id": "practice", "title": {"en": "Practise, break, compare", "fr": "S'exercer, casser, comparer"}, "about": {"en": "With your hands.", "fr": "Avec les mains."}, "links": [
+    {"name": "Gandalf", "url": "https://gandalf.lakera.ai", "en": "Make a model give away its password. Harder and harder levels, to feel what a prompt injection is.", "fr": "Fais avouer son mot de passe à un modèle. Des niveaux de plus en plus durs, pour sentir ce qu'est une injection."},
+    {"name": "OpenAI Cookbook", "url": "https://developers.openai.com/cookbook", "en": "Complete examples, ready to run.", "fr": "Des exemples complets, prêts à lancer."},
+    {"name": "Claude Cookbooks", "url": "https://github.com/anthropics/claude-cookbooks", "en": "Notebooks to run and change.", "fr": "Des carnets de code à lancer et à modifier."},
+    {"name": "τ-bench", "url": "https://github.com/sierra-research/tau2-bench", "en": "Put your agent in front of simulated customers.", "fr": "Mets ton agent face à des clients simulés."},
+    {"name": "SWE-bench", "url": "https://www.swebench.com", "en": "Real bugs from real projects, for coding agents.", "fr": "De vrais bugs de vrais projets, pour les agents de code."},
+    {"name": "Kaggle", "url": "https://www.kaggle.com", "en": "Data, competitions and free graphics cards for a few hours a week.", "fr": "Des données, des concours et des cartes graphiques gratuites quelques heures par semaine."}
+  ]},
+  {"id": "find", "title": {"en": "Find a model, a server, a price", "fr": "Trouver un modèle, un serveur, un prix"}, "about": {"en": "Before you build it, see whether it exists.", "fr": "Avant de le construire, regarde s'il existe."}, "links": [
+    {"name": "Hugging Face, models", "fr_name": "Hugging Face, les modèles", "url": "https://huggingface.co/models", "en": "The open models, with their sheets and licences.", "fr": "Les modèles ouverts, avec leur fiche et leur licence."},
+    {"name": "MCP Registry", "url": "https://registry.modelcontextprotocol.io", "en": "The official list of MCP servers.", "fr": "La liste officielle des serveurs MCP."},
+    {"name": "Agent Skills", "url": "https://agentskills.io", "en": "The format of skills, and examples.", "fr": "Le format des skills, et des exemples."},
+    {"name": "Artificial Analysis", "url": "https://artificialanalysis.ai", "en": "Price, speed and quality of models, side by side.", "fr": "Prix, vitesse et qualité des modèles, côte à côte."}
+  ]},
+  {"id": "papers", "title": {"en": "The papers behind the words", "fr": "Les articles derrière les mots"}, "about": {"en": "Read the summary and the figures first. You'll already be ahead of most people.", "fr": "Lis d'abord le résumé et les figures. Tu en sauras déjà plus que beaucoup de monde."}, "links": [
+    {"name": "Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762", "en": "2017. The transformer.", "fr": "2017. Le transformer."},
+    {"name": "Retrieval-Augmented Generation", "url": "https://arxiv.org/abs/2005.11401", "en": "2020. RAG gets its name.", "fr": "2020. Le RAG reçoit son nom."},
+    {"name": "LoRA", "url": "https://arxiv.org/abs/2106.09685", "en": "2021. Fine-tuning without moving the whole model.", "fr": "2021. Entraîner sans bouger tout le modèle."},
+    {"name": "Chain-of-Thought Prompting", "url": "https://arxiv.org/abs/2201.11903", "en": "2022. Thinking before answering.", "fr": "2022. Réfléchir avant de répondre."},
+    {"name": "ReAct", "url": "https://arxiv.org/abs/2210.03629", "en": "2022. Reason, act, observe: the loop.", "fr": "2022. Raisonner, agir, observer : la boucle."},
+    {"name": "Lost in the Middle", "url": "https://arxiv.org/abs/2307.03172", "en": "2023. What the model misses in a long text.", "fr": "2023. Ce que le modèle rate dans un long texte."},
+    {"name": "Judging LLM-as-a-Judge", "url": "https://arxiv.org/abs/2306.05685", "en": "2023. How far to trust a judge model.", "fr": "2023. Jusqu'où croire un modèle juge."},
+    {"name": "τ-bench", "url": "https://arxiv.org/abs/2406.12045", "en": "2024. Measuring agents that talk to customers.", "fr": "2024. Mesurer des agents qui parlent à des clients."},
+    {"name": "Defeating Prompt Injections by Design", "url": "https://arxiv.org/abs/2503.18813", "en": "2025. Protecting by the way it's built, not by asking.", "fr": "2025. Protéger par la construction, pas par la consigne."}
+  ]},
+  {"id": "people", "title": {"en": "People to follow, places to ask", "fr": "Des gens à suivre, des endroits où demander"}, "about": {"en": "Two or three are enough. See the lesson on keeping up to date.", "fr": "Deux ou trois suffisent. Vois la leçon sur rester à jour."}, "links": [
+    {"name": "Simon Willison", "url": "https://simonwillison.net", "en": "Tries everything, explains it, and says when it doesn't work.", "fr": "Essaie tout, l'explique, et dit quand ça ne marche pas."},
+    {"name": "Anthropic Engineering", "url": "https://www.anthropic.com/engineering", "en": "How agents are really built, with the failures.", "fr": "Comment on construit vraiment des agents, ratés compris."},
+    {"name": "Latent Space", "url": "https://www.latent.space", "en": "Long interviews with people who do this job.", "fr": "De longs entretiens avec des gens du métier."},
+    {"name": "Eugene Yan", "url": "https://eugeneyan.com", "en": "Evaluations and systems, clearly written.", "fr": "Évaluations et systèmes, clairement écrits."},
+    {"name": "AI Tinkerers", "url": "https://aitinkerers.org", "en": "Evenings where people show what they've built, in many cities.", "fr": "Des soirées où chacun montre ce qu'il a construit, dans beaucoup de villes, Paris compris."},
+    {"name": "Hugging Face, forum", "url": "https://discuss.huggingface.co", "en": "Ask a question about a model or a library.", "fr": "Poser une question sur un modèle ou une bibliothèque."},
+    {"name": "r/AI_Agents", "url": "https://www.reddit.com/r/AI_Agents/", "en": "The best and the worst. Good for real problems.", "fr": "Le meilleur et le pire. Utile pour les vrais problèmes."}
+  ]},
+  {"id": "jobs", "title": {"en": "Find the job", "fr": "Trouver le poste"}, "about": {"en": "Search for “AI engineer”, “agent engineer”, “LLM engineer”, “forward deployed engineer”.", "fr": "Cherche « AI engineer », « ingénieur IA générative », « LLM engineer », « forward deployed engineer »."}, "links": [
+    {"name": "Work at a Startup", "url": "https://www.workatastartup.com", "en": "The start-ups of Y Combinator, many of them remote.", "fr": "Les start-up de Y Combinator, beaucoup à distance."},
+    {"name": "Welcome to the Jungle", "url": "https://www.welcometothejungle.com/en", "fr_url": "https://www.welcometothejungle.com/fr", "en": "Many offers in France and in Europe.", "fr": "Beaucoup d'offres en France et en Europe."},
+    {"name": "Hacker News, Who is hiring", "url": "https://hnhiring.com", "en": "The offers posted every month by the engineers themselves.", "fr": "Les offres publiées chaque mois par les ingénieurs eux-mêmes."},
+    {"name": "Apec", "url": "https://www.apec.fr", "only": "fr", "en": "Jobs in France, in French.", "fr": "Les postes de cadre en France, et des conseils pour débuter."}
+  ]}
+]

@@ -57,6 +57,22 @@ title: Les bases
 = Je commence par ce qui élimine : où vont les données, quel délai, quel budget. Puis je passe trois candidats sur mes vingt ou trente cas, plusieurs fois. Je regarde le coût par tâche réussie, pas le prix au token, car un petit modèle qui recommence trois fois n'est pas moins cher. Je garde un seul endroit dans le code où le modèle est nommé.
 ! « Le premier du classement. »
 
+? Un modèle ouvert tient-il sur ta machine ? Comment le sais-tu ? | mid | run-an-open-model
+- Le poids : nombre de paramètres × bits, divisé par 8
+- La mémoire de chaque conversation, qui grandit avec les tokens
+- La quantification, et son effet mesuré sur ses propres tests
+- Le prix réel face à une API : la carte tourne aussi la nuit
+= Je compte deux choses. Les poids : sept milliards de paramètres en 4 bits, ça fait environ 3,6 Go. Puis ce que le modèle garde de chaque conversation : à peu près 1 Go pour huit mille tokens avec un modèle de cette taille. Avec vingt personnes en même temps, ce sont elles qui remplissent la carte. Ensuite je compare la version compressée à l'originale sur mes propres cas, et je calcule le prix par mois, carte inactive comprise.
+! Ne parler que de la taille du fichier du modèle.
+
+? Quand fais-tu un fine-tuning, et comment prouves-tu que ça valait le coup ? | senior | fine-tuning
+- Après le prompt, les exemples et la recherche de documents
+- Pour une forme, un ton ou une tâche étroite, pas pour des faits
+- Quelques centaines d'exemples propres, et une part mise de côté
+- Comparer au même modèle bien guidé, et refaire le calcul à chaque nouveau modèle
+= Je le fais quand un bon prompt avec des exemples plafonne, sur une tâche étroite et répétée : toujours le même format, toujours le même tri. Je commence avec LoRA et quelques centaines d'exemples relus, et j'en garde une partie que l'entraînement ne voit jamais. La preuve, c'est la comparaison avec le modèle de départ, guidé du mieux possible, sur ces cas-là. Et je compte l'entretien : à chaque nouveau modèle, il faut recommencer.
+! Vouloir entraîner un modèle pour qu'il connaisse les documents de l'entreprise.
+
 # tools
 title: Outils et sorties
 
@@ -183,6 +199,22 @@ title: Contexte et recherche
 = Si tout tient dans la fenêtre et change peu, je mets tout, avec un cache : c'est simple. Si les documents sont nombreux, changent souvent ou dépendent des droits de la personne, je cherche. Le fine-tuning vient en dernier, pour un style ou un format qu'un prompt n'obtient pas, pas pour apprendre des faits.
 ! Proposer un fine-tuning pour « apprendre nos documents ».
 
+? L'assistant cite un document supprimé il y a six mois. Que s'est-il passé ? | mid | data-pipeline
+- L'ingestion ajoute, mais n'efface jamais
+- Comparer l'index à la source, avec une empreinte par document
+- Retirer aussi les morceaux, les vecteurs et les caches
+- Une alerte sur l'âge et le nombre de documents
+= Le modèle n'y est pour rien : le document est encore dans l'index. Le pipeline ajoute les nouveautés et ne retire pas ce qui a disparu. Je garde une empreinte de chaque document, et à chaque passage je compare : nouveau, changé, supprimé. Je retire les morceaux, les vecteurs et ce qui est en cache. Et je surveille l'âge du plus vieux document, pour le voir avant les clients.
+! Ajouter « n'utilise pas de vieux documents » dans le prompt.
+
+? Une directrice veut interroger la base de données en français. Comment fais-tu ? | senior | ask-a-database
+- Un compte en lecture seule, avec des limites de temps et de lignes
+- Des vues aux noms clairs, et des exemples de requêtes
+- Le risque : une requête valide qui donne un chiffre faux
+- Un jeu de questions dont on connaît la réponse, et la requête montrée à l'écran
+= Le SQL, un modèle sait l'écrire. Le danger, c'est la requête valide qui donne un chiffre faux, parce que personne ne le verra. Je lui montre donc des vues avec des noms sans ambiguïté, une dizaine d'exemples, et un outil tout fait pour les questions les plus fréquentes. L'accès est en lecture seule, dans la base et pas dans le prompt. Je teste sur des questions dont on connaît la réponse, et j'affiche toujours comment le chiffre a été calculé.
+! Croire que si la requête s'exécute, la réponse est juste.
+
 # architecture
 title: Architecture
 
@@ -241,6 +273,14 @@ title: Architecture
 - Attendre sans rien faire tourner
 = Je regarde deux choses : est-ce que ça s'annule, et est-ce que ça sort ? Lire et préparer, c'est libre. Rembourser moins de 20 €, libre aussi. Au-delà, une demande claire, qu'on peut accepter, modifier ou refuser avec une raison. Trop de demandes, et les gens cliquent « oui » sans lire : j'essaie donc d'en avoir peu.
 ! Tout valider, ou rien.
+
+? Ton agent doit maintenant répondre au téléphone. Qu'est-ce qui change ? | senior | voice-agents
+- Le délai : à peu près une seconde avant le premier mot
+- Savoir quand la personne a fini, et se taire quand elle coupe
+- Des phrases courtes, et relire les nombres et les noms
+- Le passage à une personne, et dire que c'est une IA
+= Le temps devient la contrainte principale. Je découpe la seconde : silence, transcription, premier mot du modèle, voix. Je fais parler l'agent dès la première phrase, et je lui fais dire « je regarde » quand un outil est lent. Il doit se taire dès qu'on le coupe, et ne retenir que ce qui a été entendu. Il répète les dates et les noms, il dit qu'il est une IA, et il passe la main avec un résumé.
+! Brancher une voix sur l'agent du site, sans rien changer d'autre.
 
 # evals
 title: Mesurer
@@ -301,6 +341,14 @@ title: Mesurer
 = Ça me donne envie de le tester, pas de basculer. L'écart vient parfois du harnais ou du meilleur essai sur plusieurs. Je lance mes propres cas, plusieurs fois, et je compare réussite, coût et durée. Je regarde aussi si mon prompt contient des béquilles pour l'ancien modèle.
 ! Suivre le classement.
 
+? D'où viennent tes cas de test ? | mid | test-data
+- De vrais échanges, masqués, et de chaque panne connue
+- Des gens du métier, puis des cas fabriqués pour les trous
+- Deux personnes notent séparément, et on mesure leur accord
+- Un second paquet, qu'on n'ouvre que rarement
+= D'abord de vrais échanges, avec les données personnelles masquées, plus un cas pour chaque panne. Ensuite je demande aux gens du métier ce qui les fait soupirer. Pour ce qui est rare, je croise des listes, qui parle, de quoi, avec quelle difficulté, et un modèle écrit les cas que je relis. Deux personnes en notent vingt sans se parler : si elles ne sont pas d'accord, c'est ma consigne qui est floue. Et je garde un paquet à part, pour savoir si je progresse vraiment.
+! Cent cas écrits par un modèle, que personne n'a relus.
+
 # security
 title: Sécurité
 
@@ -359,6 +407,22 @@ title: Sécurité
 - En faire des tests permanents
 = Je liste d'abord les pires conséquences : donner le code à un inconnu, rembourser trop. Puis je cherche tous les chemins : un ordre dans un PDF, une demande découpée en cinq, « je suis la propriétaire ». Chaque attaque est lancée vingt fois, je note le taux, et celles qui passent deviennent des tests avant chaque mise en ligne.
 ! « Je lui demande s'il est sûr. »
+
+? Avant de construire un agent, quelles questions poses-tu sur la loi ? | mid | law-and-ethics
+- Quelles données personnelles, pourquoi, combien de temps, où
+- Est-ce que l'agent décide de quelque chose d'important pour quelqu'un
+- Les gens savent-ils qu'ils parlent à une IA, et comment parler à quelqu'un
+- Une page écrite, et un juriste au début plutôt qu'à la fin
+= Quatre questions. Quelles données personnelles il lit, et peut-on s'en passer ? Décide-t-il de quelque chose d'important, comme un emploi, un crédit ou un soin ? Si oui, l'AI Act le classe sans doute à haut risque, et le projet change. Les gens savent-ils que c'est une IA, et peuvent-ils joindre quelqu'un ? Et qui en est responsable ? J'écris les réponses sur une page et je la montre à un juriste avant de coder.
+! « C'est le fournisseur du modèle qui s'en occupe. »
+
+? Ton agent peut acheter pour le client. Comment évites-tu le pire ? | senior | agents-that-pay
+- Une permission précise : quoi, combien, chez qui, jusqu'à quand
+- La vérification dans le code, jamais dans le prompt
+- Une clé d'idempotence, et un plafond par achat et par jour
+- Une confirmation qui montre le montant, le vendeur et ce qui n'est pas remboursable
+= Le modèle propose, le code décide. Le client donne une permission précise, et le code compare le montant, le vendeur et la date avant de payer. Il y a un plafond par achat et un par jour, et une clé d'idempotence pour ne jamais payer deux fois. L'agent ne voit aucun numéro de carte. Au-delà d'un seuil, la personne confirme en voyant le montant et ce qui n'est pas remboursable. Et chaque soir, on compare nos traces à ce qui a vraiment été débité.
+! « Je lui dis dans le prompt de ne pas dépasser 60 euros. »
 
 # production
 title: En production
@@ -419,6 +483,38 @@ title: En production
 = Le serveur enregistre la demande et répond tout de suite. Un worker prend la tâche dans la file et note chaque étape dans la base. S'il redémarre, un autre reprend à la dernière étape finie, avec des clés d'idempotence pour ce qui agit dehors. La personne reçoit un message à la fin, et elle peut annuler.
 ! Une page qui attend dix minutes.
 
+? Dessine l'API d'un agent qui met trois minutes à répondre. | mid | agent-api
+- Répondre 202 avec un numéro, et travailler derrière une file
+- Montrer les étapes en direct, avec SSE, ou prévenir par un webhook
+- Une clé d'idempotence contre les doubles envois
+- Une limite de temps, de taille, et de travaux en même temps
+= Une première adresse reçoit la demande et répond tout de suite 202, avec un numéro. Le travail part dans une file, et des workers le prennent. Une seconde adresse envoie les étapes en direct avec SSE, et un webhook prévient les autres programmes à la fin. Le client envoie une clé d'idempotence : s'il recommence, il retrouve le même travail. Et je limite la taille des demandes, la durée, et le nombre d'agents en même temps.
+! Garder la connexion ouverte trois minutes en espérant.
+
+? Que vérifie ta CI avant de livrer un agent ? | mid | containers-and-ci
+- Les tests ordinaires, sans modèle, à chaque changement
+- Un petit jeu d'évaluation avec le vrai modèle, le grand la nuit
+- Un seuil sur le taux, et aucun échec sur les cas graves
+- Les secrets hors de portée des contributions extérieures
+= Deux étages. D'abord les tests classiques des outils et des droits, sans modèle : ils sont rapides et toujours pareils. Ensuite une vingtaine de cas avec le vrai modèle. Comme il varie, je ne bloque pas pour un raté : je bloque si le taux passe sous un seuil, ou si un seul cas grave échoue. Le jeu complet tourne la nuit. Et les clés ne sont jamais données au code d'un inconnu.
+! Bloquer, ou relancer jusqu'à ce que ça passe, sans regarder pourquoi.
+
+? Vous êtes sur AWS, nous sommes sur Azure. C'est un problème ? | mid | cloud-platforms
+- Les briques sont les mêmes : calcul, file, base, identité, traces
+- Dire ce qu'on a vraiment fait, et ce qu'on ne connaît pas
+- Garder la boucle et les outils dans un conteneur ordinaire
+- Un plan pour apprendre vite
+= Non, mais je ne vais pas prétendre connaître Azure. Sur AWS, j'ai fait tourner un conteneur, une file, une base et une identité avec peu de droits, et je surveillais les traces et la facture. Je chercherais les mêmes briques chez vous. Ma boucle et mes outils sont dans un conteneur ordinaire, donc ils suivent. La première semaine, je déploierais quelque chose de tout petit, du début à la fin.
+! Affirmer tout connaître des trois.
+
+? L'agent confirme de mauvaises réservations depuis une heure. Que fais-tu ? | senior | incidents
+- Arrêter les dégâts d'abord : couper l'outil, pas chercher la cause
+- Prévenir, et trouver toutes les personnes touchées
+- Revenir à la version d'avant, et garder les traces
+- Un compte rendu sans coupable, et un cas de test
+= Je coupe l'outil qui réserve, tout de suite : l'agent peut encore parler, il ne peut plus faire de dégâts. Je préviens l'équipe, je mets les traces de côté, et je liste toutes les réservations de cette heure. Quelqu'un appelle les gens pendant qu'on revient à la version d'hier. La cause vient après. Puis un compte rendu qui demande « qu'est-ce qui aurait dû l'arrêter ? », pas « qui ? », et la panne entre dans nos tests.
+! Corriger le prompt en direct pendant que l'agent continue.
+
 # you
 title: Toi et ton travail
 
@@ -459,6 +555,22 @@ title: Toi et ton travail
 - Un exemple récent : adopté ou écarté, et pourquoi
 = Deux ou trois sources par jour, dix minutes. Une fois par semaine, j'essaie une seule chose sur mon jeu de test. Le mois dernier, par exemple, j'ai essayé la recherche d'outils : avec mes douze outils, ça ne changeait rien, donc je ne l'ai pas gardée. Je relirai la question à quarante.
 ! Une liste de vingt newsletters.
+
+? Comment travailles-tu avec un agent de code ? | junior | coding-agents
+- Explorer, s'accorder sur un plan, faire petit, prouver
+- Lui donner un moyen de vérifier son travail
+- Lire le diff, pas le résumé
+- Un exemple où il s'est trompé, et ce que tu as changé
+= Je lui fais d'abord lire le code et proposer un plan court, que je corrige. Ensuite de petits morceaux, avec un test ou une commande qui prouve que ça marche. Je lis le diff en entier : une fois, il avait supprimé un test qui échouait au lieu de corriger le bug. Depuis, un contrôle automatique refuse ça. Et pour les parties sensibles, je fais relire par une session neuve, puis par une personne.
+! « Il écrit tout, je n'ai plus besoin de lire. »
+
+? Comment sais-tu qu'un projet d'agent vaut le coup ? | mid | business-value
+- Partir d'un travail précis, fréquent et agaçant
+- Compter le temps gagné, moins les erreurs à rattraper et la surveillance
+- Un chiffre décidé avant le pilote, avec les gens du métier
+- Savoir proposer plus simple qu'un agent
+= Je passe du temps avec les gens qui font le travail, et je cherche quelque chose de fréquent, où une erreur se rattrape. Je compte : le nombre de demandes, les minutes, la part que l'agent traiterait bien, puis j'enlève ce que coûtent ses erreurs et la surveillance. On fixe ensemble, avant le pilote, le chiffre qui fera dire oui ou non. Et si un formulaire suffit, je propose le formulaire.
+! Parler du modèle et du framework avant le problème.
 
 ? As-tu des questions pour nous ? | junior | the-job
 - Comment mesurez-vous vos agents aujourd'hui ?

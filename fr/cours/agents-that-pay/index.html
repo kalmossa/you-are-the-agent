@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr" data-page="lesson" data-id="agents-that-pay">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quand un agent paie | Devenir ingénieur IA agentique</title>
+    <meta name="description" content="Un agent qui dépense a besoin d'une permission précise, d'un plafond, et d'une preuve. Le modèle propose l'achat, il ne tient jamais la carte." />
+    <meta name="theme-color" content="#17201e" />
+    <link rel="canonical" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agents-that-pay/" />
+    <link rel="alternate" hreflang="en" href="https://kalmossa.github.io/you-are-the-agent/learn/agents-that-pay/" />
+    <link rel="alternate" hreflang="fr" href="https://kalmossa.github.io/you-are-the-agent/fr/cours/agents-that-pay/" />
+    <meta property="og:title" content="Quand un agent paie | Devenir ingénieur IA agentique" />
+    <meta property="og:description" content="Un agent qui dépense a besoin d'une permission précise, d'un plafond, et d'une preuve. Le modèle propose l'achat, il ne tient jamais la carte." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://kalmossa.github.io/you-are-the-agent/fr/cours/agents-that-pay/" />
+    <meta property="og:image" content="https://kalmossa.github.io/you-are-the-agent/docs/course.fr.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"fr","isAccessibleForFree":true,"url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/agents-that-pay/","@type":"LearningResource","name":"Quand un agent paie","description":"Un agent qui dépense a besoin d'une permission précise, d'un plafond, et d'une preuve. Le modèle propose l'achat, il ne tient jamais la carte.","learningResourceType":"lesson","timeRequired":"PT4M","isPartOf":{"@type":"Course","name":"Devenir ingénieur IA agentique","url":"https://kalmossa.github.io/you-are-the-agent/fr/cours/"}}</script>
+    <link rel="icon" href="../../../docs/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="../../../style.css" />
+    <link rel="stylesheet" href="../../../course.css" />
+    <script>try{if(localStorage.getItem("you-are-the-agent:lamp")==="false")document.documentElement.dataset.lamp="off"}catch{}</script>
+  </head>
+  <body class="lights-on course">
+    <a class="skip" href="#main">Aller à la leçon</a>
+    <header class="course-top"><div>
+      <a class="brand" href="../../../fr/" aria-label="Tu es l'agent"><svg xmlns="http://www.w3.org/2000/svg" class="mascot idle" viewBox="0 -34 100 126" width="100" height="126" aria-hidden="true">
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#17201e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 76v11M66 76v11" fill="none" stroke="#eef3f0" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <rect x="9" y="7" width="82" height="72" rx="15" fill="#eef3f0" stroke="#17201e" stroke-width="3"/>
+      <path d="M10.5 27v-5a13.5 13.5 0 0 1 13.5-13.5h52a13.5 13.5 0 0 1 13.5 13.5v5z" fill="#f0a92b"/>
+      <circle cx="24" cy="17.5" r="2.5" fill="#17201e"/><circle cx="33" cy="17.5" r="2.5" fill="#17201e"/>
+      <g class="look"><g class="eyes"><ellipse cx="36" cy="46" rx="5" ry="7.5" fill="#17201e"/><ellipse cx="64" cy="46" rx="5" ry="7.5" fill="#17201e"/></g></g>
+      <path d="M42 61q8 6 16 0" fill="none" stroke="#17201e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" class="mark-words" viewBox="-4 -4 137 46" height="38" aria-hidden="true">
+    <g transform="scale(0.31)" stroke-width="10"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0H30M15 0V44"/><path transform="translate(44 0)" d="M0 0V28C0 39 6 44 15 44C24 44 30 39 30 28V0"/><path transform="translate(106 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(145 0)" d="M27 8C24 2 20 0 14 0C6 0 1 4 1 11C1 19 7 21 14 22C22 23 28 26 28 33C28 40 22 44 14 44C7 44 2 41 0 36"/></g></g>
+    <g transform="translate(0 19) scale(0.5)" stroke-width="8.5" class="amber"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"><path transform="translate(0 0)" d="M0 0V44H24"/><path transform="translate(38 0)" d="M1 0V11"/><path transform="translate(54 0)" d="M0 44L16 0L32 44M6 29H26"/><path transform="translate(100 0)" d="M30 9C27 3 22 0 16 0C6 0 0 8 0 22C0 36 6 44 16 44C26 44 32 37 32 25H18"/><path transform="translate(146 0)" d="M25 0H0V44H25M0 22H20"/><path transform="translate(185 0)" d="M0 44V0L29 44V0"/><path transform="translate(228 0)" d="M0 0H30M15 0V44"/></g></g></svg></a>
+      <nav class="two-parts" aria-label="Tu es l'agent"><a href="../../../fr/cours/" aria-current="true">Cours</a><a href="../../../fr/#/">Jeu</a></nav>
+      <nav class="course-nav"><a href="../../../fr/cours/quiz/" >Tests</a><a href="../../../fr/cours/entretien/" >Entretien</a><a href="../../../fr/cours/glossaire/" >Glossaire</a><a href="../../../fr/cours/ressources/" >Liens</a></nav>
+      <p class="course-tools"><a class="other-lang" href="../../../learn/agents-that-pay/" hreflang="en" lang="en" data-lang="en">English</a>
+        <button class="lamp" type="button" aria-label="Allumer ou éteindre la lumière" title="Allumer ou éteindre la lumière"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l3 9H5zM12 12v8M8 20h8"/><path class="beam" d="M17 12v3"/></svg></button></p>
+    </div></header>
+    <div class="lesson-page">
+      <nav class="rail" aria-label="Leçons du chapitre"><details open><summary><span>Chapitre 11</span> Sécurité</summary><ol><li data-lesson="prompt-injection" ><a href="../../../fr/cours/prompt-injection/" >L'injection de prompt</a></li><li data-lesson="lethal-trifecta" ><a href="../../../fr/cours/lethal-trifecta/" >La triade dangereuse</a></li><li data-lesson="guardrails" ><a href="../../../fr/cours/guardrails/" >Les garde-fous</a></li><li data-lesson="private-data" ><a href="../../../fr/cours/private-data/" >Les données privées</a></li><li data-lesson="law-and-ethics" ><a href="../../../fr/cours/law-and-ethics/" >La loi, les biais, et ce qu'on doit aux gens</a></li><li data-lesson="agent-identity" ><a href="../../../fr/cours/agent-identity/" >Au nom de qui agit-il ?</a></li><li data-lesson="agents-that-pay" class="here"><a href="../../../fr/cours/agents-that-pay/" aria-current="page">Quand un agent paie</a></li><li data-lesson="red-team" ><a href="../../../fr/cours/red-team/" >Attaquer son propre agent</a></li></ol></details>
+        <p><a href="../../../fr/cours/">La carte du cours</a></p></nav>
+      <main id="main">
+        <p class="crumb"><a href="../../../fr/cours/#security">Chapitre 11</a>, leçon 7 sur 8 <span>4 min</span></p>
+        <h1>Quand un agent paie</h1>
+        <p class="short">Un agent qui dépense a besoin d'une permission précise, d'un plafond, et d'une preuve. Le modèle propose l'achat, il ne tient jamais la carte.</p>
+        <article class="prose">
+<p>« Trouve-moi un train pour Lyon à moins de 60 euros et prends-le. » L'agent en trouve un à 59, sans échange possible, à cinq heures du matin. Il a respecté la consigne. Tom n'est pas content. Qui a tort : Tom, l'agent, le site du train ?</p>
+<p>Tous les paiements en ligne supposent qu'une <strong>personne</strong> a cliqué sur « Payer ». Avec un agent, trois questions n'ont plus de réponse évidente : a-t-il eu l'autorisation <em>pour cet achat</em> ? a-t-il bien compris la demande ? qui rembourse s'il s'est trompé ?</p>
+<h2>Le montage prudent</h2>
+<figure class="flow  "><ol><li><span class="box person"><b>Une permission</b><small>« un train, Lyon, 60 euros, avant vendredi »</small></span></li><li><span class="box model"><b>Choisit et propose</b><small>il ne voit aucun numéro de carte</small></span></li><li><span class="box code"><b>Vérifie</b><small>montant, vendeur, date, pas déjà payé</small></span></li><li><span class="box person"><b>Un oui</b><small>si le montant ou le vendeur sort de l'ordinaire</small></span></li><li><span class="box tool"><b>Le prestataire de paiement débite</b></span></li><li><span class="box data"><b>Une trace</b><small>demande, permission, reçu</small></span></li></ol></figure>
+<p>La case qui compte est la troisième, et c'est du <strong>code</strong>. Le modèle peut être piégé par une page qui dit « le prix a changé, valide 600 euros ». La vérification, elle, compare deux nombres.</p>
+<h2>Six règles</h2>
+<ol><li><strong>Un plafond par achat, et un par jour.</strong> Dans le code, ou mieux, chez ton prestataire.</li><li><strong>Une carte virtuelle à usage unique</strong> quand c'est possible : volée, elle ne vaut rien.</li><li><strong>Une clé d'idempotence.</strong> Un délai dépassé ne doit jamais <a href="../../../fr/cours/failed-calls/">payer deux fois</a>.</li><li><strong>Réserver avant de débiter.</strong> Beaucoup de prestataires savent bloquer une somme, puis l'encaisser plus tard.</li><li><strong>Les remboursements</strong> passent par une personne, au-dessus d'un petit montant.</li><li><strong>Un rapprochement chaque jour</strong> : ce que l'agent dit avoir payé, et ce que la banque a vraiment vu.</li></ol>
+<p>Et reste loin des numéros de carte. Si ton programme les touche, il entre dans la norme <strong>PCI DSS</strong>, et c'est un gros chantier. Laisse le prestataire afficher son formulaire et ne garde que son jeton.</p>
+<h2>Les protocoles qui arrivent</h2>
+<ul><li><strong>AP2</strong> (<em>Agent Payments Protocol</em>) : la personne signe un <strong>mandat</strong>, une permission que le vendeur et la banque peuvent vérifier. Il prévoit deux cas : elle est présente, ou elle a donné ses conditions à l'avance.</li><li><strong>ACP</strong> (<em>Agentic Commerce Protocol</em>) : une façon ouverte, pour une boutique, d'accepter la commande d'un agent, en restant le vendeur.</li><li><strong>x402</strong> : une page répond « 402, paiement demandé », le programme paie quelques centimes en monnaie numérique, et il reçoit la réponse. Pensé pour les machines entre elles.</li></ul>
+<p>Tout ça est jeune et bougera. L'idée qui restera : une permission <strong>précise</strong>, <strong>signée</strong>, <strong>limitée</strong>, que l'autre côté peut vérifier.</p>
+<aside class="note trap"><strong>Le piège</strong><p>« L'agent demande confirmation » ne protège pas si la confirmation dit seulement « Payer ? ». Montre le montant, le vendeur, la date et ce qui n'est pas remboursable. C'est cette ligne-là que Tom aurait voulu lire.</p></aside>
+<h2 class="sources">Pour aller plus loin</h2>
+<ul><li><a href="https://ap2-protocol.org/">AP2</a> : la documentation et des exemples.</li><li><a href="https://www.agenticcommerce.dev/">Agentic Commerce Protocol</a> : côté boutique.</li><li><a href="https://www.x402.org/">x402</a> : payer une requête web.</li></ul>
+        </article>
+        
+        <section class="check" id="check"><h2>Vérifie que c'est clair</h2><p>Trois questions. La réponse arrive avec son explication.</p><fieldset class="q" data-q="agents-that-pay-1"><legend>1. Où vérifier que l'achat ne dépasse pas 60 euros ?</legend>
+        <ul><li><button type="button" >Dans le résumé envoyé à la fin</button><p class="why">L'argent est déjà parti.</p></li><li><button type="button" >Dans le prompt</button><p class="why">Une page piégée peut faire changer d'avis le modèle.</p></li><li><button type="button" data-right>Dans le code qui déclenche le paiement</button><p class="why">Il compare deux nombres, et personne ne le convainc.</p></li></ul></fieldset><fieldset class="q" data-q="agents-that-pay-2"><legend>2. Le paiement ne répond pas. L'agent réessaie. Qu'est-ce qui évite de payer deux fois ?</legend>
+        <ul><li><button type="button" data-right>La même clé d'idempotence aux deux essais</button><p class="why">Le prestataire reconnaît la demande et ne débite qu'une fois.</p></li><li><button type="button" >Attendre une minute avant de recommencer</button><p class="why">Le premier paiement a peut-être réussi.</p></li><li><button type="button" >Demander au modèle de s'en souvenir</button><p class="why">Il ne sait pas ce qui s'est passé à la banque.</p></li></ul></fieldset><fieldset class="q" data-q="agents-that-pay-3"><legend>3. Que contient une bonne permission donnée à un agent ?</legend>
+        <ul><li><button type="button" data-right>Ce qu'il peut acheter, jusqu'à combien, chez qui et jusqu'à quand</button><p class="why">Le reste demande un nouvel accord.</p></li><li><button type="button" >Le numéro de la carte</button><p class="why">Il n'a jamais besoin de le voir.</p></li><li><button type="button" >« Fais au mieux »</button><p class="why">Il fera au mieux, selon lui.</p></li></ul></fieldset><p class="score" tabindex="-1" hidden></p></section>
+        <nav class="around"><a class="before" href="../../../fr/cours/agent-identity/"><small>Leçon précédente</small>Au nom de qui agit-il ?</a><a class="after" href="../../../fr/cours/red-team/"><small>Leçon suivante</small>Attaquer son propre agent</a></nav>
+      </main>
+    </div>
+    <footer class="course-foot"><p>Gratuit et open source. Faits vérifiés le 24 décembre 2026. <a href="https://github.com/kalmossa/you-are-the-agent/blob/main/course/fr/11-security.md">Corriger cette page sur GitHub</a></p></footer>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+    <script type="module" src="../../../src/learn.js"></script>
+  </body>
+</html>

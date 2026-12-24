@@ -87,7 +87,7 @@ html[data-lamp="off"] .box.model { background: #e4ece8; border-color: #e4ece8; c
 
 .course .note p { max-width: none; }
 .note { border-radius: 0.5rem; padding: 0.95rem 1.2rem 1.05rem; line-height: 1.5; }
-.note strong:first-child { display: block; font: 400 1.5rem/1.15 var(--pixel); }
+.note > strong { display: block; font: 400 1.5rem/1.15 var(--pixel); }
 .note.trap { background: #f9dcd4; color: #4b160c; }
 .note.job { background: #dbe6fb; color: #14294f; }
 html[data-lamp="off"] .note.trap { background: #4b231b; color: #ffe3dc; }
@@ -223,6 +223,10 @@ html[data-lamp="off"] .messages .assistant { background: #e4ece8; color: #17201e
 .stage-card input { width: 1.25rem; height: 1.25rem; accent-color: var(--ok); margin-top: 0.12rem; }
 .clock { font: 400 2.2rem/1 var(--pixel); font-variant-numeric: tabular-nums; }
 .clock.late { color: var(--bad); }
+.your-answer { display: grid; gap: 0.35rem; margin-top: 1.1rem; }
+.your-answer textarea { font: inherit; line-height: 1.5; width: 100%; padding: 0.7rem 0.9rem; border: 1.5px solid var(--ink-soft); border-radius: 0.45rem; background: var(--paper); color: var(--ink); resize: vertical; }
+.your-answer textarea::placeholder { color: var(--ink-soft); opacity: 1; }
+.mine { white-space: pre-wrap; overflow-wrap: anywhere; border-left: 4px solid var(--person); padding-left: 0.9rem; margin-top: 0.3rem; }
 .ask, .case details { border-bottom: 1px solid var(--line); }
 .ask summary, .case summary { cursor: pointer; padding: 0.85rem 0; font-weight: 600; font-size: 1.0625rem; line-height: 1.4; }
 .ask summary small { font-size: 0.9375rem; font-weight: 400; color: var(--ink-soft); margin-left: 0.4rem; }
@@ -243,6 +247,12 @@ html[data-lamp="off"] .messages .assistant { background: #e4ece8; color: #17201e
 .glossary dt { font-weight: 700; }
 .glossary dd { margin: 0; line-height: 1.5; }
 .glossary dd a { white-space: nowrap; }
+.resources small { color: var(--ink-soft); font-size: 0.9375rem; white-space: nowrap; }
+.resources dt { overflow-wrap: anywhere; }
+.resources .ask ul { list-style: square; padding-left: 1.2rem; display: grid; gap: 0.25rem; line-height: 1.45; }
+.resources .ask > ul:last-child { padding-bottom: 1.25rem; }
+.resources dt a::after, .resources .ask li a::after, .prose .sources + ul a[href^="http"]::after { content: "\2197" / ""; font-size: 0.8em; margin-left: 0.2em; }
+.more-links { margin-top: 3rem; font-size: 1.1875rem; font-weight: 600; }
 .subjects { columns: 15rem; column-gap: 2rem; margin-top: 1rem; }
 .subjects li { break-inside: avoid; padding: 0.2rem 0; line-height: 1.35; }
 .course-page > h2 { font-size: 1.65rem; margin-top: 3.5rem; }

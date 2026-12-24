@@ -8,8 +8,8 @@
 
 **A free site to become an agentic AI engineer, in two parts.**
 
-- **[The course](#the-course)**, to understand: 13 chapters, 78 short lessons, code to run, quizzes, an exam and practice
-  for the technical interview.
+- **[The course](#the-course)**, to understand: 13 chapters, 96 short lessons, code to run, quizzes, an exam, practice for
+  the technical interview, and the best links to go further.
 - **[The game](#the-game)**, to live it: you take the place of the agent. You see nothing but the text in its window and a
   few tools. Then you change sides, and you build it yourself.
 
@@ -28,19 +28,19 @@ little, in Python if possible. Nothing else: no maths, no degree, no credit card
 
 | Chapter | Lessons | What it's about |
 |---|---|---|
-| [1. The job](https://kalmossa.github.io/you-are-the-agent/learn/the-job/) | 5 | What people pay you for, and what you need before you start. |
-| [2. How a model works](https://kalmossa.github.io/you-are-the-agent/learn/tokens/) | 6 | Just enough theory to stop being surprised. |
-| [3. Talking to the model](https://kalmossa.github.io/you-are-the-agent/learn/messages/) | 6 | Instructions that hold, answers your code can read. |
-| [4. The loop and the tools](https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/) | 7 | The heart of the job: a model that acts, and code that keeps hold of it. |
+| [1. The job](https://kalmossa.github.io/you-are-the-agent/learn/the-job/) | 6 | What people pay you for, and what you need before you start. |
+| [2. How a model works](https://kalmossa.github.io/you-are-the-agent/learn/tokens/) | 8 | Just enough theory to stop being surprised. |
+| [3. Talking to the model](https://kalmossa.github.io/you-are-the-agent/learn/messages/) | 7 | Instructions that hold, answers your code can read. |
+| [4. The loop and the tools](https://kalmossa.github.io/you-are-the-agent/learn/agent-loop/) | 8 | The heart of the job: a model that acts, and code that keeps hold of it. |
 | [5. Context and memory](https://kalmossa.github.io/you-are-the-agent/learn/context-engineering/) | 6 | Deciding what the model sees at every step, and what survives. |
-| [6. Giving it knowledge](https://kalmossa.github.io/you-are-the-agent/learn/embeddings/) | 7 | Finding the right page among a million, then answering with proof. |
+| [6. Giving it knowledge](https://kalmossa.github.io/you-are-the-agent/learn/embeddings/) | 10 | Finding the right page among a million, then answering with proof. |
 | [7. MCP and Skills](https://kalmossa.github.io/you-are-the-agent/learn/why-mcp/) | 7 | Plugging any tool into any agent, without opening the door to everyone. |
-| [8. The harness](https://kalmossa.github.io/you-are-the-agent/learn/what-is-a-harness/) | 6 | Everything around the model: that is the part you write. |
+| [8. The harness](https://kalmossa.github.io/you-are-the-agent/learn/what-is-a-harness/) | 7 | Everything around the model: that is the part you write. |
 | [9. Architectures](https://kalmossa.github.io/you-are-the-agent/learn/workflow-patterns/) | 5 | From one call to a whole team, and why to stay small for as long as you can. |
-| [10. Measuring](https://kalmossa.github.io/you-are-the-agent/learn/first-eval/) | 7 | Knowing whether it works. It is what sets professionals apart. |
-| [11. Security](https://kalmossa.github.io/you-are-the-agent/learn/prompt-injection/) | 6 | Your agent will read text written by people who wish you harm. |
-| [12. In production](https://kalmossa.github.io/you-are-the-agent/learn/traces/) | 6 | When real people use it, on a Monday morning, and you are asleep. |
-| [13. Getting hired](https://kalmossa.github.io/you-are-the-agent/learn/projects/) | 4 | Turning what you know into something others can see. |
+| [10. Measuring](https://kalmossa.github.io/you-are-the-agent/learn/first-eval/) | 9 | Knowing whether it works. It is what sets professionals apart. |
+| [11. Security](https://kalmossa.github.io/you-are-the-agent/learn/prompt-injection/) | 8 | Your agent will read text written by people who wish you harm. |
+| [12. In production](https://kalmossa.github.io/you-are-the-agent/learn/traces/) | 10 | When real people use it, on a Monday morning, and you are asleep. |
+| [13. Getting hired](https://kalmossa.github.io/you-are-the-agent/learn/projects/) | 5 | Turning what you know into something others can see. |
 
 **A lesson takes three to six minutes to read.** One idea, a concrete example, a diagram or some code, the classic trap,
 then three questions. Each answer comes with its reason, even the wrong ones. When you pass the questions, the lesson
@@ -48,23 +48,34 @@ lights up on the map.
 
 ![A lesson: the loop of an agent, played again message by message with the answers of a real model](docs/lesson.png)
 
-- **Eight demos to play with**: the loop of an agent message by message, temperature with the real chances given by a
-  model, a document to cut up, a bill with and without a cache, luck in a test…
-- **24 Python files to run**, in [`course/code/`](course/code): the loop, a complete search, a memory, a judge, traces, an
-  MCP server. They run with a free model on your own computer, and without any library, except for the MCP server.
-- **[Tests](https://kalmossa.github.io/you-are-the-agent/learn/quiz/)**: 234 questions, by chapter or as an exam of 40
+- **Eleven demos to play with**: the loop of an agent message by message, temperature with the real chances given by a
+  model, a document to cut up, the memory a model needs at home, the second of silence on the phone, what an agent really
+  saves…
+- **30 Python files to run**, in [`course/code/`](course/code): the loop, a complete search, a memory, a judge, traces, a
+  database you ask in plain English, an API. They run with a free model on your own computer, and without any library,
+  except for the API (FastAPI) and the MCP server.
+- **[Tests](https://kalmossa.github.io/you-are-the-agent/learn/quiz/)**: 288 questions, by chapter or as an exam of 40
   questions in 45 minutes. The ones you miss come back after a day, then three, then a week.
-- **[Practice for the technical interview](https://kalmossa.github.io/you-are-the-agent/learn/interview/)**: 56 questions
-  from junior to senior, to answer out loud before you see what they hope to hear. Then 5 design cases from start to
-  finish, and 6 programs where you have to find the fault.
-- **[A glossary](https://kalmossa.github.io/you-are-the-agent/learn/glossary/)** of 121 words, each one linked to its lesson.
+- **[Practice for the technical interview](https://kalmossa.github.io/you-are-the-agent/learn/interview/)**: 70 questions
+  from junior to senior. You write your answer, or say it, then compare it with what they hope to hear. Then 5 design cases
+  from start to finish, and 6 programs where you have to find the fault.
+- **[A glossary](https://kalmossa.github.io/you-are-the-agent/learn/glossary/)** of 171 words, each one linked to its lesson.
+- **[The links worth your time](https://kalmossa.github.io/you-are-the-agent/learn/resources/)**: 59 sites to learn, look
+  something up, practise or ask. And the links of every lesson, chapter by chapter.
 - **Bridges to the game**: after the lesson on prompt injection, a mission puts you in the place of the agent being fooled.
 
 ![The interview: a question, the points they expect to tick, and a good answer](docs/interview.png)
 
 To be sure nothing was forgotten, we compared the course with the [AI Agents roadmap of
-roadmap.sh](https://roadmap.sh/ai-agents): each of its 145 topics has its lesson, and a test checks it. The texts themselves
-were written for this site, and each lesson gives its sources. The facts were checked on 24 December 2026. This job moves
+roadmap.sh](https://roadmap.sh/ai-agents): each of its 145 topics has its lesson, and a test checks it.
+
+A roadmap doesn't say everything an employer expects. So we also read [eighteen job
+adverts](https://kalmossa.github.io/you-are-the-agent/learn/what-ads-ask/) from December 2026, in France, the United Kingdom
+and the United States, and counted what they ask for. Then we added eighteen lessons: Docker and CI/CD, the platforms of
+AWS, Azure and Google, the API of an agent, SQL, preparing data, the law, incidents, or telling whether a project is worth
+it.
+
+The texts were written for this site, and each lesson gives its sources. The facts were checked on 24 December 2026. This job moves
 fast: if a page has aged, the link at the bottom takes you straight to the file to correct.
 
 ## The game
@@ -345,11 +356,15 @@ and the topics they cover are in [`course/index.json`](course/index.json). Chang
 ```
 npm run course
 npm test
+npm run links
 ```
 
 The first command makes the pages of [`learn/`](learn) and [`fr/cours/`](fr/cours) again: never change those by hand. The
 second one checks that both languages say the same things in the same order, that each question has a single right answer,
-that no internal link is broken and that every Python example can be read. This is how to write a question:
+that no internal link is broken and that every Python example can be read. The third asks each site we quote whether it still answers. The
+sites of the page of links are in [`course/resources.json`](course/resources.json).
+
+This is how to write a question:
 
 ```
 ? The server answers 429. What does it mean?

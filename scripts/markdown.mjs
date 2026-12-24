@@ -30,7 +30,7 @@ export function highlight(code, language) {
   const python = /(?<comment>#.*)|(?<string>[rf]?"""[\s\S]*?"""|[rf]?"(?:\\.|[^"\\\n])*"|[rf]?'(?:\\.|[^'\\\n])*')|\b(?<keyword>def|class|return|if|else|elif|for|while|in|not|and|or|is|import|from|as|with|try|except|finally|raise|yield|lambda|None|True|False|pass|break|continue|async|await)\b|\b(?<number>\d[\d_.]*)\b/g;
   const json = /(?<key>"(?:\\.|[^"\\])*"(?=\s*:))|(?<string>"(?:\\.|[^"\\])*")|\b(?<keyword>true|false|null)\b|(?<number>-?\b\d[\d.]*\b)/g;
   const shell = /(?<comment>(?:^|\s)#.*)|(?<string>"[^"\n]*"|'[^'\n]*')/gm;
-  const rule = { py: python, python, json, sh: shell, bash: shell, yaml: shell, sql: /(?<comment>--.*)|(?<string>'[^']*')|\b(?<keyword>SELECT|FROM|WHERE|AND|OR|ORDER BY|LIMIT|CREATE|ROLE|GRANT|ON|TO|SET|INSERT|UPDATE|DELETE)\b/g }[language];
+  const rule = { py: python, python, json, sh: shell, bash: shell, yaml: shell, sql: /(?<comment>--.*)|(?<string>'[^']*')|\b(?<keyword>WITH|RECURSIVE|SELECT|FROM|JOIN|WHERE|AND|OR|GROUP BY|ORDER BY|LIMIT|UNION|AS|SUM|CREATE|VIEW|ROLE|GRANT|ON|TO|SET|INSERT|UPDATE|DELETE)\b/g }[language];
   if (!rule) return esc(code);
   let html = "";
   let at = 0;

@@ -167,6 +167,84 @@ Un PDF avec ses en-têtes répétés, un tableau transformé en bouillie, un men
 - donner toutes les pages au modèle | Seulement la section autour du bon morceau.
 + trouver avec un morceau précis, puis donner au modèle la section qui l'entoure | On a la précision et le contexte.
 
+# data-pipeline
+title: Alimenter la recherche, et la garder à jour
+short: Lire, nettoyer, découper, ranger, puis recommencer chaque nuit. Un assistant qui cite un tarif de l'an dernier a un problème de tuyauterie, pas de modèle.
+
+Le nouveau tarif est en ligne depuis lundi. Jeudi, l'assistant cite encore l'ancien. On change le prompt, on change le modèle. Rien. Le vrai coupable : personne n'a relancé l'indexation. Dans un vrai projet de [[rag|RAG]], la moitié du travail est là.
+
+## La chaîne
+
+```flow
+data: Les sources -- dossiers, wiki, tickets, base
+code: Extraire -- du texte propre, avec ses titres
+code: Découper -- et noter d'où ça vient
+model: Calculer les vecteurs
+data: L'index -- avec les droits et la date
+```
+
+On appelle ça un pipeline d'**ingestion**, ou un **ETL** (*extract, transform, load*). Le mot est ancien, le métier aussi : profite de ce que les ingénieurs data savent déjà.
+
+## Extraire : le vrai travail
+
+| Source | Le piège | Le remède |
+|---|---|---|
+| PDF | Deux colonnes lues comme une seule, tableaux en bouillie | Un outil qui comprend la page, comme Docling |
+| Page scannée | Pas de texte du tout | De la reconnaissance de caractères (OCR), et une relecture des nombres |
+| Wiki, site | Menus et pieds de page répétés partout | Garder le contenu principal |
+| Mails, tickets | Cinq fois la même conversation citée | Garder le dernier message utile |
+| Tableur | Des lignes sans leur en-tête | Une phrase par ligne, ou [[ask-a-database|une base]] |
+
+Ouvre vingt résultats au hasard et lis-les. C'est la meilleure heure du projet.
+
+## Mettre à jour sans tout refaire
+
+Calculer les vecteurs de dix mille pages chaque nuit coûte pour rien quand trois ont changé. On garde une **empreinte** de chaque document, et on compare.
+
+@code sync_documents.py | def sync | if __name__
+
+```out
+first day  {'added': 3, 'changed': 0, 'removed': 0, 'same': 0}
+second day {'added': 0, 'changed': 1, 'removed': 1, 'same': 1}
+a guest reads ['A late check-out costs 20 euros.']
+```
+
+Trois choses à remarquer :
+
+- **`removed`**. L'oubli le plus courant. Un document supprimé à la source doit disparaître de l'index, sinon l'assistant le citera pendant des années.
+- **`readers`**. Les droits voyagent *avec* le document. Et on filtre **avant** de chercher : la fiche des salaires n'arrive jamais jusqu'au modèle.
+- Le même programme peut tourner dix fois de suite sans rien abîmer.
+
+## Quand le lancer ?
+
+La nuit, si une journée de retard ne gêne personne. À chaque changement, si la source sait prévenir (un *webhook*). Au moment de la question, pour ce qui bouge sans arrêt : un stock ou un prix ne va pas dans un index, il se lit avec un outil. Pour enchaîner et surveiller tout ça, les équipes utilisent souvent Airflow, Dagster ou Prefect. Une tâche planifiée suffit pour commencer.
+
+## Le surveiller comme un produit
+
+Quatre chiffres : combien de documents, l'âge du plus ancien, combien ont échoué cette nuit, combien de morceaux vides. Un fichier illisible va dans un dossier « à regarder », il ne bloque pas les autres. Et si 40 % des documents disparaissent d'un coup, on s'arrête et on demande : c'est sans doute la source qui est en panne.
+
+!trap Changer de modèle de vecteurs oblige à **tout** recalculer : les anciens et les nouveaux ne se comparent pas. Prépare le nouvel index à côté, teste-le, puis bascule.
+
+@links
+- [Docling](https://docling-project.github.io/docling/) : transformer des PDF, Word et images en texte bien rangé. Libre.
+- [Unstructured](https://docs.unstructured.io) : la même idée, avec beaucoup de connecteurs.
+- [Dagster](https://docs.dagster.io) et [Airflow](https://airflow.apache.org/docs/) : enchaîner, relancer et surveiller.
+
+? L'assistant cite un document supprimé il y a six mois. Où est le bug ?
+- Dans le modèle, qui s'en souvient | Il n'a rien retenu, il l'a lu ce matin.
++ Dans l'ingestion, qui n'efface jamais | Elle ajoute les nouveautés et oublie de retirer.
+- Dans le prompt | Aucune consigne ne corrige un index périmé.
+
+? Où vérifier que Paul a le droit de lire une fiche ?
++ Dans l'index, avant la recherche | Ce qui n'est pas trouvé ne peut pas fuiter.
+- Dans le prompt : « ne montre pas les salaires » | Il les a déjà lus, et il peut se faire piéger.
+- Après la réponse, en la relisant | Trop tard, et facile à rater.
+
+? Une nuit, 40 % des documents ont disparu de la source. Que doit faire le pipeline ?
+- Tout effacer, il suit la source | Demain, l'assistant ne saurait plus rien.
+- Ignorer et ne rien dire | Le problème durerait des semaines.
++ S'arrêter et prévenir quelqu'un | Un changement aussi gros est presque toujours une panne.
+
 # hybrid-search
 title: Mots et sens : la recherche hybride
 short: Les vecteurs comprennent le sens, les mots trouvent les noms exacts. Ensemble, puis triés par un deuxième modèle, ils sont bien meilleurs.
@@ -337,6 +415,163 @@ Pour des questions sur des *relations* (« quels fournisseurs dépendent de cett
 - Continuer jusqu'à trouver | Ça peut ne jamais arriver, et chaque essai coûte.
 + Répondre avec ce qu'il a, et dire ce qui manque | Une réponse partielle et honnête est utile.
 - Donner la réponse la plus probable | C'est inventer, avec 15 recherches de retard.
+
+# ask-a-database
+title: Interroger une base en français
+short: Le modèle écrit du SQL sans effort. Le danger n'est pas l'erreur affichée, c'est la requête qui marche et qui donne un chiffre faux.
+
+« Combien d'argent reste-t-il à recevoir ? » La réponse n'est dans aucun document. Elle est dans une table, et il faut l'additionner. Pour les chiffres, on ne cherche pas un passage : on pose une question à la base. C'est le **text-to-SQL**.
+
+## Le montage
+
+```flow
+person: Une question
+model: Écrit une requête -- avec le schéma sous les yeux
+code: La lance -- en lecture seule, avec des limites
+model: Corrige -- si la base renvoie une erreur
+person: Le chiffre, et la requête pour vérifier
+```
+
+@code ask_database.py | def run | if __name__
+
+Regarde où sont les protections : dans la **base**. Même si quelqu'un piège le modèle, `DELETE` répond `not authorized`. En production, ajoute un compte en lecture seule et une copie de la base, pour ne pas ralentir la vraie.
+
+## Le chiffre faux
+
+On a posé la question à un petit modèle, avec la table telle quelle : un prix, et une colonne `paid` à 0 ou 1. Voici un de ses essais :
+
+```sql
+SELECT flat, SUM(price - paid) AS remaining_amount
+FROM bookings GROUP BY flat;
+```
+
+Il a soustrait 1 du prix. La requête est valide, la base ne dit rien, et le studio affiche 449 euros à recevoir au lieu de 180. Personne ne le remarquera.
+
+Expliquer mieux la colonne n'a pas suffi. Ce qui a aidé, c'est une **vue** : la même table, avec des noms qui ne laissent pas de doute.
+
+```sql
+CREATE VIEW stays AS SELECT id, flat, guest, arrives,
+  price * paid AS money_received,
+  price * (1 - paid) AS money_missing
+FROM bookings;
+```
+
+Sur cinq questions, ce petit modèle a eu bon **une fois** avec la table, **trois fois** avec la vue. Un grand modèle fait mieux, mais la leçon reste : on améliore d'abord ce qu'il lit. Les entreprises appellent ça une **couche sémantique** : un endroit où « chiffre d'affaires » a une définition, et une seule.
+
+## Avec deux cents tables
+
+- **Montre-lui peu de choses.** Cherche d'abord les cinq tables utiles, puis donne leur schéma.
+- **Donne des exemples** : dix questions avec leur bonne requête. C'est ce qui aide le plus.
+- **Explique les valeurs** : « `status` vaut `C` pour confirmé, `X` pour annulé ».
+- **Un outil par question fréquente.** `revenue_by_month(year)` a toujours raison. Garde le SQL libre pour le reste.
+
+## Dire la vérité sur la réponse
+
+Affiche la requête, ou une phrase qui la résume : « J'ai additionné les séjours non payés, annulations exclues. » C'est souvent là que la personne dit « ah non, compte-les aussi ».
+
+!trap Ton test ne doit pas comparer les requêtes, car deux écritures différentes peuvent être justes. Il compare les **résultats**, sur une petite base dont tu connais les réponses par cœur.
+
+@links
+- [L'autorisation dans SQLite](https://www.sqlite.org/c3ref/set_authorizer.html) : refuser une action dans la base elle-même.
+- [La sécurité par ligne, PostgreSQL](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) : chacun ne voit que ses lignes.
+- [BIRD](https://bird-bench.github.io) : un banc d'essai connu du text-to-SQL, pour mesurer où en sont les modèles.
+
+? Une requête s'exécute sans erreur. Que sais-tu ?
+- Que le chiffre est juste | Elle peut soustraire 1 du prix et rester valide.
++ Que la syntaxe est bonne, rien de plus | Le sens se vérifie avec des cas dont on connaît la réponse.
+- Que le modèle a compris la question | Il a peut-être compris autre chose.
+
+? Le modèle se trompe souvent sur une colonne mal nommée. Le meilleur remède ?
++ Une vue avec des noms clairs | On corrige ce qu'il lit, pour toutes les questions à la fois.
+- « Fais très attention » dans le prompt | Il fait déjà de son mieux avec ce qu'il lit.
+- Plus d'essais jusqu'à ce que ça passe | Une réponse fausse passe du premier coup.
+
+? Où mets-tu l'interdiction d'effacer ?
+- Dans le prompt | Un texte piégé peut la contourner.
+- Dans un message à l'équipe | Le modèle ne lit pas vos messages.
++ Dans les droits de la base | Elle refuse, quoi que demande le modèle.
+
+# knowledge-graphs
+title: Suivre les liens : les graphes
+short: Certaines réponses ne sont dans aucun passage : elles sont dans les relations entre plusieurs. Un graphe sert à ça, et il coûte assez cher pour bien y réfléchir.
+
+« L'ascenseur du 12 est en panne. Qui faut-il prévenir ? » Une fiche parle de l'ascenseur. Une autre dit que le loft est au 12. Une troisième, que Nora dort au loft. Aucune ne contient la réponse. Il faut **suivre les liens**, un par un.
+
+## Des points et des flèches
+
+Un **graphe de connaissances** range des choses et leurs relations :
+
+```flow
+data: L'ascenseur
+data: L'immeuble du 12 -- il l'utilise
+data: Le loft -- il est dans l'immeuble
+person: Nora et Mia -- elles y dorment
+```
+
+La recherche par le sens trouve ce qui *ressemble* à la question. Un graphe trouve ce qui y est *relié*. Nora ne ressemble pas du tout à un ascenseur.
+
+## Commence sans base spéciale
+
+Une table avec trois colonnes et une requête qui se rappelle elle-même font déjà le travail :
+
+```sql
+WITH RECURSIVE touched(name, steps) AS (
+  SELECT 'lift', 0
+  UNION
+  SELECT links.a, steps + 1 FROM links JOIN touched ON links.b = touched.name
+  WHERE steps < 4
+)
+SELECT name, steps FROM touched;
+```
+
+```out
+lift 0 · building 12 1 · Loft 2 · Mia 3 · Nora 3
+```
+
+Une base de graphes comme **Neo4j** devient utile quand il y a des millions de liens, ou des questions à six étapes. Son langage s'appelle Cypher, et un modèle l'écrit comme il écrit du SQL, avec les [[ask-a-database|mêmes pièges]].
+
+## Et GraphRAG ?
+
+C'est une méthode publiée par Microsoft. Un modèle lit tous tes documents, en sort les personnes, les lieux et leurs liens, regroupe ce qui va ensemble, puis écrit un résumé de chaque groupe. On peut alors répondre à deux sortes de questions :
+
+- **locales** : « Que sait-on de ce fournisseur ? » On part de lui et on regarde autour.
+- **globales** : « Quels sont les grands thèmes de ces mille comptes rendus ? » On lit les résumés des groupes. Un RAG classique échoue là-dessus, car aucun passage ne parle de l'ensemble.
+
+## Le prix
+
+| | RAG classique | Graphe |
+|---|---|---|
+| Préparer | Un vecteur par morceau | Un modèle lit tout, parfois plusieurs fois |
+| Mettre à jour | Facile | Délicat : un nom change, dix liens bougent |
+| Se tromper | Un mauvais passage | « M. Martin » et « Paul Martin » : une personne ou deux ? |
+
+La dernière case, savoir si deux noms désignent la même chose, est le vrai travail. Elle ne disparaît pas parce qu'un modèle s'en occupe.
+
+## Comment décider
+
+Prends trente vraies questions. Compte celles qui demandent de relier deux documents ou plus. Moins de cinq ? Reste au RAG, avec une [[agentic-search|recherche en plusieurs étapes]] : l'agent suivra les liens lui-même. Beaucoup, et les liens existent déjà dans une base (clients, contrats, pièces) ? Utilise **ces liens-là** : ils sont justes, eux.
+
+!job « Et pourquoi pas un graphe ? » est une question fréquente. Une bonne réponse commence par le nombre de questions qui en ont besoin.
+
+@links
+- [GraphRAG](https://microsoft.github.io/graphrag/) : la méthode, le code et ses modes de recherche.
+- [Neo4j](https://neo4j.com/docs/) : la base de graphes la plus connue.
+- [Graphiti](https://help.getzep.com/graphiti/getting-started/welcome) : un graphe qui retient *quand* une chose était vraie, pour la mémoire d'un agent.
+
+? « Quels clients sont touchés par la panne de ce fournisseur ? » Pourquoi un RAG simple peine-t-il ?
+- La question est trop longue | Sa longueur n'y change rien.
++ La réponse est répartie sur plusieurs fiches reliées | Aucune ne ressemble à la question à elle seule.
+- Il lui faut un plus grand modèle | Un grand modèle ne lit que ce qu'on a trouvé.
+
+? Tes contrats sont déjà reliés aux clients dans une base. D'où viennent les liens de ton graphe ?
+- D'un modèle qui relit tous les PDF | Cher, et il se trompera parfois.
+- De la recherche par le sens | Elle donne des ressemblances, pas des liens.
++ De la base, qui les connaît déjà | Ils sont exacts et déjà à jour.
+
+? Deux questions sur trente ont besoin de relier des documents. Que fais-tu ?
++ Tu gardes le RAG et tu laisses l'agent chercher en plusieurs fois | Beaucoup moins de travail pour deux questions.
+- Tu construis un graphe complet | Un gros chantier pour 7 % des cas.
+- Tu ignores ces deux questions | L'agent peut souvent y répondre en deux recherches.
 
 # measure-search
 title: Mesurer sa recherche

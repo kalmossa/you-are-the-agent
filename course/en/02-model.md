@@ -85,6 +85,17 @@ Three remedies, all covered in detail later:
 2. Tell it that it's allowed to answer "I don't know".
 3. Check with code whatever code can check.
 
+## The other knobs
+
+| Setting | What it does | When to touch it |
+|---|---|---|
+| `top_p` | Keeps only the most likely tokens, up to a total, for example 0.9 | Instead of the temperature, not together with it |
+| `max_tokens` | Cuts the answer at this length | Always, to keep the cost in hand |
+| `stop` | Stops writing as soon as this text appears | For a fixed format |
+| `frequency_penalty`, `presence_penalty` | Make repetitions rarer | Rarely: they can damage code or JSON |
+
+The maximum length is a blade, not an instruction: the sentence stops in the middle. If you want a short answer, ask for a short one. And always look at the **stop reason** the API returns: it tells you whether the model had finished.
+
 ## What about the transformer?
 
 It's the name of the architecture that does this calculation. The idea to remember is **attention**. For each token, the model looks at all the ones before it and decides which of them matter. In "Nora lost her key, so she calls the host", attention is what links "she" to Nora. Two consequences for you:
@@ -152,6 +163,7 @@ A window of a million tokens doesn't mean you should fill it. The more text you 
 
 @links
 - [Context windows, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+- [Conversation state, OpenAI docs](https://developers.openai.com/api/docs/guides/conversation-state): the same idea at another provider.
 
 ? What takes up room in the context window?
 - Only the last message | The model reads the whole conversation at each call.
@@ -278,6 +290,75 @@ The same model does much better in a good harness. And two models with the same 
 + Read the failures, then fix the tools, the rules and the context | The cause is often there, and it costs nothing more per call.
 - Raise the temperature | That adds chance, not quality.
 
+# run-an-open-model
+title: Run an open model
+short: Some models can be downloaded and run at your place. The question isn't "can I?", but "does it fit, and is it worth it?"
+
+A model is a big file of numbers: its **weights**. When the maker publishes them, you can download them and run them on your machine. All the code in this course was tried that way, with a small model, on a laptop.
+
+"Open weights" doesn't mean "do what you like". Read the **licence**: Apache 2.0 and MIT allow almost everything, others limit business use or the number of users.
+
+## Does it fit?
+
+The memory of the graphics card (**GPU**) decides. Two things fill it: the weights, and what the model keeps of each conversation in progress.
+
+@demo fits
+
+The sum takes two lines. The figures come from the public sheet of each model.
+
+@code fits.py
+
+```out
+Mistral-7B-v0.3  16 bits,  1 at once: 14.5 +  1.0 = 15.5 GB
+Mistral-7B-v0.3   4 bits,  1 at once:  3.6 +  1.0 =  4.7 GB
+Mistral-7B-v0.3   4 bits, 20 at once:  3.6 + 21.0 = 24.6 GB
+Qwen3-32B         4 bits, 20 at once: 16.4 + 41.9 = 58.3 GB
+```
+
+The third line always surprises people: with twenty conversations, it's no longer the weights that cost, it's **the people**. Keep another 10 to 20% free.
+
+## Quantizing
+
+By default, each weight is written on 16 bits. **Quantizing** means rounding it to 8 or 4 bits. The file gets two to four times smaller, and the model loses a little accuracy. At 4 bits it's often fine, but "often" isn't a measure: run [[first-eval|your evaluations]] again on the quantized version, not on the original.
+
+## The programs that serve a model
+
+| Tool | What for |
+|---|---|
+| **Ollama**, **LM Studio**, **llama.cpp** | Your computer: one command, one person |
+| **vLLM**, **SGLang** | A server: many requests at once |
+
+The difference is one word, *batching*. A server like vLLM moves dozens of answers forward together instead of handling them one by one. They all speak roughly the same language as OpenAI's API, so your code hardly changes.
+
+You'll also meet **MoE** models (*mixture of experts*). They have many weights but use only a small part of them for each word. They're fast for their size. You still need room for *all* the weights.
+
+## Is it worth it?
+
+Yes, if the data isn't allowed to leave, if the volume is huge and steady, if it has to work without a network, or if you have a small model [[fine-tuning|trained for you]]. Otherwise, count honestly: a rented card costs the same at night, when nobody is talking, and someone has to watch it.
+
+!trap A small model that answers questions well can be bad at calling tools. Try it on *your* work, with your tools, before you count the savings.
+
+@links
+- [Ollama](https://ollama.com): the shortest way to a model at home.
+- [vLLM](https://docs.vllm.ai): serving many people.
+- [Quantization, Hugging Face docs](https://huggingface.co/docs/transformers/quantization/overview): the methods and what they cost.
+- [Hugging Face](https://huggingface.co/models): the open models, with their sheet and their licence.
+
+? A model fits in your card for one person. With twenty, it crashes. Why?
+- The weights are copied twenty times | All the conversations share them.
++ Each conversation keeps its own memory | With twenty, it can outgrow the model itself.
+- The model gets tired | It does the same sum every time.
+
+? What do you do after quantizing a model to 4 bits?
++ You run your evaluations again on that version | Rounding changes the answers a little, and you want to know where.
+- Nothing, the loss never matters | Often, not always, and it depends on the work.
+- You raise the temperature to make up for it | That adds chance, not accuracy.
+
+? When is an API still the best choice?
+- When the data can't leave the hospital | That's a good reason to host it yourself.
+- When it has to work without a network | An API needs the network.
++ When the traffic is small and irregular | You pay for the calls, not for a card that waits.
+
 # prompt-or-train
 title: Prompt, documents or training?
 short: Three ways to adapt a model. In this order: the prompt, then the documents, then training, only if the first two aren't enough.
@@ -326,3 +407,78 @@ Two words you'll come across: **LoRA**, a light way of training that only adds a
 - With training, since it's the most powerful | It's also the longest, and the hardest to maintain.
 - With documents | Often useful, but a clear instruction may be enough.
 + With the prompt, and test cases to measure it | You'll soon see what is really missing.
+
+# fine-tuning
+title: Training a little: LoRA, DPO, distillation
+short: When the prompt and the documents are no longer enough, you can give a model a habit. The hard part isn't the training, it's gathering good examples.
+
+A health insurer gets two million letters a year. A large model sorts them very well, but the bill is heavy. It already has a hundred thousand letters sorted by people. That's a real case for training: a **narrow** task, **repeated**, with **many correct examples**. If you're still unsure, go back to [[prompt-or-train|the question before this one]].
+
+## The words, one by one
+
+| Word | What it does | What you need |
+|---|---|---|
+| **Supervised fine-tuning** (SFT) | Imitates model answers | Pairs: question, good answer |
+| **LoRA** | The same, but only trains small added matrices | Far less memory |
+| **QLoRA** | LoRA on a model rounded to 4 bits | Often a single card |
+| **DPO** | Prefers one answer to another | Pairs: the chosen one, the rejected one |
+| **RLHF** | Learns from human ratings, with a model that gives marks | A large team |
+| **Distillation** | A small model imitates a large one | Answers from the large one, and the right to use them |
+
+In practice, you'll almost always start with SFT and LoRA. The result is a small file, an **adapter**, placed on top of the original model. You can have one per customer, and take it off if it's bad.
+
+## What the examples look like
+
+One line per example, in the format of conversations:
+
+```json
+{"messages": [{"role": "user", "content": "I still haven't received my card."}, {"role": "assistant", "content": "{\"service\": \"card\", \"urgent\": false}"}]}
+```
+
+And for DPO, a question with two answers:
+
+```json
+{"prompt": "My refund is late.", "chosen": "It leaves on Friday. Here is the tracking number: …", "rejected": "I understand your frustration and would like to apologise sincerely for…"}
+```
+
+## The way there
+
+```flow
+code: Measure what you have -- the best prompt, with a figure
+data: Gather the examples -- checked, varied, no private data
+code: Put 10 to 20% aside -- the training never sees them
+model: Train -- a few hours, several tries
+code: Compare -- on the same cases as the prompt
+```
+
+The second box takes 80% of the time. A few hundred spotless examples beat ten thousand lines copied from an old database. If two colleagues sort the same letter differently, the model will learn the disagreement.
+
+## What goes wrong
+
+- **It learnt by heart.** Perfect on the examples, bad on the rest. That's *overfitting*: stop earlier, or vary the examples.
+- **It forgot everything else.** Excellent at sorting, unable to call a tool. Also test what you did *not* want to change.
+- **The data was private.** A model can recite what it saw. You can't take a name out of a trained model: you start again.
+- **The base model gets replaced.** The adapter only works with its own. Keep your data and your script: they are the treasure.
+
+!job In an interview, tell the decision more than the technique: "The prompt levelled off at 88%, training gave 93% for a tenth of the price, and we kept the large model for the uncertain cases."
+
+@links
+- [TRL](https://huggingface.co/docs/trl/index): the most used library for SFT and DPO.
+- [LoRA explained](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora): why so few parameters are enough.
+- [The Hugging Face course](https://huggingface.co/learn/llm-course): free, with notebooks to run.
+- [Unsloth](https://unsloth.ai/docs): training with little memory.
+
+? What is in a LoRA adapter?
+- A full copy of the model | That's exactly what it avoids.
++ Small matrices that are added to the original model | You can put it on, take it off, have one per use.
+- A list of prompts | It changes the sums, not the text you send.
+
+? The trained model scores 99% on its examples and 71% on new ones. What happened?
+- It needs more rounds on the same examples | That would make it worse.
+- The new cases are badly marked | Possible, but not the first thing to check.
++ It learnt by heart | It needs more varied examples, or to stop earlier.
+
+? You have pairs saying "this answer is better than that one". Which method fits?
++ DPO | It learns directly to prefer one to the other.
+- Quantization | It makes the model smaller, it teaches nothing.
+- RAG | It gives documents to read, it doesn't change the model.

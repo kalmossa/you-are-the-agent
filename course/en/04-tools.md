@@ -359,6 +359,77 @@ The agent looks at a screenshot, then clicks and types. It's slow, and less reli
 + The browser or the screen, in a separate session | That's exactly what it's for.
 - Guessing what it contains | An agent that guesses makes things up.
 
+# computer-use
+title: Using a screen like a person
+short: When software has no API, the agent can look at the screen, click and type. It's powerful, slow, and needs watching closely.
+
+The town hall has an old program for booking rooms. No API, no export, and the company that made it is gone. Karim copies forty requests into it every week. An agent can do it instead, using the screen the way he does.
+
+## A loop, with eyes
+
+```flow
+code: A picture of the screen, or the structure of the page
+model: Chooses an action -- click, type, scroll
+tool: The browser does it
+loop: The screen has changed: start again, until the task is done
+```
+
+It's the [[agent-loop|loop you know]]. Only the tools change.
+
+## Two ways of seeing
+
+| | The structure of the page | The picture |
+|---|---|---|
+| What the model reads | The list of buttons and fields | A screenshot |
+| Works on | Well-made websites | Everything, even an old program |
+| Strengths | Fast, precise, cheaper | Sees charts and maps |
+| Weaknesses | Blind if the page is badly built | Clicks beside the button, slower |
+
+Start with the structure. It's the one screen readers use: a site that blind people can use is one your agent can use too. Playwright MCP works that way.
+
+## Making it reliable
+
+- **Check after each action**, not at the end. Did it really click "Save"? Read the page again, look for the new line.
+- **Give the direct address** when there is one, rather than "go to the menu, then…".
+- **Limit the steps and the time.** One unexpected window, and it can go round in circles for an hour.
+- **Keep the screenshots.** They're your only way to understand a mistake.
+- **Turn what repeats into a script.** If the path is always the same, the agent helps you *write* the Playwright script, then you run the script. The agent only comes back when the page has changed.
+
+## Keeping it under control
+
+A browser open with your session is your whole digital life one click away. And every page it reads is [[prompt-injection|text from a stranger]].
+
+1. A separate machine, an empty profile, never your own browser.
+2. A list of allowed sites.
+3. An account made for it, with few permissions.
+4. A person for purchases, messages and deletions.
+5. Passwords typed by your program, not given to the model.
+
+And respect the sites: read their terms, don't try to get around a CAPTCHA, don't go faster than a person. If they offer an API, use that.
+
+!trap The demo works nine times out of ten, and everyone claps. With forty requests a week, that's four rooms booked wrong. Ask yourself who will notice, and how.
+
+@links
+- [Playwright MCP](https://github.com/microsoft/playwright-mcp): a browser for your agent, through the structure of the page.
+- [Computer use, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool): the whole screen, and the precautions.
+- [Computer use, OpenAI docs](https://developers.openai.com/api/docs/guides/tools-computer-use)
+- [Browser Use](https://docs.browser-use.com): an open source Python library.
+
+? The same form has to be filled in a thousand times, always the same way. What do you suggest?
+- An agent that looks at the screen a thousand times | Slow, expensive, and a thousand chances to get it wrong.
++ A script, written with the agent's help | Fast and repeatable. The agent comes back if the page changes.
+- Nothing, it can't be done without an API | A script can drive a browser very well.
+
+? Why read the structure of the page rather than a picture, when you can?
+- It looks nicer | The agent doesn't care.
+- Sites forbid pictures | That's not the reason.
++ It's faster, more precise and cheaper | The picture is still useful for what has no structure.
+
+? Where should the agent browse?
++ In an empty profile, on a separate machine, with its own account | If it gets tricked, it has almost nothing to give away.
+- In your browser, to use your sessions | A trapped page would then reach everything.
+- It doesn't matter, it only reads | It reads, it clicks, and it's logged in.
+
 # loop-limits
 title: Knowing when to stop
 short: A loop with no limit ends up costing a lot or going round in circles. Set ceilings in the code, and plan a clean ending.

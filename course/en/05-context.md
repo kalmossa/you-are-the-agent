@@ -321,11 +321,18 @@ For long work, give the agent a folder of notes: `plan.md`, `decisions.md`, `tod
 
 Move on when the file gets in your way: several users at the same time (an ordinary database, one row per fact), or too many memories to read them all (a [[vector-search|search by meaning]]). In every case, keep people strictly apart: the filter by customer goes in the query, not in the prompt.
 
+## Ready-made tools
+
+**Mem0**, **Letta** and **Zep** do this work: pulling the facts out of a conversation, replacing the ones that changed, finding the right ones. Ask three questions before you take one: where is the data? how do I erase a person? can I read what was remembered?
+
+Often, a simple **profile** is enough: a short sheet per person (language, preferences, open case), put into the context at the start of each conversation.
+
 !trap What one agent writes today, another will believe tomorrow. A booby-trapped text that makes it into the memory acts on **every** conversation that follows. Look over what goes in, and never keep instructions that came from a stranger.
 
 @links
 - [Memory tool, Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool): a memory made of files.
 - [The right to erasure in Europe](https://gdpr-info.eu/art-17-gdpr/)
+- [Mem0](https://docs.mem0.ai), [Letta](https://docs.letta.com), [Zep](https://help.getzep.com)
 
 ? Tom writes "in the end there'll be 8 of us" while the memory says 6. What does good code do?
 + It replaces the value, with the new date | One subject, one fact.

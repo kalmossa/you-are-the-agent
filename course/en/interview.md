@@ -57,6 +57,22 @@ title: The basics
 = I start with what rules models out: where the data goes, what delay, what budget. Then I run three candidates on my twenty or thirty cases, several times. I look at the cost per solved task, not the price per token, because a small model that starts again three times isn't cheaper. I keep a single place in the code where the model is named.
 ! "The first in the ranking."
 
+? Does an open model fit on your machine? How do you know? | mid | run-an-open-model
+- The weights: number of parameters × bits, divided by 8
+- The memory of each conversation, which grows with the tokens
+- Quantization, and its effect measured on your own tests
+- The real price against an API: the card runs at night too
+= I count two things. The weights: seven billion parameters in 4 bits is about 3.6 GB. Then what the model keeps of each conversation: roughly 1 GB for eight thousand tokens with a model of that size. With twenty people at once, they are what fills the card. Then I compare the compressed version with the original on my own cases, and I work out the price per month, including the hours when the card is idle.
+! Only mentioning the size of the model's file.
+
+? When do you fine-tune, and how do you prove it was worth it? | senior | fine-tuning
+- After the prompt, the examples and document search
+- For a format, a tone or a narrow task, not for facts
+- A few hundred clean examples, with a share set aside
+- Compare with the same model, well prompted, and do the sum again with each new model
+= I do it when a good prompt with examples hits a ceiling, on a narrow, repeated task: always the same format, always the same sorting. I start with LoRA and a few hundred examples that someone has read, and I keep a share that training never sees. The proof is the comparison with the starting model, prompted as well as possible, on those cases. And I count the upkeep: with each new model, you start again.
+! Wanting to train a model so that it knows the company's documents.
+
 # tools
 title: Tools and outputs
 
@@ -183,6 +199,22 @@ title: Context and search
 = If everything fits in the window and rarely changes, I put it all in, with a cache: it's simple. If there are many documents, if they change often or depend on the person's rights, I search. Fine-tuning comes last, for a style or format that a prompt can't reach, not for learning facts.
 ! Suggesting fine-tuning to "learn our documents".
 
+? The assistant quotes a document deleted six months ago. What happened? | mid | data-pipeline
+- The ingestion adds, but never deletes
+- Compare the index with the source, with a fingerprint per document
+- Remove the pieces, the vectors and the caches too
+- An alert on the age and the number of documents
+= The model isn't to blame: the document is still in the index. The pipeline adds what's new and doesn't remove what has gone. I keep a fingerprint of each document, and at each run I compare: new, changed, deleted. I remove the pieces, the vectors and whatever is cached. And I watch the age of the oldest document, so that I see it before the customers do.
+! Adding "don't use old documents" to the prompt.
+
+? A director wants to ask the database questions in plain English. How do you do it? | senior | ask-a-database
+- A read-only account, with limits on time and rows
+- Views with clear names, and sample queries
+- The risk: a valid query that gives a wrong figure
+- A set of questions whose answers are known, and the query shown on the screen
+= A model knows how to write SQL. The danger is the valid query that gives a wrong figure, because nobody will see it. So I show it views with names that leave no doubt, about ten examples, and a ready-made tool for the most frequent questions. Access is read-only, in the database and not in the prompt. I test on questions whose answers we know, and I always show how the figure was worked out.
+! Believing that if the query runs, the answer is right.
+
 # architecture
 title: Architecture
 
@@ -241,6 +273,14 @@ title: Architecture
 - Waiting with nothing running
 = I look at two things: can it be undone, and does it go outside? Reading and preparing are free. Refunding less than €20, free too. Beyond that, a clear request, which can be accepted, changed or refused with a reason. With too many requests, people click "yes" without reading, so I try to have few.
 ! Approving everything, or nothing.
+
+? Your agent now has to answer the phone. What changes? | senior | voice-agents
+- The delay: about one second before the first word
+- Knowing when the person has finished, and going quiet when they cut in
+- Short sentences, and reading back numbers and names
+- Handing over to a person, and saying that it's an AI
+= Time becomes the main constraint. I cut the second into parts: silence, transcription, first word of the model, voice. The agent starts speaking at the first sentence, and says "let me look" when a tool is slow. It must go quiet as soon as someone cuts in, and remember only what was heard. It reads back dates and names, it says that it's an AI, and it hands over with a summary.
+! Plugging a voice into the website's agent and changing nothing else.
 
 # evals
 title: Measuring
@@ -301,6 +341,14 @@ title: Measuring
 = It makes me want to test it, not to switch. The gap sometimes comes from the harness, or from the best of several tries. I run my own cases, several times, and compare success, cost and duration. I also check whether my prompt holds crutches for the old model.
 ! Following the ranking.
 
+? Where do your test cases come from? | mid | test-data
+- Real exchanges, masked, and every known failure
+- People who do the work, then made-up cases for the gaps
+- Two people mark separately, and you measure how much they agree
+- A second set, rarely opened
+= First, real exchanges, with personal data masked, plus one case for each failure. Then I ask the people who do the work what makes them sigh. For what is rare, I cross some lists, who is talking, about what, how hard it is, and a model writes the cases, which I read. Two people mark twenty of them without talking: if they disagree, my rule is too vague. And I keep one set apart, to know whether I'm really getting better.
+! A hundred cases written by a model, which nobody has read.
+
 # security
 title: Security
 
@@ -359,6 +407,22 @@ title: Security
 - Turn them into permanent tests
 = First I list the worst consequences: giving the code to a stranger, refunding too much. Then I look for every path: an order in a PDF, a request split into five, "I'm the owner". Each attack is run twenty times, I note the rate, and the ones that get through become tests before each release.
 ! "I ask it whether it's safe."
+
+? Before you build an agent, which questions do you ask about the law? | mid | law-and-ethics
+- Which personal data, why, for how long, where
+- Does the agent decide something that matters for someone
+- Do people know they're talking to an AI, and how to reach someone
+- A written page, and a lawyer at the start rather than at the end
+= Four questions. Which personal data does it read, and can we do without? Does it decide something that matters, such as a job, a loan or a treatment? If so, the AI Act probably puts it at high risk, and the project changes. Do people know it's an AI, and can they reach someone? And who is responsible for it? I write the answers on one page and show it to a lawyer before I code.
+! "The model provider takes care of that."
+
+? Your agent can buy things for the customer. How do you avoid the worst? | senior | agents-that-pay
+- A precise permission: what, how much, from whom, until when
+- The check in the code, never in the prompt
+- An idempotency key, and a limit per purchase and per day
+- A confirmation that shows the amount, the seller and what can't be refunded
+= The model suggests, the code decides. The customer gives a precise permission, and the code compares the amount, the seller and the date before paying. There is a limit per purchase and one per day, and an idempotency key so that we never pay twice. The agent sees no card number. Above a threshold, the person confirms, seeing the amount and what can't be refunded. And every evening, we compare our traces with what was really charged.
+! "I tell it in the prompt not to spend more than 60 euros."
 
 # production
 title: In production
@@ -419,6 +483,38 @@ title: In production
 = The server records the request and answers at once. A worker takes the task from the queue and logs each step in the database. If it restarts, another picks up at the last finished step, with idempotency keys for whatever acts outside. The person gets a message at the end, and can cancel.
 ! A page that waits for ten minutes.
 
+? Draw the API of an agent that takes three minutes to answer. | mid | agent-api
+- Answer 202 with a number, and work behind a queue
+- Show the steps live, with SSE, or tell people through a webhook
+- An idempotency key against double requests
+- A limit on time, size, and jobs at once
+= A first address takes the request and answers 202 right away, with a number. The work goes into a queue, and workers pick it up. A second address sends the steps live with SSE, and a webhook tells other programs at the end. The client sends an idempotency key: if it tries again, it finds the same job. And I limit the size of requests, the duration, and the number of agents at once.
+! Keeping the connection open for three minutes and hoping.
+
+? What does your CI check before you ship an agent? | mid | containers-and-ci
+- Ordinary tests, without a model, at each change
+- A small evaluation set with the real model, the large one at night
+- A threshold on the rate, and no failure on serious cases
+- Secrets out of reach of outside contributions
+= Two floors. First the usual tests of the tools and the permissions, without a model: they're fast and always the same. Then about twenty cases with the real model. Since it varies, I don't block for one miss: I block if the rate falls below a threshold, or if a single serious case fails. The full set runs at night. And the keys are never given to a stranger's code.
+! Blocking, or running it again until it passes, without looking at why.
+
+? You're on AWS, we're on Azure. Is that a problem? | mid | cloud-platforms
+- The bricks are the same: compute, queue, database, identity, traces
+- Say what you've really done, and what you don't know
+- Keep the loop and the tools in an ordinary container
+- A plan to learn fast
+= No, but I won't pretend that I know Azure. On AWS, I ran a container, a queue, a database and an identity with few permissions, and I watched the traces and the bill. I'd look for the same bricks here. My loop and my tools are in an ordinary container, so they come with me. In the first week, I'd deploy something very small, from start to finish.
+! Claiming to know everything about all three.
+
+? The agent has been confirming wrong bookings for an hour. What do you do? | senior | incidents
+- Stop the damage first: cut the tool, don't look for the cause
+- Tell people, and find everyone affected
+- Go back to the previous version, and keep the traces
+- A report without a culprit, and a test case
+= I cut the booking tool right away: the agent can still talk, it can no longer do damage. I tell the team, I set the traces aside, and I list all the bookings from that hour. Someone calls those people while we go back to yesterday's version. The cause comes afterwards. Then a report that asks "what should have stopped it?", not "who?", and the failure goes into our tests.
+! Correcting the prompt live while the agent carries on.
+
 # you
 title: You and your work
 
@@ -459,6 +555,22 @@ title: You and your work
 - A recent example: adopted or ruled out, and why
 = Two or three sources, ten minutes a day. Once a week, I try a single thing on my test set. Last month, for example, I tried tool search: with my twelve tools, it changed nothing, so I didn't keep it. I'll ask the question again at forty.
 ! A list of twenty newsletters.
+
+? How do you work with a coding agent? | junior | coding-agents
+- Explore, agree on a plan, go in small steps, prove
+- Give it a way to check its work
+- Read the diff, not the summary
+- An example where it was wrong, and what you changed
+= First I have it read the code and suggest a short plan, which I correct. Then small pieces, with a test or a command that proves it works. I read the whole diff: once, it had removed a failing test instead of fixing the bug. Since then, an automatic check refuses that. And for the sensitive parts, I have a fresh session review it, then a person.
+! "It writes everything, I don't need to read any more."
+
+? How do you know an agent project is worth it? | mid | business-value
+- Start from a precise, frequent, annoying piece of work
+- Count the time saved, minus mistakes to fix and watching
+- A figure decided before the pilot, with the people who do the work
+- Being able to suggest something simpler than an agent
+= I spend time with the people who do the work, and I look for something frequent, where a mistake can be repaired. I count: the number of requests, the minutes, the share the agent would handle well, then I take away what its mistakes and the watching cost. Before the pilot, we set together the figure that will mean yes or no. And if a form is enough, I suggest the form.
+! Talking about the model and the framework before the problem.
 
 ? Do you have any questions for us? | junior | the-job
 - How do you measure your agents today?

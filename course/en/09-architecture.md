@@ -54,6 +54,7 @@ Nothing magical: Python functions that call others. And they combine: route firs
 
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents): where these five names come from.
+- [Workflows and agents, LangGraph docs](https://docs.langchain.com/oss/python/langgraph/workflows-agents): the same patterns, in code.
 
 ? You ask the question three times and take the majority, but the mistake is still there. Why?
 + The model is always wrong in the same way | Voting corrects chance, not a misunderstanding.
@@ -257,6 +258,10 @@ short: Write your loop by hand first. Then take a framework for what it saves yo
 | **CrewAI** | Python | Crews of agents with roles | Prototypes with several agents |
 | **Mastra** | TypeScript | Agents, workflows, memory and tests together | A web team |
 | **Vercel AI SDK** | TypeScript | Streaming and interface | An app with React or Next.js |
+| **LangChain** | Python, TypeScript | Ready-made bricks and many connectors, on top of LangGraph | Putting things together fast, switching models |
+| **LlamaIndex** | Python | Documents first: read, index, search | An agent that lives in your documents |
+| **Strands Agents** | Python, TypeScript | Little code, the model decides | Teams on AWS |
+| **DSPy** | Python | You describe the input, the output and a measure, and it looks for good prompts | When you already have good tests |
 
 This table will age. [[keep-learning|Telling what's useful from the noise]] is a skill of its own.
 
@@ -267,6 +272,10 @@ This table will age. [[keep-learning|Telling what's useful from the noise]] is a
 3. **The day it breaks**: can you follow the error to the end, or do you get lost in twelve layers?
 4. **The way out**: if you change in a year, what do you keep? Your tools and your tests should be plain functions.
 
+## What about no code?
+
+**n8n** and **Dify** build an agent with a mouse: boxes, arrows, many connectors. That's great for a business team, an afternoon's prototype, or connecting tools around your agent. It's less good as soon as you have to review a change, test it or go back. A good mix: the flow in n8n, and your agent behind [[agent-api|an API]], in one of the boxes.
+
 ## What about no framework?
 
 It's a very good choice for many products: the loop is twenty lines long and you understand all of it. You'll move to a framework the day you catch yourself rewriting, less well, what it already offers.
@@ -276,6 +285,7 @@ It's a very good choice for many products: the loop is twenty lines long and you
 @links
 - [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview), [OpenAI Agents](https://openai.github.io/openai-agents-python/), [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), [Google ADK](https://adk.dev)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/), [Pydantic AI](https://pydantic.dev/docs/ai/overview/), [CrewAI](https://docs.crewai.com), [Mastra](https://mastra.ai), [Vercel AI SDK](https://ai-sdk.dev)
+- [LangChain](https://docs.langchain.com/oss/python/langchain/overview), [LlamaIndex](https://developers.llamaindex.ai/python/framework/), [Strands Agents](https://strandsagents.com), [DSPy](https://dspy.ai), [n8n](https://docs.n8n.io/advanced-ai/), [Dify](https://docs.dify.ai)
 
 ? What's the best reason to adopt a framework?
 - It's very popular | That helps with hiring, not with your problem.

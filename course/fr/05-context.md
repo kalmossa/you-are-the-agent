@@ -321,11 +321,18 @@ Pour un long travail, donne à l'agent un dossier de notes : `plan.md`, `decisio
 
 Passe à autre chose quand le fichier te gêne : plusieurs utilisateurs en même temps (une base classique, avec une ligne par fait), ou trop de souvenirs pour tout lire (une [[vector-search|recherche par le sens]]). Dans tous les cas, sépare strictement les personnes : le filtre par client est dans la requête, pas dans le prompt.
 
+## Des outils tout faits
+
+**Mem0**, **Letta** et **Zep** font ce travail : sortir les faits d'une conversation, remplacer ceux qui ont changé, retrouver les bons. Pose trois questions avant d'en prendre un : où sont les données ? comment j'efface une personne ? est-ce que je peux lire ce qui a été retenu ?
+
+Souvent, un simple **profil** suffit : une fiche courte par personne (langue, préférences, dossier en cours), placée dans le contexte au début de chaque conversation.
+
 !trap Ce qu'un agent écrit aujourd'hui, un autre le croira demain. Un texte piégé qui réussit à entrer dans la mémoire agit à **chaque** conversation suivante. Relis ce qui entre, et ne garde jamais des consignes venues d'un inconnu.
 
 @links
 - [Outil de mémoire, doc Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) : une mémoire faite de fichiers.
 - [CNIL : l'IA et les données personnelles](https://www.cnil.fr/fr/intelligence-artificielle)
+- [Mem0](https://docs.mem0.ai), [Letta](https://docs.letta.com), [Zep](https://help.getzep.com)
 
 ? Tom écrit « finalement on sera 8 » alors que la mémoire dit 6. Que fait un bon code ?
 + Il remplace la valeur, avec la nouvelle date | Un sujet, un fait.

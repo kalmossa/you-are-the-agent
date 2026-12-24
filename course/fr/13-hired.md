@@ -1,3 +1,76 @@
+# business-value
+title: Est-ce que ça vaut le coup ?
+short: Choisir le bon problème, compter ce qu'il rapporte, l'expliquer sans jargon, et faire en sorte que les gens s'en servent. C'est ce qui distingue un projet d'une démo.
+
+« On voudrait un agent IA. » Pour quoi faire ? « Pour l'innovation. » Trois mois plus tard, l'agent est superbe et personne ne l'ouvre. Seize annonces sur dix-huit demandent quelqu'un qui sait parler au métier. Voilà pourquoi.
+
+## Choisir le problème
+
+Passe une demi-journée à côté des gens qui font le travail. Regarde, ne propose rien. Puis pose quatre questions :
+
+1. **Ça arrive souvent ?** Dix fois par jour, pas dix fois par an.
+2. **C'est agaçant ?** Les gens t'aideront s'ils veulent s'en débarrasser.
+3. **Se tromper est-il réparable ?** Commence là où une erreur coûte une excuse, pas un procès.
+4. **Sait-on dire si c'est réussi ?** Sinon, tu ne pourras rien prouver.
+
+Et la cinquième, la plus honnête : **est-ce qu'un formulaire, une règle ou un bon tri suffirait ?** Si oui, [[agent-or-not|fais ça]]. On se souviendra de toi comme de la personne qui a fait gagner trois mois.
+
+## Compter
+
+@demo value
+
+Le piège de ce calcul, c'est le taux de réussite. Une demande mal traitée coûte *plus* cher qu'avant : il faut la rattraper, et s'excuser. Et compte ce qui reste après la mise en ligne : la surveillance, les mises à jour, une journée par semaine de quelqu'un.
+
+« Du temps gagné » n'est pas encore de l'argent. Que feront les gens de ces heures ? Demande-leur, et écris la réponse.
+
+## Expliquer
+
+| Ne dis pas | Dis plutôt |
+|---|---|
+| « On a un RAG hybride avec reranking » | « Il cherche dans vos procédures et montre la page » |
+| « Le rappel est de 0,92 » | « Sur cent questions, il trouve la bonne page 92 fois » |
+| « Le modèle hallucine parfois » | « Deux fois sur cent, il se trompe. Voici comment on le voit » |
+| « C'est probabiliste » | « Deux fois la même question, deux phrases différentes, même réponse » |
+
+Annonce le taux d'erreur **avant** qu'on te le demande. C'est ce qui fait qu'on te croira sur le reste.
+
+## Écrire ses choix
+
+Une page par décision importante : le contexte, ce qu'on a choisi, **ce qu'on a écarté et pourquoi**, ce qui nous ferait changer d'avis. Ça s'appelle un **ADR** (*architecture decision record*). Dans six mois, quelqu'un demandera « pourquoi pas LangGraph ? ». Ce sera peut-être toi.
+
+## Du pilote à l'habitude
+
+```flow
+code: Une maquette -- une semaine, dix vrais cas
+person: Un pilote -- cinq personnes volontaires, un mois
+code: La production -- traces, tests, droits, arrêt
+person: L'habitude -- formation, retours, quelqu'un à qui parler
+```
+
+Beaucoup de projets meurent entre la première case et la troisième, parce que la maquette a trop bien marché et que personne n'avait compté le reste. Décide **avant** le pilote du chiffre qui fera dire oui, et de celui qui fera dire non.
+
+!job Le poste de **forward deployed engineer** est exactement ça : chez le client, du besoin flou jusqu'à la production. Si tu aimes autant écouter que coder, cherche ces annonces.
+
+@links
+- [Architecture decision records](https://adr.github.io/) : des modèles d'une page.
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents) : commencer simple, et ajouter seulement ce qui se justifie.
+- [Google PAIR Guidebook](https://pair.withgoogle.com/guidebook/) : concevoir des produits avec de l'IA pour de vraies personnes.
+
+? « On veut un agent pour l'innovation. » Ta première réponse ?
+- « Très bien, LangGraph ou CrewAI ? » | La question du framework vient bien plus tard.
++ « Quel travail vous pèse le plus en ce moment ? » | On part d'un problème, et il aura un chiffre.
+- « Impossible sans vos données » | Vrai plus tard, mais tu n'as pas encore de problème.
+
+? L'agent traite 1 000 demandes par mois. Que faut-il soustraire au temps gagné ?
++ Le temps passé à rattraper ses erreurs et à le surveiller | Sans ça, le calcul est toujours flatteur.
+- Rien, c'est du temps gagné | Il y a toujours un reste à payer.
+- Le temps passé à le construire, tous les mois | Celui-là ne se paie qu'une fois.
+
+? Quand fixe-t-on le chiffre qui décide du succès du pilote ?
+- À la fin, selon les résultats | On trouve alors toujours un chiffre qui arrange.
+- Pas besoin, on verra bien | Et on discutera pendant des mois.
++ Avant de commencer, avec les gens du métier | Chacun sait alors ce que oui et non veulent dire.
+
 # projects
 title: Six projets qui prouvent quelque chose
 short: Un bon projet résout un vrai problème, mesure son résultat et montre ses échecs. Un seul, fini, vaut mieux que huit commencés.

@@ -56,6 +56,80 @@ Les chapitres se suivent, mais tu peux sauter ce que tu connais : chaque leçon 
 - Régler les poids du modèle | C'est de l'entraînement : un autre métier.
 + Construire et mesurer tout ce qui entoure le modèle | Outils, contexte, limites, tests, surveillance : c'est là que se joue la fiabilité.
 
+# what-ads-ask
+title: Ce que demandent vraiment les offres
+short: On a lu dix-huit annonces, ligne par ligne. Voici ce qui revient, combien de fois, et la leçon qui t'y prépare.
+
+En décembre 2026, on a ouvert dix-huit annonces pour ce métier : sept en France, cinq au Royaume-Uni, six aux États-Unis ou à distance. Des banques, des mutuelles, des start-up, des cabinets de conseil. Et on a compté à la main.
+
+| Ce qui est demandé | Annonces sur 18 | Pour t'y préparer |
+|---|---|---|
+| Python | 17 | [[before-you-start|Ce qu'il faut savoir avant]] |
+| Suivre l'agent en production : traces, chiffres, alertes | 17 | [[traces|Les traces]] |
+| Évaluer : jeux de test, juge, mesures | 16 | [[first-eval|Ta première évaluation]] |
+| Brancher des API et des outils | 16 | [[tool-calling|L'appel d'outils]] |
+| Comprendre un métier et parler à des non-techniciens | 16 | [[business-value|La valeur]] |
+| Le cloud : AWS, Azure ou Google Cloud | 15 | [[cloud-platforms|Les plateformes]] |
+| RAG et recherche de documents | 14 | [[rag|Le RAG]] |
+| Docker, souvent avec Kubernetes | 13 | [[containers-and-ci|Conteneurs et CI/CD]] |
+| La sécurité : injections, droits, garde-fous | 13 | [[prompt-injection|Les textes piégés]] |
+| Un framework d'agents (LangGraph cité 5 fois) | 12 | [[frameworks|Les frameworks]] |
+| La CI/CD | 12 | [[containers-and-ci|Conteneurs et CI/CD]] |
+| MCP | 11 | [[why-mcp|Pourquoi MCP]] |
+| La loi et la conformité | 9 | [[law-and-ethics|La loi]] |
+| Une validation humaine | 8 | [[human-in-the-loop|Demander à quelqu'un]] |
+| Tenir les coûts | 8 | [[cost|Le coût]] |
+| Préparer des données | 7 | [[data-pipeline|Alimenter la recherche]] |
+| Un autre langage, souvent TypeScript | 7 | [[before-you-start|Ce qu'il faut savoir avant]] |
+| SQL et bases de données | 6 | [[ask-a-database|Interroger une base]] |
+| Travailler avec un agent de code | 6 | [[coding-agents|Coder avec un agent]] |
+| Adapter ou entraîner un modèle | 5 | [[fine-tuning|Entraîner un peu]] |
+| La voix | 3 | [[voice-agents|Un agent au téléphone]] |
+
+Dix-huit annonces, c'est peu : prends ces chiffres comme une direction, pas comme une statistique.
+
+## Ce que ça raconte
+
+- **Le mot qui revient partout, c'est « production ».** Beaucoup précisent « au-delà du POC », la maquette qui marche une fois en réunion.
+- **Mesurer compte autant que construire.** L'évaluation est citée plus souvent que n'importe quel framework.
+- **Expliquer est une compétence technique.** Une annonce écrit même que savoir défendre un choix devant des gens qui ne codent pas est « non négociable ».
+- **Quatre annonces seulement citent PyTorch.** On te demande de te servir des modèles, rarement d'en fabriquer.
+
+## Et l'expérience ?
+
+La moitié donne un nombre d'années, entre trois et huit. C'est le plus souvent de l'expérience de *développement*, dont un ou deux ans avec des modèles. Si tu viens du développement, tu en as déjà une partie. Si tu débutes, vise les stages, l'alternance, les cabinets qui forment, et arrive avec [[projects|un projet qui tourne vraiment]]. Un agent utilisé par dix personnes pendant un mois répond à une bonne partie du tableau.
+
+Une annonce est une liste de souhaits. Si tu coches les deux tiers et que tu sais dire comment tu apprendras le reste, postule.
+
+## Refais-le pour ta ville
+
+1. Prends dix annonces qui te plaisent. Copie-les dans un fichier.
+2. Fais une ligne par compétence, et compte.
+3. Entoure les trois plus demandées que tu ne sais pas *montrer*.
+4. Voilà ton programme pour les deux prochains mois.
+
+!job Garde les phrases exactes. « Mettre en place les évaluations avant chaque mise en production » : si tu l'as fait, écris-le avec ces mots-là dans ton CV. Le recruteur cherche les siens.
+
+@links
+- [France Travail](https://www.francetravail.fr) et [l'Apec](https://www.apec.fr) : les offres en France, y compris pour débuter.
+- [La carte AI Engineer de roadmap.sh](https://roadmap.sh/ai-engineer) : le métier voisin, pour comparer.
+- [Work at a Startup](https://www.workatastartup.com) : les start-up de Y Combinator, beaucoup à distance.
+
+? Une annonce demande cinq ans, tu en as deux en développement et un agent en ligne. Que fais-tu ?
+- Rien, il faut cinq ans | C'est souvent un souhait, pas un mur.
++ Tu postules, en montrant l'agent, ses chiffres et ses pannes | Une preuve de production pèse lourd dans la balance.
+- Tu écris cinq ans sur ton CV | Ça se voit en trois questions, et tout s'arrête là.
+
+? Qu'est-ce qui revient plus souvent que le nom d'un framework ?
+- Le nom d'un modèle précis | Les modèles changent trop vite pour ça.
+- L'entraînement de modèles | Cinq annonces sur dix-huit seulement.
++ L'évaluation et le suivi en production | Seize et dix-sept annonces sur dix-huit.
+
+? Comment choisir ce que tu apprends ensuite ?
++ En comptant ce que demandent dix annonces qui te plaisent | Tu travailles alors pour un poste réel.
+- En suivant le dernier sujet à la mode | Il aura changé avant que tu aies fini.
+- En reprenant les maths depuis le début | Utile pour un autre métier que celui-ci.
+
 # what-is-an-agent
 title: Un agent, c'est quoi exactement ?
 short: Un modèle, des outils, et une boucle : il choisit une action, regarde le résultat, et recommence jusqu'à avoir fini.
@@ -148,6 +222,7 @@ C'est pour ça qu'on raccourcit les chemins, qu'on ajoute des vérifications en 
 
 @links
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) : commencer par la solution la plus simple, et les cinq schémas de workflow.
+- [Le guide pratique d'OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) : une autre façon de décider quand un agent se justifie.
 
 ? Tu dois extraire le nom et le montant de mille factures qui se ressemblent. Que choisis-tu ?
 + Un appel au modèle par facture, puis une vérification par le code | Les étapes sont toujours les mêmes : pas besoin que le modèle choisisse la suite.

@@ -8,8 +8,8 @@
 
 **Un site gratuit pour devenir ingénieur IA agentique, en deux parties.**
 
-- **[Le cours](#le-cours)**, pour comprendre : 13 chapitres, 78 leçons courtes, du code à lancer, des quiz, un examen et un
-  entraînement à l'entretien technique.
+- **[Le cours](#le-cours)**, pour comprendre : 13 chapitres, 96 leçons courtes, du code à lancer, des quiz, un examen, un
+  entraînement à l'entretien technique et les meilleurs liens pour aller plus loin.
 - **[Le jeu](#le-jeu)**, pour le vivre : tu prends la place de l'agent. Tu ne vois que le texte de sa fenêtre et quelques
   outils. Ensuite, tu changes de côté, et c'est toi qui le construis.
 
@@ -28,19 +28,19 @@ un peu, en Python de préférence. Rien d'autre : pas de maths, pas de diplôme,
 
 | Chapitre | Leçons | De quoi ça parle |
 |---|---|---|
-| [1. Le métier](https://kalmossa.github.io/you-are-the-agent/fr/cours/the-job/) | 5 | Ce qu'on te paie pour faire, et ce qu'il te faut avant de commencer. |
-| [2. Comment marche un modèle](https://kalmossa.github.io/you-are-the-agent/fr/cours/tokens/) | 6 | Juste assez de théorie pour ne plus être surpris. |
-| [3. Parler au modèle](https://kalmossa.github.io/you-are-the-agent/fr/cours/messages/) | 6 | Des consignes qui tiennent, des réponses que ton code peut lire. |
-| [4. La boucle et les outils](https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/) | 7 | Le cœur du métier : un modèle qui agit, et du code qui le tient. |
+| [1. Le métier](https://kalmossa.github.io/you-are-the-agent/fr/cours/the-job/) | 6 | Ce qu'on te paie pour faire, et ce qu'il te faut avant de commencer. |
+| [2. Comment marche un modèle](https://kalmossa.github.io/you-are-the-agent/fr/cours/tokens/) | 8 | Juste assez de théorie pour ne plus être surpris. |
+| [3. Parler au modèle](https://kalmossa.github.io/you-are-the-agent/fr/cours/messages/) | 7 | Des consignes qui tiennent, des réponses que ton code peut lire. |
+| [4. La boucle et les outils](https://kalmossa.github.io/you-are-the-agent/fr/cours/agent-loop/) | 8 | Le cœur du métier : un modèle qui agit, et du code qui le tient. |
 | [5. Contexte et mémoire](https://kalmossa.github.io/you-are-the-agent/fr/cours/context-engineering/) | 6 | Décider ce que le modèle voit à chaque étape, et ce qui reste après. |
-| [6. Lui donner des connaissances](https://kalmossa.github.io/you-are-the-agent/fr/cours/embeddings/) | 7 | Trouver la bonne page parmi un million, puis répondre avec des preuves. |
+| [6. Lui donner des connaissances](https://kalmossa.github.io/you-are-the-agent/fr/cours/embeddings/) | 10 | Trouver la bonne page parmi un million, puis répondre avec des preuves. |
 | [7. MCP et Skills](https://kalmossa.github.io/you-are-the-agent/fr/cours/why-mcp/) | 7 | Brancher n'importe quel outil sur n'importe quel agent, sans ouvrir la porte à tout le monde. |
-| [8. Le harnais](https://kalmossa.github.io/you-are-the-agent/fr/cours/what-is-a-harness/) | 6 | Tout ce qui entoure le modèle : c'est la partie que toi, tu écris. |
+| [8. Le harnais](https://kalmossa.github.io/you-are-the-agent/fr/cours/what-is-a-harness/) | 7 | Tout ce qui entoure le modèle : c'est la partie que toi, tu écris. |
 | [9. Architectures](https://kalmossa.github.io/you-are-the-agent/fr/cours/workflow-patterns/) | 5 | D'un seul appel à toute une équipe, et pourquoi rester petit le plus longtemps possible. |
-| [10. Mesurer](https://kalmossa.github.io/you-are-the-agent/fr/cours/first-eval/) | 7 | Savoir si ça marche. C'est ce qui fait la différence avec un amateur. |
-| [11. Sécurité](https://kalmossa.github.io/you-are-the-agent/fr/cours/prompt-injection/) | 6 | Ton agent lira des textes écrits par des gens qui te veulent du mal. |
-| [12. En production](https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/) | 6 | Quand de vraies personnes s'en servent, un lundi matin, pendant que tu dors. |
-| [13. Décrocher le poste](https://kalmossa.github.io/you-are-the-agent/fr/cours/projects/) | 4 | Transformer ce que tu sais en quelque chose que les autres voient. |
+| [10. Mesurer](https://kalmossa.github.io/you-are-the-agent/fr/cours/first-eval/) | 9 | Savoir si ça marche. C'est ce qui fait la différence avec un amateur. |
+| [11. Sécurité](https://kalmossa.github.io/you-are-the-agent/fr/cours/prompt-injection/) | 8 | Ton agent lira des textes écrits par des gens qui te veulent du mal. |
+| [12. En production](https://kalmossa.github.io/you-are-the-agent/fr/cours/traces/) | 10 | Quand de vraies personnes s'en servent, un lundi matin, pendant que tu dors. |
+| [13. Décrocher le poste](https://kalmossa.github.io/you-are-the-agent/fr/cours/projects/) | 5 | Transformer ce que tu sais en quelque chose que les autres voient. |
 
 **Une leçon se lit en trois à six minutes.** Une idée, un exemple concret, un schéma ou du code, le piège classique, puis
 trois questions. Chaque réponse arrive avec son explication, même les mauvaises. Quand tu réussis les questions, la leçon
@@ -48,25 +48,35 @@ s'allume sur la carte.
 
 ![Une leçon : la boucle d'un agent, rejouée message par message avec les réponses d'un vrai modèle](docs/lesson.fr.png)
 
-- **Huit démos à manipuler** : la boucle d'un agent message par message, la température avec les vraies probabilités d'un
-  modèle, un document qu'on découpe, une facture avec et sans cache, la chance dans un test…
-- **24 fichiers Python à lancer**, dans [`course/code/`](course/code) : la boucle, une recherche complète, une mémoire, un
-  juge, des traces, un serveur MCP. Ils tournent avec un modèle gratuit sur ton ordinateur, et sans aucune bibliothèque,
-  sauf le serveur MCP.
-- **[Des tests](https://kalmossa.github.io/you-are-the-agent/fr/cours/quiz/)** : 234 questions, par chapitre ou en examen
+- **Onze démos à manipuler** : la boucle d'un agent message par message, la température avec les vraies probabilités d'un
+  modèle, un document qu'on découpe, la mémoire qu'il faut pour un modèle chez soi, la seconde d'attente au téléphone, ce
+  que rapporte vraiment un agent…
+- **30 fichiers Python à lancer**, dans [`course/code/`](course/code) : la boucle, une recherche complète, une mémoire, un
+  juge, des traces, une base de données qu'on interroge en français, une API. Ils tournent avec un modèle gratuit sur ton
+  ordinateur, et sans aucune bibliothèque, sauf l'API (FastAPI) et le serveur MCP.
+- **[Des tests](https://kalmossa.github.io/you-are-the-agent/fr/cours/quiz/)** : 288 questions, par chapitre ou en examen
   de 40 questions et 45 minutes. Celles que tu rates reviennent après un jour, puis trois, puis une semaine.
 - **[Un entraînement à l'entretien technique](https://kalmossa.github.io/you-are-the-agent/fr/cours/entretien/)** :
-  56 questions de débutant à senior, à dire à voix haute avant de voir ce qu'on attend. Puis 5 études de cas à concevoir de
-  bout en bout, et 6 programmes où trouver l'erreur.
-- **[Un glossaire](https://kalmossa.github.io/you-are-the-agent/fr/cours/glossaire/)** de 121 mots, chacun relié à sa leçon.
+  70 questions de débutant à senior. Tu écris ta réponse, ou tu la dis, puis tu compares avec ce qu'on attend. Puis 5
+  études de cas à concevoir de bout en bout, et 6 programmes où trouver l'erreur.
+- **[Un glossaire](https://kalmossa.github.io/you-are-the-agent/fr/cours/glossaire/)** de 171 mots, chacun relié à sa leçon.
+- **[Les liens qui valent le détour](https://kalmossa.github.io/you-are-the-agent/fr/cours/ressources/)** : 60 sites pour
+  apprendre, vérifier, s'exercer ou demander, avec ceux qui sont en français. Et les 273 liens des leçons, par chapitre.
 - **Des ponts vers le jeu** : après la leçon sur l'injection de prompt, une mission te met à la place de l'agent qui se fait
   avoir.
 
 ![L'entretien : une question, les points attendus à cocher, et une bonne réponse](docs/interview.fr.png)
 
 Pour être sûr de ne rien oublier, on a comparé le cours à la [feuille de route « AI Agents » de
-roadmap.sh](https://roadmap.sh/ai-agents) : ses 145 sujets ont tous leur leçon, et un test le vérifie. Les textes, eux, sont
-écrits pour ce site, et chaque leçon donne ses sources. Les faits ont été vérifiés le 24 décembre 2026. Ce métier bouge
+roadmap.sh](https://roadmap.sh/ai-agents) : ses 145 sujets ont tous leur leçon, et un test le vérifie.
+
+Une feuille de route ne dit pas tout ce qu'un employeur attend. On a donc aussi lu [dix-huit offres
+d'emploi](https://kalmossa.github.io/you-are-the-agent/fr/cours/what-ads-ask/) de décembre 2026, en France, au Royaume-Uni
+et aux États-Unis, et compté ce qu'elles demandent. On a ensuite ajouté dix-huit leçons : Docker et la CI/CD, les plateformes
+d'AWS, Azure et Google, l'API d'un agent, le SQL, la préparation des données, la loi, les incidents, ou savoir dire si un
+projet vaut le coup.
+
+Les textes sont écrits pour ce site, et chaque leçon donne ses sources. Les faits ont été vérifiés le 24 décembre 2026. Ce métier bouge
 vite : si une page a vieilli, le lien en bas te mène droit au fichier à corriger.
 
 ## Le jeu
@@ -350,11 +360,15 @@ et les sujets couverts sont dans [`course/index.json`](course/index.json). Chang
 ```
 npm run course
 npm test
+npm run links
 ```
 
 La première commande refait les pages de [`learn/`](learn) et [`fr/cours/`](fr/cours), qui ne se modifient pas à la main. La
 seconde vérifie que les deux langues disent la même chose dans le même ordre, que chaque question a une seule bonne réponse,
-qu'aucun lien interne n'est cassé et que tous les exemples Python se lisent. Pour écrire une question :
+qu'aucun lien interne n'est cassé et que tous les exemples Python se lisent. La troisième demande à chaque site cité s'il
+répond encore. Les sites de la page de liens sont dans [`course/resources.json`](course/resources.json).
+
+Pour écrire une question :
 
 ```
 ? Le serveur répond 429. Qu'est-ce que ça veut dire ?

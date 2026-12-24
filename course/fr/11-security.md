@@ -198,7 +198,7 @@ La meilleure protection reste de **ne pas envoyer** : l'agent a-t-il besoin du p
 
 En Europe, le **RGPD** s'applique dès qu'une donnée concerne une personne : une raison claire, le strict nécessaire, une durée limitée, et le droit de tout faire effacer. Pratiquement : un contrat avec ton fournisseur, le lieu où il traite les données, et un bouton de suppression qui atteint *aussi* les souvenirs et les vecteurs.
 
-L'**AI Act** européen ajoute des règles selon le risque. Depuis le 2 août 2026, une personne doit savoir qu'elle parle à une IA. Les usages « à haut risque », comme trier des candidats ou accorder un crédit, ont des obligations lourdes qui arrivent en décembre 2027. Ceci n'est pas un avis juridique : pour un vrai produit, demande à quelqu'un dont c'est le métier.
+L'**AI Act** européen ajoute des règles selon le risque. Depuis le 2 août 2026, une personne doit savoir qu'elle parle à une IA. Les usages « à haut risque », comme trier des candidats ou accorder un crédit, ont des obligations lourdes qui arrivent en décembre 2027. Ceci n'est pas un avis juridique : pour un vrai produit, demande à quelqu'un dont c'est le métier. [[law-and-ethics|La leçon suivante]] va plus loin.
 
 !trap Un développeur copie cent vraies conversations dans un fichier de test, et le fichier part sur GitHub. Masque les données **avant** qu'elles n'entrent dans tes tests, pas après.
 
@@ -221,6 +221,71 @@ L'**AI Act** européen ajoute des règles selon le risque. Depuis le 2 août 202
 + Dans la base, les traces, les souvenirs, les vecteurs et les tests | Les copies oubliées comptent autant que l'original.
 - Dans la base de données | C'est le début de la liste.
 - Nulle part, le modèle oublie tout seul | Le modèle oui, tes systèmes non.
+
+# law-and-ethics
+title: La loi, les biais, et ce qu'on doit aux gens
+short: RGPD, AI Act, ISO 42001 : la moitié des annonces en parle. Tu n'as pas à être juriste, mais tu dois savoir quand en appeler un, et quoi lui apporter.
+
+Une entreprise branche un agent pour trier des CV. Il est rapide, poli, et il écarte plus souvent les gens dont l'adresse est dans certains quartiers. Personne ne l'a demandé. Personne ne l'a mesuré non plus. Une candidate écrit : « Pourquoi moi ? » Et là, il faut répondre.
+
+## Les textes, en une phrase chacun
+
+| Nom | Ce que c'est | Ce que ça change pour toi |
+|---|---|---|
+| **RGPD** | La loi européenne sur les données des personnes | Une raison, le strict nécessaire, une durée, un effacement |
+| **AI Act** | La loi européenne sur l'IA, selon le risque | Savoir dans quelle case tombe ton agent |
+| **NIST AI RMF** | Un guide américain, volontaire | Quatre verbes : gouverner, cartographier, mesurer, gérer |
+| **ISO 42001** | Une norme de gestion de l'IA, qui se certifie | Des rôles écrits, des preuves gardées |
+| **SOC 2** | Un audit de sécurité, demandé par les clients | Journaux, accès, gestion des incidents |
+
+## Les cases de l'AI Act
+
+1. **Interdit.** Noter les citoyens, deviner les émotions au travail ou à l'école, manipuler des personnes fragiles.
+2. **Haut risque.** Recruter, accorder un crédit, noter un examen, trier l'accès à un service essentiel. Il faut une gestion des risques, des données de qualité, des journaux, une documentation et une vraie surveillance humaine. Pour ces usages, les obligations s'appliquent à partir du **2 décembre 2027**.
+3. **Transparence.** Depuis le **2 août 2026**, une personne doit savoir qu'elle parle à une IA, sauf si c'est évident. Les contenus générés doivent être marqués.
+4. **Tout le reste.** Pas d'obligation particulière. La plupart des agents sont ici ou dans la case 3.
+
+Ton rôle : poser la question **au début** du projet, et par écrit. Un agent d'accueil devient « haut risque » le jour où quelqu'un lui demande de trier des dossiers.
+
+## Mesurer un biais
+
+Un biais ne se voit pas dans une réponse. Il se voit dans la **différence**. Prends cinquante dossiers, change une seule chose (le prénom, l'âge, le quartier), relance, compare les décisions. C'est une [[first-eval|évaluation]] comme une autre, et elle mérite sa place dans ton jeu de test.
+
+Le plus sûr reste de ne pas donner au modèle ce dont il n'a pas besoin. Pour vérifier un diplôme, l'adresse ne sert à rien.
+
+## Les droits d'auteur, et tout le monde
+
+- **Ce que tu fais lire** : as-tu le droit d'utiliser ces documents ? Un site public n'est pas forcément libre de droits.
+- **Ce que tu produis** : relis le contrat de ton fournisseur, et ne demande pas « dans le style exact de » quelqu'un de vivant.
+- **Qui peut s'en servir** : au clavier, avec un lecteur d'écran, avec peu de mots. En Europe, l'accessibilité est une obligation pour beaucoup de services en ligne.
+- **Une porte de sortie** : un moyen simple de parler à quelqu'un, surtout quand la décision compte.
+
+## La fiche d'une page
+
+Le jour où un juriste ou un client demande des comptes, tu auras déjà ceci : à quoi sert l'agent, ce qu'il n'a pas le droit de faire, les données qu'il lit et combien de temps on les garde, le modèle, les résultats des tests, le nom de la personne responsable, et comment l'arrêter.
+
+!trap « C'est le modèle qui a décidé » n'est pas une réponse. Pour la loi comme pour les gens, c'est l'entreprise qui a décidé d'utiliser le modèle.
+
+@links
+- [L'IA, vue par la CNIL](https://www.cnil.fr/fr/intelligence-artificielle) : des fiches pratiques, en français.
+- [L'AI Act, page de la Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) et [les règles de transparence](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)
+- [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) et [ISO 42001](https://www.iso.org/standard/42001)
+- [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) : rendre un site utilisable par tous.
+
+? Un agent répond aux clients d'un hôtel. Qu'exige l'AI Act, le plus souvent ?
+- Une certification avant la mise en ligne | C'est pour les usages à haut risque.
++ Que les gens sachent qu'ils parlent à une IA | C'est l'obligation de transparence.
+- Rien, les hôtels ne sont pas concernés | La règle vaut pour tout agent qui parle à des personnes.
+
+? Comment savoir si un agent traite mal certaines personnes ?
++ Changer une seule chose dans les dossiers, et comparer les décisions | L'écart se mesure, il ne se devine pas.
+- Lui demander s'il est biaisé | Il répondra poliment que non.
+- Relire quelques réponses au hasard | Une par une, elles auront l'air raisonnables.
+
+? Quand parler de la loi avec un juriste ?
+- Après la mise en ligne, si quelqu'un se plaint | Ce sera plus cher, et peut-être trop tard.
+- Jamais, c'est le travail du fournisseur du modèle | Il a ses obligations, tu as les tiennes.
++ Au début, avec une page qui décrit l'agent | La case du risque change ce qu'il faut construire.
 
 # agent-identity
 title: Au nom de qui agit-il ?
@@ -261,6 +326,13 @@ L'identité ne doit pas être un argument que le modèle remplit. Sinon, il suff
 - **Hors de sa vue** : le programme ajoute la clé à la demande. Le modèle ne la lit jamais.
 - **Révocables** : un bouton qui coupe *cet* agent, sans couper les autres.
 
+## Plusieurs entreprises, un seul agent
+
+- **La connexion.** Les employés entrent avec le compte de leur entreprise : c'est le **SSO**. Avec **OAuth**, la personne autorise l'agent à agir *en son nom*, pour une liste précise de droits, et elle peut reprendre cet accord.
+- **La séparation.** Si ton produit sert plusieurs entreprises (*multi-tenant*), chaque ligne, chaque morceau de document et chaque souvenir porte le nom de la sienne. La base filtre à chaque lecture, pas le modèle.
+
+Écris un test qui se connecte chez l'une et essaie de lire chez l'autre. Il prend dix minutes, et il évite la pire panne qui soit.
+
 !trap Le compte de l'agent survit souvent au projet. Tiens une liste de tes agents, avec un responsable et une date de fin pour chacun, comme pour n'importe quel compte.
 
 @links
@@ -281,6 +353,68 @@ L'identité ne doit pas être un argument que le modèle remplit. Sinon, il suff
 - La tienne, elle marche déjà | Le journal dira que tu as tout fait.
 - Une clé d'administrateur, pour ne jamais être bloqué | Le jour d'une erreur, rien ne l'arrête.
 + La sienne, limitée, et valable peu de temps | Une erreur reste petite, et on sait qui l'a faite.
+
+# agents-that-pay
+title: Quand un agent paie
+short: Un agent qui dépense a besoin d'une permission précise, d'un plafond, et d'une preuve. Le modèle propose l'achat, il ne tient jamais la carte.
+
+« Trouve-moi un train pour Lyon à moins de 60 euros et prends-le. » L'agent en trouve un à 59, sans échange possible, à cinq heures du matin. Il a respecté la consigne. Tom n'est pas content. Qui a tort : Tom, l'agent, le site du train ?
+
+Tous les paiements en ligne supposent qu'une **personne** a cliqué sur « Payer ». Avec un agent, trois questions n'ont plus de réponse évidente : a-t-il eu l'autorisation *pour cet achat* ? a-t-il bien compris la demande ? qui rembourse s'il s'est trompé ?
+
+## Le montage prudent
+
+```flow
+person: Une permission -- « un train, Lyon, 60 euros, avant vendredi »
+model: Choisit et propose -- il ne voit aucun numéro de carte
+code: Vérifie -- montant, vendeur, date, pas déjà payé
+person: Un oui -- si le montant ou le vendeur sort de l'ordinaire
+tool: Le prestataire de paiement débite
+data: Une trace -- demande, permission, reçu
+```
+
+La case qui compte est la troisième, et c'est du **code**. Le modèle peut être piégé par une page qui dit « le prix a changé, valide 600 euros ». La vérification, elle, compare deux nombres.
+
+## Six règles
+
+1. **Un plafond par achat, et un par jour.** Dans le code, ou mieux, chez ton prestataire.
+2. **Une carte virtuelle à usage unique** quand c'est possible : volée, elle ne vaut rien.
+3. **Une clé d'idempotence.** Un délai dépassé ne doit jamais [[failed-calls|payer deux fois]].
+4. **Réserver avant de débiter.** Beaucoup de prestataires savent bloquer une somme, puis l'encaisser plus tard.
+5. **Les remboursements** passent par une personne, au-dessus d'un petit montant.
+6. **Un rapprochement chaque jour** : ce que l'agent dit avoir payé, et ce que la banque a vraiment vu.
+
+Et reste loin des numéros de carte. Si ton programme les touche, il entre dans la norme **PCI DSS**, et c'est un gros chantier. Laisse le prestataire afficher son formulaire et ne garde que son jeton.
+
+## Les protocoles qui arrivent
+
+- **AP2** (*Agent Payments Protocol*) : la personne signe un **mandat**, une permission que le vendeur et la banque peuvent vérifier. Il prévoit deux cas : elle est présente, ou elle a donné ses conditions à l'avance.
+- **ACP** (*Agentic Commerce Protocol*) : une façon ouverte, pour une boutique, d'accepter la commande d'un agent, en restant le vendeur.
+- **x402** : une page répond « 402, paiement demandé », le programme paie quelques centimes en monnaie numérique, et il reçoit la réponse. Pensé pour les machines entre elles.
+
+Tout ça est jeune et bougera. L'idée qui restera : une permission **précise**, **signée**, **limitée**, que l'autre côté peut vérifier.
+
+!trap « L'agent demande confirmation » ne protège pas si la confirmation dit seulement « Payer ? ». Montre le montant, le vendeur, la date et ce qui n'est pas remboursable. C'est cette ligne-là que Tom aurait voulu lire.
+
+@links
+- [AP2](https://ap2-protocol.org/) : la documentation et des exemples.
+- [Agentic Commerce Protocol](https://www.agenticcommerce.dev/) : côté boutique.
+- [x402](https://www.x402.org/) : payer une requête web.
+
+? Où vérifier que l'achat ne dépasse pas 60 euros ?
+- Dans le prompt | Une page piégée peut faire changer d'avis le modèle.
++ Dans le code qui déclenche le paiement | Il compare deux nombres, et personne ne le convainc.
+- Dans le résumé envoyé à la fin | L'argent est déjà parti.
+
+? Le paiement ne répond pas. L'agent réessaie. Qu'est-ce qui évite de payer deux fois ?
+- Attendre une minute avant de recommencer | Le premier paiement a peut-être réussi.
+- Demander au modèle de s'en souvenir | Il ne sait pas ce qui s'est passé à la banque.
++ La même clé d'idempotence aux deux essais | Le prestataire reconnaît la demande et ne débite qu'une fois.
+
+? Que contient une bonne permission donnée à un agent ?
++ Ce qu'il peut acheter, jusqu'à combien, chez qui et jusqu'à quand | Le reste demande un nouvel accord.
+- « Fais au mieux » | Il fera au mieux, selon lui.
+- Le numéro de la carte | Il n'a jamais besoin de le voir.
 
 # red-team
 title: Attaquer son propre agent

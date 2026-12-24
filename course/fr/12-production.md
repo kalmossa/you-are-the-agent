@@ -245,6 +245,313 @@ Et note bien : la passerelle voit tout passer, clés et données comprises. Choi
 - Il sera trop cher | Possible, mais ce n'est pas le plus gênant.
 + Le jour de la panne, tu remplaces un silence par des erreurs | Teste-le avant, avec les mêmes cas.
 
+# agent-api
+title: Mettre ton agent derrière une API
+short: Le site, l'application et le téléphone parleront tous à ton agent par une adresse web. Voici une petite API qui tient debout, et les pièges qu'on y trouve.
+
+Ton agent marche dans un terminal. L'équipe du site demande : « On l'appelle comment ? » Il faut une **API** : une adresse, une forme de demande, une forme de réponse. Tu sais peut-être déjà en faire. Avec un agent, trois choses changent : c'est **long**, ça **coûte**, et ça **raconte** ce qui se passe en chemin.
+
+## Répondre tout de suite, travailler ensuite
+
+```flow
+person: POST /tasks -- la demande
+code: 202 -- « c'est noté, voici le numéro »
+data: La file
+model: Un worker -- fait tourner l'agent
+person: GET /tasks/numéro/events -- les étapes, en direct
+```
+
+Le code **202** veut dire « accepté, pas encore fait ». Si le navigateur se ferme, le travail continue, et on retrouve les étapes plus tard avec le numéro.
+
+@code agent_api.py | async def worker | @asynccontextmanager
+
+@code agent_api.py | class Ask
+
+```out
+event: step
+data: "reads the guide"
+
+event: step
+data: "checks the price"
+
+event: done
+data: "ok"
+```
+
+Ça tient en soixante lignes avec **FastAPI**, le framework Python le plus cité dans ce métier. Quatre détails y sont volontaires :
+
+- `max_length=4000` : personne ne t'enverra un roman à tes frais ;
+- `timeout(60)` : une demande ne bloque pas un worker toute la nuit ;
+- `idempotency-key` : la même demande envoyée deux fois donne le même numéro ;
+- quatre workers, donc quatre agents à la fois, pas quatre cents.
+
+En production, la liste et la file sortent de la mémoire du programme : une base pour l'état, et Redis, SQS ou Pub/Sub pour la file.
+
+## Trois façons de raconter
+
+| Façon | Quand |
+|---|---|
+| **SSE** (*server-sent events*) | Afficher au fil de l'eau. Simple, dans un seul sens |
+| **WebSocket** | Les deux parlent en même temps : la voix, un travail à plusieurs |
+| **Webhook** | Prévenir un autre programme quand c'est fini |
+
+Pour un webhook, signe tes messages et accepte qu'ils arrivent deux fois, ou dans le désordre.
+
+## Attendre sans bloquer
+
+Un agent passe son temps à attendre. En Python, `async` permet à un même programme d'attendre cent réponses à la fois. Une seule condition : ne jamais y glisser un appel qui bloque, comme `requests.get` ou un gros calcul. Il fige *tout le monde*, et rien ne te l'indique, sauf les plaintes.
+
+!trap En écrivant cette page, on a demandé un numéro qui n'existe pas. L'API a répondu 200, puis s'est arrêtée net. Une fois le premier octet parti, il est trop tard pour dire 404. Vérifie tout **avant** d'ouvrir le flux : c'est le rôle de `Depends(find)`.
+
+@links
+- [FastAPI](https://fastapi.tiangolo.com/fr/) : le tutoriel, en français, est excellent.
+- [Le flux SSE dans FastAPI](https://fastapi.tiangolo.com/tutorial/server-sent-events/)
+- [asyncio](https://docs.python.org/fr/3/library/asyncio.html) : l'attente en Python.
+- [Standard Webhooks](https://www.standardwebhooks.com) : signer et vérifier un webhook.
+
+? Une demande prend trois minutes. Que répond ton API tout de suite ?
+- Rien, elle garde la connexion ouverte | Le navigateur ou un relais la coupera.
+- 200, avec une réponse vide | On croirait que c'est fini.
++ 202, avec un numéro pour suivre | Le travail continue, même si la page se ferme.
+
+? Une fonction `async` contient un `requests.get` de dix secondes. Que se passe-t-il ?
++ Tout le programme attend, pour tout le monde | Il faut un appel asynchrone, ou un autre fil.
+- Rien, `async` s'en occupe | `async` n'aide que si l'appel sait rendre la main.
+- Seule cette demande attend | C'est ce qu'on espérait, justement.
+
+? Pourquoi demander une clé d'idempotence au client ?
+- Pour savoir qui il est | C'est le rôle de la connexion.
++ Pour qu'un double envoi ne lance pas deux agents | Réseau coupé, double clic : ça arrive tous les jours.
+- Pour chiffrer la demande | C'est le rôle de HTTPS.
+
+# deployment
+title: Mettre en ligne
+short: Une simple fonction, un serveur, une file d'attente ou un service tout prêt : le choix dépend surtout de la durée d'une demande.
+
+Sur ton ordinateur, tout marche. En ligne, la fonction s'arrête au bout de trente secondes, deux messages arrivent en même temps, et le redémarrage de midi coupe une conversation en deux. Déployer un agent, c'est surtout gérer **la durée** et **l'état**.
+
+## Quatre formes
+
+| Forme | Bien pour | Attention |
+|---|---|---|
+| Une fonction *serverless* | Des réponses courtes, un trafic irrégulier | Une durée maximale |
+| Un serveur web | Une conversation affichée au fil de l'eau | Des connexions longues |
+| Une file d'attente et des *workers* | Les travaux de plusieurs minutes | Prévenir quand c'est fini |
+| Une plateforme d'agents gérée | Aller vite : état, bac à sable, traces compris | Le prix et la dépendance |
+
+En cas de doute : un serveur web pour parler, une file pour travailler. Le code des deux est dans [[agent-api|la leçon d'avant]].
+
+```flow
+person: Une demande
+code: Le serveur -- répond « c'est noté »
+data: La file
+model: Un worker -- fait tourner l'agent, note chaque étape
+person: Un message quand c'est fini
+```
+
+## Rien dans la mémoire du serveur
+
+L'état de la conversation vit dans une **base**, pas dans une variable. Ainsi, n'importe quelle copie du serveur peut continuer, et un redémarrage ne perd rien. C'est la même idée que [[resume-and-replay|reprendre après une panne]].
+
+Et si Nora envoie deux messages coup sur coup ? Décide : faire attendre le second, l'ajouter au tour en cours, ou recommencer. Mais ne laisse jamais deux agents répondre en même temps dans la même conversation.
+
+## La liste avant d'ouvrir
+
+- Un délai et un plafond de dépense par demande.
+- Une limite par personne.
+- Les clés dans un gestionnaire de secrets, pas dans le code.
+- Des traces, une alerte, et quelqu'un qui la reçoit.
+- Les évaluations lancées avant chaque mise en ligne.
+- Une réponse correcte quand le modèle est en panne.
+- **Un bouton d'arrêt**, testé.
+- Un moyen simple de joindre une personne.
+
+## Un modèle chez soi ?
+
+[[run-an-open-model|Faire tourner un modèle ouvert]] sur ses propres machines, avec vLLM par exemple, a du sens pour des données qui ne doivent pas sortir ou un très gros volume régulier. Sinon, une API revient presque toujours moins cher, une fois comptés les cartes graphiques qui attendent et le temps de l'équipe.
+
+!job Sache raconter un déploiement en entier, même petit : l'adresse, le trafic, le prix par jour, la dernière panne et ce que tu as changé après. C'est ce qui distingue « j'ai suivi un tutoriel » de « je l'ai fait tourner ».
+
+@links
+- [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) : des principes pour des agents fiables en production.
+- [vLLM](https://docs.vllm.ai) : servir un modèle ouvert.
+- [Managed Agents, chez Claude](https://platform.claude.com/docs/en/managed-agents/overview) : un exemple de plateforme gérée.
+
+? Une demande prend huit minutes. Quelle forme choisis-tu ?
+- Une fonction serverless classique | Elle sera souvent coupée avant la fin.
++ Une file d'attente et un worker | La personne est prévenue quand c'est prêt.
+- Une page qui charge pendant huit minutes | Personne n'attendra.
+
+? Où vit l'état d'une conversation ?
++ Dans une base de données | Le serveur peut redémarrer, ou être copié dix fois.
+- Dans une variable du serveur | Elle disparaît au premier redémarrage.
+- Dans le modèle | Il n'en garde rien.
+
+? Quand héberger soi-même un modèle ouvert ?
+- Toujours, c'est gratuit | Les cartes graphiques et le temps de l'équipe ne le sont pas.
+- Jamais | Il y a de vraies raisons de le faire.
++ Quand les données ne peuvent pas sortir, ou que le volume est énorme et régulier | Dans les autres cas, une API revient souvent moins cher.
+
+# containers-and-ci
+title: Conteneurs et CI/CD
+short: Une boîte qui tourne pareil partout, et une chaîne qui vérifie tout avant de livrer. Deux annonces sur trois le demandent, et ça s'apprend en un week-end.
+
+« Ça marche chez moi. » Chez Karim, Python est en 3.14. Sur le serveur, en 3.11. L'agent démarre, puis plante au premier outil. Un conteneur règle ce problème pour toujours. La CI/CD règle le suivant : quelqu'un a livré sans lancer les tests.
+
+## La boîte : Docker
+
+Une **image** contient ton programme et tout ce qu'il lui faut. Un **conteneur** est une image en marche. La recette s'appelle un `Dockerfile` :
+
+```text
+FROM python:3.14-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+USER 1000
+CMD ["uvicorn", "agent_api:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+Deux lignes à remarquer. `requirements.txt` est copié *avant* le code, pour ne pas tout réinstaller quand une ligne change. Et `USER 1000` : le programme n'est pas administrateur de sa boîte. Pas de clé dans l'image, jamais : on les donne au démarrage.
+
+## Beaucoup de boîtes : Kubernetes
+
+Avec une ou deux machines, tu n'en as pas besoin. Avec cinquante conteneurs, quelqu'un doit les relancer quand ils tombent, en ajouter le midi et les mettre à jour sans coupure. C'est le travail de **Kubernetes**. Cinq mots suffisent pour suivre une conversation :
+
+| Mot | Ce que c'est |
+|---|---|
+| **Pod** | Un ou quelques conteneurs qui vivent ensemble |
+| **Deployment** | « Je veux toujours quatre pods de cette version » |
+| **Service** | Une adresse fixe devant des pods qui changent |
+| **Secret** | Les clés, données au pod au démarrage |
+| **Probe** | La question « tu es prêt ? », posée toutes les quelques secondes |
+
+Pour un agent, une chose est spéciale : une mise à jour arrête les anciens pods au bout de trente secondes par défaut. Une tâche de huit minutes est coupée. Allonge ce délai, ou rends l'agent capable de [[resume-and-replay|reprendre]].
+
+## La chaîne : CI/CD
+
+La **CI** vérifie chaque changement. La **CD** livre ce qui est passé. Pour un agent, on ajoute une étape que les autres n'ont pas :
+
+```yaml
+name: checks
+on: pull_request
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt
+      - run: pytest                       # les outils, sans modèle
+      - run: python evals.py --min 0.85   # le comportement, avec le vrai modèle
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+```
+
+Vingt cas rapides à chaque changement, le jeu complet la nuit. Et comme le modèle varie, ne bloque pas pour un cas raté : bloque si le taux baisse *vraiment*, ou si un cas **grave** échoue une seule fois.
+
+## L'infrastructure dans un fichier
+
+Serveurs, base, droits : si tu les crées à la souris, personne ne sait les refaire. Avec **Terraform**, ils sont décrits dans des fichiers, relus comme du code. Tu n'as pas à être expert : sache lire un fichier, lancer `plan` avant `apply`, et comprendre ce qui va être détruit.
+
+!trap Une pull request venue d'un inconnu peut contenir un test qui affiche tes clés. GitHub ne donne pas les secrets aux copies extérieures d'un dépôt, sauf si tu l'y forces. Ne l'y force pas.
+
+@links
+- [Docker, pour commencer](https://docs.docker.com/get-started/) : une après-midi suffit.
+- [Kubernetes, les bases](https://kubernetes.io/fr/docs/tutorials/kubernetes-basics/) : en français, avec un petit cluster chez soi.
+- [GitHub Actions](https://docs.github.com/fr/actions) : la CI la plus courante, gratuite pour un dépôt public.
+- [Terraform](https://developer.hashicorp.com/terraform/intro) : décrire son infrastructure.
+
+? Pourquoi copier `requirements.txt` avant le reste du code ?
+- Python l'exige | Il ne regarde pas l'ordre du Dockerfile.
+- C'est plus sûr | Ça n'a rien à voir avec la sécurité.
++ Pour ne pas réinstaller les bibliothèques à chaque changement de code | Docker réutilise les étapes qui n'ont pas bougé.
+
+? Dans la CI, un cas d'évaluation sur soixante échoue. On bloque ?
++ Ça dépend : oui s'il est grave, sinon on regarde si le taux baisse | Le modèle varie, et tout n'a pas la même importance.
+- Toujours | Tu bloquerais une livraison sur deux, pour rien.
+- Jamais | Alors à quoi sert l'étape ?
+
+? Ton équipe a une API et dix utilisateurs. Kubernetes ?
+- Oui, toutes les annonces en parlent | Ce n'est pas une raison pour en faire tourner un.
++ Non, un conteneur sur un service géré suffit | Tu y viendras quand il y aura beaucoup de boîtes à surveiller.
+- Oui, sinon ce n'est pas de la production | Beaucoup de vrais produits s'en passent.
+
+# cloud-platforms
+title: AWS, Azure, Google : les plateformes d'agents
+short: Trois grands clouds proposent la même chose sous des noms différents : des modèles, un endroit où faire tourner l'agent, une mémoire, une identité, des traces.
+
+Quinze annonces sur dix-huit demandent un cloud. Rarement les trois : celui de l'entreprise. Tu choisis donc peu. Mais si tu comprends **les briques**, tu passes de l'un à l'autre en changeant de vocabulaire.
+
+## La même boîte, trois étiquettes
+
+| La brique | AWS | Azure | Google Cloud |
+|---|---|---|---|
+| Des modèles de plusieurs éditeurs | Bedrock | Foundry | Plateforme Gemini (avant : Vertex AI) |
+| Faire tourner l'agent | AgentCore Runtime | Hosted agents | Agent Runtime |
+| Outils et MCP | AgentCore Gateway | Toolbox | Agent Gateway |
+| Mémoire | AgentCore Memory | État de session, mémoire | Memory Bank |
+| Identité de l'agent | AgentCore Identity | Entra Agent ID | Agent Identity |
+| Framework maison | Strands | Agent Framework | ADK |
+
+Les trois acceptent aussi LangGraph et ton propre code. Les noms changent souvent : retiens la colonne de gauche.
+
+## Pourquoi une entreprise passe par là
+
+- **Le contrat est déjà signé.** Les achats, la sécurité et les juristes ont validé ce fournisseur. Un nouveau, c'est six mois.
+- **Les données restent dans la région choisie**, sur un réseau privé.
+- **Les droits existent déjà** : l'agent reçoit une identité dans le même annuaire que les employés.
+- **Une seule facture.**
+
+Le prix à payer : certains modèles ou certaines fonctions y arrivent plus tard que chez l'éditeur, et plus tu utilises de briques maison, plus il est dur de partir.
+
+## Géré, ou fait soi-même ?
+
+```flow
+model: Géré -- tu décris l'agent, la plateforme fait tourner la boucle
+code: Hébergé -- ta boucle, ton framework, leurs serveurs
+tool: À toi -- un conteneur, une base, une file
+```
+
+Va vers le haut pour livrer vite, vers le bas pour tout contrôler. Un bon compromis : ta boucle et tes outils dans **un conteneur normal**, et la plateforme pour ce qui est pénible, comme l'identité, l'isolation et les traces. Le jour où tu pars, ton agent vient avec toi.
+
+## Apprendre sans se ruiner
+
+Les trois offrent des crédits ou un palier gratuit pour débuter, mais demandent souvent une carte bancaire. Avant de lancer quoi que ce soit :
+
+1. **Une alerte de budget** à cinq euros. En premier.
+2. Un projet à part, que tu peux supprimer d'un coup.
+3. Jamais de clé d'administrateur dans ton code.
+4. Éteins le soir ce que tu as allumé le matin.
+
+Et si tu ne veux pas de carte : tout ce cours marche sur ton ordinateur, et Docker chez toi montre déjà l'essentiel.
+
+!job « Vous connaissez Azure ? » « J'ai déployé sur AWS : un conteneur, une file, une identité avec peu de droits, des traces. Sur Azure, je chercherais les mêmes briques. » C'est une réponse d'ingénieur. Une certification peut aider à passer le premier tri, surtout chez les cabinets de conseil. Elle ne remplace pas un projet.
+
+@links
+- [Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html) : chez AWS.
+- [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) : chez Microsoft.
+- [La plateforme Gemini](https://docs.cloud.google.com/gemini/platform/overview) : chez Google.
+- [Cloudflare Agents](https://developers.cloudflare.com/agents/) et [Modal](https://modal.com/docs) : deux chemins plus légers.
+
+? Une annonce demande Azure, tu connais AWS. Que dis-tu ?
+- Que tu connais Azure | Ça se vérifie en deux questions.
++ Tu décris les briques que tu as utilisées, et leur équivalent | Le vocabulaire change, le montage reste.
+- Que ce n'est pas pour toi | Les bases se transportent très bien.
+
+? Comment garder la possibilité de changer de cloud ?
+- Utiliser les trois à la fois | Trois fois plus de travail tous les jours.
++ Garder sa boucle et ses outils dans un conteneur ordinaire | Seules les briques autour changent.
+- Écrire tout avec le framework maison | C'est justement ce qui retient.
+
+? Que fais-tu en premier sur un nouveau compte cloud ?
++ Une alerte de budget | Une machine oubliée tourne aussi le week-end.
+- Le plus gros modèle disponible | Commence petit, et mesure.
+- Une clé d'administrateur pour aller vite | C'est la fuite qui coûte le plus cher.
+
 # versions-and-releases
 title: Changer sans tout casser
 short: Un prompt est du code : une version, un test, une mise en ligne progressive, et un moyen de revenir en arrière.
@@ -279,6 +586,24 @@ person: Tout le monde -- et on garde l'ancienne sous la main
 
 Dans l'ombre (*shadow*), la nouvelle version reçoit les vraies questions mais ses réponses vont seulement dans les traces. Ses outils ne doivent **rien** modifier : simule-les.
 
+Pour les 5 %, la même personne doit toujours tomber sur la même version. Sinon, elle verra l'agent changer de caractère d'un jour à l'autre. Un petit calcul suffit, sans rien enregistrer. Ici, avec dix mille personnes :
+
+@code rollout.py | def version | if __name__
+
+```out
+on the new version at 5%: 482
+still on it at 25%: True
+wait
+give it to more people
+go back
+```
+
+Trois mots que tu entendras :
+
+- **Canari** (*canary*) : ce petit groupe qui essaie en premier.
+- **Drapeau** (*feature flag*) : l'interrupteur qui choisit la version, sans rien redéployer.
+- **Test A/B** : les deux versions sont acceptables, et on cherche la meilleure. Pour un petit écart, il faut souvent des milliers de personnes.
+
 Revenir en arrière doit prendre une minute et un seul geste. Essaie-le un jour calme.
 
 ## Quand le modèle change
@@ -290,6 +615,7 @@ Les fournisseurs retirent les anciens modèles, avec une date. Abonne-toi aux an
 @links
 - [Gérer ses prompts, doc Langfuse](https://langfuse.com/docs/prompt-management/overview)
 - [Les modèles bientôt retirés, chez Claude](https://platform.claude.com/docs/en/about-claude/model-deprecations)
+- [OpenFeature](https://openfeature.dev/docs/reference/intro/) : une façon commune de brancher des drapeaux, quel que soit l'outil.
 
 ? Que contient la version d'un agent ?
 - Son code | Un prompt modifié change tout sans toucher au code.
@@ -306,70 +632,70 @@ Les fournisseurs retirent les anciens modèles, avec une date. Abonne-toi aux an
 - Je bascule tout de suite | Il peut mal réagir à ton prompt actuel.
 - Je ne change jamais ce qui marche | L'ancien sera retiré un jour, autant s'y préparer.
 
-# deployment
-title: Mettre en ligne
-short: Une simple fonction, un serveur, une file d'attente ou un service tout prêt : le choix dépend surtout de la durée d'une demande.
+# incidents
+title: Quand ça casse
+short: Un seuil décidé à froid, une alerte qui réveille la bonne personne, un bouton d'arrêt, et un compte rendu sans coupable.
 
-Sur ton ordinateur, tout marche. En ligne, la fonction s'arrête au bout de trente secondes, deux messages arrivent en même temps, et le redémarrage de midi coupe une conversation en deux. Déployer un agent, c'est surtout gérer **la durée** et **l'état**.
+Samedi, 21 h 10. L'agent de réservation confirme des séjours dans un appartement qui n'est plus à louer. Aucune erreur technique, tout est vert. On l'apprend à 23 h, par une famille devant une porte fermée. Combien d'autres ? Comment on l'arrête ? Qui les rappelle ?
 
-## Quatre formes
+## Décider à froid ce qui est grave
 
-| Forme | Bien pour | Attention |
+| Mot | En clair | Exemple |
 |---|---|---|
-| Une fonction *serverless* | Des réponses courtes, un trafic irrégulier | Une durée maximale |
-| Un serveur web | Une conversation affichée au fil de l'eau | Des connexions longues |
-| Une file d'attente et des *workers* | Les travaux de plusieurs minutes | Prévenir quand c'est fini |
-| Une plateforme d'agents gérée | Aller vite : état, bac à sable, traces compris | Le prix et la dépendance |
+| **SLI** | Ce qu'on mesure | La part des demandes résolues sans aide |
+| **SLO** | Ce qu'on vise | 80 % sur la semaine |
+| **SLA** | Ce qu'on promet par contrat | « Une réponse en moins de 24 h, sinon remboursé » |
+| **Budget d'erreur** | Ce qu'on accepte de rater | Les 20 % qui restent |
 
-En cas de doute : un serveur web pour parler, une file pour travailler.
+Le budget d'erreur évite bien des disputes. Il en reste ? On livre des nouveautés. Il est épuisé ? On répare d'abord.
+
+Mais une moyenne ne suffit pas pour un agent. Ajoute une courte liste de **jamais** : jamais une donnée d'un autre client, jamais un remboursement sans accord, jamais un conseil médical. Un seul cas, et c'est une alerte.
+
+## Les pannes propres aux agents
+
+- **Le fournisseur ralentit ou tombe** : un autre modèle prend le relais, testé d'avance. C'est le [[routing-and-gateways|rôle de la passerelle]].
+- **Un outil change ses réponses** : l'agent n'a pas d'erreur, il comprend autre chose.
+- **La boucle s'emballe** : le coût par heure grimpe avant tout le reste. C'est souvent ta meilleure alerte.
+- **Il répond bien, mais faux** : aucune machine ne le voit. Il faut un échantillon relu et un bouton « ce n'est pas ça » pour les clients.
+
+## Pendant
 
 ```flow
-person: Une demande
-code: Le serveur -- répond « c'est noté »
-data: La file
-model: Un worker -- fait tourner l'agent, note chaque étape
-person: Un message quand c'est fini
+code: Arrêter les dégâts -- couper l'outil, ou l'agent, pas chercher la cause
+person: Prévenir -- l'équipe, puis les gens touchés
+data: Garder les traces -- avant qu'elles ne s'effacent
+code: Revenir en arrière -- la version d'hier marchait
+person: Réparer -- rappeler, rembourser, puis comprendre
 ```
 
-## Rien dans la mémoire du serveur
+L'ordre compte. La tentation est de commencer par comprendre, pendant que l'agent continue.
 
-L'état de la conversation vit dans une **base**, pas dans une variable. Ainsi, n'importe quelle copie du serveur peut continuer, et un redémarrage ne perd rien. C'est la même idée que [[resume-and-replay|reprendre après une panne]].
+Prévois des arrêts de plusieurs tailles : couper **un outil** (il répond encore, il ne réserve plus), couper **les actions**, couper **tout** et afficher un numéro de téléphone. Écris la marche à suivre sur une page, un *runbook*, et essaie-la un mardi matin.
 
-Et si Nora envoie deux messages coup sur coup ? Décide : faire attendre le second, l'ajouter au tour en cours, ou recommencer. Mais ne laisse jamais deux agents répondre en même temps dans la même conversation.
+## Après
 
-## La liste avant d'ouvrir
+Un **compte rendu** dans la semaine : ce qui s'est passé, minute par minute, l'effet sur les gens, pourquoi personne ne l'a vu plus tôt, et deux ou trois actions avec un nom et une date. **Sans coupable.** « Karim a oublié » n'apprend rien. « Rien ne vérifiait que l'appartement était encore à louer » se répare.
 
-- Un délai et un plafond de dépense par demande.
-- Une limite par personne.
-- Les clés dans un gestionnaire de secrets, pas dans le code.
-- Des traces, une alerte, et quelqu'un qui la reçoit.
-- Les évaluations lancées avant chaque mise en ligne.
-- Une réponse correcte quand le modèle est en panne.
-- **Un bouton d'arrêt**, testé.
-- Un moyen simple de joindre une personne.
+Puis le plus important : la panne devient un [[test-data|cas de test]].
 
-## Un modèle chez soi ?
-
-Faire tourner un modèle ouvert sur ses propres machines, avec vLLM par exemple, a du sens pour des données qui ne doivent pas sortir ou un très gros volume régulier. Sinon, une API revient presque toujours moins cher, une fois comptés les cartes graphiques qui attendent et le temps de l'équipe.
-
-!job Sache raconter un déploiement en entier, même petit : l'adresse, le trafic, le prix par jour, la dernière panne et ce que tu as changé après. C'est ce qui distingue « j'ai suivi un tutoriel » de « je l'ai fait tourner ».
+!job « Racontez-moi un incident. » Ils cherchent quelqu'un qui en a vécu un et qui en parle calmement. Pas d'incident ? Provoque-le : coupe ton modèle pendant que ton projet tourne, et note ce qui se passe.
 
 @links
-- [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) : des principes pour des agents fiables en production.
-- [vLLM](https://docs.vllm.ai) : servir un modèle ouvert.
-- [Managed Agents, chez Claude](https://platform.claude.com/docs/en/managed-agents/overview) : un exemple de plateforme gérée.
+- [Les objectifs de service, livre SRE de Google](https://sre.google/sre-book/service-level-objectives/) : gratuit en ligne.
+- [Le compte rendu sans coupable](https://sre.google/sre-book/postmortem-culture/) : le même livre.
+- [L'état de Claude](https://status.claude.com) et [d'OpenAI](https://status.openai.com) : abonne-toi à ceux que tu utilises.
 
-? Une demande prend huit minutes. Quelle forme choisis-tu ?
-- Une fonction serverless classique | Elle sera souvent coupée avant la fin.
-+ Une file d'attente et un worker | La personne est prévenue quand c'est prêt.
-- Une page qui charge pendant huit minutes | Personne n'attendra.
+? L'agent envoie de faux codes depuis dix minutes. Premier geste ?
+- Lire les traces pour trouver la cause | Pendant ce temps, il continue.
+- Corriger le prompt en direct | Un changement de plus, sans test, en pleine panne.
++ Couper l'outil qui envoie les codes | On arrête les dégâts, puis on cherche.
 
-? Où vit l'état d'une conversation ?
-+ Dans une base de données | Le serveur peut redémarrer, ou être copié dix fois.
-- Dans une variable du serveur | Elle disparaît au premier redémarrage.
-- Dans le modèle | Il n'en garde rien.
+? Quelle phrase a sa place dans un compte rendu ?
+- « Karim aurait dû vérifier » | Karim sera plus prudent, et la panne reviendra.
++ « Aucun contrôle ne comparait l'agent au planning » | Ça se répare, et ça protège tout le monde.
+- « Ça ne se reproduira pas » | Une promesse n'est pas une action.
 
-? Quand héberger soi-même un modèle ouvert ?
-- Toujours, c'est gratuit | Les cartes graphiques et le temps de l'équipe ne le sont pas.
-- Jamais | Il y a de vraies raisons de le faire.
-+ Quand les données ne peuvent pas sortir, ou que le volume est énorme et régulier | Dans les autres cas, une API revient souvent moins cher.
+? Quel signal voit le plus vite une boucle qui s'emballe ?
++ Le coût par heure | Il grimpe tout de suite, sans aucune erreur.
+- Le nombre d'erreurs 500 | Il n'y en a pas forcément une seule.
+- Les avis des clients | Ils arrivent des heures plus tard.

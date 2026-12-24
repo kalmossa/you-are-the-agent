@@ -1,6 +1,6 @@
 {
   "name": "you-are-the-agent",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "description": "A free course and a browser game to become an agentic AI engineer. In English and French.",
   "type": "module",
@@ -10,6 +10,7 @@
     "start": "node scripts/serve.mjs",
     "test": "node --test",
     "course": "node scripts/course.mjs",
+    "links": "node scripts/links.mjs",
     "record": "node scripts/record.mjs",
     "office": "node scripts/office.mjs",
     "workshop": "node scripts/workshop.mjs",

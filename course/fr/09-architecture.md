@@ -54,6 +54,7 @@ Rien de magique : des fonctions Python qui en appellent d'autres. Et on peut les
 
 @links
 - [Construire des agents efficaces](https://www.anthropic.com/research/building-effective-agents) : la source de ces cinq noms.
+- [Workflows et agents, doc LangGraph](https://docs.langchain.com/oss/python/langgraph/workflows-agents) : les mêmes schémas, en code.
 
 ? Tu poses trois fois la question et prends la majorité, mais l'erreur reste. Pourquoi ?
 + Le modèle se trompe toujours de la même façon | Le vote corrige le hasard, pas une incompréhension.
@@ -257,6 +258,10 @@ short: Écris d'abord ta boucle à la main. Ensuite, prends un framework pour ce
 | **CrewAI** | Python | Des équipes d'agents avec des rôles | Des prototypes à plusieurs agents |
 | **Mastra** | TypeScript | Agents, workflows, mémoire et tests ensemble | Une équipe web |
 | **Vercel AI SDK** | TypeScript | Streaming et interface | Une application avec React ou Next.js |
+| **LangChain** | Python, TypeScript | Des briques prêtes et beaucoup de connecteurs, au-dessus de LangGraph | Assembler vite, changer de modèle |
+| **LlamaIndex** | Python | D'abord les documents : lire, indexer, chercher | Un agent qui vit dans tes documents |
+| **Strands Agents** | Python, TypeScript | Peu de code, le modèle décide | Les équipes chez AWS |
+| **DSPy** | Python | Tu décris l'entrée, la sortie et une mesure, et il cherche les bons prompts | Quand tu as déjà de bons tests |
 
 Ce tableau vieillira. Le [[keep-learning|tri entre l'utile et le bruit]] est une compétence à part entière.
 
@@ -267,6 +272,10 @@ Ce tableau vieillira. Le [[keep-learning|tri entre l'utile et le bruit]] est une
 3. **Le jour où ça casse** : peux-tu suivre l'erreur jusqu'au bout, ou te perds-tu dans douze couches ?
 4. **La sortie** : si tu changes dans un an, qu'est-ce que tu gardes ? Tes outils et tes tests devraient être de simples fonctions.
 
+## Et sans code ?
+
+**n8n** et **Dify** construisent un agent à la souris : des boîtes, des flèches, beaucoup de connecteurs. C'est très bien pour une équipe métier, un prototype d'une après-midi, ou pour relier des outils autour de ton agent. C'est moins bien dès qu'il faut relire un changement, le tester ou revenir en arrière. Un bon mélange : le flux dans n8n, et ton agent derrière [[agent-api|une API]], dans une des boîtes.
+
 ## Et sans framework ?
 
 C'est un très bon choix pour beaucoup de produits : la boucle fait vingt lignes et tu comprends tout. Tu passeras à un framework quand tu te surprendras à réécrire, moins bien, ce qu'il offre déjà.
@@ -276,6 +285,7 @@ C'est un très bon choix pour beaucoup de produits : la boucle fait vingt lignes
 @links
 - [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview), [OpenAI Agents](https://openai.github.io/openai-agents-python/), [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), [Google ADK](https://adk.dev)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/), [Pydantic AI](https://pydantic.dev/docs/ai/overview/), [CrewAI](https://docs.crewai.com), [Mastra](https://mastra.ai), [Vercel AI SDK](https://ai-sdk.dev)
+- [LangChain](https://docs.langchain.com/oss/python/langchain/overview), [LlamaIndex](https://developers.llamaindex.ai/python/framework/), [Strands Agents](https://strandsagents.com), [DSPy](https://dspy.ai), [n8n](https://docs.n8n.io/advanced-ai/), [Dify](https://docs.dify.ai)
 
 ? Quelle est la meilleure raison d'adopter un framework ?
 - Il est très populaire | Ça aide pour l'embauche, pas pour ton problème.
