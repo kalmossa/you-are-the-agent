@@ -1,46 +1,19 @@
 // Records what a real model answers in the exercises, for every setting the player can choose.
 //   node scripts/office.mjs [--model qwen3.5:9b] [--parallel 2] [--limit 0]
 // Needs Ollama. Answers already saved are kept, so it can be stopped and started again.
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { parseArgs } from "node:util";
+import { chat, read, readSaved, record } from "./ollama.mjs";
 
-const { values: options } = parseArgs({
-  options: { model: { type: "string", default: "qwen3.5:9b" }, parallel: { type: "string", default: "2" }, limit: { type: "string", default: "0" } },
-});
-const file = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
-const read = (path) => JSON.parse(readFileSync(file(path), "utf8"));
-
-async function chat(system, user, length, tools) {
-  const response = await fetch("http://127.0.0.1:11434/api/chat", {
-    method: "POST",
-    body: JSON.stringify({
-      model: options.model,
-      stream: false,
-      think: false,
-      tools,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-      options: { temperature: 0, seed: 1, num_predict: length },
-    }),
-  });
-  if (!response.ok) throw new Error(await response.text());
-  return (await response.json()).message;
-}
 const ask = async (...args) => (await chat(...args)).content.trim();
 
 /** What the model does with a tool: the call it writes, or its answer to the customer. */
 async function use(tool, system, user) {
-  const { tool_calls: calls, content } = await chat(system, user, 120, [tool]);
+  const { tool_calls: calls, content } = await chat(system, user, 120, { tools: [tool] });
   return calls?.length ? { call: calls[0].function.arguments } : { say: content.trim().slice(0, 160) };
 }
 
 const path = "recordings/office.json";
-const saved = existsSync(file(path)) ? read(path) : { model: options.model };
+const saved = readSaved(path);
 for (const id of ["inbox", "handbook", "toolcard"]) saved[id] ??= { en: {}, fr: {} };
-const save = () => writeFileSync(file(path), `${JSON.stringify(saved, null, 1)}\n`);
 const jobs = [];
 
 // The inbox: every combination of lines, on every message. The key says which lines are on, such as "101000".
@@ -96,20 +69,4 @@ for (let mask = 0; mask < 2 ** toolcard.fields.length; mask++) {
   }
 }
 
-if (Number(options.limit)) jobs.length = Math.min(jobs.length, Number(options.limit));
-console.log(`${jobs.length} answers to record`);
-const from = Date.now();
-let done = 0;
-await Promise.all(
-  Array.from({ length: Number(options.parallel) }, async () => {
-    for (let job = jobs.shift(); job; job = jobs.shift()) {
-      await job();
-      if (++done % 100 === 0) {
-        save();
-        console.log(`${done} done, ${Math.round((Date.now() - from) / 1000)} s`);
-      }
-    }
-  }),
-);
-save();
-console.log(`${done} answers in ${Math.round((Date.now() - from) / 1000)} s`);
+await record(jobs, path, saved);

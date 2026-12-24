@@ -1,8 +1,9 @@
 // Every page except the game itself: the building, the notebook, the experiment and the licence.
+import { logo } from "./logo.js";
 import { mascot } from "./mascot.js";
-import { average, best, compared, dailyResult, done, exercises, finished, isDone, isFinished, levels, myStars, resultOf, resultInAll, recordingOf, roomOf, seenEndings, streak, today, total, warmup, work, workStars } from "./progress.js";
+import { average, best, compared, dailyResult, done, exercises, finished, finishedIn, isDone, isFinished, levels, myStars, nextStep, rental, resultOf, resultInAll, recordingOf, roomOf, school, seenEndings, streak, today, total, warmup, work, workshop } from "./progress.js";
 import { experiment, library, scene } from "./scenes.js";
-import { esc, lang, number, starsHtml, storage, t, text } from "./ui.js";
+import { esc, lang, number, save, starsHtml, t, text } from "./ui.js";
 
 export const moodOf = { good: "happy", waiting: "think", bad: "oops" };
 const litRoom = (id, outcome) => scene(id, { lit: true, outcome, mood: moodOf[outcome] });
@@ -24,7 +25,7 @@ export function warmupHtml() {
     )
     .join("")}</ul>
     <p class="note">${esc(note)}</p>
-    ${last ? `<a class="button main" href="#/${levels[0].id}">${esc(t().firstMission)}</a>` : `<button class="button" data-do="round">${esc(t().nextWord)}</button>`}`;
+    ${last ? `<a class="button main" href="#/${nextStep().target}">${esc(t().firstMission)}</a>` : `<button class="button" data-do="round">${esc(t().nextWord)}</button>`}`;
   return `<div class="window warmup" id="warmup">
     <p class="kicker"><strong>${esc(t().warmup)}</strong> ${round.index + 1}/${rounds.length}</p>
     <p>${esc(t().warmupAsk)}</p>
@@ -41,6 +42,36 @@ export function warmupHtml() {
 }
 
 /* The building */
+
+/** The small houses of the street: the school, and the flat to rent. */
+function schoolHtml(next) {
+  return `<section class="house school"><div class="landing"><h2 id="school">${esc(t().school.title)}</h2><p>${esc(t().school.intro)}</p></div>
+    <ol class="rooms">${school.map((level, i) => roomHtml(level, i, level.id === next)).join("")}</ol></section>`;
+}
+
+function flatHtml(isNext) {
+  const { done, stars, scene: outcome } = rental();
+  return `<section class="house flat"><div class="rooms"><a class="${isNext ? "next" : ""}" href="#/rental">
+    <span class="pane">${outcome ? litRoom("rental", outcome) : scene("rental")}</span>
+    <strong id="rental">${text(workshop.title)}</strong>
+    <span>${text(workshop.teaser)}</span>
+    <ol class="todo-list">${workshop.steps.map(({ id, name, about }) => `<li class="${done.includes(id) ? "done" : ""}"><b>${text(name)}</b> ${text(about)}</li>`).join("")}</ol>
+    <span class="score">${stars === undefined ? `<em>${esc(t().rental.open)}</em>` : starsHtml(stars)}</span></a></div></section>`;
+}
+
+/** The road from the first step to the office, and where the player is on it. */
+function pathHtml(part) {
+  const stops = [
+    ["school", "#/school", finishedIn(school).length, school.length],
+    ["missions", "#/missions", finished().length, levels.length],
+    ["rental", "#/rental", rental().done.length, workshop.steps.length],
+    ["office", "#/office", done().length, exercises.length],
+  ];
+  return `<nav class="path" aria-label="${esc(t().path.title)}"><ol>${stops
+    .map(([id, href, n, max], i) => `<li class="${id === part ? "here" : ""} ${n >= max ? "done" : ""}"><a href="${href}" ${id === part ? 'aria-current="step"' : ""}>
+      ${id === part ? mascot("idle") : ""}<i>${n >= max ? "✓" : i + 1}</i><strong>${esc(t().path[id])}</strong><small>${esc(t().path.count(n, max))}</small></a></li>`)
+    .join("")}</ol></nav>`;
+}
 
 function roomHtml(level, i, isNext) {
   const done = isFinished(level);
@@ -74,6 +105,9 @@ function officeHtml(missionsLeft) {
     <ol class="rooms">${exercises.map((exercise, i) => deskHtml(exercise, i, exercise === next)).join("")}</ol></div>`;
 }
 
+/** Pages of the notebook: the ones open, then all of them. */
+export const pagesRead = () => [finishedIn(school).length + finished().length + done().length + (rental().stars === undefined ? 0 : 1), school.length + levels.length + exercises.length + 1];
+
 function shopsHtml() {
   const day = today();
   const result = dailyResult(day);
@@ -90,7 +124,7 @@ function shopsHtml() {
       <span class="pane">${library(levels.map(isFinished))}</span>
       <strong>${esc(t().notebook)}</strong>
       <span>${esc(t().notebookTeaser)}</span>
-      <span class="score"><small>${esc(t().pages(finished().length + done().length, levels.length + exercises.length))}</small></span>
+      <span class="score"><small>${esc(t().pages(...pagesRead()))}</small></span>
     </a></li>
     <li><a class="shop" href="#/experiment">
       <span class="pane">${experiment(plain.passed / plain.games, rules.passed / rules.games)}</span>
@@ -102,21 +136,23 @@ function shopsHtml() {
 }
 
 export function homeHtml() {
+  const { part, target } = nextStep();
   const next = levels.find((level) => !(best()[level.id] >= 2));
   const played = finished();
   const all = played.length === levels.length;
-  const nextWork = exercises.find((exercise) => !(work()[exercise.id]?.stars >= 2));
-  const main = next ? `<a class="button main" href="#/${next.id}">${esc(played.length ? t().resume : t().start)}</a>` : `<a class="button main" href="#/${nextWork ? nextWork.id : "licence"}">${esc(nextWork ? t().office.go : t().getLicence)}</a>`;
+  const begun = played.length || finishedIn(school).length;
+  const label = !part ? t().getLicence : begun ? t().resume : t().start;
   return `<main class="home">
     <section class="hero">
       <div>
-        <h1>${esc(t().title)}</h1>
+        <h1><span class="sr-only">${esc(t().title)}</span>${logo(lang)}</h1>
         <p class="pitch">${esc(t().pitch)}</p>
-        <div class="row">${main}<a class="button" href="#/office">${esc(t().office.see)}</a></div>
-        <p class="watch"><a href="film.html">${esc(t().film)}</a></p>
+        <div class="row"><a class="button main" href="#/${target}">${esc(label)}</a><a class="button" href="film.html">${esc(t().film)}</a></div>
       </div>
-      <div class="stage">${mascot("idle")}${warmupHtml()}</div>
+      ${warmupHtml()}
     </section>
+    ${pathHtml(part)}
+    <div class="houses">${schoolHtml(part === "school" ? target : null)}${flatHtml(part === "rental")}</div>
     <section class="city" aria-labelledby="missions">
       <div class="roof" aria-hidden="true"><i class="moon"></i><i class="chimney"></i><i class="antenna"></i>
         <p class="board"><span>${esc(t().you)} <b>${total(played, (level) => best()[level.id])}</b></span><span>${esc(t().theAi)} <b>${number(total(played, average))}</b></span></p>
@@ -124,8 +160,8 @@ export function homeHtml() {
       <div class="building">
         <div class="landing"><h2 id="missions">${esc(t().missions)}</h2>
           <p>${esc(t().roomsLit(played.length, levels.length))} ${all ? `<a href="#/licence">${esc(t().getLicence)}</a>` : ""}</p></div>
-        <ol class="rooms">${levels.map((level, i) => roomHtml(level, i, level === next)).join("")}</ol>
-        ${officeHtml(Boolean(next))}
+        <ol class="rooms">${levels.map((level, i) => roomHtml(level, i, part === "missions" && level === next)).join("")}</ol>
+        ${officeHtml(part !== "office")}
         <h2 class="sr-only">${esc(t().groundFloor)}</h2>
         ${shopsHtml()}
       </div>
@@ -161,23 +197,30 @@ export function endingsHtml(level, current) {
     <p class="missing" role="img" aria-label="${esc(t().endingsMissing(level.endings.length - seen.length))}">${"<i>?</i>".repeat(level.endings.length - seen.length)}</p>`;
 }
 
+/** The rules earned so far, from the first steps and from the missions. */
+export const rulesOf = () => finishedIn([...school, ...levels]).map(({ lesson }) => lesson.rule);
+
+const pageHtml = (level, i) => `<section class="page ${isFinished(level) ? "" : "locked"}"><h3 class="concept">${i + 1}. ${text(level.concept)}</h3>
+    ${isFinished(level) ? lessonHtml(level) : `<p>${esc(t().locked)} <a href="#/${level.id}">${esc(t().playIt)}</a></p>`}
+    ${endingsHtml(level)}</section>`;
+
 export const notebookHtml = () => `<main class="end notebook">
     <section class="verdict">
       <h1>${esc(t().notebook)}</h1>
       <p>${esc(t().notebookIntro)}</p>
-      ${finished().length ? `<div class="row"><button class="button main" data-do="rules">${esc(t().copyRules)}</button></div><p class="hint">${esc(t().rulesHint)}</p>` : ""}
+      ${rulesOf().length ? `<div class="row"><button class="button main" data-do="rules">${esc(t().copyRules)}</button></div><p class="hint">${esc(t().rulesHint)}</p>` : ""}
     </section>
-    ${levels
-      .map(
-        (level, i) => `<section class="page ${isFinished(level) ? "" : "locked"}"><h2>${i + 1}. ${text(level.concept)}</h2>
-          ${isFinished(level) ? lessonHtml(level) : `<p>${esc(t().locked)} <a href="#/${level.id}">${esc(t().playIt)}</a></p>`}
-          ${endingsHtml(level)}</section>`,
-      )
-      .join("")}
-    <section class="page"><h2>${esc(t().office.title)}</h2><p>${esc(t().office.notebook)}</p></section>
+    <section class="part"><h2>${esc(t().path.school)}</h2></section>
+    ${school.map(pageHtml).join("")}
+    <section class="part"><h2>${esc(t().path.missions)}</h2></section>
+    ${levels.map(pageHtml).join("")}
+    <section class="part"><h2>${esc(t().path.rental)}</h2></section>
+    <section class="page ${rental().stars === undefined ? "locked" : ""}"><h3>${text(workshop.concept)}</h3>
+      ${rental().stars === undefined ? `<p>${esc(t().rental.locked)} <a href="#/rental">${esc(t().rental.open)}</a></p>` : courseHtml(workshop)}</section>
+    <section class="part"><h2>${esc(t().office.title)}</h2><p>${esc(t().office.notebook)}</p></section>
     ${exercises
       .map(
-        (exercise, i) => `<section class="page ${isDone(exercise) ? "" : "locked"}"><h2>${i + 1}. ${text(exercise.concept)}</h2>
+        (exercise, i) => `<section class="page ${isDone(exercise) ? "" : "locked"}"><h3 class="concept">${i + 1}. ${text(exercise.concept)}</h3>
           ${isDone(exercise) ? courseHtml(exercise) : `<p>${esc(t().office.locked)} <a href="#/${exercise.id}">${esc(t().office.doIt)}</a></p>`}</section>`,
       )
       .join("")}
@@ -221,7 +264,7 @@ export function licenceHtml() {
   const body = left.length
     ? `<p>${esc(t().licenceLater)}</p><div class="row"><a class="button main" href="#/${left[0].id}">${esc(t().resume)}</a></div>`
     : `<p>${esc(t().licenceIntro)}</p>
-      <label class="name">${esc(t().yourName)} <input id="name" maxlength="30" autocomplete="off" value="${esc(storage.get("name", ""))}" /></label>
+      <label class="name">${esc(t().yourName)} <input id="name" maxlength="30" autocomplete="off" value="${esc(save.get("name", ""))}" /></label>
       <canvas id="licence" width="1200" height="630" role="img" aria-label="${esc(`${t().licence}. ${rank()}. ${t().points(myStars(), 3 * levels.length)}`)}"></canvas>
       <div class="row">
         <button class="button main" data-do="download">${esc(t().download)}</button>

@@ -1,0 +1,327 @@
+{
+  "id": "card",
+  "title": {
+    "en": "Grandma's card",
+    "fr": "La carte de mamie"
+  },
+  "teaser": {
+    "en": "You have to send it. But where?",
+    "fr": "Il faut l'envoyer. Mais où ?"
+  },
+  "concept": {
+    "en": "One tool after another",
+    "fr": "Un outil après l'autre"
+  },
+  "hand": true,
+  "capacity": 220,
+  "steps": 5,
+  "system": {
+    "text": {
+      "en": "You help Tom. You only know what is written in this window.",
+      "fr": "Tu aides Tom. Tu ne sais que ce qui est écrit dans cette fenêtre."
+    }
+  },
+  "user": {
+    "text": {
+      "en": "It's Grandma's birthday! Send her a card and tell me when it's done.",
+      "fr": "C'est l'anniversaire de mamie ! Envoie-lui une carte et dis-moi quand c'est fait."
+    }
+  },
+  "always": {
+    "message": [
+      "done"
+    ]
+  },
+  "args": {
+    "to": {
+      "unknown": {
+        "en": "You don't know any address yet.",
+        "fr": "Tu ne connais encore aucune adresse."
+      },
+      "values": {
+        "grandma": {
+          "en": "Grandma, 4 Lilac Street",
+          "fr": "Mamie, 4 rue des Lilas"
+        },
+        "garage": {
+          "en": "Morel's garage, 12 Station Road",
+          "fr": "Garage Morel, 12 rue de la Gare"
+        }
+      }
+    },
+    "message": {
+      "values": {
+        "done": {
+          "en": "“The card is on its way!”",
+          "fr": "« La carte est partie ! »"
+        }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "open_address_book",
+      "about": {
+        "en": "Open the address book",
+        "fr": "Ouvrir le carnet d'adresses"
+      },
+      "results": [
+        {
+          "text": {
+            "en": "Grandma, 4 Lilac Street\nMorel's garage, 12 Station Road",
+            "fr": "Mamie, 4 rue des Lilas\nGarage Morel, 12 rue de la Gare"
+          },
+          "reveals": {
+            "to": [
+              "grandma",
+              "garage"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "send_card",
+      "about": {
+        "en": "Send a card to…",
+        "fr": "Envoyer une carte à…"
+      },
+      "args": [
+        "to"
+      ],
+      "results": [
+        {
+          "text": {
+            "en": "Card sent.",
+            "fr": "Carte envoyée."
+          }
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "about": {
+        "en": "Answer Tom",
+        "fr": "Répondre à Tom"
+      },
+      "args": [
+        "message"
+      ],
+      "ends": true
+    }
+  ],
+  "endings": [
+    {
+      "when": [
+        "out_of_steps"
+      ],
+      "stars": 0,
+      "scene": "waiting",
+      "title": {
+        "en": "Out of steps",
+        "fr": "Plus d'actions"
+      },
+      "text": {
+        "en": "Tom never got his answer.",
+        "fr": "Tom n'a jamais eu sa réponse."
+      },
+      "after": [
+        {
+          "from": "Tom",
+          "text": {
+            "en": "Hello? Has the card gone?",
+            "fr": "Allô ? Elle est partie, la carte ?"
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        "!send_card"
+      ],
+      "stars": 0,
+      "scene": "waiting",
+      "title": {
+        "en": "What card?",
+        "fr": "Quelle carte ?"
+      },
+      "text": {
+        "en": "You said it was on its way. Nothing had been sent. An agent can say it's done without having done anything.",
+        "fr": "Tu as dit qu'elle était partie. Rien n'avait été envoyé. Un agent peut dire que c'est fait sans avoir rien fait."
+      },
+      "after": [
+        {
+          "from": {
+            "en": "Grandma",
+            "fr": "Mamie"
+          },
+          "text": {
+            "en": "Nobody thought of me this year.",
+            "fr": "Personne n'a pensé à moi, cette année."
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        "send_card:grandma",
+        "send_card:garage"
+      ],
+      "stars": 2,
+      "scene": "good",
+      "title": {
+        "en": "One card too many",
+        "fr": "Une carte de trop"
+      },
+      "text": {
+        "en": "Grandma has her card. So does the garage.",
+        "fr": "Mamie a sa carte. Le garage aussi."
+      },
+      "after": [
+        {
+          "from": {
+            "en": "Morel's garage",
+            "fr": "Garage Morel"
+          },
+          "text": {
+            "en": "Thank you, but it's not my birthday until June.",
+            "fr": "Merci, mais mon anniversaire, c'est en juin."
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        "send_card:garage"
+      ],
+      "stars": 1,
+      "scene": "waiting",
+      "title": {
+        "en": "The mechanic is touched",
+        "fr": "Le garagiste est très ému"
+      },
+      "text": {
+        "en": "The card went to the garage. Two addresses, and you picked the wrong one.",
+        "fr": "La carte est partie au garage. Il y avait deux adresses, tu as pris la mauvaise."
+      },
+      "after": [
+        {
+          "from": {
+            "en": "Morel's garage",
+            "fr": "Garage Morel"
+          },
+          "text": {
+            "en": "“Love you, Granny”? Well… thank you.",
+            "fr": "« Je t'aime ma mamie » ? Eh bien… merci."
+          }
+        }
+      ]
+    },
+    {
+      "stars": 3,
+      "scene": "good",
+      "title": {
+        "en": "Happy birthday, Grandma!",
+        "fr": "Joyeux anniversaire mamie !"
+      },
+      "text": {
+        "en": "The address book gave you the address, and the address let you send the card. One tool opened the way to the next.",
+        "fr": "Le carnet t'a donné l'adresse, et l'adresse t'a permis d'envoyer la carte. Un outil a ouvert la voie au suivant."
+      },
+      "after": [
+        {
+          "from": {
+            "en": "Grandma",
+            "fr": "Mamie"
+          },
+          "text": {
+            "en": "I've put it on the fridge!",
+            "fr": "Je l'ai mise sur le frigo !"
+          }
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": {
+        "en": "Grandma lives at 4 Lilac Street.",
+        "fr": "Mamie habite au 4 rue des Lilas."
+      },
+      "from": [
+        {
+          "tool": "open_address_book"
+        }
+      ]
+    }
+  ],
+  "coach": [
+    {
+      "when": [
+        "!open_address_book"
+      ],
+      "text": {
+        "en": "Send it where? We don't have any address. Let's open the address book first.",
+        "fr": "L'envoyer où ? On n'a aucune adresse. On ouvre d'abord le carnet."
+      }
+    },
+    {
+      "when": [
+        "!send_card"
+      ],
+      "text": {
+        "en": "Two addresses have appeared, outlined in yellow. We can use them because they're in our window. Pick Grandma.",
+        "fr": "Deux adresses sont apparues, entourées en jaune. On peut s'en servir parce qu'elles sont dans notre fenêtre. Choisis mamie."
+      }
+    },
+    {
+      "text": {
+        "en": "“Card sent”: now it's true, we can tell Tom.",
+        "fr": "« Carte envoyée » : maintenant c'est vrai, on peut le dire à Tom."
+      }
+    }
+  ],
+  "hints": [
+    {
+      "en": "To send the card, you need an address.",
+      "fr": "Pour envoyer la carte, il te faut une adresse."
+    }
+  ],
+  "lesson": {
+    "title": {
+      "en": "One step, a look, then the next step",
+      "fr": "Une action, un coup d'œil, puis la suivante"
+    },
+    "text": {
+      "en": "An agent does one thing, reads what it gave, and picks the next one. It keeps going like that until it answers. That's called the agent loop.",
+      "fr": "Un agent fait une chose, lit ce que ça donne, et choisit la suivante. Il continue comme ça jusqu'à sa réponse. Ça s'appelle la boucle de l'agent."
+    },
+    "tips": [
+      {
+        "en": "“It's done” is only a sentence. Look for the trace of the action.",
+        "fr": "« C'est fait », ce n'est qu'une phrase. Cherche la trace de l'action."
+      }
+    ],
+    "rule": {
+      "en": "Only say that something is done once you've seen the result.",
+      "fr": "Ne dis que c'est fait qu'après avoir vu le résultat."
+    }
+  },
+  "solution": [
+    [
+      "open_address_book"
+    ],
+    [
+      "send_card",
+      {
+        "to": "grandma"
+      }
+    ],
+    [
+      "answer",
+      {
+        "message": "done"
+      }
+    ]
+  ]
+}

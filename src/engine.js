@@ -43,8 +43,8 @@ export function start(level) {
   return state;
 }
 
-function makeBlock(state, { kind, call = null, text, reveals = {}, summary = null, pinned = false }) {
-  return { id: state.nextId++, kind, call, text, reveals, summary, pinned, summarised: false, tokens: sizeOf(text) };
+function makeBlock(state, { kind, call = null, text, reveals = {}, summary = null, plain = null, pinned = false }) {
+  return { id: state.nextId++, kind, call, text, reveals, summary, plain, pinned, summarised: false, tokens: sizeOf(text) };
 }
 
 export const used = (state) => state.blocks.reduce((sum, block) => sum + block.tokens, 0);
@@ -142,6 +142,7 @@ function summarise(state, { id }) {
   takeStep(state);
   block.text = block.summary.text;
   block.reveals = block.summary.reveals ?? {};
+  block.plain = null;
   block.tokens = sizeOf(block.text);
   block.summarised = true;
   state.history.push({ type: "summarise", id, call: block.call });

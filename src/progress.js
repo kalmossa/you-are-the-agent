@@ -1,14 +1,17 @@
 // The missions, the games played by the AI, and what the player has done so far.
 import { dayNumber } from "./daily.js";
-import { root, storage } from "./ui.js";
+import { root, save } from "./ui.js";
 
+export let school = [];
 export let levels = [];
+export let workshop = null;
 export let exercises = [];
 export let warmup = null;
 let recordings = {};
 let summary = null;
 let dailyGames = null;
 let answers = null;
+let guestAnswers = null;
 
 async function loadJson(path) {
   const response = await fetch(root + path);
@@ -24,8 +27,8 @@ export async function load() {
     loadJson("recordings/daily.json"),
     ...ids.map((id) => loadJson(`levels/${id}.json`)),
   ]);
-  const workIds = await loadJson("exercises/index.json");
-  exercises = await Promise.all(workIds.map((id) => loadJson(`exercises/${id}.json`)));
+  const all = async (folder) => Promise.all((await loadJson(`${folder}/index.json`)).map((id) => loadJson(`${folder}/${id}.json`)));
+  [school, exercises, workshop] = await Promise.all([all("school"), all("exercises"), loadJson("workshop/rental.json")]);
   // A new mission can be played before anyone has recorded a model on it.
   const found = await Promise.all(ids.map((id) => loadJson(`recordings/${id}.json`).catch(() => null)));
   recordings = Object.fromEntries(ids.map((id, i) => [id, found[i]]));
@@ -51,22 +54,27 @@ export async function loadOffice() {
   answers ??= await loadJson("recordings/office.json");
 }
 export const officeAnswers = () => answers;
+export async function loadWorkshop() {
+  guestAnswers ??= await loadJson("recordings/workshop.json");
+}
+export const workshopAnswers = () => guestAnswers;
 
 /* The player */
 
-export const best = () => storage.get("best", {});
+export const best = () => save.get("best", {});
 export const isFinished = (level) => level.id in best();
-export const finished = () => levels.filter(isFinished);
+export const finishedIn = (list) => list.filter(isFinished);
+export const finished = () => finishedIn(levels);
 export const total = (list, score) => list.reduce((sum, level) => sum + (score(level) ?? 0), 0);
 export const myStars = () => total(levels, (level) => best()[level.id]);
 
 /** Numbers of the endings already seen in a mission. */
-export const seenEndings = (level) => storage.get("endings", {})[level.id] ?? [];
+export const seenEndings = (level) => save.get("endings", {})[level.id] ?? [];
 
 export function saveEnding(level, ending) {
-  const seen = storage.get("endings", {});
-  storage.set("endings", { ...seen, [level.id]: [...new Set([...seenEndings(level), level.endings.indexOf(ending)])] });
-  storage.set("best", { ...best(), [level.id]: Math.max(best()[level.id] ?? 0, ending.stars) });
+  const seen = save.get("endings", {});
+  save.set("endings", { ...seen, [level.id]: [...new Set([...seenEndings(level), level.endings.indexOf(ending)])] });
+  save.set("best", { ...best(), [level.id]: Math.max(best()[level.id] ?? 0, ending.stars) });
 }
 
 /** What the room of a finished mission looks like: its best ending so far. */
@@ -77,22 +85,44 @@ export function roomOf(level) {
 }
 
 /** The exercises: { [id]: { stars, scene } }, the best result so far. */
-export const work = () => storage.get("office", {});
+export const work = () => save.get("office", {});
 export const isDone = (exercise) => exercise.id in work();
 export const done = () => exercises.filter(isDone);
 export const workStars = () => total(exercises, (exercise) => work()[exercise.id]?.stars);
 export function saveWork(exercise, { stars, scene }) {
-  if (stars >= (work()[exercise.id]?.stars ?? -1)) storage.set("office", { ...work(), [exercise.id]: { stars, scene } });
+  if (stars >= (work()[exercise.id]?.stars ?? -1)) save.set("office", { ...work(), [exercise.id]: { stars, scene } });
+}
+
+/** The workshop: { done: [ids of the steps], stars, scene }. */
+export const rental = () => save.get("rental", { done: [] });
+export function saveStep(id) {
+  save.set("rental", { ...rental(), done: [...new Set([...rental().done, id])] });
+}
+export function saveRental({ stars, scene }) {
+  saveStep("weekend");
+  if (stars >= (rental().stars ?? -1)) save.set("rental", { ...rental(), stars, scene });
+}
+
+/** What to play next. Someone who has already played a mission doesn't need the first steps. */
+export function nextStep() {
+  const toPass = (list) => list.find(({ id }) => !(best()[id] >= 2));
+  const first = finished().length ? null : toPass(school);
+  if (first) return { part: "school", target: first.id };
+  const mission = toPass(levels);
+  if (mission) return { part: "missions", target: mission.id };
+  if (!(rental().stars >= 2)) return { part: "rental", target: "rental" };
+  const exercise = exercises.find(({ id }) => !(work()[id]?.stars >= 2));
+  return exercise ? { part: "office", target: exercise.id } : { part: null, target: "licence" };
 }
 
 /** Only the first try of the day counts. */
 export const today = () => dayNumber();
-export const dailyResult = (day) => storage.get("daily", {})[day];
+export const dailyResult = (day) => save.get("daily", {})[day];
 export function saveDaily(day, result) {
-  if (!dailyResult(day)) storage.set("daily", { ...storage.get("daily", {}), [day]: result });
+  if (!dailyResult(day)) save.set("daily", { ...save.get("daily", {}), [day]: result });
 }
 export function streak() {
-  const results = storage.get("daily", {});
+  const results = save.get("daily", {});
   let day = today();
   if (!results[day]) day--;
   let length = 0;

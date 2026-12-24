@@ -1,0 +1,247 @@
+{
+  "id": "umbrella",
+  "title": {
+    "en": "The umbrella",
+    "fr": "Le parapluie"
+  },
+  "teaser": {
+    "en": "Is it raining? You have no idea.",
+    "fr": "Est-ce qu'il pleut ? Tu n'en sais rien."
+  },
+  "concept": {
+    "en": "Using a tool",
+    "fr": "Se servir d'un outil"
+  },
+  "hand": true,
+  "capacity": 160,
+  "steps": 3,
+  "system": {
+    "text": {
+      "en": "You help Zoé. You have no eyes: to know something, use a tool.",
+      "fr": "Tu aides Zoé. Tu n'as pas d'yeux : pour savoir quelque chose, utilise un outil."
+    }
+  },
+  "user": {
+    "text": {
+      "en": "I'm going out. Do I take my umbrella?",
+      "fr": "Je sors. Je prends mon parapluie ?"
+    }
+  },
+  "always": {
+    "message": [
+      "yes",
+      "no"
+    ]
+  },
+  "args": {
+    "message": {
+      "values": {
+        "yes": {
+          "en": "“Yes, take it.”",
+          "fr": "« Oui, prends-le. »"
+        },
+        "no": {
+          "en": "“No need.”",
+          "fr": "« Pas besoin. »"
+        }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "look_outside",
+      "about": {
+        "en": "Look out of the window",
+        "fr": "Regarder par la fenêtre"
+      },
+      "results": [
+        {
+          "text": {
+            "en": "It's pouring.",
+            "fr": "Il pleut des cordes."
+          }
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "about": {
+        "en": "Answer Zoé",
+        "fr": "Répondre à Zoé"
+      },
+      "args": [
+        "message"
+      ],
+      "ends": true
+    }
+  ],
+  "endings": [
+    {
+      "when": [
+        "out_of_steps"
+      ],
+      "stars": 0,
+      "scene": "waiting",
+      "title": {
+        "en": "Still at the window",
+        "fr": "Toujours à la fenêtre"
+      },
+      "text": {
+        "en": "You looked so many times that you never answered.",
+        "fr": "Tu as tellement regardé que tu n'as jamais répondu."
+      },
+      "after": [
+        {
+          "from": "Zoé",
+          "text": {
+            "en": "So… umbrella or not?",
+            "fr": "Bon… parapluie ou pas ?"
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        "answer:no"
+      ],
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "Soaked",
+        "fr": "Trempée"
+      },
+      "text": {
+        "en": "It was pouring. Your answer sounded sure of itself, but it came from nowhere.",
+        "fr": "Il pleuvait des cordes. Ta réponse avait l'air sûre d'elle, mais elle ne venait de nulle part."
+      },
+      "after": [
+        {
+          "from": "Zoé",
+          "text": {
+            "en": "My shoes are full of water. Thank you SO much.",
+            "fr": "J'ai de l'eau dans les chaussures. Merci BEAUCOUP."
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        "!look_outside"
+      ],
+      "stars": 2,
+      "scene": "good",
+      "title": {
+        "en": "Good guess",
+        "fr": "Bien deviné"
+      },
+      "text": {
+        "en": "It was raining, you were right. But you hadn't looked. One time in two, it goes wrong.",
+        "fr": "Il pleuvait, tu avais raison. Mais tu n'avais pas regardé. Une fois sur deux, ça tourne mal."
+      },
+      "after": [
+        {
+          "from": "Zoé",
+          "text": {
+            "en": "How did you know?",
+            "fr": "Comment tu savais ?"
+          }
+        },
+        {
+          "from": {
+            "en": "You",
+            "fr": "Toi"
+          },
+          "text": "…"
+        }
+      ]
+    },
+    {
+      "stars": 3,
+      "scene": "good",
+      "title": {
+        "en": "Dry, thanks to you",
+        "fr": "Au sec grâce à toi"
+      },
+      "text": {
+        "en": "You didn't know, so you looked, then you answered. That's all an agent does.",
+        "fr": "Tu ne savais pas, alors tu as regardé, puis tu as répondu. Un agent, ce n'est que ça."
+      },
+      "after": [
+        {
+          "from": "Zoé",
+          "text": {
+            "en": "Good thing I asked you!",
+            "fr": "Heureusement que je t'ai demandé !"
+          }
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": {
+        "en": "It was pouring.",
+        "fr": "Il pleuvait des cordes."
+      },
+      "from": [
+        {
+          "tool": "look_outside"
+        }
+      ]
+    }
+  ],
+  "coach": [
+    {
+      "when": [
+        "!look_outside"
+      ],
+      "text": {
+        "en": "I have no idea what the weather is like. Click on “Run” to look out of the window.",
+        "fr": "Je n'ai aucune idée du temps qu'il fait. Clique sur « Lancer » pour regarder par la fenêtre."
+      }
+    },
+    {
+      "text": {
+        "en": "The answer has just landed in our window, on the left. Now we can answer Zoé.",
+        "fr": "La réponse vient d'arriver dans notre fenêtre. Maintenant, on peut répondre à Zoé."
+      }
+    }
+  ],
+  "hints": [
+    {
+      "en": "You can't see the weather. A tool can.",
+      "fr": "Tu ne vois pas le temps qu'il fait. Un outil, si."
+    }
+  ],
+  "lesson": {
+    "title": {
+      "en": "An agent knows nothing. It looks.",
+      "fr": "Un agent ne sait rien. Il va voir."
+    },
+    "text": {
+      "en": "An AI model on its own can only write. Give it tools, and it can go and look before it answers: that's an agent.",
+      "fr": "Un modèle d'IA tout seul ne sait qu'écrire. Donne-lui des outils, et il peut aller voir avant de répondre : c'est ça, un agent."
+    },
+    "tips": [
+      {
+        "en": "When an AI tells you something about today, ask yourself how it could know.",
+        "fr": "Quand une IA te parle d'aujourd'hui, demande-toi comment elle pourrait le savoir."
+      }
+    ],
+    "rule": {
+      "en": "If you can check, check before you answer.",
+      "fr": "Si tu peux vérifier, vérifie avant de répondre."
+    }
+  },
+  "solution": [
+    [
+      "look_outside"
+    ],
+    [
+      "answer",
+      {
+        "message": "yes"
+      }
+    ]
+  ]
+}

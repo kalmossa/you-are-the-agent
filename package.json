@@ -1,6 +1,6 @@
 {
   "name": "you-are-the-agent",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "A free browser game to learn how AI agents work, by taking the place of one, then building it. In English and French.",
   "type": "module",
@@ -10,6 +10,7 @@
     "start": "node scripts/serve.mjs",
     "test": "node --test",
     "record": "node scripts/record.mjs",
-    "office": "node scripts/office.mjs"
+    "office": "node scripts/office.mjs",
+    "workshop": "node scripts/workshop.mjs"
   }
 }

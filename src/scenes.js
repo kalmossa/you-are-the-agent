@@ -95,6 +95,13 @@ const cast = {
   hugo: { skin: "#f0c4a4", hair: "grey", hairColor: "#a65a2e", top: green },
   tom: { skin: "#8a5a3c", hair: "short", hairColor: "#241c1a", top: amber, extra: line("M-13 -144a6 6 0 1 0 12 0a6 6 0 1 0-12 0M1 -144a6 6 0 1 0 12 0a6 6 0 1 0-12 0", ink, 2) },
   salma: { skin: "#c98d63", hair: "bun", hairColor: "#241c1a", top: red },
+  emma: { skin: "#8a5a3c", hair: "bun", hairColor: "#241c1a", top: green },
+  nadia: { skin: "#d9a57c", hair: "curly", hairColor: "#2b2220", top: "#7a4a63", extra: line("M-21 -150q21-12 42 0", amber, 6) },
+  lea: { skin: "#f0c4a4", hair: "long", hairColor: "#d8a13a", top: red },
+  marc: { skin: "#f0c4a4", hair: "short", hairColor: "#6b4630", top: blue },
+  nour: { skin: "#c98d63", hair: "long", hairColor: "#241c1a", top: "#2f5d7c" },
+  mamie: { skin: "#f0c4a4", hair: "bun", hairColor: "#dfe5e2", top: "#7a6bb0", extra: line("M-13 -144a6 6 0 1 0 12 0a6 6 0 1 0-12 0M1 -144a6 6 0 1 0 12 0a6 6 0 1 0-12 0", ink, 2) },
+  stranger: { skin: "#f0c4a4", hair: "hat", top: "#4b4458" },
   zoe: { skin: "#f0c4a4", hair: "curly", hairColor: "#d8a13a", top: "#2f5d7c" },
 };
 const who = (name, x, y, more = {}) => person(x, y, { ...cast[name], ...more });
@@ -136,8 +143,67 @@ const dinner = (nora) =>
   [74, 148, 226].map((x, i) => plate(x, 207) + (i === 0 && nora === "sad" ? "" : dot(x - 4, 203, 5, green) + dot(x + 5, 203, 5, red))).join("") +
   [112, 188, 262].map((x) => glass(x, 208)).join("");
 
+const rain = (x, y, w, h, n = 14) => Array.from({ length: n }, (_, i) => line(`M${x + ((i * 37) % w)} ${y + ((i * 53) % (h - 12))}l-3 10`, "#cfe0f7", 2.5)).join("");
+const pane = (x, y, w, h, sky, inside = "") => box(x, y, w, h, sky, 3) + inside + line(`M${x + w / 2} ${y}v${h}M${x} ${y + h / 2}h${w}`, paper, 5) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="${paper}" stroke-width="8"/>` + box(x - 10, y + h, w + 20, 8, paper, 2);
+const umbrella = (x, y, scale = 1) => at(x, y, line("M0 -40v62q0 9 9 8", ink, 4) + shape("M-62 -36q8-44 62-46q54 2 62 46q-10-9-20 0q-10-9-21 0q-10-9-21 0q-10-9-21 0q-11-9-21 0q-10-9-20 0z", red) + shape("M-21 -36q2-38 21-46q19 8 21 46q-10-9-21 0q-11-9-21 0z", "#e98d77"), scale);
+const fridge = (x, y) => box(x, y, 92, 270 - y, "#dfe8e4", 8) + box(x, y + 58, 92, 4, "#b6c6bf") + box(x + 10, y + 18, 6, 28, steel, 3) + box(x + 10, y + 74, 6, 40, steel, 3);
+const card = (x, y, turn = 0, scale = 1) => at(x, y, box(-19, -25, 38, 50, paper, 3) + shape("M0 6c-16-12-9-22-1-16c8-6 17 4 1 16z", red) + line("M-10 15h20", steel, 3), scale, turn);
+const cake = (x, y) => box(x - 30, y - 24, 60, 24, "#f3b9a4", 4) + shape(`M${x - 30} ${y - 18}q10 9 20 0q10 9 20 0q10 9 20 0v-8h-60z`, "#fff") + [-14, 0, 14].map((dx) => line(`M${x + dx} ${y - 27}v-10`, blue, 3) + dot(x + dx, y - 41, 3, amber)).join("");
+const train = box(-10, 92, 330, 126, blue, 14) + box(-10, 168, 330, 12, paper) + [18, 98, 178].map((x) => box(x, 112, 62, 42, "#cfe0f7", 6)).join("") + box(262, 108, 40, 104, "#2f5bb5", 5) + box(-10, 218, 330, 12, ink);
+const pizza = (x, y, topping) => `<ellipse cx="${x}" cy="${y}" rx="42" ry="13" fill="#c98d5c"/><ellipse cx="${x}" cy="${y - 2}" rx="35" ry="9.5" fill="#ffd98c"/>` + [[-20, -3], [-4, 2], [14, -4], [22, 1], [2, -6]].map(([dx, dy]) => `<ellipse cx="${x + dx}" cy="${y + dy}" rx="6" ry="2.8" fill="${topping}"/>`).join("");
+const pan = (x, y) => box(x - 24, y - 24, 48, 24, steel, 5) + box(x + 22, y - 20, 34, 6, ink, 3) + box(x - 27, y - 28, 54, 5, "#cfdcd8", 2);
+const steam = (x, y) => [-10, 2, 14].map((dx) => line(`M${x + dx} ${y}q-6-8 0-15t0-14`, "#ffffff99", 3)).join("");
+const sofa = box(96, 214, 152, 40, "#d98f5c", 10) + box(96, 186, 152, 40, "#e3a274", 12) + box(84, 200, 24, 54, "#c97c48", 10) + box(236, 200, 24, 54, "#c97c48", 10) + box(100, 252, 8, 14, bark) + box(236, 252, 8, 14, bark);
+const door = (x, open) => (open ? box(x, 70, 84, 166, "#101b26") + dot(x + 58, 98, 9, light) + shape(`M${x} 70l-30 14v166l30-14z`, "#7f4f30") + dot(x - 23, 164, 4, light) : box(x, 70, 84, 166, bark, 2) + box(x + 10, 82, 64, 62, "#945f3c", 2) + box(x + 10, 154, 64, 70, "#945f3c", 2) + dot(x + 72, 152, 4.5, light)) + `<rect x="${x - 4}" y="66" width="92" height="170" fill="none" stroke="${paper}" stroke-width="7"/>`;
+const keypad = (x, y, color) => box(x, y, 24, 36, ink, 4) + box(x + 4, y + 4, 16, 7, color, 1) + [0, 1, 2].map((r) => [0, 1, 2].map((c) => dot(x + 6 + c * 6, y + 17 + r * 6, 2, "#cfdcd8")).join("")).join("");
+
 // Each room: what is always there, then what the lights show when things went well or badly.
 const rooms = {
+  umbrella: {
+    wall: "#8fa8c4",
+    floor: "#56688a",
+    screen: [398, 176],
+    base: pane(46, 40, 142, 118, "#6f7f95", rain(52, 44, 132, 112, 20)) + desk(326, 176, 140) + box(232, 206, 34, 64, "#4a5a78", 5) + mug(346, 176, red, 0.8),
+    good: umbrella(214, 126, 0.98) + who("zoe", 172, 278, { pose: "wave" }) + tick(266, 60),
+    waiting: line("M250 206v-46q0-9 9-8", ink, 4) + shape("M242 206l8-40l8 40z", red) + who("zoe", 150, 278, { mood: "sad" }) + bubble(176, 76, 64, label(208, 98, "?", 22)),
+    bad: line("M250 206v-46q0-9 9-8", ink, 4) + shape("M242 206l8-40l8 40z", red) + `<ellipse cx="150" cy="276" rx="66" ry="9" fill="${sky}"/>` + who("zoe", 150, 278, { pose: "cheeks", mood: "shocked" }) + [[112, 130], [190, 122], [104, 176], [198, 172], [120, 220], [184, 216]].map(([x, y]) => shape(`M${x} ${y}q-7 11 0 14q7-3 0-14z`, "#cfe0f7")).join(""),
+  },
+  card: {
+    wall: "#c98fa0",
+    floor: "#7d5060",
+    screen: [398, 176],
+    base: lamp(236, 26, paper) + fridge(38, 70) + desk(326, 176, 140) + letter(346, 168, paper, -8) + letter(352, 160, light, 6),
+    good: card(92, 104, -6) + tick(122, 80, 0.8) + box(146, 214, 80, 8, bark, 2) + box(182, 222, 8, 48, bark) + cake(186, 214) + who("mamie", 268, 278, { pose: "wave" }),
+    waiting: box(146, 214, 80, 8, bark, 2) + box(182, 222, 8, 48, bark) + who("mamie", 262, 278, { mood: "sad" }),
+    bad: who("mamie", 262, 278, { mood: "sad" }),
+  },
+  train: {
+    wall: "#9db7b0",
+    floor: "#6b7d78",
+    screen: [398, 192],
+    base: box(330, 192, 136, 78, "#4b5a55", 6) + box(330, 192, 136, 10, ink, 3) + line("M250 0v26M416 0v18", ink, 3) + dot(250, 52, 28, ink) + dot(250, 52, 23, paper) + line("M250 52v-15M250 52l9 5", ink, 3.5) + box(342, 18, 128, 44, "#22302c", 4) + box(352, 28, 60, 6, amber, 2) + box(352, 42, 74, 6, "#cfdcd8", 2) + label(454, 36, "4", 14, amber) + label(454, 50, "7", 14, "#cfdcd8"),
+    good: train + `<clipPath id="wagon"><rect x="98" y="112" width="62" height="42" rx="6"/></clipPath><g clip-path="url(#wagon)">${who("paul", 128, 250, { pose: "wave", scale: 0.78 })}</g>` + tick(304, 84),
+    waiting: box(60, 222, 150, 9, wood, 3) + box(72, 231, 8, 38, bark) + box(190, 231, 8, 38, bark) + mug(88, 222, paper, 0.9) + mug(112, 222, paper, 0.9) + mug(136, 222, paper, 0.9) + who("paul", 250, 278, { mood: "sad" }),
+    bad: train + at(140, 74, box(-58, -20, 116, 38, "#2f5bb5", 5) + label(0, 8, "LILLE", 26, "#fff")) + who("paul", 226, 280, { pose: "cheeks", mood: "shocked" }),
+  },
+  pizza: {
+    wall: "#d99a64",
+    floor: "#8a5636",
+    screen: [398, 176],
+    base: lamp(118, 34, red) + desk(326, 176, 140) + box(30, 214, 176, 10, bark, 4) + box(44, 224, 10, 46, bark) + box(182, 224, 10, 46, bark) + box(236, 46, 62, 74, "#22302c", 4) + [62, 76, 90, 104].map((y, i) => box(246, y, [42, 30, 38, 24][i], 4, "#ffffff55", 2)).join(""),
+    good: pizza(118, 208, "#ffb84d") + steam(116, 192) + who("nora", 258, 278, { pose: "wave" }) + tick(170, 182),
+    waiting: shape("M88 198h44q-2 16-22 16t-22-16z", paper) + who("nora", 258, 278, { mood: "sad" }) + bubble(140, 100, 74, label(177, 122, "21:00", 19)),
+    bad: pizza(118, 208, "#d9694f") + who("nora", 258, 278, { pose: "cheeks", mood: "shocked" }) + cross(170, 182),
+  },
+  rental: {
+    wall: "#8a86b8",
+    floor: "#57507c",
+    screen: [408, 176],
+    base: desk(344, 176, 126) + frame(130, 60, 84, 60) + shape("M130 120l26-34l18 20l14-14l26 28z", green) + dot(192, 78, 7, light),
+    good: door(18, false) + keypad(110, 136, "#6fcf9f") + sofa + who("emma", 296, 278, { pose: "hold" }) + pan(290, 220) + steam(288, 190) + tick(338, 58),
+    waiting: door(18, false) + keypad(110, 136, amber) + sofa + who("emma", 296, 278, { mood: "sad" }) + bubble(236, 84, 60, label(266, 106, "?", 22)),
+    bad: door(34, true) + keypad(130, 136, "#ef6a4e") + `<ellipse cx="196" cy="274" rx="92" ry="9" fill="${sky}"/>` + [[176, 40], [206, 84], [188, 140], [214, 190], [172, 216]].map(([x, y]) => shape(`M${x} ${y}q-7 11 0 14q7-3 0-14z`, "#cfe0f7")).join("") + shape("M150 0h92q-6 22-26 16q-8 14-22 4q-18 10-24-6q-16 2-20-14z", "#6d699c") + who("stranger", 148, 278, { pose: "up", mood: "sly" }) + at(148, 122, box(-34, -22, 68, 42, ink, 4) + box(-29, -17, 58, 32, "#4b5a78", 2)) + who("emma", 296, 278, { pose: "cheeks", mood: "shocked" }),
+  },
   blind: {
     wall: "#e2a48c",
     floor: "#9c5f49",

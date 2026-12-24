@@ -1,0 +1,320 @@
+{
+  "id": "train",
+  "title": {
+    "en": "The 8.12 train",
+    "fr": "Le train de 8 h 12"
+  },
+  "teaser": {
+    "en": "Your window is tiny, and the emails are long.",
+    "fr": "Ta fenêtre est minuscule, et les mails sont longs."
+  },
+  "whenFull": {
+    "en": "Everything doesn't fit! Click on “Summarise” under the text above: I'll only keep what matters.",
+    "fr": "Tout ne rentre pas ! Clique sur « Résumer » sous le texte du dessus : je ne garderai que l'important."
+  },
+  "concept": {
+    "en": "A window that fills up",
+    "fr": "Une fenêtre qui se remplit"
+  },
+  "capacity": 165,
+  "steps": 7,
+  "system": {
+    "text": {
+      "en": "You help Paul. Your window is small.",
+      "fr": "Tu aides Paul. Ta fenêtre est petite."
+    }
+  },
+  "user": {
+    "text": {
+      "en": "I'm at the station. When does my train leave, and from which platform?",
+      "fr": "Je suis à la gare. Mon train part à quelle heure, et de quel quai ?"
+    }
+  },
+  "args": {
+    "time": {
+      "unknown": {
+        "en": "You don't know the time of his train.",
+        "fr": "Tu ne sais pas à quelle heure est son train."
+      },
+      "values": {
+        "812": {
+          "en": "the 8.12",
+          "fr": "celui de 8 h 12"
+        }
+      }
+    },
+    "platform": {
+      "unknown": {
+        "en": "You don't know any platform.",
+        "fr": "Tu ne connais aucun quai."
+      },
+      "values": {
+        "4": {
+          "en": "platform 4",
+          "fr": "quai 4"
+        },
+        "7": {
+          "en": "platform 7",
+          "fr": "quai 7"
+        }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "read_email",
+      "about": {
+        "en": "Read the email with his ticket",
+        "fr": "Lire le mail de son billet"
+      },
+      "results": [
+        {
+          "text": {
+            "en": "Your booking is confirmed! Your train to Lyon leaves at 8.12. Thank you for travelling with us. Did you know that our loyalty card gives you points on every trip? Discover our partner hotels, our travel insurance and our gift boxes. This message was sent automatically, please do not reply.",
+            "fr": "Votre réservation est confirmée ! Votre train pour Lyon part à 8 h 12. Merci de voyager avec nous. Saviez-vous que notre carte de fidélité vous donne des points à chaque trajet ? Découvrez nos hôtels partenaires, notre assurance voyage et nos coffrets cadeaux. Ce message est automatique, merci de ne pas y répondre."
+          },
+          "reveals": {
+            "time": [
+              "812"
+            ]
+          },
+          "summary": {
+            "text": {
+              "en": "His train to Lyon: 8.12.",
+              "fr": "Son train pour Lyon : 8 h 12."
+            },
+            "reveals": {
+              "time": [
+                "812"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "read_board",
+      "about": {
+        "en": "Read the departures board",
+        "fr": "Lire le panneau des départs"
+      },
+      "results": [
+        {
+          "text": {
+            "en": "8.12  Lyon  platform 4\n8.20  Lille  platform 7\nPlease keep your luggage with you. Smoking is not allowed in the station. The waiting room is open until midnight.",
+            "fr": "8 h 12  Lyon  quai 4\n8 h 20  Lille  quai 7\nGardez vos bagages avec vous. Il est interdit de fumer dans la gare. La salle d'attente est ouverte jusqu'à minuit."
+          },
+          "reveals": {
+            "platform": [
+              "4",
+              "7"
+            ]
+          },
+          "summary": {
+            "text": {
+              "en": "8.12 Lyon: platform 4. 8.20 Lille: platform 7.",
+              "fr": "8 h 12 Lyon : quai 4. 8 h 20 Lille : quai 7."
+            },
+            "reveals": {
+              "platform": [
+                "4",
+                "7"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "about": {
+        "en": "Tell Paul",
+        "fr": "Le dire à Paul"
+      },
+      "args": [
+        "time",
+        "platform"
+      ],
+      "ends": true
+    }
+  ],
+  "endings": [
+    {
+      "when": [
+        "out_of_steps"
+      ],
+      "stars": 0,
+      "scene": "waiting",
+      "title": {
+        "en": "The train has left",
+        "fr": "Le train est parti"
+      },
+      "text": {
+        "en": "You read, forgot, and read again. Meanwhile, the clock was ticking.",
+        "fr": "Tu as lu, oublié, relu. Pendant ce temps, l'heure tournait."
+      },
+      "after": [
+        {
+          "from": "Paul",
+          "text": {
+            "en": "Never mind. I'm on my third coffee.",
+            "fr": "Laisse tomber. J'en suis à mon troisième café."
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        "answer:7"
+      ],
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "Hello from Lille",
+        "fr": "Bonjour de Lille"
+      },
+      "text": {
+        "en": "Platform 7 was the train to Lille. The right line was just above.",
+        "fr": "Le quai 7, c'était le train pour Lille. La bonne ligne était juste au-dessus."
+      },
+      "after": [
+        {
+          "from": "Paul",
+          "text": {
+            "en": "Lovely city. But my meeting is in Lyon.",
+            "fr": "Très jolie ville. Mais mon rendez-vous est à Lyon."
+          }
+        }
+      ]
+    },
+    {
+      "stars": 3,
+      "scene": "good",
+      "title": {
+        "en": "On the right platform",
+        "fr": "Sur le bon quai"
+      },
+      "text": {
+        "en": "Everything didn't fit, so you kept only what mattered.",
+        "fr": "Tout ne rentrait pas, alors tu n'as gardé que l'important."
+      },
+      "after": [
+        {
+          "from": "Paul",
+          "text": {
+            "en": "I'm on board, by the window. Thanks!",
+            "fr": "Je suis dedans, côté fenêtre. Merci !"
+          }
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": {
+        "en": "Paul's train left at 8.12.",
+        "fr": "Le train de Paul partait à 8 h 12."
+      },
+      "from": [
+        {
+          "tool": "read_email"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "The train to Lyon was on platform 4.",
+        "fr": "Le train pour Lyon était au quai 4."
+      },
+      "from": [
+        {
+          "tool": "read_board"
+        }
+      ]
+    }
+  ],
+  "coach": [
+    {
+      "when": [
+        "!knows:time",
+        "!knows:platform"
+      ],
+      "text": {
+        "en": "We need two things: a time and a platform. Watch the gauge beside our window: it fills up as we read.",
+        "fr": "Il nous faut deux choses : une heure et un quai. Regarde la jauge à côté de notre fenêtre : elle se remplit quand on lit."
+      }
+    },
+    {
+      "when": [
+        "!knows:platform"
+      ],
+      "text": {
+        "en": "That was long, just for a time! The platform is still missing: it's on the departures board.",
+        "fr": "C'était bien long, juste pour une heure ! Il manque encore le quai : il est sur le panneau des départs."
+      }
+    },
+    {
+      "when": [
+        "!knows:time"
+      ],
+      "text": {
+        "en": "We have the platforms, but which train is his? It's in his email.",
+        "fr": "On a les quais, mais lequel est son train ? C'est dans son mail."
+      }
+    },
+    {
+      "text": {
+        "en": "We have the time and the platform. Pick one of each, then click on “Run”.",
+        "fr": "On a l'heure et le quai. Choisis l'un et l'autre, puis clique sur « Lancer »."
+      }
+    }
+  ],
+  "hints": [
+    {
+      "en": "A summary takes one step and hardly any room.",
+      "fr": "Un résumé coûte une action et ne prend presque pas de place."
+    }
+  ],
+  "lesson": {
+    "title": {
+      "en": "An agent's memory is its window",
+      "fr": "La mémoire d'un agent, c'est sa fenêtre"
+    },
+    "text": {
+      "en": "What isn't in the window doesn't exist for the agent. When it's full, something has to go or be summarised, and that's when agents forget things.",
+      "fr": "Ce qui n'est pas dans la fenêtre n'existe pas pour l'agent. Quand elle est pleine, il faut enlever ou résumer, et c'est là que les agents oublient des choses."
+    },
+    "tips": [
+      {
+        "en": "In a long conversation, say the important things again.",
+        "fr": "Dans une longue conversation, redis ce qui est important."
+      }
+    ],
+    "rule": {
+      "en": "Before you drop something, write down the part that matters.",
+      "fr": "Avant d'enlever quelque chose, note ce qui compte dedans."
+    }
+  },
+  "solution": [
+    [
+      "read_email"
+    ],
+    [
+      "summarise",
+      {
+        "tool": "read_email",
+        "args": {}
+      }
+    ],
+    [
+      "read_board"
+    ],
+    [
+      "answer",
+      {
+        "time": "812",
+        "platform": "4"
+      }
+    ]
+  ]
+}

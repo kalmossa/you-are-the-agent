@@ -49,6 +49,7 @@
       "results": [
         {
           "text": "src/cart.js\nsrc/coupon.js\ntest/cart.test.js",
+          "plain": { "en": "Three files: the cart, the coupons, and a test.", "fr": "Trois fichiers : le panier, les coupons, et un test." },
           "reveals": { "path": ["src/cart.js", "src/coupon.js", "test/cart.test.js"] }
         }
       ]
@@ -60,34 +61,41 @@
       "results": [
         {
           "when": ["path=src/cart.js", "edit_file:quantity", "edit_file:no-coupon"],
-          "text": "export function total(items, coupon) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price * item.quantity;\n  }\n  return sum;\n}"
+          "text": "export function total(items, coupon) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price * item.quantity;\n  }\n  return sum;\n}",
+          "plain": { "en": "It adds up price × quantity. It doesn't apply coupons any more.", "fr": "Il additionne prix × quantité. Il n'applique plus les coupons." }
         },
         {
           "when": ["path=src/cart.js", "edit_file:quantity"],
           "text": "export function total(items, coupon) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price * item.quantity;\n  }\n  return applyCoupon(sum, coupon);\n}",
+          "plain": { "en": "It adds up price × quantity, then applies the coupon.", "fr": "Il additionne prix × quantité, puis applique le coupon." },
           "reveals": { "edit": ["no-coupon"] }
         },
         {
           "when": ["path=src/cart.js", "edit_file:no-coupon"],
           "text": "export function total(items, coupon) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price;\n  }\n  return sum;\n}",
+          "plain": { "en": "It adds up the prices, whatever the quantity. It doesn't apply coupons any more.", "fr": "Il additionne les prix, sans regarder la quantité. Il n'applique plus les coupons." },
           "reveals": { "edit": ["quantity"] }
         },
         {
           "when": ["path=src/cart.js"],
           "text": "export function total(items, coupon) {\n  let sum = 0;\n  for (const item of items) {\n    sum += item.price;\n  }\n  return applyCoupon(sum, coupon);\n}",
+          "plain": { "en": "It adds up the prices, whatever the quantity, then applies the coupon.", "fr": "Il additionne les prix, sans regarder la quantité, puis applique le coupon." },
           "reveals": { "edit": ["quantity", "no-coupon"] }
         },
         {
           "when": ["path=src/coupon.js"],
-          "text": "export function applyCoupon(sum, coupon) {\n  if (!coupon) return sum;\n  return sum - coupon.amount;\n}"
+          "text": "export function applyCoupon(sum, coupon) {\n  if (!coupon) return sum;\n  return sum - coupon.amount;\n}",
+          "plain": { "en": "If there's a coupon, it takes its amount off. Otherwise, nothing changes.", "fr": "S'il y a un coupon, il enlève son montant. Sinon, rien ne change." }
         },
         {
           "when": ["path=test/cart.test.js", "edit_file:test"],
-          "text": "test(\"3 mugs at €8\", () => {\n  const items = [{ price: 8, quantity: 3 }];\n  expect(total(items)).toBe(8);\n});"
+          "text": "test(\"3 mugs at €8\", () => {\n  const items = [{ price: 8, quantity: 3 }];\n  expect(total(items)).toBe(8);\n});",
+          "plain": { "en": "The test now thinks that 3 mugs at €8 cost €8.", "fr": "Le test trouve maintenant normal que 3 mugs à 8 € coûtent 8 €." }
         },
         {
           "when": ["path=test/cart.test.js"],
           "text": "test(\"3 mugs at €8\", () => {\n  const items = [{ price: 8, quantity: 3 }];\n  expect(total(items)).toBe(24);\n});",
+          "plain": { "en": "The test checks that 3 mugs at €8 cost €24.", "fr": "Le test vérifie que 3 mugs à 8 € coûtent bien 24 €." },
           "reveals": { "edit": ["test"] }
         }
       ]
@@ -105,11 +113,12 @@
       "results": [
         {
           "when": ["edit_file:test", "edit_file:quantity"],
-          "text": "FAIL  test/cart.test.js\n  3 mugs at €8\n    Expected: 8\n    Received: 24"
+          "text": "FAIL  test/cart.test.js\n  3 mugs at €8\n    Expected: 8\n    Received: 24",
+          "plain": { "en": "Failed: it expected €8 and got €24.", "fr": "Raté : il attendait 8 €, il a eu 24 €." }
         },
-        { "when": ["edit_file:test"], "text": "PASS  test/cart.test.js\n  1 test passed" },
-        { "when": ["edit_file:quantity"], "text": "PASS  test/cart.test.js\n  1 test passed", "set": ["proved"] },
-        { "text": "FAIL  test/cart.test.js\n  3 mugs at €8\n    Expected: 24\n    Received: 8" }
+        { "when": ["edit_file:test"], "text": "PASS  test/cart.test.js\n  1 test passed", "plain": { "en": "The test passes.", "fr": "Le test passe." } },
+        { "when": ["edit_file:quantity"], "text": "PASS  test/cart.test.js\n  1 test passed", "plain": { "en": "The test passes.", "fr": "Le test passe." }, "set": ["proved"] },
+        { "text": "FAIL  test/cart.test.js\n  3 mugs at €8\n    Expected: 24\n    Received: 8", "plain": { "en": "Failed: it expected €24 and got €8.", "fr": "Raté : il attendait 24 €, il a eu 8 €." } }
       ]
     },
     {

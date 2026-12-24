@@ -21,6 +21,23 @@ export const storage = {
       // Private browsing: the game still works, the stars just aren't kept.
     }
   },
+  remove: (key) => localStorage.removeItem(`you-are-the-agent:${key}`),
+};
+
+/** Only what this game has written: other projects may live at the same address. */
+export function eraseAll() {
+  for (const key of Object.keys(localStorage)) if (key.startsWith("you-are-the-agent:")) localStorage.removeItem(key);
+}
+
+/** The same, for what belongs to the player. Without an account, there is nothing in front of the name. */
+const ofPlayer = (key) => {
+  const player = storage.get("player", null);
+  return player ? `${player}:${key}` : key;
+};
+export const save = {
+  get: (key, fallback) => storage.get(ofPlayer(key), fallback),
+  set: (key, value) => storage.set(ofPlayer(key), value),
+  remove: (key) => storage.remove(ofPlayer(key)),
 };
 
 // The French address always opens in French. Elsewhere: the last choice, then the language of the browser.

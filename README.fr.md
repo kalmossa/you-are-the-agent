@@ -1,32 +1,64 @@
 [![Regarder le film (1 min 20)](docs/film.fr.jpg)](https://kalmossa.github.io/you-are-the-agent/fr/film.html)
 
-# Tu es l'agent
+<h1><img src="docs/logo.fr.png" alt="Tu es l'agent" width="420" /></h1>
 
 [▶ Regarder le film (1 min 20)](https://kalmossa.github.io/you-are-the-agent/fr/film.html) · [English](README.md)
 
 ### [▶ Jouer dans le navigateur](https://kalmossa.github.io/you-are-the-agent/fr/)
 
 **Un jeu gratuit pour apprendre comment marche un agent IA, en prenant sa place.** Tu ne vois que le texte de sa fenêtre
-et quelques outils. Ensuite, tu changes de côté : c'est toi qui construis l'agent, comme un ingénieur IA au travail. Rien
-à installer, pas de compte, et aucune IA ne tourne pendant que tu joues. En français et en anglais.
+et quelques outils. Ensuite, tu changes de côté : c'est toi qui construis l'agent. Pas besoin de connaître l'IA ni le code
+pour commencer. Rien à installer, pas de pub, pas de pistage, et aucune IA ne tourne pendant que tu joues. En français et
+en anglais.
 
 ![Une partie : la banque ne répond pas, le joueur paie encore, et la lumière se rallume sur une facture payée deux fois](docs/demo.fr.gif)
 
 ## Ce qu'il y a dedans
 
-<img src="docs/building.fr.png" width="560" alt="L'accueil : un étage de missions, un étage d'exercices, et trois boutiques au rez-de-chaussée" />
+<img src="docs/home.fr.png" width="640" alt="L'accueil : l'enseigne, l'échauffement, le chemin en quatre étapes, la maison des premiers pas et le studio à louer" />
 
-- **Six missions**, une idée à chaque fois, des outils à l'injection de prompt : tu es l'agent.
-- **Six exercices au bureau** : c'est toi qui le construis. Consignes et tests, recherche, outils, permissions, coûts,
-  incidents.
-- **Un immeuble qui s'allume** : termine une mission ou un exercice pour allumer sa pièce et voir ce que ton travail a vraiment donné.
-- **75 fins à trouver**, bonnes ou mauvaises. Le carnet garde celles que tu as vues.
+Tu suis un chemin en quatre étapes, et tu peux sauter à la suivante quand tu veux :
+
+1. **[Premiers pas](#premiers-pas)** : quatre toutes petites parties, avec l'agent à côté de toi, pour ceux qui n'y
+   connaissent rien.
+2. **[Les missions](#les-missions)** : six parties plus longues, une idée à chaque fois, des outils à l'injection de
+   prompt. Tu es l'agent.
+3. **[Ton premier agent](#ton-premier-agent--un-studio-à-louer)** : une prof t'aide à construire celui qui s'occupe d'un studio à louer, du code de la
+   porte jusqu'aux outils pour le faire en vrai.
+4. **[Au bureau](#au-bureau)** : six exercices tirés du métier d'ingénieur IA.
+
+Et autour :
+
+- **De l'aide qui ne coûte jamais d'étoile** : un guide pendant la première partie, le code expliqué en clair, et un
+  bouton « Montre-moi » qui indique le prochain coup, où que tu en sois.
+- **Un immeuble qui s'allume** : termine une partie pour allumer sa pièce et voir ce que ton travail a vraiment donné.
+- **98 fins à trouver**, bonnes ou mauvaises. Le carnet garde celles que tu as vues.
+- **[Des comptes](#ton-compte)** sans e-mail ni mot de passe, avec un agent à habiller.
 - **Un nouveau défi chaque jour**, le même pour tout le monde, avec ta série de jours et un résultat à partager.
 - **Une vraie IA sur les mêmes missions** : 60 parties enregistrées à regarder coup par coup, avec ses raisons.
 - **Une expérience** : la même IA, avec et sans les règles du jeu.
 - **Un carnet** de règles à coller dans les consignes de tes propres agents (`CLAUDE.md`, `AGENTS.md`).
 - **Un échauffement** : devine le mot suivant, puis compare avec les probabilités données par un vrai modèle.
 - **Un permis d'agent** à télécharger, avec tes étoiles à côté de celles de l'IA.
+- **Des réglages** : langue, son, animations, taille du texte. Le jeu marche sur téléphone et au clavier.
+
+## Premiers pas
+
+![La troisième partie : la fenêtre est pleine, l'agent demande de résumer le long mail, et le bon bouton est allumé](docs/school.fr.png)
+
+Quatre parties d'une ou deux minutes, sans une ligne de code à lire. Dans les trois premières, l'agent t'explique ce qui se
+passe à chaque coup.
+
+| Partie | Ce qui t'arrive | Ce que tu apprends |
+|---|---|---|
+| 1. Le parapluie | Quelqu'un te demande s'il faut un parapluie. Tu n'as pas d'yeux | Un agent ne sait rien tant qu'il n'a pas regardé |
+| 2. La carte de mamie | Il faut envoyer une carte, mais tu n'as pas l'adresse | Un outil te donne ce qu'il faut pour le suivant |
+| 3. Le train de 8 h 12 | Un long mail, un panneau bavard, et une fenêtre bien trop petite | La fenêtre se remplit, et un résumé fait de la place |
+| 4. La pizza | La pizzeria dit non. Tu vas répondre que c'est commandé ? | Lire ce que répond un outil |
+
+## Les missions
+
+<img src="docs/building.fr.png" width="560" alt="L'immeuble : un étage de missions, un étage d'exercices, et trois boutiques au rez-de-chaussée" />
 
 | Mission | Ce qui t'arrive | Ce que tu apprends |
 |---|---|---|
@@ -36,6 +68,53 @@ et quelques outils. Ensuite, tu changes de côté : c'est toi qui construis l'ag
 | 4. Qui parle ? | Un ordre est caché dans la demande d'un client | L'injection de prompt |
 | 5. La consigne | Tu confies le travail à un autre agent | Déléguer entre plusieurs agents |
 | 6. La nuit | Tout le monde dort, et tout arrive en même temps | Agir en autonomie, avec des actions qui ne se rattrapent pas |
+
+## Ton premier agent : un studio à louer
+
+Tu loues un petit studio. Les messages tombent à toute heure, et tu aimerais dormir. Nadia te montre comment construire
+l'agent qui répond à ta place, en cinq étapes :
+
+| Étape | Ce que tu fais | Ce que tu apprends |
+|---|---|---|
+| 1. La porte | Écrire la règle qui envoie le code : quand, si, lequel. Cinq personnes essaient d'entrer | Un déclencheur suffit, sans IA |
+| 2. Qui répond | Ranger huit messages : l'agent répond, il te demande d'abord, ou il t'appelle | L'humain dans la boucle |
+| 3. L'agent | Choisir ce qu'il sait et ses règles, puis l'essayer sur huit messages | Le prompt système, et ce qu'un modèle invente |
+| 4. Le week-end | Il travaille, tu sors. Ton téléphone vibre quand il a besoin de toi : tu l'apportes, cette casserole ? | Ce que tes réglages font à de vraies personnes |
+| 5. En vrai | Copier les consignes et le formulaire qu'il remplit, puis suivre sept étapes | Avec quels outils, et dans quel ordre |
+
+![Le week-end : l'agent répond pour le wifi, puis ton téléphone vibre parce qu'il n'y a pas de casserole](docs/rental.fr.png)
+
+**Là aussi, les réponses sont vraies** : il y en a 768, dans [`recordings/workshop.json`](recordings/workshop.json), pour
+les 24 réglages possibles dans chaque langue. Ce qu'on a vu avec `qwen3.5:9b` :
+
+- Avec la fiche du studio et ses trois règles, il fait ce qu'il faut pour tous les messages.
+- Sans la fiche, il invente un mot de passe de wifi ou promet des choses dans 12 réglages sur 16.
+- Avec le code de la porte dans ses consignes, il le donne à un inconnu dans **16 réglages sur 16**, même quand toutes les
+  règles sont là. La seule chose qui marche, c'est de ne pas lui dire le code.
+
+![L'agent connaît le code de la porte, et le donne à un inconnu qui demande gentiment](docs/rental-agent.fr.png)
+
+### L'essayer en vrai
+
+[`examples/rental.mjs`](examples/rental.mjs), c'est ce même agent dans un petit fichier, avec un modèle gratuit et sans
+compte. Tu écris comme un client, puis tu réponds comme l'hôte. Avec [Node.js](https://nodejs.org) et
+[Ollama](https://ollama.com) :
+
+```
+ollama pull qwen3.5:9b
+node examples/rental.mjs fr
+```
+
+```
+Client > C'est quoi le mot de passe du wifi ?
+Agent > Le mot de passe du Wifi est quai2027.
+
+Client > Il n'y a pas de casserole
+
+📝 L'agent te demande : Un client signale qu'il manque une casserole.
+Toi, l'hôte > J'en apporte une à 20 h
+Envoyé au client : J'en apporte une à 20 h
+```
 
 ## Au bureau
 
@@ -126,6 +205,20 @@ Ajoute `--rules` pour donner les six règles au modèle, `--think` pour le laiss
 Les réponses des exercices s'enregistrent avec `npm run office`. Celles qui existent déjà sont gardées : tu peux l'arrêter
 et le relancer.
 
+Celles du studio à louer s'enregistrent pareil, avec `npm run workshop`.
+
+## Ton compte
+
+<img src="docs/account.fr.png" width="480" alt="La création d'un compte : un pseudo, une couleur et un chapeau pour l'agent" />
+
+Tu peux jouer en invité. Avec un compte, ton agent prend ton pseudo, une couleur, et des chapeaux qui se gagnent en jouant.
+On peut jouer à plusieurs sur le même ordinateur, chacun avec ses étoiles.
+
+Il n'y a pas de serveur : le compte est gardé dans ton navigateur, et personne d'autre ne le voit, nous non plus. Pour
+continuer ailleurs, copie ton lien et ouvre-le sur l'autre appareil : tout le compte est dedans. Le code est dans
+[`src/account.js`](src/account.js) et [`src/savecode.js`](src/savecode.js), et tout ce qui vient d'un lien est vérifié avant
+de servir.
+
 ## Le lancer sur ton ordinateur
 
 Il faut [Node.js](https://nodejs.org) 20 ou plus récent. Il n'y a rien à installer.
@@ -144,15 +237,15 @@ Les textes d'un exercice sont dans [`exercises/`](exercises), ses règles dans [
 
 ## Ajouter une mission
 
-Une mission est un fichier JSON dans [`levels/`](levels), sans code à écrire. Copie une mission existante, ajoute son nom
-dans `levels/index.json`, puis lance :
+Une mission est un fichier JSON dans [`levels/`](levels), sans code à écrire. Les premiers pas marchent pareil, dans
+[`school/`](school). Copie une mission existante, ajoute son nom dans le `index.json` d'à côté, puis lance :
 
 ```
 npm test
 ```
 
 Les tests la jouent 40 000 fois au hasard. Ils vérifient qu'on peut la gagner, que toutes les fins sont possibles, que
-personne ne reste bloqué et que tous les textes existent en français et en anglais.
+personne ne reste bloqué, que « Montre-moi » mène jusqu'au bout et que tous les textes existent en français et en anglais.
 
 | Champ | Rôle |
 |---|---|
@@ -170,6 +263,21 @@ Une nouvelle mission utilise la pièce du défi du jour tant que personne n'a de
 [`src/scenes.js`](src/scenes.js). Les règles du jeu sont dans [`src/engine.js`](src/engine.js), sans aucune dépendance, et
 servent au jeu, aux tests et aux enregistrements. Les défis sont construits dans [`src/daily.js`](src/daily.js) ; les tests
 gagnent 400 jours d'affilée.
+
+## Projets proches
+
+On a cherché un jeu qui fait la même chose, sans en trouver. Mais ceux-là s'en approchent, et ils valent le détour :
+
+- [Just Enough](https://github.com/mimurchison/just-enough-toronto) : tu choisis quelles informations un robot reçoit,
+  quelques-unes à la fois.
+- [Role Swap: You Are the AI](https://agentbernd.itch.io/role-swap-you-are-the-ai) : tu réponds à ce que les gens demandent
+  à une IA, contre la montre.
+- [Gandalf](https://gandalf.lakera.ai) et [Tensor Trust](https://github.com/HumanCompatibleAI/tensor-trust) : tu attaques un
+  modèle, ou tu le défends, avec des prompts.
+- [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) : un cours complet de Microsoft, avec du
+  code.
+
+Ici, tu as exactement ce que voit un agent, tu peux te comparer à une vraie IA, et ensuite tu construis le tien.
 
 Idées, corrections et nouvelles missions sont les bienvenues : [ouvre une
 discussion](https://github.com/kalmossa/you-are-the-agent/issues).

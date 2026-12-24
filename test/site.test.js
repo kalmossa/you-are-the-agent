@@ -10,11 +10,13 @@ const file = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const text = (path) => readFileSync(file(path), "utf8");
 const read = (path) => JSON.parse(text(path));
 const levels = read("levels/index.json").map((id) => read(`levels/${id}.json`));
+const school = read("school/index.json").map((id) => read(`school/${id}.json`));
+const workshop = read("workshop/rental.json");
 
 const recorded = levels.filter(({ id }) => existsSync(file(`recordings/${id}.json`)));
 
 test("every ending has a picture that fits its stars", () => {
-  for (const { id, endings } of [...levels, dailyLevel(1), dailyLevel(2)]) {
+  for (const { id, endings } of [...levels, ...school, { ...workshop, endings: Object.values(workshop.endings) }, dailyLevel(1), dailyLevel(2)]) {
     for (const ending of endings) {
       assert.ok(outcomes.includes(ending.scene), `${id}: ${ending.title.en}`);
       assert.match(scene(id, { lit: true, outcome: ending.scene, mood: "happy" }), /^<svg/);
@@ -94,6 +96,6 @@ test("the film exists in both languages, and the README opens with it", () => {
 
 test("every picture of the README exists", () => {
   for (const readme of ["README.md", "README.fr.md"]) {
-    for (const [, path] of text(readme).matchAll(/["(]((?:docs|exercises|levels|recordings|src)\/?[^\s")]*)[")]/g)) assert.ok(existsSync(file(path)), `${readme}: ${path}`);
+    for (const [, path] of text(readme).matchAll(/["(]((?:docs|examples|exercises|levels|recordings|school|src|workshop)\/?[^\s")]*)[")]/g)) assert.ok(existsSync(file(path)), `${readme}: ${path}`);
   }
 });

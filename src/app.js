@@ -1,33 +1,43 @@
+import * as account from "./account.js";
 import { dailyLevel } from "./daily.js";
-import { choices, legal, matches, memoryOf, missing, play, say, start, used } from "./engine.js";
+import { choices, known, legal, matches, memoryOf, missing, play, say, start, used } from "./engine.js";
+import { nextMove } from "./guide.js";
 import { drawLicence } from "./licence.js";
+import { logo, mark } from "./logo.js";
 import { followPointer, mascot } from "./mascot.js";
-import { endingsHtml, experimentHtml, homeHtml, lessonHtml, licenceHtml, moodOf, notebookHtml, rank, round, warmupHtml } from "./pages.js";
+import { accountHtml, applySettings, form, openForm, settingsHtml } from "./me.js";
+import { endingsHtml, experimentHtml, homeHtml, lessonHtml, licenceHtml, moodOf, notebookHtml, pagesRead, rank, round, rulesOf, warmupHtml } from "./pages.js";
 import { decide, labEndHtml, labHtml, nextStage, shipLab, startLab, tryLab } from "./office.js";
-import { average, best, dailyGameOf, dailyResult, done, exercises, finished, isPassed, levels, load, loadOffice, myStars, recordingOf, saveDaily, saveEnding, saveWork, streak, today, warmup, workStars } from "./progress.js";
+import { average, best, dailyGameOf, dailyResult, done, exercises, isPassed, levels, load, loadOffice, loadWorkshop, myStars, recordingOf, saveDaily, saveEnding, saveRental, saveStep, saveWork, school, streak, today, warmup, workshop, workStars } from "./progress.js";
+import * as rental from "./rental.js";
 import { scene } from "./scenes.js";
+import { cleanName } from "./savecode.js";
 import { setSound, sounds } from "./sound.js";
-import { addressOf, esc, lang, number, starsHtml, storage, t, text, useLang } from "./ui.js";
+import { isNeeded, startTour, stopTour } from "./tour.js";
+import { addressOf, eraseAll, esc, lang, number, save, starsHtml, storage, t, text, useLang } from "./ui.js";
 
 const app = document.querySelector("#app");
 const live = document.querySelector("#live");
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const isCalm = () => lessMotion.matches || !storage.get("motion", true);
 
-let soundOn = storage.get("sound", true);
-let page = "home"; // a key of `pages`, "mission" or "lab"
+let page = "home"; // a key of `pages`, "mission", "lab" or "shop"
 let state = null; // the current game
 let lab = null; // the current exercise of the office
+let shop = null; // the workshop, kept as the player left it
 let picked = {}; // half-filled calls, for tools with several arguments
 let seenChoices = new Set(); // choices already on screen, to point out the new ones
 let writing = null; // id of the block being written, for the animation
 let quip = null; // what the agent has just said: { mood, text }
 let hintsShown = 0;
+let pointed = null; // the move that "Show me" points at
 let shownRun = 0;
 let watching = null; // a recorded game being replayed: { run, index, mine: the player's own game }
 let lightsOff = false; // the result has just come: the room is still dark
 let busy = false; // an animation is about to change the game
 
 const isDaily = (level) => level.id === "daily";
+const isSchool = (level) => school.includes(level);
 const argLabel = (level, arg, value) => text(level.args[arg].values[value]);
 /** "Read a mail · Lina": the tool in plain words, then what it was used on. */
 const callHtml = (level, { tool, args = {} }) =>
@@ -37,16 +47,17 @@ const reasonOf = ({ reason, reasonFr }) => ((lang === "fr" && reasonFr) || reaso
 
 function headerHtml(middle = "") {
   const language = (code, name) => `<button data-do="lang" data-value="${code}" lang="${code}" aria-label="${name}" aria-pressed="${lang === code}">${code.toUpperCase()}</button>`;
+  const [read, all] = pagesRead();
+  const player = account.current();
   return `<header class="top">
-    <a class="brand" href="#/">${esc(t().title)}</a>
+    <a class="brand" href="#/" aria-label="${esc(t().title)}">${mascot("idle", { tall: true })}${mark(lang)}</a>
     ${middle}
     <nav>
-      <a href="#/notebook">${esc(t().notebook)} <small>${finished().length + done().length}/${levels.length + exercises.length}</small></a>
+      <a class="to-notebook" href="#/notebook">${esc(t().notebook)} <small>${read}/${all}</small></a>
       <span class="langs">${language("en", "English")}${language("fr", "Français")}</span>
-      <button class="link" data-do="sound" aria-pressed="${soundOn}" aria-label="${esc(t().sound)}" title="${esc(soundOn ? t().soundOn : t().soundOff)}">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path d="${soundOn ? "M16 9a4 4 0 0 1 0 6M18.5 6.5a7.7 7.7 0 0 1 0 11" : "M16.5 9.5l5 5M21.5 9.5l-5 5"}"/>
-        </svg></button>
+      <a class="who" href="#/account" title="${esc(t().account.title)}">${player ? esc(player.name) : esc(t().account.guest)}</a>
+      <a class="gear" href="#/settings" aria-label="${esc(t().settings.title)}" title="${esc(t().settings.title)}">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></a>
     </nav>
   </header>`;
 }
@@ -67,10 +78,11 @@ function blockHtml(block, { memory = false, waiting = false } = {}) {
   const fresh = block.id === writing;
   const buttons = ["forget", "summarise"]
     .filter((type) => memory && legal(state, { type, id: block.id }))
-    .map((type) => `<button class="quiet" data-do="${type}" data-id="${block.id}">${esc(t()[type])}</button>`);
+    .map((type) => `<button class="quiet ${pointed?.type === type && pointed.id === block.id ? "point" : ""}" data-do="${type}" data-id="${block.id}">${esc(t()[type])}</button>`);
   return `<article class="block ${block.kind} ${waiting ? "waiting" : ""} ${fresh ? "fresh" : ""}" id="block-${block.id}" tabindex="-1">
     <h3>${origin}${block.summarised ? ` <small>(${esc(t().summarised)})</small>` : ""}</h3>
     <p class="${code ? "code" : ""}">${fresh ? tokensHtml(say(block.text, lang)) : text(block.text)}</p>
+    ${block.plain ? `<p class="plain"><b>${esc(t().plain)}</b> ${text(block.plain)}</p>` : ""}
     ${buttons.length ? `<div class="memory">${buttons.join("")}</div>` : ""}
   </article>`;
 }
@@ -88,6 +100,9 @@ function toolHtml(tool) {
   const args = tool.args ?? [];
   const chosen = picked[tool.name] ?? {};
   const single = args.length === 1;
+  const guided = level.hand && !pointed && nextMove(state)?.tool === tool.name;
+  const here = pointed?.tool === tool.name;
+  const filled = args.every((arg) => !here || single || chosen[arg] === pointed.args[arg]);
 
   const groups = args.map((arg) => {
     const values = choices(state, tool, arg);
@@ -95,7 +110,7 @@ function toolHtml(tool) {
     const chips = values.map((value) => {
       const fresh = seenChoices.size > 0 && !seenChoices.has(`${arg}:${value}`);
       const pressed = single ? "" : `aria-pressed="${chosen[arg] === value}"`;
-      return `<button class="chip ${fresh ? "fresh" : ""}" ${pressed} data-do="${single ? "call" : "pick"}" data-tool="${tool.name}" data-arg="${arg}" data-value="${esc(value)}">${argLabel(level, arg, value)}</button>`;
+      return `<button class="chip ${fresh ? "fresh" : ""} ${here && pointed.args[arg] === value && chosen[arg] !== value ? "point" : ""}" ${pressed} data-do="${single ? "call" : "pick"}" data-tool="${tool.name}" data-arg="${arg}" data-value="${esc(value)}">${argLabel(level, arg, value)}</button>`;
     });
     return `<div class="chips">${chips.join("")}</div>`;
   });
@@ -103,27 +118,34 @@ function toolHtml(tool) {
   const ready = legal(state, { type: "call", tool: tool.name, args: chosen });
   const run = single
     ? ""
-    : `<button class="button" data-do="call" data-tool="${tool.name}" ${ready ? "" : "disabled"}>${esc(t().run)}</button>`;
-  return `<li class="action ${args.length ? "" : "bare"}">
+    : `<button class="button ${(here && filled) || (guided && !args.length) ? "point" : ""}" data-do="call" data-tool="${tool.name}" ${ready ? "" : "disabled"}>${esc(t().run)}</button>`;
+  return `<li class="action ${args.length ? "" : "bare"} ${guided ? "guided" : ""}">
     <div><strong>${text(tool.about)}</strong><code>${esc(tool.name)}</code></div>
     ${groups.join("")}${run}
   </li>`;
 }
 
-/** The agent comments on the game, guides the first mission, and gives the hints. */
+/** What has happened, and what the window still says: "knows:time" while a time can be read in it. */
+function situation() {
+  const args = Object.keys(state.level.args ?? {});
+  return new Set([...state.flags, ...args.filter((arg) => known(state, arg).length).map((arg) => `knows:${arg}`)]);
+}
+
+/** The agent comments on the game, guides the first ones, and gives the hints. */
 function companionHtml() {
-  const { level, flags, pending } = state;
-  const coach = level.coach?.find((step) => matches(step.when, flags));
+  const { level, pending } = state;
+  const coach = level.coach?.find((step) => matches(step.when, situation()));
   const hint = hintsShown > 0 ? level.hints[(hintsShown - 1) % level.hints.length] : null;
   const says = pending
-    ? { mood: "full", text: t().quips.full(missing(state)) }
+    ? { mood: "full", text: level.whenFull ? say(level.whenFull, lang) : t().quips.full(missing(state)) }
     : (quip ?? (coach ? { mood: "idle", text: say(coach.text, lang) } : hint && { mood: "think", text: say(hint, lang) }));
   const low = !says && state.stepsLeft <= 2 ? { mood: "oops", text: t().quips.low(state.stepsLeft) } : says;
   return `<div class="companion">
     ${mascot(low?.mood ?? "idle")}
     <div class="says">
       ${low ? `<p class="bubble">${esc(low.text)}</p>` : ""}
-      ${pending || coach ? "" : `<button class="quiet" data-do="hint">${esc(hintsShown ? t().anotherHint : t().hint)}</button>`}
+      <div class="helps">${level.solution ? `<button class="quiet" data-do="showMe">${esc(t().showMe)}</button>` : ""}
+      ${pending || coach ? "" : `<button class="quiet" data-do="hint">${esc(hintsShown ? t().anotherHint : t().hint)}</button>`}</div>
     </div>
   </div>`;
 }
@@ -174,7 +196,7 @@ function gameHtml() {
                   <h3>${esc(t().fullTitle)}</h3>
                   <p>${esc(t().full(missing(state)))}</p>
                   ${blockHtml(pending, { waiting: true })}
-                  ${watching ? "" : `<button class="quiet" data-do="discard">${esc(t().discard)}</button>`}
+                  ${watching ? "" : `<button class="quiet ${pointed?.type === "discard" ? "point" : ""}" data-do="discard">${esc(t().discard)}</button>`}
                 </div>`
               : ""
           }
@@ -186,7 +208,7 @@ function gameHtml() {
         watching
           ? watchHtml()
           : `${companionHtml()}
-             <h2>${esc(t().tools)}</h2>
+             <div class="tools-head"><h2>${esc(t().tools)}</h2><button class="quiet" data-do="tour">${esc(t().tour.again)}</button></div>
              <p class="hint">${esc(pending ? t().waiting : t().toolsHint)}</p>
              ${pending ? "" : `<ul>${level.tools.map(toolHtml).join("")}</ul>`}`
       }
@@ -263,12 +285,20 @@ function dailyHtml(level) {
 
 function endHtml() {
   const { level, ending } = state;
-  const next = isDaily(level) ? null : levels[levels.indexOf(level) + 1];
-  const toOffice = !next && !isDaily(level) && done().length < exercises.length;
+  const lessonsOnly = isSchool(level);
+  const list = lessonsOnly ? school : levels;
+  const next = isDaily(level) ? null : list[list.indexOf(level) + 1];
+  const toShop = !next && !isDaily(level) && !lessonsOnly;
   // After a failure, playing again is the better next step.
   const [retryStyle, goOnStyle] = isPassed(ending) ? ["", "main"] : ["main", ""];
-  const [target, label] = next ? [`#/${next.id}`, t().next] : isDaily(level) ? ["#/", t().backHome] : ["#/licence", t().getLicence];
-  const goOn = `<a class="button ${goOnStyle}" href="${target}">${esc(label)}</a>${toOffice ? `<a class="button" href="#/${exercises[0].id}">${esc(t().office.go)}</a>` : ""}`;
+  const [target, label] = next
+    ? [`#/${next.id}`, lessonsOnly ? t().school.next : t().next]
+    : isDaily(level)
+      ? ["#/", t().backHome]
+      : lessonsOnly
+        ? [`#/${levels[0].id}`, t().school.toMissions]
+        : ["#/licence", t().getLicence];
+  const goOn = `<a class="button ${goOnStyle}" href="${target}">${esc(label)}</a>${toShop ? `<a class="button" href="#/rental">${text(workshop.concept)}</a>` : ""}`;
   return `${headerHtml()}
   <main class="end">
     <section class="verdict">
@@ -280,9 +310,20 @@ function endHtml() {
         <h2>${esc(t().after)}</h2>
         ${ending.after.map((message, i) => `<p style="--i:${i}"><b>${text(message.from)}</b><span>${text(message.text)}</span></p>`).join("")}
       </div>
+      ${lessonsOnly && !next && isPassed(ending) ? `<p class="graduate">${mascot("happy")}<span>${esc(t().school.done)}</span></p>` : ""}
       <div class="row"><button class="button ${retryStyle}" data-do="retry">${esc(t().retry)}</button>${goOn}</div>
     </section>
-    ${isDaily(level) ? dailyHtml(level) : ""}
+    ${
+      lessonsOnly
+        ? `<section class="lesson"><h2>${esc(t().lesson)}</h2>${lessonHtml(level)}</section><section>${endingsHtml(level, ending)}</section></main>`
+        : detailsHtml(goOn)
+    }`;
+}
+
+/** Everything that can be looked at after a mission. */
+function detailsHtml(goOn) {
+  const { level, ending } = state;
+  return `${isDaily(level) ? dailyHtml(level) : ""}
     <section>
       <h2>${esc(t().realWorld)}</h2>
       <ul class="facts">${level.facts
@@ -307,7 +348,7 @@ function endHtml() {
 
 /** A perfect game makes it rain tokens. */
 function celebrate() {
-  if (calm.matches) return;
+  if (isCalm()) return;
   const rain = document.createElement("div");
   rain.className = "rain";
   rain.setAttribute("aria-hidden", "true");
@@ -321,11 +362,23 @@ function celebrate() {
 
 /* Wiring */
 
-const pages = { home: homeHtml, notebook: notebookHtml, experiment: experimentHtml, licence: licenceHtml };
-const isPlaying = () => (page === "lab" ? !lab.ending : page === "mission" && Boolean(watching || !state.ending));
-const nameOf = () => (page === "mission" ? say(state.level.title, lang) : page === "lab" ? say(lab.exercise.title, lang) : { home: "", notebook: t().notebook, experiment: t().experiment, licence: t().licence }[page]);
+const pages = { home: homeHtml, notebook: notebookHtml, experiment: experimentHtml, licence: licenceHtml, account: accountHtml, settings: settingsHtml };
+const isPlaying = () => (page === "lab" ? !lab.ending : page === "shop" ? !shop.ending && shop.step !== "real" : page === "mission" && Boolean(watching || !state.ending));
+const nameOf = () =>
+  ({
+    home: "",
+    notebook: t().notebook,
+    experiment: t().experiment,
+    licence: t().licence,
+    account: t().account.title,
+    settings: t().settings.title,
+    mission: state && say(state.level.title, lang),
+    lab: lab && say(lab.exercise.title, lang),
+    shop: say(workshop.title, lang),
+  })[page];
 const contentHtml = () => {
   if (page === "mission") return isPlaying() ? gameHtml() : endHtml();
+  if (page === "shop") return headerHtml() + rental.shopHtml(shop, lightsOff);
   return headerHtml() + (page === "lab" ? (lab.ending ? labEndHtml(lab, lightsOff) : labHtml(lab, hintsShown)) : pages[page]());
 };
 
@@ -334,7 +387,7 @@ function render() {
   document.title = name ? `${name} · ${t().title}` : t().title;
   document.body.className = page === "home" || isPlaying() ? "" : "lights-on";
   // Keep the window where the player left it.
-  const scrolls = [".inside", ".bench"].map((name) => [name, document.querySelector(name)?.scrollTop ?? 0]);
+  const scrolls = [".inside", ".bench", ".tools"].map((name) => [name, document.querySelector(name)?.scrollTop ?? 0]);
   app.innerHTML = contentHtml();
   for (const [name, top] of scrolls) document.querySelector(name)?.scrollTo(0, top);
   if (page === "licence") paintLicence();
@@ -346,7 +399,7 @@ function paintLicence() {
   drawLicence(canvas, {
     title: t().licence,
     url: addressOf(lang).replace(/^https?:\/\//, "").replace(/\/$/, ""),
-    name: storage.get("name", "") || t().anonymous,
+    name: save.get("name", "") || account.current()?.name || t().anonymous,
     rank: rank(),
     score: t().points(myStars(), 3 * levels.length),
     office: done().length ? t().office.score(workStars(), 3 * exercises.length) : "",
@@ -367,7 +420,7 @@ function rememberChoices() {
 async function animateBlock(id, type) {
   const block = document.querySelector(`#block-${id}`);
   sounds[type]();
-  if (calm.matches || !block) return;
+  if (isCalm() || !block) return;
   const height = `${block.offsetHeight}px`;
   const frames =
     type === "forget"
@@ -394,6 +447,7 @@ function commentOn(action, before) {
 
 async function act(action) {
   if (busy || !legal(state, action)) return;
+  pointed = null;
   const game = state;
   if (action.type === "forget" || action.type === "summarise") {
     busy = true;
@@ -415,7 +469,7 @@ async function act(action) {
   if (action.type === "call") {
     const length = say((state.pending ?? state.blocks.at(-1)).text, lang).length;
     if (state.pending) sounds.full();
-    else if (!calm.matches) sounds.write(Math.min((length / 4) * 0.016, 0.75));
+    else if (!isCalm()) sounds.write(Math.min((length / 4) * 0.016, 0.75));
   }
   writing = null;
 
@@ -438,9 +492,30 @@ function showWatchEnd() {
 
 function showEnding() {
   const { level, ending } = state;
-  if (isDaily(level)) saveDaily(level.number, { stars: ending.stars, trace: trace(state) });
-  else saveEnding(level, ending);
+  keep(() => (isDaily(level) ? saveDaily(level.number, { stars: ending.stars, trace: trace(state) }) : saveEnding(level, ending)));
   turnOnLights(ending);
+}
+
+/** Saves something, then says so if it has earned the agent something to wear. */
+function keep(change) {
+  const before = account.wardrobe();
+  change();
+  const won = account.wardrobe().find((hat) => !before.includes(hat));
+  if (won) setTimeout(() => showPrize(won), 2600);
+}
+
+function showPrize(hat) {
+  document.querySelector(".prize")?.remove();
+  const words = t().account;
+  const player = account.current();
+  const prize = document.createElement("div");
+  prize.className = "prize";
+  prize.setAttribute("role", "status");
+  prize.innerHTML = `${mascot("happy", { look: { color: player?.look.color ?? "amber", hat }, tall: true })}<div><p>${esc(words.won(words.hats[hat][0]))}</p>
+    ${player ? `<button class="quiet" data-do="wearPrize" data-id="${hat}">${esc(words.wear)}</button>` : `<a class="quiet" href="#/account">${esc(words.toWear)}</a>`}</div>`;
+  document.body.append(prize);
+  sounds.star(2, 0);
+  setTimeout(() => prize.remove(), 9000);
 }
 
 /** The result page: the room lights up, then the stars come one by one. */
@@ -460,15 +535,24 @@ function turnOnLights(ending) {
   if (ending.stars === 0) sounds.fail(start);
 }
 
-async function open(target) {
+/** Places of the building that a link can lead to. */
+const places = ["school", "missions", "office"];
+
+async function open(target, more = "") {
+  stopTour();
   const exercise = exercises.find(({ id }) => id === target);
   if (exercise) await loadOffice();
+  if (target === "rental") await loadWorkshop();
   lab = exercise ? startLab(exercise) : null;
-  const level = target === "daily" ? dailyLevel(today()) : levels.find(({ id }) => id === target);
-  page = lab ? "lab" : level ? "mission" : target in pages ? target : "home";
+  const level = target === "daily" ? dailyLevel(today()) : [...school, ...levels].find(({ id }) => id === target);
+  page = lab ? "lab" : level ? "mission" : target === "rental" ? "shop" : target === "save" ? "account" : target in pages ? target : "home";
   state = level ? start(level) : null;
+  if (page === "shop") shop ??= rental.startShop();
+  if (page === "account" || page === "settings") openForm();
+  if (target === "save") openForm(await account.readLink(more).then((link) => ({ link }), () => ({ broken: true })));
   picked = {};
   quip = null;
+  pointed = null;
   hintsShown = 0;
   shownRun = 0;
   seenChoices = new Set();
@@ -476,20 +560,23 @@ async function open(target) {
   Object.assign(round, { index: 0, word: null });
   render();
   window.scrollTo(0, 0);
-  if (target === "office") document.querySelector("#office").scrollIntoView();
+  if (places.includes(target)) document.querySelector(`#${target}`).scrollIntoView();
+  if (level && !isDaily(level) && isNeeded()) startTour();
 }
 
 /** An exercise has ended: keep the result, then light the room. */
 function finishLab() {
   const ending = lab.exercise.endings[lab.ending];
-  saveWork(lab.exercise, ending);
+  keep(() => saveWork(lab.exercise, ending));
   turnOnLights(ending);
 }
 
 function renderWarmup(mood) {
   document.querySelector("#warmup").outerHTML = warmupHtml();
   document.querySelector("#warmup .button, #warmup .chip").focus({ preventScroll: true });
-  document.querySelector(".stage > .mascot").outerHTML = mascot(mood);
+  // The agent on the sign reacts, but the sign doesn't light up again.
+  document.querySelector(".hero h1 .logo").outerHTML = logo(lang, mood);
+  document.querySelector(".hero").classList.add("lit");
 }
 
 async function copy(message, button) {
@@ -512,13 +599,98 @@ const actions = {
     render();
     document.querySelector(`[data-do=lang][data-value=${value}]`).focus();
   },
-  sound() {
-    soundOn = !soundOn;
-    storage.set("sound", soundOn);
-    setSound(soundOn);
+  setting({ id, value }) {
+    if (id === "lang") return actions.lang({ value: JSON.parse(value) });
+    storage.set(id, JSON.parse(value));
+    applySettings();
+    setSound(storage.get("sound", true));
     sounds.click();
     render();
-    document.querySelector("[data-do=sound]").focus();
+    document.querySelector(`[data-do=setting][data-id="${id}"][data-value="${CSS.escape(value)}"]`).focus({ preventScroll: true });
+  },
+  tour: () => startTour(),
+  tourAgain() {
+    save.remove("tour");
+    render();
+  },
+  ask({ id }) {
+    form.sure = id;
+    form.name = document.querySelector("#nickname")?.value ?? form.name;
+    render();
+    document.querySelector(id ? ".danger" : "[data-do=ask]").focus({ preventScroll: true });
+  },
+  eraseAll() {
+    eraseAll();
+    shop = null;
+    applySettings();
+    account.applyLook();
+    location.hash = "#/";
+  },
+  look({ id, value }) {
+    form.look = { ...form.look, [id]: value };
+    form.name = document.querySelector("#nickname").value;
+    sounds.click();
+    render();
+    document.querySelector(`[data-do=look][data-id="${id}"][data-value="${value}"]`).focus({ preventScroll: true });
+  },
+  saveAccount() {
+    const name = cleanName(document.querySelector("#nickname").value);
+    if (!name) {
+      document.querySelector("#form-note").textContent = t().account.nameNeeded;
+      return document.querySelector("#nickname").focus();
+    }
+    const { isNew, look } = form;
+    if (isNew) account.create(name, look);
+    else account.change(name, look);
+    sounds.star(2, 0);
+    if (isNew) shop = null;
+    openForm();
+    render();
+    document.querySelector("#form-note").textContent = t().account.saved;
+    if (isNew) window.scrollTo(0, 0);
+  },
+  newAccount() {
+    openForm({ name: "", look: { color: "amber", hat: "none" }, isNew: true });
+    render();
+    window.scrollTo(0, 0);
+    document.querySelector("#nickname").focus();
+  },
+  playAs({ id }) {
+    account.play(id || null);
+    shop = null;
+    location.hash = "#/";
+  },
+  installAccount() {
+    account.install(form.link);
+    shop = null;
+    sounds.win(0);
+    location.replace("#/account");
+  },
+  removeAccount() {
+    account.remove();
+    shop = null;
+    location.hash = "#/";
+  },
+  async copySave(_, button) {
+    copy(await account.linkOf(), button);
+  },
+  wearPrize({ id }) {
+    const { name, look } = account.current();
+    account.change(name, { ...look, hat: id });
+    document.querySelector(".prize").remove();
+    render();
+  },
+  showMe() {
+    pointed = nextMove(state);
+    quip = pointed ? { mood: "happy", text: t().shown } : { mood: "oops", text: t().tooLate };
+    sounds.click();
+    // Another choice was already made for this tool: start again from the right one.
+    if (pointed?.tool) picked[pointed.tool] = Object.fromEntries(Object.entries(picked[pointed.tool] ?? {}).filter(([arg, value]) => pointed.args[arg] === value));
+    render();
+    live.textContent = quip.text;
+    const target = document.querySelector(".point");
+    (target ?? document.querySelector("[data-do=showMe]")).focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "center", behavior: isCalm() ? "auto" : "smooth" });
   },
   word({ value }) {
     round.word = value;
@@ -537,6 +709,7 @@ const actions = {
   },
   pick({ tool, arg, value }) {
     picked[tool] = { ...picked[tool], [arg]: value };
+    if (pointed?.tool !== tool) pointed = null;
     sounds.click();
     render();
     document.querySelector(`[data-do=pick][data-tool="${tool}"][data-arg="${arg}"][data-value="${value}"]`).focus({ preventScroll: true });
@@ -557,7 +730,7 @@ const actions = {
     render();
     document.querySelector("[data-do=try]").focus({ preventScroll: true });
     // On a phone, the results are below the choices.
-    if (innerWidth < 832) document.querySelector(".report").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+    if (innerWidth < 832) document.querySelector(".report").scrollIntoView({ behavior: isCalm() ? "auto" : "smooth" });
     else document.querySelector(".report .inside").scrollTo(0, 0);
   },
   ship() {
@@ -631,7 +804,7 @@ const actions = {
     copy(t().shareAllText(rank(), myStars(), 3 * levels.length, you, ai, addressOf(lang)), button);
   },
   rules(_, button) {
-    const rules = finished().map((level) => `- ${say(level.lesson.rule, lang)}`);
+    const rules = rulesOf().map((rule) => `- ${say(rule, lang)}`);
     copy([t().rulesTitle, "", ...rules, ""].join("\n"), button);
   },
   download() {
@@ -642,23 +815,139 @@ const actions = {
   },
 };
 
-app.addEventListener("click", (event) => {
+Object.assign(actions, {
+  shopStep({ id }) {
+    shop.step = id;
+    shop.hints = 0;
+    if (id === "weekend" && !shop.ending) rental.startWeekend(shop);
+    if (id === "real") saveStep("real");
+    sounds.click();
+    render();
+    window.scrollTo(0, 0);
+  },
+  shopHint() {
+    shop.hints++;
+    sounds.click();
+    render();
+    live.textContent = document.querySelector(".bubble").textContent;
+    document.querySelector("[data-do=shopHint]").focus({ preventScroll: true });
+  },
+  shopRule({ id, value }) {
+    shop.rule[id] = value;
+    shop.guests = null;
+    sounds.click();
+    render();
+    document.querySelector(`[data-do=shopRule][data-id="${id}"][data-value="${value}"]`).focus({ preventScroll: true });
+  },
+  shopSee() {
+    rental.see(shop);
+    const safe = rental.isSafe(shop);
+    if (safe) saveStep("door");
+    if (safe) sounds.win(0.2);
+    else sounds.full();
+    render();
+    showReport(safe);
+  },
+  shopSort({ id }) {
+    const right = rental.sortMessage(shop, id);
+    if (right) sounds.star(1, 0);
+    else sounds.full();
+    render();
+    document.querySelector("#reply").focus({ preventScroll: true });
+    document.querySelector("#reply").scrollIntoView({ block: "nearest" });
+  },
+  shopNext() {
+    if (rental.nextMessage(shop)) {
+      saveStep("sort");
+      sounds.win(0);
+    } else sounds.click();
+    render();
+    document.querySelector("#learnt, .answers button").focus({ preventScroll: true });
+  },
+  shopSet({ id, value }) {
+    shop.settings[id] = JSON.parse(value);
+    shop.report = null;
+    sounds.click();
+    render();
+    document.querySelector(`[data-do=shopSet][data-id="${id}"]${id === "sheet" ? `[data-value="${value}"]` : ""}`).focus({ preventScroll: true });
+  },
+  shopTry() {
+    const perfect = rental.tryAgent(shop).every(({ verdict }) => verdict === "right");
+    if (perfect) saveStep("agent");
+    if (perfect) sounds.win(0.2);
+    else sounds.summarise();
+    render();
+    showReport(false);
+  },
+  shopWeekend() {
+    rental.startWeekend(shop);
+    shop.step = "weekend";
+    render();
+    window.scrollTo(0, 0);
+    ring();
+  },
+  shopPick({ id }) {
+    rental.pick(shop, id);
+    sounds.star(0, 0);
+    afterEvent();
+  },
+  shopLater() {
+    rental.nextEvent(shop);
+    if (shop.ending) {
+      const ending = rental.endingDetails(shop);
+      keep(() => saveRental(ending));
+      return turnOnLights(ending);
+    }
+    afterEvent();
+    ring();
+  },
+  shopCopy({ id }, button) {
+    copy(id === "prompt" ? rental.recipe() : rental.formText(), button);
+  },
+  shopShare(_, button) {
+    copy(t().rental.share(rental.endingDetails(shop).stars, `${addressOf(lang)}#/rental`), button);
+  },
+});
+
+/** On a phone, the results are below the choices. */
+function showReport(learnt) {
+  if (innerWidth < 832) document.querySelector(learnt ? "#learnt" : ".report").scrollIntoView({ behavior: isCalm() ? "auto" : "smooth" });
+  else document.querySelector(".report .inside").scrollTo(0, 0);
+  document.querySelector(learnt ? "#learnt" : "[data-do=shopTry], [data-do=shopSee]").focus({ preventScroll: true });
+  document.querySelector("#learnt")?.scrollIntoView({ block: "nearest", behavior: isCalm() ? "auto" : "smooth" });
+}
+
+/** The weekend goes on: the last message is shown, and the phone is ready for the next click. */
+function afterEvent() {
+  render();
+  const inside = document.querySelector(".weekend .inside");
+  if (innerWidth < 832) document.querySelector(".moment.now").scrollIntoView({ block: "start", behavior: isCalm() ? "auto" : "smooth" });
+  else inside.scrollTo({ top: inside.scrollHeight, behavior: isCalm() ? "auto" : "smooth" });
+  document.querySelector("#notice, [data-do=shopLater]").focus({ preventScroll: true });
+}
+function ring() {
+  if (rental.isAsking(shop.weekend)) sounds.full();
+}
+
+document.body.addEventListener("click", (event) => {
   const button = event.target.closest("[data-do]");
   if (button) actions[button.dataset.do](button.dataset, button);
 });
 
 app.addEventListener("input", (event) => {
   if (event.target.id !== "name") return;
-  storage.set("name", event.target.value);
+  save.set("name", event.target.value);
   paintLicence();
 });
 
-const route = () => open(location.hash.replace(/^#\//, ""));
+const route = () => open(...location.hash.replace(/^#\//, "").split("/"));
 
 useLang(lang);
-setSound(soundOn);
+setSound(storage.get("sound", true));
+applySettings();
 try {
   await load();
+  account.applyLook();
   addEventListener("hashchange", route);
   followPointer();
   route();

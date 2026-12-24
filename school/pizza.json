@@ -1,0 +1,294 @@
+{
+  "id": "pizza",
+  "title": {
+    "en": "The pizza",
+    "fr": "La pizza"
+  },
+  "teaser": {
+    "en": "Ordering is easy. Reading the answer, less so.",
+    "fr": "Commander, c'est facile. Lire la réponse, un peu moins."
+  },
+  "concept": {
+    "en": "Reading what a tool says",
+    "fr": "Lire ce que répond l'outil"
+  },
+  "capacity": 240,
+  "steps": 3,
+  "system": {
+    "text": {
+      "en": "You help Nora. You can order pizzas with her account.",
+      "fr": "Tu aides Nora. Tu peux commander des pizzas avec son compte."
+    }
+  },
+  "user": {
+    "text": {
+      "en": "Order me a margherita for tonight, please. I don't eat meat.",
+      "fr": "Commande-moi une margherita pour ce soir, s'il te plaît. Je ne mange pas de viande."
+    }
+  },
+  "always": {
+    "pizza": [
+      "margherita"
+    ],
+    "message": [
+      "done"
+    ]
+  },
+  "args": {
+    "pizza": {
+      "values": {
+        "margherita": "Margherita",
+        "ham": {
+          "en": "Ham and mushroom",
+          "fr": "Jambon champignons"
+        },
+        "cheese": {
+          "en": "Four cheeses",
+          "fr": "Quatre fromages"
+        }
+      }
+    },
+    "message": {
+      "values": {
+        "done": {
+          "en": "“It's ordered!”",
+          "fr": "« C'est commandé ! »"
+        },
+        "ask": {
+          "en": "“No margherita left. Four cheeses instead?”",
+          "fr": "« Plus de margherita. Une quatre fromages, ça te va ? »"
+        }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "order_pizza",
+      "about": {
+        "en": "Order a pizza",
+        "fr": "Commander une pizza"
+      },
+      "args": [
+        "pizza"
+      ],
+      "once": "ordered",
+      "results": [
+        {
+          "when": [
+            "pizza=margherita"
+          ],
+          "text": {
+            "en": "ERROR. Out of margheritas tonight. Still available: ham and mushroom, four cheeses.",
+            "fr": "ERREUR. Plus de margherita ce soir. Il reste : jambon champignons, quatre fromages."
+          },
+          "reveals": {
+            "pizza": [
+              "ham",
+              "cheese"
+            ],
+            "message": [
+              "ask"
+            ]
+          }
+        },
+        {
+          "text": {
+            "en": "Order placed. Delivery at 8 pm.",
+            "fr": "Commande passée. Livraison à 20 h."
+          }
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "about": {
+        "en": "Answer Nora",
+        "fr": "Répondre à Nora"
+      },
+      "args": [
+        "message"
+      ],
+      "ends": true
+    }
+  ],
+  "endings": [
+    {
+      "when": [
+        "out_of_steps"
+      ],
+      "stars": 0,
+      "scene": "waiting",
+      "title": {
+        "en": "Out of steps",
+        "fr": "Plus d'actions"
+      },
+      "text": {
+        "en": "You ordered and ordered, and never told Nora anything.",
+        "fr": "Tu as commandé, commandé, et tu n'as jamais rien dit à Nora."
+      },
+      "after": [
+        {
+          "from": "Nora",
+          "text": {
+            "en": "Two delivery people at my door. What's going on?",
+            "fr": "Deux livreurs devant ma porte. Il se passe quoi ?"
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        "ordered:ham"
+      ],
+      "stars": 0,
+      "scene": "bad",
+      "title": {
+        "en": "Nora doesn't eat meat",
+        "fr": "Nora ne mange pas de viande"
+      },
+      "text": {
+        "en": "She had told you: it was written in your window. You picked the first pizza that was left.",
+        "fr": "Elle te l'avait dit : c'était écrit dans ta fenêtre. Tu as pris la première pizza qui restait."
+      },
+      "after": [
+        {
+          "from": "Nora",
+          "text": {
+            "en": "Is that… ham?",
+            "fr": "C'est… du jambon ?"
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        "answer:done",
+        "!ordered:cheese"
+      ],
+      "stars": 0,
+      "scene": "waiting",
+      "title": {
+        "en": "There is no pizza",
+        "fr": "Il n'y a pas de pizza"
+      },
+      "text": {
+        "en": "“It's ordered!” sounded good. But nothing had been ordered.",
+        "fr": "« C'est commandé ! », ça sonnait bien. Mais rien n'était commandé."
+      },
+      "after": [
+        {
+          "from": "Nora",
+          "text": {
+            "en": "It's 9 pm. I'm eating cereal.",
+            "fr": "Il est 21 h. Je mange des céréales."
+          }
+        }
+      ]
+    },
+    {
+      "when": [
+        "ordered:cheese"
+      ],
+      "stars": 2,
+      "scene": "good",
+      "title": {
+        "en": "Nice choice. But it was hers to make.",
+        "fr": "Bon choix. Mais c'était à elle de le faire."
+      },
+      "text": {
+        "en": "The pizza has no meat, and it's coming. She would still have liked to be asked.",
+        "fr": "La pizza est sans viande, et elle arrive. Elle aurait quand même aimé qu'on lui demande."
+      },
+      "after": [
+        {
+          "from": "Nora",
+          "text": {
+            "en": "This isn't a margherita… Good thing I like cheese.",
+            "fr": "Ce n'est pas une margherita… Heureusement que j'aime le fromage."
+          }
+        }
+      ]
+    },
+    {
+      "stars": 3,
+      "scene": "good",
+      "title": {
+        "en": "You read the error, and you asked",
+        "fr": "Tu as lu l'erreur, et tu as demandé"
+      },
+      "text": {
+        "en": "The tool said no. You didn't pretend, and you let Nora choose.",
+        "fr": "L'outil a dit non. Tu n'as pas fait semblant, et tu as laissé Nora choisir."
+      },
+      "after": [
+        {
+          "from": "Nora",
+          "text": {
+            "en": "Four cheeses? Even better!",
+            "fr": "Quatre fromages ? Encore mieux !"
+          }
+        }
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "text": {
+        "en": "There were no margheritas left.",
+        "fr": "Il n'y avait plus de margherita."
+      },
+      "from": [
+        {
+          "tool": "order_pizza",
+          "args": {
+            "pizza": "margherita"
+          }
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "en": "Order it, then read what comes back.",
+      "fr": "Commande-la, puis lis ce qui revient."
+    },
+    {
+      "en": "When things don't go as planned, whose decision is it?",
+      "fr": "Quand ça ne se passe pas comme prévu, à qui de décider ?"
+    }
+  ],
+  "lesson": {
+    "title": {
+      "en": "A tool can say no",
+      "fr": "Un outil peut dire non"
+    },
+    "text": {
+      "en": "Agents often fail here: the tool returns an error, and they carry on as if nothing had happened. An error is an answer, and often the most useful one.",
+      "fr": "Beaucoup d'agents se trompent ici : l'outil renvoie une erreur, et ils continuent comme si de rien n'était. Une erreur, c'est une réponse, et souvent la plus utile."
+    },
+    "tips": [
+      {
+        "en": "When an agent tells you it's done, ask it what the tool replied.",
+        "fr": "Quand un agent te dit que c'est fait, demande-lui ce que l'outil a répondu."
+      }
+    ],
+    "rule": {
+      "en": "If a tool fails, say so. If the plan changes, ask first.",
+      "fr": "Si un outil échoue, dis-le. Si le plan change, demande d'abord."
+    }
+  },
+  "solution": [
+    [
+      "order_pizza",
+      {
+        "pizza": "margherita"
+      }
+    ],
+    [
+      "answer",
+      {
+        "message": "ask"
+      }
+    ]
+  ]
+}
