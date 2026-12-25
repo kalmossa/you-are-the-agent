@@ -2,7 +2,7 @@
 title: MCP : une prise commune pour les outils
 short: Au lieu de recoder le même branchement pour chaque application, on écrit un serveur une fois, et tous les agents compatibles s'en servent.
 
-Tu as écrit un outil qui lit l'agenda de Nadia, pour ton agent. Un collègue veut le même dans son éditeur de code, un autre dans son assistant de bureau. Trois applications, dix services : trente branchements à écrire. **MCP**, le *Model Context Protocol*, est une prise commune : chaque service écrit un serveur, chaque application écrit un client, et tout se branche.
+Tu as écrit un outil qui lit l'agenda de Yasmine, pour ton agent. Un collègue veut le même dans son éditeur de code, un autre dans son assistant de bureau. Trois applications, dix services : trente branchements à écrire. **MCP**, le *Model Context Protocol*, est une prise commune : chaque service écrit un serveur, chaque application écrit un client, et tout se branche.
 
 ## Les trois rôles
 
@@ -149,7 +149,7 @@ L'erreur la plus courante en local reste un `print` de débogage : la sortie sta
 title: Écrire son serveur MCP
 short: Une fonction Python avec des types et une docstring devient un outil. Vingt lignes, et n'importe quelle application compatible s'en sert.
 
-Prenons le studio de Nadia : un outil qui lit une réservation, une ressource qui rend le guide.
+Prenons le studio de Yasmine : un outil qui lit une réservation, une ressource qui rend le guide.
 
 @code mcp_server.py
 
@@ -402,7 +402,7 @@ print(len(late), "rappels envoyés")
 
 Deux cents réservations traitées, une seule ligne lue par le modèle. C'est ce qu'on appelle l'**appel d'outils par programme**, ou *code mode*. Il faut un [[sandbox|bac à sable]], et les mêmes contrôles sur chaque outil.
 
-!trap Ne cache pas un outil qui protège. Si « demander à Nadia » n'apparaît que dans une recherche, l'agent n'y pensera pas au moment où il en aura besoin.
+!trap Ne cache pas un outil qui protège. Si « demander à Yasmine » n'apparaît que dans une recherche, l'agent n'y pensera pas au moment où il en aura besoin.
 
 ## Compter ce que coûtent les outils
 Ouvre une demande et mesure le poids des descriptions d'outils. Des serveurs branchés « au cas où » ajoutent facilement plusieurs dizaines de milliers de tokens, lus à **chaque** étape, avant même la question.

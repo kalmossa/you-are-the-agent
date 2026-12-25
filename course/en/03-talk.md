@@ -74,22 +74,22 @@ Two tabs open on the same conversation can write at the same time. A unique orde
 title: Writing a good system prompt
 short: Write it like a note to a stand-in: their role, what they have, what to do, what they may not do, and when to ask.
 
-Nadia goes on holiday and hands her inbox to someone who has never seen the flat. What should she write down for them? That is exactly the question of the **system prompt**. If a bright newcomer couldn't do the job with your note, neither can the model.
+Yasmine goes on holiday and hands her inbox to someone who has never seen the flat. What should she write down for them? That is exactly the question of the **system prompt**. If a bright newcomer couldn't do the job with your note, neither can the model.
 
 ## A structure that works
 
 ```text
-You answer the guests of Nadia's flat, in Lyon.
+You answer the guests of Yasmine's flat, in Lyon.
 
 <goal>
-Every guest gets a correct answer within a minute, or Nadia is told.
+Every guest gets a correct answer within a minute, or Yasmine is told.
 </goal>
 
 <rules>
-- Answer from the guide. If the answer isn't there, tell Nadia with the ask_host tool:
+- Answer from the guide. If the answer isn't there, tell Yasmine with the ask_host tool:
   waiting an hour is better than being told something wrong.
 - Give the door code only to a person whose booking is paid.
-- You can't give money back or change a price. Say that Nadia will answer.
+- You can't give money back or change a price. Say that Yasmine will answer.
 </rules>
 
 <style>
@@ -99,7 +99,7 @@ Two sentences, in the guest's language. No long apologies.
 
 ## What makes the difference
 
-1. **Give the reason.** "Tell Nadia, because a wrong answer costs a bad review" works better than "tell Nadia". With the reason, the model knows what to do in a case you never planned for.
+1. **Give the reason.** "Tell Yasmine, because a wrong answer costs a bad review" works better than "tell Yasmine". With the reason, the model knows what to do in a case you never planned for.
 2. **Say what to do**, not only what to avoid. "Answer in two sentences" is clearer than "don't be too long".
 3. **Separate the parts** with headings or tags. It helps the model tell your rules from the words of a guest.
 4. **Plan the emergency exit.** What should it do when it doesn't know? With no answer to that question, it makes something up.
@@ -120,7 +120,7 @@ Before:
 
 It's all true, and none of it is useful: the model would have done the same without it. After:
 
-> You answer the guests of Nadia's flat, by message. They are often travelling, on their phone: three sentences at most. Your only sources are the guide and the booking. If the answer isn't there, say so and offer to ask Nadia. Never promise a refund: only Nadia decides.
+> You answer the guests of Yasmine's flat, by message. They are often travelling, on their phone: three sentences at most. Your only sources are the guide and the booking. If the answer isn't there, say so and offer to ask Yasmine. Never promise a refund: only Yasmine decides.
 
 The second version says **who reads, in what situation, with which sources, and what to do when it gets stuck**. And it gives the reasons. A model that knows why it has to be short handles better the cases you haven't planned for.
 
@@ -136,7 +136,7 @@ The second version says **who reads, in what situation, with which sources, and 
 ? Which instruction will help most in a case nobody planned for?
 - "Be professional." | Too vague: two people would read it differently.
 - "IMPORTANT: NEVER make a mistake!!!" | Shouting doesn't teach what to do.
-+ "If you aren't sure, tell Nadia: wrong information costs more than an hour's wait." | A clear action, and the reason that lets it judge other cases.
++ "If you aren't sure, tell Yasmine: wrong information costs more than an hour's wait." | A clear action, and the reason that lets it judge other cases.
 
 ? Where do you put today's date and the guest's name?
 - At the very top, so that it sees them | The beginning would change every time, and the cache would be useless.

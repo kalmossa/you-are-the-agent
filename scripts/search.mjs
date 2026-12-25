@@ -1,11 +1,11 @@
-// How good is the search of Nadia? Sixty questions, and the lessons that answer them: node scripts/search.mjs
+// How good is the search of Yasmine? Sixty questions, and the lessons that answer them: node scripts/search.mjs
 import { readFileSync } from "node:fs";
 import { languages, readPassages } from "./course.mjs";
 import { engine } from "../src/search.js";
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../test/${name}.json`, import.meta.url), "utf8"));
 /** The words of the search were chosen while looking at the first list, never at the second one: only the second one is a fair test. */
-export const lists = { seen: read("nadia"), fair: read("nadia-new") };
+export const lists = { seen: read("yasmine"), fair: read("yasmine-new") };
 
 /** How often one of the right lessons is in the passages that are kept. */
 export function measure(lang, questions, keep = 6) {

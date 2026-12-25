@@ -422,7 +422,7 @@ export const strings = {
       share: (stars, url) => `I kept a flat running for a whole year with an AI agent: ${stars}/3 stars. Your turn: ${url}`,
     },
     welcome: {
-      text: "I'm Nadia. Here, you take the place of an AI agent, then you build your own. You don't need to know how to code. Shall we start with the tutorial? Four tiny games, and I explain everything.",
+      text: "I'm Yasmine. Here, you take the place of an AI agent, then you build your own. You don't need to know how to code. Shall we start with the tutorial? Four tiny games, and I explain everything.",
       tutorial: "Start the tutorial",
       look: "Look around first",
     },
@@ -443,7 +443,7 @@ export const strings = {
       made: "How it's made",
       madeRows: [
         ["The site", "HTML, CSS and JavaScript, with no framework. It all runs in your browser."],
-        ["The pictures", "Drawn by the code, pixel by pixel for Nadia and the flat. No image was copied."],
+        ["The pictures", "Drawn by the code, pixel by pixel for Yasmine and the flat. No image was copied."],
         ["The languages", "The game is in English and French. The agent to run at home exists in JavaScript and in Python."],
         ["Your data", "Your account and your stars stay in your browser. No email, no tracking."],
       ],
@@ -876,7 +876,7 @@ export const strings = {
       share: (stars, url) => `J'ai fait tourner un studio pendant un an avec un agent IA : ${stars}/3 étoiles. À toi : ${url}`,
     },
     welcome: {
-      text: "Moi, c'est Nadia. Ici, tu prends la place d'un agent IA, puis tu construis le tien. Pas besoin de savoir coder. On commence par le didacticiel ? Quatre toutes petites parties, et je t'explique tout.",
+      text: "Moi, c'est Yasmine. Ici, tu prends la place d'un agent IA, puis tu construis le tien. Pas besoin de savoir coder. On commence par le didacticiel ? Quatre toutes petites parties, et je t'explique tout.",
       tutorial: "Commencer le didacticiel",
       look: "Visiter d'abord",
     },
@@ -897,7 +897,7 @@ export const strings = {
       made: "Comment c'est fait",
       madeRows: [
         ["Le site", "Du HTML, du CSS et du JavaScript, sans framework. Tout tourne dans ton navigateur."],
-        ["Les dessins", "Tracés par le code, pixel par pixel pour Nadia et le studio. Aucune image copiée."],
+        ["Les dessins", "Tracés par le code, pixel par pixel pour Yasmine et le studio. Aucune image copiée."],
         ["Les langues", "Le jeu est en français et en anglais. L'agent à lancer chez toi existe en JavaScript et en Python."],
         ["Tes données", "Ton compte et tes étoiles restent dans ton navigateur. Pas d'e-mail, pas de pistage."],
       ],

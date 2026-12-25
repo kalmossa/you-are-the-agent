@@ -232,7 +232,7 @@ And say what you really want: "The aim is for refunds to be right. If a test loo
 title: When to ask a person
 short: Approving everything makes the agent useless. Approving nothing makes it dangerous. The right line depends on what can be undone.
 
-If Nadia has to approve every message, she might as well answer herself. If she approves nothing, one day she'll discover a €900 refund. The whole art is knowing where to put the barrier.
+If Yasmine has to approve every message, she might as well answer herself. If she approves nothing, one day she'll discover a €900 refund. The whole art is knowing where to put the barrier.
 
 ## Two questions to decide
 
@@ -262,7 +262,7 @@ Bad: "Run `refund`? [yes] [no]". Nobody knows what they're accepting. A good req
 
 ## Waiting without being stuck
 
-Nadia may answer tomorrow. The agent mustn't sleep in memory for twenty hours. You save the state, stop everything, and start again when she answers. That's what `request` does in the code, and what frameworks call *interrupt* and *resume*.
+Yasmine may answer tomorrow. The agent mustn't sleep in memory for twenty hours. You save the state, stop everything, and start again when she answers. That's what `request` does in the code, and what frameworks call *interrupt* and *resume*.
 
 ## Taking back control
 
@@ -291,7 +291,7 @@ From time to time, slip in a request that is **wrong** on purpose, after telling
 + Sending €900 to a guest | It leaves, and it can't be undone.
 - Writing a draft | You can throw it away.
 
-? The agent asks Nadia for approval, and she answers the next day. What does it do meanwhile?
+? The agent asks Yasmine for approval, and she answers the next day. What does it do meanwhile?
 - It keeps looping to check | Twenty hours of calls for nothing.
 - It decides for her after an hour | Then the approval is pointless.
 + Its state is saved, and it starts again with the answer | Nothing runs during the wait.
@@ -354,7 +354,7 @@ Done: 1 to 23. Last commit: a41f0c.
 In progress: page 24, the table overflows on phones.
 Already tried: a smaller font (unreadable).
 Decided: tables scroll inside their frame.
-Don't touch: page 31, waiting for Nadia.
+Don't touch: page 31, waiting for Yasmine.
 ```
 
 The two lines people always forget: "already tried" and "decided". Without them, it makes the same mistake again, or changes its mind halfway.

@@ -89,7 +89,7 @@ const tints = {
 
 /** hair: curls, short, long, bun, fringe, bald. */
 const people = {
-  nadia: { skin: "tan", hair: "curls", tint: "black", top: ["#a25a86", "#7a3f66", "#592c4b"], band: ["#ffc65c", "#e2952b"], earrings: true, scarf: true },
+  yasmine: { skin: "tan", hair: "curls", tint: "black", top: ["#a25a86", "#7a3f66", "#592c4b"], band: ["#ffc65c", "#e2952b"], earrings: true, scarf: true },
   lea: { skin: "fair", hair: "long", tint: "blond", top: ["#ef6a5a", "#c44438", "#932e29"], freckles: true },
   karim: { skin: "tan", hair: "short", tint: "black", top: ["#4f86ab", "#2f5d7c", "#20435a"], beard: true },
   nour: { skin: "tan", hair: "scarf", tint: "black", top: ["#4f86ab", "#2f5d7c", "#20435a"], cloth: ["#f2a0a8", "#cf707f", "#a34e61"] },

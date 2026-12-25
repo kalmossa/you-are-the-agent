@@ -114,7 +114,7 @@ Le plafond doit être dans *ton* code. Une alerte du fournisseur qui arrive le l
 
 ## Est-ce que ça vaut le coup ?
 
-Compare avec ce que ça remplace. Une réponse à 8 centimes qui évite cinq minutes à Nadia est une très bonne affaire. La même réponse sur un site gratuit avec un million de visiteurs ne l'est pas. **L'économie du produit** fait partie du métier.
+Compare avec ce que ça remplace. Une réponse à 8 centimes qui évite cinq minutes à Yasmine est une très bonne affaire. La même réponse sur un site gratuit avec un million de visiteurs ne l'est pas. **L'économie du produit** fait partie du métier.
 
 !job Sache faire ce calcul de tête, à voix haute : « 5 000 demandes par jour, 6 étapes, 5 000 tokens lus en moyenne par étape, donc 150 millions de tokens par jour… » On te le demandera dans les entretiens de conception.
 

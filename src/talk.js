@@ -31,4 +31,4 @@ export function talkHtml(name, words, { mood = "idle", label = name, more = "", 
 }
 
 /** The lesson of a mission or of an exercise, with the teacher beside it. */
-export const lessonBox = (content) => `<section class="lesson"><figure>${face("Nadia", "happy")}<figcaption>Nadia</figcaption></figure><h2>${esc(t().lesson)}</h2>${content}</section>`;
+export const lessonBox = (content) => `<section class="lesson"><figure>${face("Yasmine", "happy")}<figcaption>Yasmine</figcaption></figure><h2>${esc(t().lesson)}</h2>${content}</section>`;

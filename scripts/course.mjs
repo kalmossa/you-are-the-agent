@@ -99,7 +99,7 @@ export const readInterview = (lang) =>
     return { id: theme, title, questions };
   });
 
-/** What Nadia can read: a lesson cut at its headings, without its layout. The glossary is one more page. */
+/** What Yasmine can read: a lesson cut at its headings, without its layout. The glossary is one more page. */
 export function readPassages(lang, lessons = readLessons(lang)) {
   const t = words[lang];
   const bare = (text) =>
@@ -216,7 +216,7 @@ export function build() {
     </div></header>
 ${body(up, course)}
     <footer class="course-foot"><p>${esc(t.foot)} ${esc(t.updated(t.date))} <a href="${source ? `${repo}/blob/main/${source}` : repo}">${esc(source ? t.source : "GitHub")}</a></p></footer>
-    ${kind === "quiz" ? "" : `<button id="ask" type="button" aria-expanded="false">${face("Nadia", "happy")}<span>${esc(t.ask.open)}</span></button>`}
+    ${kind === "quiz" ? "" : `<button id="ask" type="button" aria-expanded="false">${face("Yasmine", "happy")}<span>${esc(t.ask.open)}</span></button>`}
     <p id="live" class="sr-only" aria-live="polite"></p>
     <script type="module" src="${up}src/learn.js"></script>
   </body>
@@ -234,8 +234,8 @@ ${body(up, course)}
       code: (name, from, to) => codeHtml(readCode(name, lang, from, to), name.split(".").pop(), { name, href: `${repo}/blob/main/course/code/${name}` }),
       demo: (name) => `<div class="demo" data-demo="${name}"><noscript><p>${esc(t.demoOff)}</p></noscript></div>`,
       callout: (kind, html) =>
-        kind === "nadia"
-          ? `<aside class="talk course-talk"><figure>${face("Nadia", "happy")}<figcaption>Nadia</figcaption></figure><div class="talk-says"><p>${html}</p></div></aside>`
+        kind === "yasmine"
+          ? `<aside class="talk course-talk"><figure>${face("Yasmine", "happy")}<figcaption>Yasmine</figcaption></figure><div class="talk-says"><p>${html}</p></div></aside>`
           : kind === "answer"
             ? `<details class="solution"><summary>${esc(t.solution)}</summary><p>${html}</p></details>`
             : `<aside class="note ${kind}"><strong>${esc(t[kind])}</strong><p>${html}</p></aside>`,
@@ -470,7 +470,7 @@ ${render(written.text, rules)}
     });
   }
 
-  // For Nadia: everything in one file for the search, and one file per page for the relay, which reads only what it needs.
+  // For Yasmine: everything in one file for the search, and one file per page for the relay, which reads only what it needs.
   for (const lang of languages) {
     const passages = readPassages(lang, content[lang]);
     pages.set(`${words[lang].folder}passages.json`, `${JSON.stringify(passages)}\n`);

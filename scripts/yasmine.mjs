@@ -1,6 +1,6 @@
-// Nadia at home, with a local model instead of Cloudflare (Ollama must be running).
-//   node scripts/nadia.mjs          the relay, on http://localhost:4310, for the site opened with npm start
-//   node scripts/nadia.mjs --check  asks her the questions of test/nadia.json and test/nadia-traps.json
+// Yasmine at home, with a local model instead of Cloudflare (Ollama must be running).
+//   node scripts/yasmine.mjs          the relay, on http://localhost:4310, for the site opened with npm start
+//   node scripts/yasmine.mjs --check  asks her the questions of test/yasmine.json and test/yasmine-traps.json
 import { createServer } from "node:http";
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -21,7 +21,7 @@ const env = { AI, SITE: "http://localhost:4300/", ORIGIN: "http://localhost:4300
 
 if (values.check) {
   const read = (name) => JSON.parse(readFileSync(new URL(`../test/${name}.json`, import.meta.url), "utf8"));
-  const questions = read(values.traps ? "nadia-traps" : "nadia").slice(Number(values.from), Number(values.from) + Number(values.count));
+  const questions = read(values.traps ? "yasmine-traps" : "yasmine").slice(Number(values.from), Number(values.from) + Number(values.count));
   const results = [];
   for (const lang of values.lang ? [values.lang] : languages) {
     const find = engine(readPassages(lang));
@@ -51,5 +51,5 @@ if (values.check) {
     for await (const piece of request) body += piece;
     const reply = await relay.fetch(new Request(`http://localhost:4310${request.url}`, { method: request.method, headers: request.headers, ...(body && { body }) }), env);
     response.writeHead(reply.status, Object.fromEntries(reply.headers)).end(await reply.text());
-  }).listen(4310, "127.0.0.1", () => console.log("Nadia: http://localhost:4310"));
+  }).listen(4310, "127.0.0.1", () => console.log("Yasmine: http://localhost:4310"));
 }

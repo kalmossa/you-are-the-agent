@@ -96,7 +96,7 @@ const cast = {
   tom: { skin: "#8a5a3c", hair: "short", hairColor: "#241c1a", top: amber, extra: line("M-13 -144a6 6 0 1 0 12 0a6 6 0 1 0-12 0M1 -144a6 6 0 1 0 12 0a6 6 0 1 0-12 0", ink, 2) },
   salma: { skin: "#c98d63", hair: "bun", hairColor: "#241c1a", top: red },
   emma: { skin: "#8a5a3c", hair: "bun", hairColor: "#241c1a", top: green },
-  nadia: { skin: "#d9a57c", hair: "curly", hairColor: "#2b2220", top: "#7a4a63", extra: line("M-21 -150q21-12 42 0", amber, 6) },
+  yasmine: { skin: "#d9a57c", hair: "curly", hairColor: "#2b2220", top: "#7a4a63", extra: line("M-21 -150q21-12 42 0", amber, 6) },
   lea: { skin: "#f0c4a4", hair: "long", hairColor: "#d8a13a", top: red },
   marc: { skin: "#f0c4a4", hair: "short", hairColor: "#6b4630", top: blue },
   nour: { skin: "#c98d63", hair: "long", hairColor: "#241c1a", top: "#2f5d7c" },

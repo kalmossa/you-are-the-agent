@@ -29,7 +29,7 @@ Le prompt a gagné une ligne, très utile. La qualité est la même. Le coût, n
 
 ```py
 system = f"""Nous sommes le {datetime.now():%d/%m/%Y %H:%M:%S}.
-Tu réponds aux clients du studio de Nadia.
+Tu réponds aux clients du studio de Yasmine.
 {house_guide}"""
 ```
 

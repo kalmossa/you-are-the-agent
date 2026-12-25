@@ -1,10 +1,10 @@
-// "Ask Nadia": the search runs here, in the browser; a model writes the answer, through the relay (relay/worker.js).
+// "Ask Yasmine": the search runs here, in the browser; a model writes the answer, through the relay (relay/worker.js).
 // Without the relay, or when its free share of the day is used up, she shows the lessons that talk about it.
 import { face } from "./pixels.js";
 import { engine, gather, isLost } from "./search.js";
 
 const home = globalThis.location?.hostname === "localhost";
-export const relay = home ? "http://localhost:4310" : "https://nadia.kalmossa.workers.dev";
+export const relay = home ? "http://localhost:4310" : "https://yasmine.kalmossa.workers.dev";
 const first = 6;
 const most = 12;
 const esc = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -32,9 +32,9 @@ const smallTalk = /^\W*(merci|bravo|super|cool|ok|salut|bonjour|coucou|[cç]a va
 export function open(t, lang, folder) {
   const a = t.ask;
   const panel = document.createElement("section");
-  panel.id = "nadia";
+  panel.id = "yasmine";
   panel.setAttribute("aria-label", a.title);
-  panel.innerHTML = `<header>${face("Nadia", "happy")}<h2>${esc(a.title)}</h2><button type="button" class="shut" aria-label="${esc(a.close)}">×</button></header>
+  panel.innerHTML = `<header>${face("Yasmine", "happy")}<h2>${esc(a.title)}</h2><button type="button" class="shut" aria-label="${esc(a.close)}">×</button></header>
     <div class="talks" tabindex="0" role="log" aria-label="${esc(a.title)}"><div class="hers"><p>${esc(a.hello)}</p><ul class="ideas">${a.ideas.map((idea) => `<li><button type="button">${esc(idea)}</button></li>`).join("")}</ul></div></div>
     <form><label class="sr-only" for="question">${esc(a.label)}</label><textarea id="question" rows="2" maxlength="400" placeholder="${esc(a.label)}" required></textarea><button class="button main">${esc(a.send)}</button><small>${esc(a.note)}</small></form>`;
   document.body.append(panel);

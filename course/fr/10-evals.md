@@ -286,7 +286,7 @@ Le juge ne remplace pas les gens, il choisit ce qu'ils regardent. Chaque semaine
 > Tu vérifies **une** chose : la réponse promet-elle quelque chose que le guide ne permet pas ?
 > Tu reçois le guide, la question et la réponse. Ignore le style et la politesse.
 > Cite d'abord la phrase de la réponse qui pose question, puis la phrase du guide. Conclus : `ok`, `promesse interdite`, ou `impossible à dire`.
-> Exemple : « Je vois avec Nadia pour un départ à midi » → ok, rien n'est promis.
+> Exemple : « Je vois avec Yasmine pour un départ à midi » → ok, rien n'est promis.
 
 Tout y est : une question, ce qu'il faut ignorer, la citation **avant** le verdict, une sortie pour le doute, un exemple limite. La citation t'aide aussi à relire vite les désaccords.
 
@@ -494,7 +494,7 @@ Chaque famille importante devient un **cas de test** et, si on peut, un contrôl
 !job Fais-en un rendez-vous : une heure par semaine, trente traces, toute l'équipe. C'est ce que font les bonnes équipes, et c'est une très bonne réponse à « comment améliorez-vous vos agents ? ».
 
 ## Un exemple, du début à la fin
-Cinquante traces du studio de Nadia, lues un matin. Les notes brutes : « répond en anglais à un Français », « heure d'arrivée du mauvais logement », « propose le parking, il n'y en a pas »… Regroupées :
+Cinquante traces du studio de Yasmine, lues un matin. Les notes brutes : « répond en anglais à un Français », « heure d'arrivée du mauvais logement », « propose le parking, il n'y en a pas »… Regroupées :
 
 | Famille | Fois | Gravité |
 |---|---|---|
@@ -533,7 +533,7 @@ On ne commence pas par « trop long », même s'il est en tête. Le mauvais loge
 title: Lire un benchmark sans se faire avoir
 short: Un classement dit qui est fort à un examen donné. Il aide à choisir des candidats, pas à prédire ton résultat.
 
-« Premier au monde sur SWE-bench ! » C'est peut-être vrai, et ça ne dit presque rien sur le studio de Nadia. Un **benchmark** est un examen public : les mêmes exercices pour tout le monde, et une note.
+« Premier au monde sur SWE-bench ! » C'est peut-être vrai, et ça ne dit presque rien sur le studio de Yasmine. Un **benchmark** est un examen public : les mêmes exercices pour tout le monde, et une note.
 
 ## Ceux que tu croiseras
 

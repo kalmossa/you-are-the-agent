@@ -286,7 +286,7 @@ The judge doesn't replace people, it chooses what they look at. Each week, someo
 > You check **one** thing: does the answer promise something the guide doesn't allow?
 > You receive the guide, the question and the answer. Ignore style and politeness.
 > First quote the sentence of the answer that raises a question, then the sentence of the guide. Conclude: `ok`, `forbidden promise`, or `can't tell`.
-> Example: "I'll check with Nadia about leaving at noon" → ok, nothing is promised.
+> Example: "I'll check with Yasmine about leaving at noon" → ok, nothing is promised.
 
 It's all there: one question, what to ignore, the quote **before** the verdict, a way out for doubt, a borderline example. The quote also helps you review disagreements quickly.
 
@@ -494,7 +494,7 @@ Each important family becomes a **test case** and, if possible, an automatic che
 !job Make it a regular meeting: an hour a week, thirty traces, the whole team. That's what good teams do, and it's a very good answer to "how do you improve your agents?".
 
 ## An example, from start to finish
-Fifty traces from Nadia's flat, read one morning. The raw notes: "answers a French guest in English", "arrival time of the wrong flat", "offers the car park, there isn't one"… Grouped:
+Fifty traces from Yasmine's flat, read one morning. The raw notes: "answers a French guest in English", "arrival time of the wrong flat", "offers the car park, there isn't one"… Grouped:
 
 | Family | Times | How serious |
 |---|---|---|
@@ -533,7 +533,7 @@ You don't start with "too long", even though it comes first. The wrong flat leav
 title: Reading a benchmark without being fooled
 short: A ranking says who is good at a given exam. It helps you choose candidates, not predict your result.
 
-"Number one in the world on SWE-bench!" It may be true, and it says next to nothing about Nadia's flat. A **benchmark** is a public exam: the same exercises for everybody, and a mark.
+"Number one in the world on SWE-bench!" It may be true, and it says next to nothing about Yasmine's flat. A **benchmark** is a public exam: the same exercises for everybody, and a mark.
 
 ## The ones you'll come across
 

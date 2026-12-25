@@ -83,9 +83,9 @@ it.
 The texts were written for this site, and each lesson gives its sources. The facts were checked on 24 December 2026. This job moves
 fast: if a page has aged, the link at the bottom takes you straight to the file to correct.
 
-### Ask Nadia
+### Ask Yasmine
 
-On every page of the course, except the tests, a button opens a chat with Nadia. You ask, she looks in the lessons,
+On every page of the course, except the tests, a button opens a chat with Yasmine. You ask, she looks in the lessons,
 answers, and gives the lessons her answer comes from.
 
 1. **The search runs in your browser** ([`src/search.js`](src/search.js)): BM25 over the passages of the lessons and the words
@@ -95,15 +95,15 @@ answers, and gives the lessons her answer comes from.
    It reads the passages on the site itself: nobody can make it read another text.
 3. **The model may search once more** with its own words, then it has to answer. The code takes out a source number that
    leads nowhere.
-4. **When the free share of the day is used up**, or without the relay, Nadia shows the lessons that talk about it.
+4. **When the free share of the day is used up**, or without the relay, Yasmine shows the lessons that talk about it.
 
 She follows the conversation, knows which lesson is open ("sum up this lesson"), and chats too. When the course doesn't
 cover a subject, she helps with what she knows, and the page says so.
 
 The relay doesn't keep the questions. She is still an AI: she can be wrong, and it says so under the question.
 
-To try it at home with [Ollama](https://ollama.com): `npm start` in one terminal, `npm run nadia` in another.
-`npm run nadia -- --check` asks her 40 questions, and `--check --traps` tries ten traps.
+To try it at home with [Ollama](https://ollama.com): `npm start` in one terminal, `npm run yasmine` in another.
+`npm run yasmine -- --check` asks her 40 questions, and `--check --traps` tries ten traps.
 
 ## The game
 
@@ -113,7 +113,7 @@ You follow a path in four stops, and you can skip ahead whenever you like:
 
 1. **[The tutorial](#the-tutorial)**: four tiny games with the agent beside you, for people who have never touched any of this.
 2. **[The missions](#the-missions)**: six longer ones, one idea each, from tools to prompt injection. You are the agent.
-3. **[Your first agent](#your-first-agent-a-flat-to-rent)**: Nadia, the teacher, helps you build the one that looks after a
+3. **[Your first agent](#your-first-agent-a-flat-to-rent)**: Yasmine, the teacher, helps you build the one that looks after a
    flat to rent. Then it has to last a whole year, with guests and their problems.
 4. **[At the office](#at-the-office)**: six exercises from the job of an AI engineer.
 
@@ -133,7 +133,7 @@ And around it:
 - **Settings**: language, sound, animations, size of the text. It works on a phone and with a keyboard.
 - **A page about the project**: what you'll learn, how it's made, and what happens to your data.
 
-On your first visit, Nadia asks for your language, then offers the tutorial.
+On your first visit, Yasmine asks for your language, then offers the tutorial.
 
 ## The tutorial
 
@@ -164,7 +164,7 @@ each move.
 
 ## Your first agent: a flat to rent
 
-You rent out a small flat. Messages come in at any time, and you'd like to sleep. Nadia shows you how to build the agent
+You rent out a small flat. Messages come in at any time, and you'd like to sleep. Yasmine shows you how to build the agent
 that answers for you, in six steps:
 
 | Step | What you do | What you learn |

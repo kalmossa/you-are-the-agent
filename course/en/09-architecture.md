@@ -20,7 +20,7 @@ The work always splits in the same way. Between two steps, the code can stop the
 ```flow
 person: A message
 model: What is it about?
-code: Question -- the guide | tool: Breakdown -- the plumber | person: Money -- Nadia
+code: Question -- the guide | tool: Breakdown -- the plumber | person: Money -- Yasmine
 ```
 
 A small call sorts, then each message goes to its own treatment, with its own instructions and sometimes its own model.

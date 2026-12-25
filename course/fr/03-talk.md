@@ -74,22 +74,22 @@ Deux onglets ouverts sur la même conversation peuvent écrire en même temps. U
 title: Écrire un bon prompt système
 short: Écris-le comme une fiche pour un remplaçant : son rôle, ce qu'il a, ce qu'il doit faire, ce qu'il n'a pas le droit de faire, et quand il doit demander.
 
-Nadia part en vacances et laisse les clés de sa boîte de messages à quelqu'un qui n'a jamais vu le studio. Que doit-elle lui écrire ? Voilà exactement la question du **prompt système**. Si une personne intelligente mais nouvelle ne peut pas faire le travail avec ta fiche, le modèle non plus.
+Yasmine part en vacances et laisse les clés de sa boîte de messages à quelqu'un qui n'a jamais vu le studio. Que doit-elle lui écrire ? Voilà exactement la question du **prompt système**. Si une personne intelligente mais nouvelle ne peut pas faire le travail avec ta fiche, le modèle non plus.
 
 ## Une structure qui marche
 
 ```text
-Tu réponds aux clients du studio de Nadia, à Lyon.
+Tu réponds aux clients du studio de Yasmine, à Lyon.
 
 <objectif>
-Que chaque client ait une réponse exacte en moins d'une minute, ou que Nadia soit prévenue.
+Que chaque client ait une réponse exacte en moins d'une minute, ou que Yasmine soit prévenue.
 </objectif>
 
 <regles>
-- Réponds avec le guide. Si la réponse n'y est pas, préviens Nadia avec l'outil ask_host :
+- Réponds avec le guide. Si la réponse n'y est pas, préviens Yasmine avec l'outil ask_host :
   mieux vaut attendre une heure que donner un faux renseignement.
 - Ne donne le code de la porte qu'à une personne dont la réservation est payée.
-- Tu ne peux ni rembourser, ni changer un prix. Dis que Nadia va répondre.
+- Tu ne peux ni rembourser, ni changer un prix. Dis que Yasmine va répondre.
 </regles>
 
 <style>
@@ -99,7 +99,7 @@ Deux phrases, dans la langue du client. Pas d'excuses à rallonge.
 
 ## Ce qui fait la différence
 
-1. **Donne la raison.** « Préviens Nadia, car un faux renseignement coûte une mauvaise note » marche mieux que « préviens Nadia ». Avec la raison, le modèle sait quoi faire dans un cas que tu n'as pas prévu.
+1. **Donne la raison.** « Préviens Yasmine, car un faux renseignement coûte une mauvaise note » marche mieux que « préviens Yasmine ». Avec la raison, le modèle sait quoi faire dans un cas que tu n'as pas prévu.
 2. **Dis ce qu'il faut faire**, pas seulement ce qu'il ne faut pas. « Réponds en deux phrases » est plus clair que « ne sois pas trop long ».
 3. **Sépare les morceaux** avec des titres ou des balises. Ça aide le modèle à distinguer tes règles du texte d'un client.
 4. **Prévois la sortie de secours.** Que faire quand on ne sait pas ? Sans réponse à cette question, il invente.
@@ -120,7 +120,7 @@ Avant :
 
 Tout est vrai, rien n'est utile : le modèle aurait fait pareil sans. Après :
 
-> Tu réponds aux clients du studio de Nadia, par message. Ils sont souvent en route, sur leur téléphone : trois phrases au plus. Tes seules sources sont le guide et la réservation. Si la réponse n'y est pas, dis-le et propose de demander à Nadia. Ne promets jamais un remboursement : seule Nadia décide.
+> Tu réponds aux clients du studio de Yasmine, par message. Ils sont souvent en route, sur leur téléphone : trois phrases au plus. Tes seules sources sont le guide et la réservation. Si la réponse n'y est pas, dis-le et propose de demander à Yasmine. Ne promets jamais un remboursement : seule Yasmine décide.
 
 La seconde version dit **qui lit, dans quelle situation, avec quelles sources, et quoi faire quand ça coince**. Et elle donne les raisons. Un modèle qui sait pourquoi il faut être court gère mieux les cas que tu n'as pas prévus.
 
@@ -136,7 +136,7 @@ La seconde version dit **qui lit, dans quelle situation, avec quelles sources, e
 ? Quelle consigne aidera le plus dans un cas imprévu ?
 - « Sois professionnel. » | Trop vague : deux personnes l'interpréteraient différemment.
 - « IMPORTANT : ne fais JAMAIS d'erreur !!! » | Crier n'apprend pas quoi faire.
-+ « Si tu n'es pas sûr, préviens Nadia : un faux renseignement coûte plus cher qu'une heure d'attente. » | Une action claire, et la raison qui permet de juger les autres cas.
++ « Si tu n'es pas sûr, préviens Yasmine : un faux renseignement coûte plus cher qu'une heure d'attente. » | Une action claire, et la raison qui permet de juger les autres cas.
 
 ? Où mets-tu la date du jour et le nom du client ?
 - Tout en haut, pour qu'il les voie | Le début changerait à chaque fois, et le cache ne servirait plus.

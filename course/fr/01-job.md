@@ -135,7 +135,7 @@ Un diplôme aide à passer le premier tri dans certaines entreprises. Ensuite, o
 
 Les chapitres se suivent, mais tu peux sauter ce que tu connais : chaque leçon finit par trois questions, et si tu réponds juste sans lire, passe à la suivante. Quand une leçon a sa version jouable, joue-la. On retient mieux une facture payée deux fois quand c'est soi-même qui l'a payée.
 
-!nadia Bonjour, moi c'est Nadia. Dans le jeu, je loue un petit studio et j'ai besoin d'un agent pour répondre aux clients. On va s'en servir d'exemple pendant tout le cours.
+!yasmine Bonjour, moi c'est Yasmine. Dans le jeu, je loue un petit studio et j'ai besoin d'un agent pour répondre aux clients. On va s'en servir d'exemple pendant tout le cours.
 
 ## Ce qui sépare un débutant d'un confirmé
 Le débutant sait **faire marcher** un agent. Le confirmé sait dire **quand il ne marche pas**, et à quelle fréquence. C'est la vraie marche à monter, et elle tient à quatre habitudes :

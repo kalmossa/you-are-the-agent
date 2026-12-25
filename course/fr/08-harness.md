@@ -232,7 +232,7 @@ Et dis la vraie intention : « Le but est que les remboursements soient justes. 
 title: Quand demander à une personne
 short: Tout valider rend l'agent inutile. Ne rien valider le rend dangereux. La bonne ligne dépend de ce qu'on peut annuler.
 
-Si Nadia doit approuver chaque message, autant répondre elle-même. Si elle n'approuve rien, elle découvrira un jour un remboursement de 900 €. Tout l'art est de savoir où mettre la barrière.
+Si Yasmine doit approuver chaque message, autant répondre elle-même. Si elle n'approuve rien, elle découvrira un jour un remboursement de 900 €. Tout l'art est de savoir où mettre la barrière.
 
 ## Deux questions pour décider
 
@@ -262,7 +262,7 @@ Mauvaise : « Exécuter `refund` ? [oui] [non] ». Personne ne sait ce qu'il acc
 
 ## Attendre sans rester bloqué
 
-Nadia répondra peut-être demain. L'agent ne doit pas dormir vingt heures en mémoire. On enregistre l'état, on arrête tout, et on repart à sa réponse. C'est ce que fait `request` dans le code, et c'est ce que les frameworks appellent *interrupt* et *resume*.
+Yasmine répondra peut-être demain. L'agent ne doit pas dormir vingt heures en mémoire. On enregistre l'état, on arrête tout, et on repart à sa réponse. C'est ce que fait `request` dans le code, et c'est ce que les frameworks appellent *interrupt* et *resume*.
 
 ## Reprendre la main
 
@@ -291,7 +291,7 @@ Glisse de temps en temps une demande **fausse** exprès, en prévenant l'équipe
 + Virer 900 € à un client | Ça sort, et ça ne se défait pas.
 - Écrire un brouillon | On peut le jeter.
 
-? L'agent demande un accord à Nadia, qui répond le lendemain. Que fait-il en attendant ?
+? L'agent demande un accord à Yasmine, qui répond le lendemain. Que fait-il en attendant ?
 - Il tourne en boucle en vérifiant | Vingt heures d'appels pour rien.
 - Il décide à sa place au bout d'une heure | Alors la validation ne sert à rien.
 + Son état est enregistré, et il repart avec la réponse | Rien ne tourne pendant l'attente.
@@ -354,7 +354,7 @@ Fait : 1 à 23. Dernier commit : a41f0c.
 En cours : page 24, le tableau déborde sur téléphone.
 Déjà essayé : réduire la police (illisible).
 Décidé : les tableaux défilent dans leur cadre.
-Ne pas toucher : la page 31, en attente de Nadia.
+Ne pas toucher : la page 31, en attente de Yasmine.
 ```
 
 Les deux lignes qu'on oublie toujours : « déjà essayé » et « décidé ». Sans elles, il refait la même erreur, ou change d'avis au milieu.

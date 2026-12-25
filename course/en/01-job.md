@@ -135,7 +135,7 @@ A degree helps to get through the first sorting in some companies. After that, y
 
 The chapters follow each other, but skip what you know: each lesson ends with three questions, and if you get them right without reading, move on. When a lesson has a playable version, play it. An invoice paid twice is easier to remember when you're the one who paid it.
 
-!nadia Hello, I'm Nadia. In the game, I rent out a small flat and I need an agent to answer the guests. We'll use it as an example all the way through.
+!yasmine Hello, I'm Yasmine. In the game, I rent out a small flat and I need an agent to answer the guests. We'll use it as an example all the way through.
 
 ## What separates a beginner from someone experienced
 A beginner can **make an agent work**. Someone experienced can say **when it doesn't**, and how often. That's the real step to climb, and it comes down to four habits:

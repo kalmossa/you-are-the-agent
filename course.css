@@ -331,38 +331,38 @@ html:not(.js) .fold { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .course * { transition: none !important; } }
 
-/* Nadia, who answers questions */
+/* Yasmine, who answers questions */
 #ask { display: none; position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 5; align-items: center; gap: 0.6rem; padding: 0.35rem 1rem 0.35rem 0.35rem; background: var(--person); color: #17201e; border: 0; border-radius: 0.6rem; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 3px 14px #0006; }
 .js #ask:not([hidden]) { display: flex; }
 #ask svg { width: 2.5rem; height: 2.5rem; border-radius: 0.4rem; }
 #ask:hover { background: #ffbe4d; }
-#nadia { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 6; width: min(27rem, calc(100vw - 2.5rem)); height: min(40rem, calc(100dvh - 2.5rem)); display: flex; flex-direction: column; background: var(--card); color: var(--ink); border: 1.5px solid var(--line); border-radius: 0.8rem; box-shadow: 0 10px 40px #0008; overflow: hidden; }
-#nadia header { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); }
-#nadia header svg { width: 2.75rem; height: 2.75rem; border-radius: 0.4rem; }
-#nadia h2 { font-size: 1.2rem; margin: 0; }
-#nadia .shut { margin-left: auto; width: 2.5rem; height: 2.5rem; background: none; border: 0; color: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
-#nadia .talks { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 0.9rem; display: flex; flex-direction: column; gap: 1rem; line-height: 1.5; }
-#nadia .hers > * + *, #nadia .found-in { margin-top: 0.6rem; }
-#nadia .mine { align-self: flex-end; max-width: 85%; background: var(--person); color: #17201e; padding: 0.5rem 0.8rem; border-radius: 0.8rem 0.8rem 0.15rem 0.8rem; white-space: pre-wrap; }
-#nadia .hers ul:not(.ideas) { padding-left: 1.1rem; list-style: disc; }
-#nadia .hers li + li { margin-top: 0.3rem; }
-#nadia .step { color: var(--ink-soft); font-size: 0.9375rem; }
-#nadia .hers > .step + .step { margin-top: 0.15rem; }
-#nadia .ideas { list-style: none; padding: 0; }
-#nadia .ideas button { background: none; border: 1.5px solid var(--line); border-radius: 0.5rem; padding: 0.45rem 0.75rem; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-#nadia .ideas button:hover { border-color: var(--amber); }
-#nadia .ref { display: inline-block; min-width: 1.35em; padding: 0 0.3em; border-radius: 0.3rem; background: var(--soft); font-size: 0.8125rem; text-align: center; text-decoration: none; }
-#nadia .found-in { border-top: 1px solid var(--line); padding-top: 0.6rem; font-size: 0.9375rem; }
-#nadia .found-in ol { padding-left: 1.3rem; list-style: decimal; }
-#nadia form { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; padding: 0.75rem 0.9rem; border-top: 1px solid var(--line); }
-#nadia textarea { font: inherit; resize: none; padding: 0.5rem 0.7rem; border: 1.5px solid var(--line); border-radius: 0.5rem; background: var(--paper); color: inherit; min-width: 0; }
-#nadia form small { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.35; }
+#yasmine { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 6; width: min(27rem, calc(100vw - 2.5rem)); height: min(40rem, calc(100dvh - 2.5rem)); display: flex; flex-direction: column; background: var(--card); color: var(--ink); border: 1.5px solid var(--line); border-radius: 0.8rem; box-shadow: 0 10px 40px #0008; overflow: hidden; }
+#yasmine header { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); }
+#yasmine header svg { width: 2.75rem; height: 2.75rem; border-radius: 0.4rem; }
+#yasmine h2 { font-size: 1.2rem; margin: 0; }
+#yasmine .shut { margin-left: auto; width: 2.5rem; height: 2.5rem; background: none; border: 0; color: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+#yasmine .talks { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 0.9rem; display: flex; flex-direction: column; gap: 1rem; line-height: 1.5; }
+#yasmine .hers > * + *, #yasmine .found-in { margin-top: 0.6rem; }
+#yasmine .mine { align-self: flex-end; max-width: 85%; background: var(--person); color: #17201e; padding: 0.5rem 0.8rem; border-radius: 0.8rem 0.8rem 0.15rem 0.8rem; white-space: pre-wrap; }
+#yasmine .hers ul:not(.ideas) { padding-left: 1.1rem; list-style: disc; }
+#yasmine .hers li + li { margin-top: 0.3rem; }
+#yasmine .step { color: var(--ink-soft); font-size: 0.9375rem; }
+#yasmine .hers > .step + .step { margin-top: 0.15rem; }
+#yasmine .ideas { list-style: none; padding: 0; }
+#yasmine .ideas button { background: none; border: 1.5px solid var(--line); border-radius: 0.5rem; padding: 0.45rem 0.75rem; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#yasmine .ideas button:hover { border-color: var(--amber); }
+#yasmine .ref { display: inline-block; min-width: 1.35em; padding: 0 0.3em; border-radius: 0.3rem; background: var(--soft); font-size: 0.8125rem; text-align: center; text-decoration: none; }
+#yasmine .found-in { border-top: 1px solid var(--line); padding-top: 0.6rem; font-size: 0.9375rem; }
+#yasmine .found-in ol { padding-left: 1.3rem; list-style: decimal; }
+#yasmine form { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; padding: 0.75rem 0.9rem; border-top: 1px solid var(--line); }
+#yasmine textarea { font: inherit; resize: none; padding: 0.5rem 0.7rem; border: 1.5px solid var(--line); border-radius: 0.5rem; background: var(--paper); color: inherit; min-width: 0; }
+#yasmine form small { grid-column: 1 / -1; color: var(--ink-soft); font-size: 0.8125rem; line-height: 1.35; }
 @media (max-width: 34rem) {
-  #nadia { right: 0; bottom: 0; width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  #yasmine { right: 0; bottom: 0; width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
   #ask { right: 0.75rem; bottom: 0.75rem; padding-right: 0.35rem; }
   #ask span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media print { #ask, #nadia { display: none !important; } }
+@media print { #ask, #yasmine { display: none !important; } }
 /* The game has its own .hers: not here. */
-#nadia .hers, #nadia .hers p:not(.step), #nadia .hers li { color: var(--ink); }
-#nadia .hers b { background: none; padding: 0; color: inherit; font-weight: 700; }
+#yasmine .hers, #yasmine .hers p:not(.step), #yasmine .hers li { color: var(--ink); }
+#yasmine .hers b { background: none; padding: 0; color: inherit; font-weight: 700; }

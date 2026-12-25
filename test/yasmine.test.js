@@ -1,4 +1,4 @@
-// Nadia: her search, her relay, and what she writes on the page. The model is played by a stand-in.
+// Yasmine: her search, her relay, and what she writes on the page. The model is played by a stand-in.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

@@ -20,7 +20,7 @@ Le travail se découpe toujours de la même façon. Entre deux étapes, le code 
 ```flow
 person: Un message
 model: De quoi s'agit-il ?
-code: Question -- guide | tool: Panne -- artisan | person: Argent -- Nadia
+code: Question -- guide | tool: Panne -- artisan | person: Argent -- Yasmine
 ```
 
 Un petit appel classe, puis chacun part vers son traitement, avec ses propres consignes et parfois son propre modèle.

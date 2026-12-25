@@ -414,7 +414,7 @@ function paintHome() {
   const hour = now.getHours() + now.getMinutes() / 60;
   const asleep = hour >= 23 || hour < 7.5;
   const season = ["winter", "spring", "summer", "autumn"][Math.floor(((now.getMonth() + 1) % 12) / 3)];
-  paintFlat(document.querySelector("#flat").getContext("2d"), { season, hour, guest: "Nadia", x: Math.max(spotOf(hour), 84), asleep, owned: rental.ownedAtHome(), time: 4200 });
+  paintFlat(document.querySelector("#flat").getContext("2d"), { season, hour, guest: "Yasmine", x: Math.max(spotOf(hour), 84), asleep, owned: rental.ownedAtHome(), time: 4200 });
 }
 
 function paintLicence() {

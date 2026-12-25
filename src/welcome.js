@@ -18,7 +18,7 @@ export function openWelcome() {
   dialog.setAttribute("aria-label", t().title);
   // Both languages at once: nobody has chosen yet.
   const hello = lang === "fr" ? "Salut ! On joue en quelle langue ? Hi! Which language shall we play in?" : "Hi! Which language shall we play in? Salut ! On joue en quelle langue ?";
-  dialog.innerHTML = talkHtml("Nadia", hello, { mood: "happy", more: languages });
+  dialog.innerHTML = talkHtml("Yasmine", hello, { mood: "happy", more: languages });
   dialog.addEventListener("close", () => {
     storage.set("welcome", true);
     dialog?.remove();
@@ -30,7 +30,7 @@ export function openWelcome() {
 
 /** The language is chosen: now, what this place is. */
 export function sayWelcome() {
-  dialog.innerHTML = talkHtml("Nadia", t().welcome.text, {
+  dialog.innerHTML = talkHtml("Yasmine", t().welcome.text, {
     more: `<div class="row"><button class="button main" data-do="welcomeGo">${esc(t().welcome.tutorial)}</button><button class="button" data-do="welcomeClose">${esc(t().welcome.look)}</button></div>`,
   });
   dialog.querySelector("button").focus();

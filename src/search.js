@@ -1,4 +1,4 @@
-// The search of Nadia: BM25 over the passages of the lessons and the words of the glossary. It runs in the browser.
+// The search of Yasmine: BM25 over the passages of the lessons and the words of the glossary. It runs in the browser.
 import { wordsOf as cut } from "./exercises.js";
 
 /** "Choosing" finds "choose". */

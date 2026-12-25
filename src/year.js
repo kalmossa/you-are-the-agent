@@ -140,7 +140,7 @@ export function paintYear(year, canvas, time, passed) {
 
 /** Without any movement: for the pages where nothing happens. */
 export function paintStill(canvas, year) {
-  const still = year.ending ? { season: "winter", hour: 18.6, guest: year.years.length && yearEnding(year).stars === 0 ? null : "Nadia", mood: "happy" } : { season: partOf(year).id, hour: 10 };
+  const still = year.ending ? { season: "winter", hour: 18.6, guest: year.years.length && yearEnding(year).stars === 0 ? null : "Yasmine", mood: "happy" } : { season: partOf(year).id, hour: 10 };
   paintFlat(canvas.getContext("2d"), { ...still, owned: [...year.owned, ...year.picked], x: spots.table, time: 4200 });
 }
 
@@ -265,7 +265,7 @@ function prepareHtml(year) {
   const written = year.picked.filter((id) => promptParts.includes(id));
   return `<main class="shop-page year prepare"><section class="bench">
       <h1>${text(part.name)}</h1>
-      ${talkHtml("Nadia", `${year.part ? "" : `${season.teach[lang]} `}${season.advice[part.id][lang]}`)}
+      ${talkHtml("Yasmine", `${year.part ? "" : `${season.teach[lang]} `}${season.advice[part.id][lang]}`)}
       <h2>${esc(words().bookings)}</h2>
       <ul class="bookings">${part.stays.filter(({ visitor }) => !visitor).map(({ guest, from, to, note }) => `<li>${face(guest)}<div><b>${esc(guest)}</b> <small>${esc(words().dates(from, to))}</small><p>${text(note)}</p></div></li>`).join("")}</ul>
     </section>
@@ -291,7 +291,7 @@ function reviewHtml(year) {
   const comment = (stars, i) => season.reviews[stars][i % season.reviews[stars].length];
   return `<main class="end year-review"><section class="verdict"><h1 tabindex="-1" id="verdict">${esc(words().endOf(text(part.name).toLowerCase()))}</h1>${statsHtml([result])}</section>
     <section><h2>${esc(words().reviews)}</h2><ul class="bookings">${result.stays.map(({ guest, stars }, i) => `<li>${face(guest, stars >= 4 ? "happy" : "worried")}<div><b>${esc(guest)}</b>${pixelStars(stars)}<span class="sr-only">${stars}/5</span><p>${text(comment(stars, i))}</p></div></li>`).join("")}</ul></section>
-    <section class="recap">${talkHtml("Nadia", season.recap[missing.length ? "some" : "nothing"][lang], {
+    <section class="recap">${talkHtml("Yasmine", season.recap[missing.length ? "some" : "nothing"][lang], {
       mood: missing.length ? "think" : "happy",
       more: missing.length ? `<ul class="stuffs">${missing.map((id) => `<li class="stuff">${icon(id)}<span><b>${text(improvement(id).name)}</b><small>${text(improvement(id).about)}</small></span></li>`).join("")}</ul>` : "",
     })}

@@ -198,7 +198,7 @@ Contribuer à un projet libre marche aussi très bien. Commence par corriger une
 ## La démo de trois minutes
 On te dira : « Montrez-moi. » Prépare toujours la même suite :
 
-1. **le problème**, en une phrase et une personne : « Nadia répond quarante fois à la même question » ;
+1. **le problème**, en une phrase et une personne : « Yasmine répond quarante fois à la même question » ;
 2. **un cas simple** qui marche, en vrai ;
 3. **un cas piégé** : l'agent refuse, ou demande ;
 4. **les chiffres**, et comment tu les as eus ;
@@ -342,7 +342,7 @@ Et la meilleure de toutes : les traces de ton propre agent.
 
 Tu as lu le cours. C'est la moitié facile. Choisis **un** problème agaçant autour de toi, et mets une première version en ligne ce week-end. Elle sera bancale. Tu écriras dix cas de test, tu liras ses erreurs, tu la répareras. À la troisième réparation, tu fais ce métier.
 
-!nadia Merci de m'avoir accompagnée jusqu'ici. Mon studio tourne, les casseroles sont à leur place, et je dors la nuit. À ton tour de construire quelque chose. Et si ce cours t'a aidé, une étoile sur GitHub aide les autres à le trouver.
+!yasmine Merci de m'avoir accompagnée jusqu'ici. Mon studio tourne, les casseroles sont à leur place, et je dors la nuit. À ton tour de construire quelque chose. Et si ce cours t'a aidé, une étoile sur GitHub aide les autres à le trouver.
 
 ## Lire un article de recherche en vingt minutes
 Pas de la première à la dernière ligne :

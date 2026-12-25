@@ -84,9 +84,9 @@ projet vaut le coup.
 Les textes sont écrits pour ce site, et chaque leçon donne ses sources. Les faits ont été vérifiés le 24 décembre 2026. Ce métier bouge
 vite : si une page a vieilli, le lien en bas te mène droit au fichier à corriger.
 
-### Demander à Nadia
+### Demander à Yasmine
 
-Sur chaque page du cours, sauf les tests, un bouton ouvre une discussion avec Nadia. Tu poses ta question, elle cherche
+Sur chaque page du cours, sauf les tests, un bouton ouvre une discussion avec Yasmine. Tu poses ta question, elle cherche
 dans les leçons, répond, et donne les leçons d'où vient sa réponse.
 
 1. **La recherche tourne dans ton navigateur** ([`src/search.js`](src/search.js)) : BM25 sur les passages des leçons et les
@@ -96,15 +96,15 @@ dans les leçons, répond, et donne les leçons d'où vient sa réponse.
    gratuite. Il relit lui-même les passages sur le site : impossible de lui faire lire un autre texte.
 3. **Le modèle peut chercher encore une fois** avec ses propres mots, puis il doit répondre. Un numéro de source qui ne mène
    nulle part est retiré par le code.
-4. **Quand la part gratuite du jour est finie**, ou sans relais, Nadia montre les leçons qui en parlent.
+4. **Quand la part gratuite du jour est finie**, ou sans relais, Yasmine montre les leçons qui en parlent.
 
 Elle suit la conversation, sait quelle leçon est ouverte (« résume cette leçon »), et discute aussi. Si le cours ne parle
 pas d'un sujet, elle aide avec ce qu'elle sait, et la page le dit.
 
 Le relais ne garde pas les questions. Elle reste une IA : elle peut se tromper, et c'est écrit sous la question.
 
-Pour l'essayer chez toi avec [Ollama](https://ollama.com) : `npm start` dans un terminal, `npm run nadia` dans un autre.
-`npm run nadia -- --check` lui pose 40 questions, et `--check --traps` dix pièges.
+Pour l'essayer chez toi avec [Ollama](https://ollama.com) : `npm start` dans un terminal, `npm run yasmine` dans un autre.
+`npm run yasmine -- --check` lui pose 40 questions, et `--check --traps` dix pièges.
 
 ## Le jeu
 
@@ -116,7 +116,7 @@ Tu suis un chemin en quatre étapes, et tu peux sauter à la suivante quand tu v
    connaissent rien.
 2. **[Les missions](#les-missions)** : six parties plus longues, une idée à chaque fois, des outils à l'injection de
    prompt. Tu es l'agent.
-3. **[Ton premier agent](#ton-premier-agent--un-studio-à-louer)** : Nadia, la prof, t'aide à construire celui qui s'occupe
+3. **[Ton premier agent](#ton-premier-agent--un-studio-à-louer)** : Yasmine, la prof, t'aide à construire celui qui s'occupe
    d'un studio à louer. Ensuite, il doit tenir une année entière, avec des clients et leurs problèmes.
 4. **[Au bureau](#au-bureau)** : six exercices tirés du métier d'ingénieur IA.
 
@@ -136,7 +136,7 @@ Et autour :
 - **Des réglages** : langue, son, animations, taille du texte. Le jeu marche sur téléphone et au clavier.
 - **Une page « Le projet »** : ce que tu vas apprendre, comment c'est fait, et ce que deviennent tes données.
 
-À ta première visite, Nadia te demande ta langue, puis te propose le didacticiel.
+À ta première visite, Yasmine te demande ta langue, puis te propose le didacticiel.
 
 ## Le didacticiel
 
@@ -167,7 +167,7 @@ passe à chaque coup.
 
 ## Ton premier agent : un studio à louer
 
-Tu loues un petit studio. Les messages tombent à toute heure, et tu aimerais dormir. Nadia te montre comment construire
+Tu loues un petit studio. Les messages tombent à toute heure, et tu aimerais dormir. Yasmine te montre comment construire
 l'agent qui répond à ta place, en six étapes :
 
 | Étape | Ce que tu fais | Ce que tu apprends |

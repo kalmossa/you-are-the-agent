@@ -16,6 +16,6 @@
     "workshop": "node scripts/workshop.mjs",
     "season": "node scripts/season.mjs",
     "compare": "node scripts/compare.mjs",
-    "nadia": "node scripts/nadia.mjs"
+    "yasmine": "node scripts/yasmine.mjs"
   }
 }

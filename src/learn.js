@@ -45,16 +45,16 @@ export function filter(items, textOf, after = () => {}) {
   });
 }
 
-/* Nadia. Her script is only loaded when somebody calls her. */
+/* Yasmine. Her script is only loaded when somebody calls her. */
 
 const askButton = document.querySelector("#ask");
-let showNadia;
+let showYasmine;
 askButton?.addEventListener("click", async () => {
-  if (showNadia) return showNadia(true);
+  if (showYasmine) return showYasmine(true);
   askButton.disabled = true;
   try {
     const { open } = await import("./ask.js");
-    showNadia = open(t, page.lang, new URL(document.querySelector(".two-parts a").href).pathname);
+    showYasmine = open(t, page.lang, new URL(document.querySelector(".two-parts a").href).pathname);
   } finally {
     askButton.disabled = false;
   }

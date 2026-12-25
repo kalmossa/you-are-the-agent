@@ -114,7 +114,7 @@ The ceiling must be in *your* code. An alert from the provider that arrives the 
 
 ## Is it worth it?
 
-Compare with what it replaces. An answer at 8 cents that saves Nadia five minutes is a very good deal. The same answer on a free site with a million visitors isn't. **The economics of the product** are part of the job.
+Compare with what it replaces. An answer at 8 cents that saves Yasmine five minutes is a very good deal. The same answer on a free site with a million visitors isn't. **The economics of the product** are part of the job.
 
 !job Know how to do this calculation in your head, out loud: "5,000 requests a day, 6 steps, 5,000 tokens read per step on average, so 150 million tokens a day…" You'll be asked for it in design interviews.
 

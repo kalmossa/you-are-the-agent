@@ -198,7 +198,7 @@ Contributing to an open source project works very well too. Start by correcting 
 ## The three-minute demo
 People will say: "Show me." Always prepare the same series:
 
-1. **the problem**, in one sentence and one person: "Nadia answers the same question forty times";
+1. **the problem**, in one sentence and one person: "Yasmine answers the same question forty times";
 2. **a simple case** that works, for real;
 3. **a trap**: the agent refuses, or asks;
 4. **the figures**, and how you got them;
@@ -342,7 +342,7 @@ And the best one of all: the traces of your own agent.
 
 You've read the course. That's the easy half. Choose **one** annoying problem around you, and put a first version online this weekend. It will be wobbly. You'll write ten test cases, read its mistakes, repair it. By the third repair, you're doing this job.
 
-!nadia Thank you for coming this far with me. My flat is running, the saucepans are in their place, and I sleep at night. Now it's your turn to build something. And if this course helped you, a star on GitHub helps others find it.
+!yasmine Thank you for coming this far with me. My flat is running, the saucepans are in their place, and I sleep at night. Now it's your turn to build something. And if this course helped you, a star on GitHub helps others find it.
 
 ## Reading a research paper in twenty minutes
 Not from the first line to the last:

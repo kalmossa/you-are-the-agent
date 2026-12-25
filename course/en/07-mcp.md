@@ -2,7 +2,7 @@
 title: MCP: a common socket for tools
 short: Instead of coding the same connection again for each application, you write a server once, and every compatible agent uses it.
 
-You wrote a tool that reads Nadia's calendar, for your agent. One colleague wants the same in their code editor, another in their desktop assistant. Three applications, ten services: thirty connections to write. **MCP**, the *Model Context Protocol*, is a common socket: each service writes a server, each application writes a client, and everything plugs together.
+You wrote a tool that reads Yasmine's calendar, for your agent. One colleague wants the same in their code editor, another in their desktop assistant. Three applications, ten services: thirty connections to write. **MCP**, the *Model Context Protocol*, is a common socket: each service writes a server, each application writes a client, and everything plugs together.
 
 ## The three roles
 
@@ -149,7 +149,7 @@ The most common mistake on a local server is still a debugging `print`: standard
 title: Writing your own MCP server
 short: A Python function with types and a docstring becomes a tool. Twenty lines, and any compatible application can use it.
 
-Take Nadia's flat: one tool that reads a booking, one resource that returns the guide.
+Take Yasmine's flat: one tool that reads a booking, one resource that returns the guide.
 
 @code mcp_server.py
 
@@ -402,7 +402,7 @@ print(len(late), "reminders sent")
 
 Two hundred bookings handled, a single line read by the model. This is called **programmatic tool calling**, or *code mode*. It takes a [[sandbox|sandbox]], and the same checks on each tool.
 
-!trap Don't hide a tool that protects. If "ask Nadia" only shows up in a search, the agent won't think of it at the moment it needs it.
+!trap Don't hide a tool that protects. If "ask Yasmine" only shows up in a search, the agent won't think of it at the moment it needs it.
 
 ## Counting what tools cost
 Open a request and measure the weight of the tool descriptions. Servers plugged in "just in case" easily add tens of thousands of tokens, read at **every** step, before the question even starts.
