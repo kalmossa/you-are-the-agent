@@ -86,6 +86,8 @@ vite : si une page a vieilli, le lien en bas te mène droit au fichier à corrig
 
 ### Demander à Yasmine
 
+![La discussion avec Yasmine, à côté d’une leçon](docs/yasmine.fr.png)
+
 Sur chaque page du cours, sauf les tests, un bouton ouvre une discussion avec Yasmine. Tu poses ta question, elle cherche
 dans les leçons, répond, et donne les leçons d'où vient sa réponse.
 

@@ -85,6 +85,8 @@ fast: if a page has aged, the link at the bottom takes you straight to the file 
 
 ### Ask Yasmine
 
+![The chat with Yasmine, next to a lesson](docs/yasmine.png)
+
 On every page of the course, except the tests, a button opens a chat with Yasmine. You ask, she looks in the lessons,
 answers, and gives the lessons her answer comes from.
 
