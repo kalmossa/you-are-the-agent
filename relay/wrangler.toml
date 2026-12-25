@@ -1,0 +1,23 @@
+# The relay of Nadia on Cloudflare, with the free plan: npx wrangler deploy (from this folder). It runs at nadia.kalmossa.workers.dev
+name = "nadia"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SITE = "https://kalmossa.github.io/you-are-the-agent/"
+ORIGIN = "https://kalmossa.github.io"
+
+[ai]
+binding = "AI"
+
+# Eight calls a minute for one visitor. A question takes one or two.
+[[ratelimits]]
+name = "VISITOR"
+namespace_id = "4300"
+simple = { limit = 8, period = 60 }
+
+# Questions are not written anywhere.
+[observability]
+enabled = false

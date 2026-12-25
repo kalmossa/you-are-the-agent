@@ -1,0 +1,22 @@
+[
+ {"fr":"c'est quoi une hallucination ?","en":"what is a hallucination?","in":["next-token","rag"]},
+ {"fr":"il faut quel niveau en maths ?","en":"how much maths do I need?","in":["maths-in-brief","before-you-start","how-to-use-this","machine-learning-in-brief"]},
+ {"fr":"mon agent a supprimé des fichiers, comment éviter ça ?","en":"my agent deleted files, how do I prevent that?","in":["sandbox","human-in-the-loop","hooks-and-checks","agent-identity","guardrails","kinds-of-tools","coding-agents"]},
+ {"fr":"différence entre skills et outils","en":"difference between skills and tools","in":["skills","too-many-tools","kinds-of-tools"]},
+ {"fr":"c'est quoi le cache de prompt","en":"what is prompt caching","in":["prompt-caching"]},
+ {"fr":"brancher mon agent à une base de données","en":"connect my agent to a database","in":["ask-a-database","sql-and-databases"]},
+ {"fr":"comment suivre ce que fait mon agent en production ?","en":"how do I follow what my agent does in production?","in":["traces","incidents","eval-tools"]},
+ {"fr":"un modèle qui réfléchit avant de répondre","en":"a model that thinks before answering","in":["reasoning-models","choose-a-model"]},
+ {"fr":"où ranger ma clé api ?","en":"where do I keep my api key?","in":["security-basics","first-call","clean-projects","terminal-and-linux","agent-identity","web-and-apis"]},
+ {"fr":"l'agent peut payer à ma place ?","en":"can an agent pay for me?","in":["agents-that-pay"]},
+ {"fr":"mon agent oublie ce que je lui ai dit","en":"my agent forgets what I told it","in":["kinds-of-memory","keeping-memory","context-window","compaction","context-rot","messages"]},
+ {"fr":"faire tourner l'agent sans abîmer mon ordinateur","en":"run the agent without breaking my computer","in":["sandbox"]},
+ {"fr":"combien d'exemples il faut pour tester ?","en":"how many examples do I need to test it?","in":["first-eval","test-data","luck-or-progress"]},
+ {"fr":"lire des images et des pdf","en":"read images and pdfs","in":["images-and-voice","data-pipeline"]},
+ {"fr":"comment les entreprises utilisent les agents","en":"how do companies use agents","in":["the-job","business-value","agent-or-not","what-is-an-agent"]},
+ {"fr":"changer de version de modèle sans tout casser","en":"change the model version without breaking everything","in":["versions-and-releases","choose-a-model","routing-and-gateways"]},
+ {"fr":"git c'est quoi","en":"what is git","in":["git-and-github"]},
+ {"fr":"comment rester à jour ça change tout le temps","en":"how do I keep up when it changes all the time","in":["keep-learning"]},
+ {"fr":"agent qui clique sur l'écran","en":"agent that clicks on the screen","in":["computer-use"]},
+ {"fr":"graphe de connaissances utile ou pas","en":"are knowledge graphs useful","in":["knowledge-graphs"]}
+]

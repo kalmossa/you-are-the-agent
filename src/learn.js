@@ -45,6 +45,21 @@ export function filter(items, textOf, after = () => {}) {
   });
 }
 
+/* Nadia. Her script is only loaded when somebody calls her. */
+
+const askButton = document.querySelector("#ask");
+let showNadia;
+askButton?.addEventListener("click", async () => {
+  if (showNadia) return showNadia(true);
+  askButton.disabled = true;
+  try {
+    const { open } = await import("./ask.js");
+    showNadia = open(t, page.lang, new URL(document.querySelector(".two-parts a").href).pathname);
+  } finally {
+    askButton.disabled = false;
+  }
+});
+
 /* Each kind of page */
 
 const pages = {

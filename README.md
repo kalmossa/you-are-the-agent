@@ -83,6 +83,28 @@ it.
 The texts were written for this site, and each lesson gives its sources. The facts were checked on 24 December 2026. This job moves
 fast: if a page has aged, the link at the bottom takes you straight to the file to correct.
 
+### Ask Nadia
+
+On every page of the course, except the tests, a button opens a chat with Nadia. You ask, she looks in the lessons,
+answers, and gives the lessons her answer comes from.
+
+1. **The search runs in your browser** ([`src/search.js`](src/search.js)): BM25 over the passages of the lessons and the words
+   of the glossary, with typing mistakes and everyday words. On 20 fresh questions, the right lesson is in the six
+   passages that are kept 18 times in each language (`node scripts/search.mjs`).
+2. **A small relay calls the model** ([`relay/worker.js`](relay/worker.js)): a Cloudflare Worker and Gemma 4, on the free plan.
+   It reads the passages on the site itself: nobody can make it read another text.
+3. **The model may search once more** with its own words, then it has to answer. The code takes out a source number that
+   leads nowhere.
+4. **When the free share of the day is used up**, or without the relay, Nadia shows the lessons that talk about it.
+
+She follows the conversation, knows which lesson is open ("sum up this lesson"), and chats too. When the course doesn't
+cover a subject, she helps with what she knows, and the page says so.
+
+The relay doesn't keep the questions. She is still an AI: she can be wrong, and it says so under the question.
+
+To try it at home with [Ollama](https://ollama.com): `npm start` in one terminal, `npm run nadia` in another.
+`npm run nadia -- --check` asks her 40 questions, and `--check --traps` tries ten traps.
+
 ## The game
 
 ![A game: the bank doesn't answer, the player pays again, and the lights come on to an invoice paid twice](docs/demo.gif)

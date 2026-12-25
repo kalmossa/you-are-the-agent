@@ -43,6 +43,15 @@ export const words = {
     filter: "Find a word", updated: (date) => `Facts checked on ${date}.`, date: "24 December 2026",
     source: "Correct this page on GitHub", foot: "Free and open source.",
     nadia: "Nadia",
+    ask: {
+      open: "Ask Nadia", title: "Nadia", close: "Close", label: "Your question", send: "Ask",
+      hello: "Hi! I'm Nadia. Ask me anything about agents, code or the job, even if it feels silly. When it's in a lesson, I give you the link.",
+      ideas: ["What is an agent?", "How do I stop my agent from looping forever?", "What should I put in my portfolio?"],
+      note: "Nadia is an AI and can be wrong. Your question is sent to a model at Cloudflare and isn't kept. Don't write anything private.",
+      looking: "I'm looking…", again: (words) => `I'm also looking for “${words}”…`,
+      sources: "From these lessons", near: "These lessons talk about it", unsure: "The course doesn't cover this: it's what I know in general. Check it.",
+      slow: "That's a lot of questions in one minute. Wait a little, then ask again.", off: "I can't write an answer right now. But here is where to look.", nothing: "I can't answer right now, and I found no lesson with these words. Try others.",
+    },
   },
   fr: {
     folder: "fr/cours/", quiz: "quiz", interview: "entretien", glossary: "glossaire", resources: "ressources", roadmap: "roadmap",
@@ -87,5 +96,14 @@ export const words = {
     filter: "Chercher un mot", updated: (date) => `Faits vérifiés le ${date}.`, date: "24 décembre 2026",
     source: "Corriger cette page sur GitHub", foot: "Gratuit et open source.",
     nadia: "Nadia",
+    ask: {
+      open: "Demander à Nadia", title: "Nadia", close: "Fermer", label: "Ta question", send: "Demander",
+      hello: "Salut ! Moi, c'est Nadia. Demande-moi ce que tu veux sur les agents, le code ou le métier, même si ça te paraît bête. Si c'est dans une leçon, je te donne le lien.",
+      ideas: ["C'est quoi un agent ?", "Comment empêcher mon agent de tourner en boucle ?", "Je mets quoi dans mon portfolio ?"],
+      note: "Nadia est une IA et peut se tromper. Ta question part vers un modèle chez Cloudflare et n'est pas gardée. N'écris rien de privé.",
+      looking: "Je regarde…", again: (words) => `Je cherche aussi « ${words} »…`,
+      sources: "D'après ces leçons", near: "Ces leçons en parlent", unsure: "Le cours n'en parle pas : c'est ce que je sais en général. Vérifie.",
+      slow: "Ça fait beaucoup de questions en une minute. Attends un peu, puis repose-la.", off: "Je ne peux pas rédiger de réponse pour l'instant. Mais voici où regarder.", nothing: "Je ne peux pas répondre pour l'instant, et je n'ai trouvé aucune leçon avec ces mots. Essaies-en d'autres.",
+    },
   },
 };

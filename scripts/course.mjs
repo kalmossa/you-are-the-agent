@@ -99,6 +99,39 @@ export const readInterview = (lang) =>
     return { id: theme, title, questions };
   });
 
+/** What Nadia can read: a lesson cut at its headings, without its layout. The glossary is one more page. */
+export function readPassages(lang, lessons = readLessons(lang)) {
+  const t = words[lang];
+  const bare = (text) =>
+    text
+      .replace(/^```flow$/gm, "")
+      .replace(/^```.*$/gm, "")
+      .replace(/^@.*\n?/gm, "")
+      .replace(/^!(\w+) /gm, (_, kind) => (t[{ answer: "answer" }[kind] ?? kind] ? `${t[{ answer: "answer" }[kind] ?? kind]} : ` : ""))
+      .replace(/^(person|model|tool|code|data|stop): /gm, "- ")
+      .replace(/^\|[-| ]+\|$\n?/gm, "")
+      .replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_, id, label) => label ?? lessons[id].title)
+      .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1")
+      .replace(/\*\*(.+?)\*\*/g, "$1")
+      .replace(/\n{2,}/g, "\n")
+      .trim();
+  const most = 1500;
+  const passages = Object.values(lessons).flatMap(({ id, title, short, text }) => {
+    const pieces = text.split(/^@links$/m)[0].split(/^## /m).flatMap((part, n) => {
+      const [head, body] = n ? [part.slice(0, part.indexOf("\n")), part.slice(part.indexOf("\n") + 1)] : ["", `${short}\n${part}`];
+      // Too long for one passage: cut between two paragraphs.
+      const cut = [""];
+      for (const line of bare(body).split("\n")) {
+        if (cut.at(-1) && cut.at(-1).length + line.length > most) cut.push("");
+        cut[cut.length - 1] += `${cut.at(-1) && "\n"}${line}`;
+      }
+      return cut.filter(Boolean).map((one) => ({ head: bare(head), text: one }));
+    });
+    return pieces.map((piece, n) => ({ id: `${id}#${n}`, title, ...piece }));
+  });
+  return [...passages, ...glossary.map((entry, n) => ({ id: `${t.glossary}#${n}`, title: entry[lang].word, head: "", text: entry[lang].means, word: entry.lesson }))];
+}
+
 /** "# English ~ Français" at the end of a line, or "# ~ Français" under a line of its own. */
 function translate(code, lang) {
   const lines = [];
@@ -183,6 +216,7 @@ export function build() {
     </div></header>
 ${body(up, course)}
     <footer class="course-foot"><p>${esc(t.foot)} ${esc(t.updated(t.date))} <a href="${source ? `${repo}/blob/main/${source}` : repo}">${esc(source ? t.source : "GitHub")}</a></p></footer>
+    ${kind === "quiz" ? "" : `<button id="ask" type="button" aria-expanded="false">${face("Nadia", "happy")}<span>${esc(t.ask.open)}</span></button>`}
     <p id="live" class="sr-only" aria-live="polite"></p>
     <script type="module" src="${up}src/learn.js"></script>
   </body>
@@ -434,6 +468,13 @@ ${render(written.text, rules)}
         .join("\n      ")}</section></main>`;
       },
     });
+  }
+
+  // For Nadia: everything in one file for the search, and one file per page for the relay, which reads only what it needs.
+  for (const lang of languages) {
+    const passages = readPassages(lang, content[lang]);
+    pages.set(`${words[lang].folder}passages.json`, `${JSON.stringify(passages)}\n`);
+    for (const [where, some] of Map.groupBy(passages, ({ id }) => id.split("#")[0])) pages.set(`${words[lang].folder}${where}/passages.json`, `${JSON.stringify(some.map(({ title, head, text }) => ({ title, head, text })))}\n`);
   }
 
   pages.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n  <url><loc>${site}</loc></url>\n  <url><loc>${site}fr/</loc></url>\n${addresses.join("\n")}\n</urlset>\n`);

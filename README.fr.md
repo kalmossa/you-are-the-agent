@@ -84,6 +84,28 @@ projet vaut le coup.
 Les textes sont écrits pour ce site, et chaque leçon donne ses sources. Les faits ont été vérifiés le 24 décembre 2026. Ce métier bouge
 vite : si une page a vieilli, le lien en bas te mène droit au fichier à corriger.
 
+### Demander à Nadia
+
+Sur chaque page du cours, sauf les tests, un bouton ouvre une discussion avec Nadia. Tu poses ta question, elle cherche
+dans les leçons, répond, et donne les leçons d'où vient sa réponse.
+
+1. **La recherche tourne dans ton navigateur** ([`src/search.js`](src/search.js)) : BM25 sur les passages des leçons et les
+   mots du glossaire, avec les fautes de frappe et les mots de tous les jours. Sur 20 questions neuves, la bonne leçon est
+   dans les six passages gardés 18 fois dans chaque langue (`node scripts/search.mjs`).
+2. **Un petit relais appelle le modèle** ([`relay/worker.js`](relay/worker.js)) : un Worker Cloudflare et Gemma 4, sur l'offre
+   gratuite. Il relit lui-même les passages sur le site : impossible de lui faire lire un autre texte.
+3. **Le modèle peut chercher encore une fois** avec ses propres mots, puis il doit répondre. Un numéro de source qui ne mène
+   nulle part est retiré par le code.
+4. **Quand la part gratuite du jour est finie**, ou sans relais, Nadia montre les leçons qui en parlent.
+
+Elle suit la conversation, sait quelle leçon est ouverte (« résume cette leçon »), et discute aussi. Si le cours ne parle
+pas d'un sujet, elle aide avec ce qu'elle sait, et la page le dit.
+
+Le relais ne garde pas les questions. Elle reste une IA : elle peut se tromper, et c'est écrit sous la question.
+
+Pour l'essayer chez toi avec [Ollama](https://ollama.com) : `npm start` dans un terminal, `npm run nadia` dans un autre.
+`npm run nadia -- --check` lui pose 40 questions, et `--check --traps` dix pièges.
+
 ## Le jeu
 
 ![Une partie : la banque ne répond pas, le joueur paie encore, et la lumière se rallume sur une facture payée deux fois](docs/demo.fr.gif)
